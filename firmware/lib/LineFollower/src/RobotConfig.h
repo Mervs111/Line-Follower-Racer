@@ -77,13 +77,14 @@ constexpr uint16_t VBAT_PRESENT_MV = 4000;      // di bawah ini dianggap baterai
 constexpr float VBAT_TRIM = 1.0f;               // koreksi pembacaan ADC (UKUR: V multimeter / V terbaca)
 
 // ---------------------------------------------------------------- tombol (tegangan BTN, pull-up 10k)
-// ATAS 1k = 0,30 V, BAWAH 3k9 = 0,93 V, KEMBALI 8k2 = 1,49 V, OK 18k = 2,12 V, LANJUT 39k = 2,63 V, lepas 3,3 V.
-// Batas = titik tengah antar tegangan.
+// Dirakit 30/11 dengan resistor yang ada di toko (desain asli 1k/3k9/8k2/18k/39k):
+// ATAS R1 1k = 0,30 V, BAWAH R2 3k9 = 0,93 V, KEMBALI R3 10k = 1,65 V, OK R4 33k // 33k (16k5) = 2,05 V,
+// LANJUT R5 33k = 2,53 V, lepas 3,3 V. Batas = titik tengah antar tegangan.
 constexpr uint16_t BTN_EDGE_UP_MV = 615;
-constexpr uint16_t BTN_EDGE_DOWN_MV = 1210;
-constexpr uint16_t BTN_EDGE_BACK_MV = 1805;
-constexpr uint16_t BTN_EDGE_OK_MV = 2375;
-constexpr uint16_t BTN_EDGE_NEXT_MV = 2965;
+constexpr uint16_t BTN_EDGE_DOWN_MV = 1290;
+constexpr uint16_t BTN_EDGE_BACK_MV = 1850;
+constexpr uint16_t BTN_EDGE_OK_MV = 2295;
+constexpr uint16_t BTN_EDGE_NEXT_MV = 2915;
 constexpr uint16_t BTN_DEBOUNCE_MS = 20;
 
 }  // namespace Config

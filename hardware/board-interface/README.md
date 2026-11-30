@@ -13,14 +13,18 @@ untuk menu OLED. **PCB rev B (14/11/2026)**: 39 × 45 mm, simetris terhadap gari
 
 **Tangga resistor**: tombol k menghubungkan BTN (GPIO34) ke GND lewat Rk; pull-up 10k (R5) ada di PCB utama.
 
-| Tombol (kiri → kanan, dilihat dari belakang robot) | Rk | Tegangan BTN |
-|---|---|---|
-| SW3 Kembali | 8,2k | 1,49 V |
-| SW1 Atas | 1k | 0,30 V |
-| SW4 OK (tengah) | 18k | 2,12 V |
-| SW2 Bawah | 3,9k | 0,93 V |
-| SW5 Lanjut | 39k | 2,63 V |
-| tidak ditekan | – | 3,3 V |
+| Tombol (kiri → kanan, dilihat dari belakang robot) | Rk desain | Tegangan | **Rk dirakit (30/11)** | Tegangan |
+|---|---|---|---|---|
+| SW3 Kembali | 8,2k | 1,49 V | **10k** | 1,65 V |
+| SW1 Atas | 1k | 0,30 V | 1k | 0,30 V |
+| SW4 OK (tengah) | 18k | 2,12 V | **33k // 33k = 16,5k** (2 resistor paralel ditumpuk) | 2,05 V |
+| SW2 Bawah | 3,9k | 0,93 V | 3,9k | 0,93 V |
+| SW5 Lanjut | 39k | 2,63 V | **33k** | 2,53 V |
+| tidak ditekan | – | 3,3 V | – | 3,3 V |
+
+8,2k / 18k / 39k tidak ada di toko saat belanja 30/11, jadi dirakit dengan nilai yang ada (jarak tegangan terdekat
+0,40 V, desain asli 0,51 V). Batas di firmware (`RobotConfig.h`, `BTN_EDGE_*`) dan simulasi Wokwi sudah mengikuti
+nilai rakitan. Kalau nanti dipasang nilai desain, kembalikan batasnya: 615 / 1210 / 1805 / 2375 / 2965 mV.
 
 Hanya satu tombol terbaca dalam satu waktu (cukup untuk menu). C1 100 nF di BTN meredam derau.
 

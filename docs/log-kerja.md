@@ -5,6 +5,11 @@ logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi k
 Entri terbaru di atas.
 
 ## 30/11/2026
+- **Tangga tombol board interface pakai resistor yang ada** (8,2k/18k/39k tidak ada di toko): R3 Kembali 10k (1,65 V),
+  R4 OK 33k // 33k = 16,5k ditumpuk paralel (2,05 V), R5 Lanjut 33k (2,53 V); R1 1k, R2 3,9k tetap. Dipilih dari
+  semua kombinasi nilai yang ada (celah tegangan terdekat 0,40 V; desain asli 0,51 V; 100k ditolak karena 3,0 V terlalu
+  dekat 3,3 V lepas). Batas `BTN_EDGE_*` di `RobotConfig.h` jadi 615/1290/1850/2295/2915 mV, tegangan chip Wokwi dan
+  README board interface ikut.
 - Belanja offline (toko, info user): resistor THT 10k/1k/100k/33k/3,9k (10 pcs per nilai), kapasitor 100 nF THT ×5 dan
   SMD 0805 ×10, tombol 6×6×5 4 kaki ×10, saklar geser **MSK-12D19 3 kaki** ×3, header female/male 1×40 ×2. Belum dapat:
   resistor SMD 0805 220 Ω/10k (sensor), THT 8,2k/18k/39k (tangga tombol), elco 100 µF, 1N5819, S8050, buzzer, JST XH.
