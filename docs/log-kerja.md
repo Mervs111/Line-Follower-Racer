@@ -4,6 +4,15 @@ Catatan apa yang dikerjakan tiap hari di repo (oleh user dan Claude Code), diran
 logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi kegiatan tim yang benar-benar terjadi.
 Entri terbaru di atas.
 
+## 30/11/2026
+- Belanja offline (toko, info user): resistor THT 10k/1k/100k/33k/3,9k (10 pcs per nilai), kapasitor 100 nF THT ×5 dan
+  SMD 0805 ×10, tombol 6×6×5 4 kaki ×10, saklar geser **MSK-12D19 3 kaki** ×3, header female/male 1×40 ×2. Belum dapat:
+  resistor SMD 0805 220 Ω/10k (sensor), THT 8,2k/18k/39k (tangga tombol), elco 100 µF, 1N5819, S8050, buzzer, JST XH.
+- **SW1 PCB utama X1 (sudah dicetak, info user)**: footprint CK OS102011MA1Q = 3 kaki listrik jarak **2,0 mm** (1 BAT+,
+  2 VBAT, 3 tidak tersambung) + 2 lubang penahan; MSK-12D19 kemungkinan 2,5 mm (MSK-12D18 = 2,5 mm di LCSC; belum
+  diukur). Dipasang dengan kaki ujung ditekuk ke lubang 1 (kaki 3 boleh dipotong) + lem, atau kabel. Footprint dipilih
+  Claude 22/10 tanpa cek barang lokal; **revisi PCB berikutnya: ganti footprint SW1 sesuai MSK-12D19**.
+
 ## 28/11/2026
 - **Program robot LFM X1 ditulis semua** (permintaan user, deadline ±2 minggu; jawaban user: firmware lengkap + blok
   Mind+, barang belum ada, tulis M0–M5 sekaligus, Mind+ V2). Semua **lolos build tanpa warning** di Arduino-ESP32 core
