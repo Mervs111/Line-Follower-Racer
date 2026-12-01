@@ -35,5 +35,5 @@ Butuh Node.js (sudah terpasang di laptop). Lalu publish ulang `oled-pratinjau.ht
 - Yang tiruan: bacaan sensor (garis hitam 2 cm di bawah busur 12 QRE rev B, putih ±260 / hitam ±3100 mentah),
   baterai, encoder, buzzer, jalannya rute. Pengaturan tidak tersimpan (di robot disimpan ke NVS).
 - Mode "ikut garis" (`jalan`) hanya ada di perintah serial, tidak di menu, jadi tidak ditiru.
-- Temuan 01/12: layar Selesai "Selesai: berhenti di tujuan" (27 huruf) terpotong, font 5 × 7 hanya muat 25 huruf
-  per baris. Firmware belum diubah.
+- Temuan 01/12 (sudah diperbaiki di `Ui.cpp` hari itu): layar Selesai "Selesai: berhenti di tujuan" (27 huruf)
+  terpotong (font 5 × 7 muat 25 huruf) dan baris pesan tertutup footer 1 piksel.

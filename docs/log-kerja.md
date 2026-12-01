@@ -10,7 +10,15 @@ Entri terbaru di atas.
 - **Pratinjau layar OLED** (`simulasi/oled-pratinjau/`, karena user belum tahu tampilan layar yang harus disetujui):
   `Ui.cpp` + `Routes.cpp` + `LfRoute.cpp` asli + U8g2 dikompilasi ke WebAssembly (zig) dengan robot tiruan, halaman
   interaktif 5 tombol + galeri 22 layar https://claude.ai/artifact/5214jvQaMXbjTbSZEzdqfG, PNG di `gambar/`.
-  Temuan: layar Selesai "Selesai: berhenti di tujuan" terpotong (27 huruf, muat 25); firmware belum diubah.
+  Temuan: layar Selesai "Selesai: berhenti di tujuan" terpotong (27 huruf, muat 25).
+- **Perbaikan layar Selesai** (`Ui.cpp`, disetujui user): awalan "Selesai:" / "Gagal:" dibuang (judul sudah
+  SELESAI / BERHENTI), pesan yang masih kepanjangan pakai font 4x6, baris dinaikkan supaya ekor huruf tidak tertutup
+  footer. Lolos build core 2.0.17 dan 4.0.0 tanpa warning; pratinjau OLED versi 2 dipublish.
+- **Belajar Wi-Fi dengan Arduino IDE** (`firmware/belajar-wifi/`, permintaan user: mau belajar sambil ngoding di
+  Arduino IDE): 3 sketch bertahap dengan pin X1: `01_halo_wifi` (hotspot LFM-X1 + halaman), `02_data_robot` (HP
+  menampilkan baterai, tombol, encoder, 12 sensor lewat fetch JSON), `03_kendali_hp` (tes motor/buzzer dari HP,
+  pengaman deadman 400 ms, LEDC dibungkus untuk core 2/3). README: setup Arduino IDE, konsep, latihan, aturan lomba
+  (Wi-Fi hanya untuk latihan). Lolos `pio ci` core 2.0.17 dan 4.0.0 tanpa warning; belum dicoba di ESP32.
 
 ## 30/11/2026
 - **Tangga tombol board interface pakai resistor yang ada** (8,2k/18k/39k tidak ada di toko): R3 Kembali 10k (1,65 V),

@@ -571,12 +571,18 @@ static void drawRun(uint32_t now) {
 
 static void drawDone(uint32_t now) {
   drawHeader(robot.routeState() == ROUTE_DONE ? "SELESAI" : "BERHENTI", now);
-  drawTime(13, runTimeMs);
+  drawTime(12, runTimeMs);  // angka baris 13-36
   char buf[28];
   font(u8g2_font_5x7_tr);
   snprintf(buf, sizeof(buf), "detik, indeks %u/%u", runIndexReached, robot.routeCount());
-  textCenter(40, buf);
-  textCenter(47, runMessage);
+  textCenter(38, buf);  // baris 39-46
+  // Judul sudah SELESAI/BERHENTI: buang awalan "Selesai: " / "Gagal: ". Satu baris font 5x7 hanya muat 25 huruf,
+  // jadi pesan yang masih kepanjangan memakai font 4x6 (32 huruf).
+  const char* msg = runMessage;
+  const char* colon = strstr(msg, ": ");
+  if (colon) msg = colon + 2;
+  if (oled.getStrWidth(msg) > 128) font(u8g2_font_4x6_tr);
+  textCenter(46, msg);  // baris 47-53, ekor huruf j/g tidak tertutup footer (baris 54)
   drawFooter("TOMBOL APA SAJA: LANJUT");
 }
 

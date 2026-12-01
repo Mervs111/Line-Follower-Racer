@@ -37,7 +37,7 @@
   {"jalan": 2200},
   {"gambar": "berjalan", "judul": "Berjalan", "ket": "Digambar sekali lalu diam selama robot jalan, supaya PID tetap 1000 kali per detik. Tombol apa pun = STOP."},
   {"jalan": 1600},
-  {"gambar": "selesai", "judul": "Selesai", "ket": "Waktu tempuh (detik) dan indeks yang tercapai. Teks paling bawah terpotong: bug, lihat Catatan."},
+  {"gambar": "selesai", "judul": "Selesai", "ket": "Waktu tempuh (detik), indeks yang tercapai, dan cara robot berhenti."},
   {"tekan": "OK"}, {"tekan": "BAWAH"}, {"atur": "RUTE_GAGAL", "nilai": 1}, {"tekan": "OK"}, {"jalan": 6300},
   {"gambar": "rute-gagal", "judul": "Rute gagal", "ket": "Contoh garis hilang di indeks 2 rute Slide 8. Judul berubah jadi BERHENTI."},
   {"atur": "RUTE_GAGAL", "nilai": 0}, {"tekan": "OK"}, {"tekan": "ATAS"}, {"atur": "KAL", "nilai": 0}, {"tekan": "OK"}, {"jalan": 200},

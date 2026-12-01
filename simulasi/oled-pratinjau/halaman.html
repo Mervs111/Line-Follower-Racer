@@ -241,8 +241,8 @@ input[type="range"] { accent-color: var(--accent); }
   <section class="notes">
     <h2>Catatan</h2>
     <div class="bug">
-      <strong>Bug yang ketemu di pratinjau</strong>
-      <p>Layar Selesai menulis "Selesai: berhenti di tujuan" (27 huruf), padahal dengan font 5 × 7 satu baris hanya muat 25 huruf, jadi ujungnya terpotong. Pesan "Gagal: garis tidak ketemu saat belok" (36 huruf) akan lebih parah. Firmware belum diubah.</p>
+      <strong>Bug yang ketemu di pratinjau, sudah diperbaiki 01/12</strong>
+      <p>Layar Selesai dulu menulis "Selesai: berhenti di tujuan" (27 huruf), padahal satu baris font 5 × 7 hanya muat 25 huruf, dan baris itu tertutup footer 1 piksel. Sekarang awalan "Selesai:" / "Gagal:" dibuang karena judul sudah SELESAI / BERHENTI, pesan yang masih kepanjangan memakai font 4 × 6, dan barisnya dinaikkan.</p>
     </div>
     <ul>
       <li>Asli dari firmware: <code>firmware/src/Ui.cpp</code>, <code>Routes.cpp</code>, dan <code>LfRoute.cpp</code> (rute terpendek), library U8g2 yang sama dengan PlatformIO.</li>

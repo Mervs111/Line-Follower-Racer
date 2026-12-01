@@ -329,7 +329,8 @@ deadline ±2 minggu), **belum ada yang dites di hardware**. Urutan tes + konstan
 ```
 Line-Follower-Racer/
 ├── CLAUDE.md
-├── firmware/        proyek PlatformIO (lib/LineFollower/src/{LineFollower.h,.cpp, Pins.h}, src/main.cpp)
+├── firmware/        proyek PlatformIO (lib/LineFollower/src/{LineFollower.h,.cpp, Pins.h}, src/main.cpp);
+│                    belajar-wifi/ = 3 sketch Arduino IDE untuk belajar Wi-Fi (bukan program robot, robot belum ber-Wi-Fi)
 ├── mindplus-ext/    extension Mind+ V2 (lfm-x1/, contoh/, build.js; lihat README di sana)
 ├── hardware/        KiCad: sensor-garis/ (PCB sensor), pcb-utama/ (PCB utama baru), board-interface/, lfm-x2/ (side
 │                    project all-in-one), ltm-main/ (v2 lama), tools/
