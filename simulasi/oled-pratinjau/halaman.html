@@ -1,0 +1,451 @@
+<title>Layar OLED LFM X1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Tata letak: alat uji di atas (layar besar + 5 tombol, panel robot tiruan di samping), galeri semua layar di bawah, catatan penutup. */
+:root {
+  --bg: #eef0ec;
+  --surface: #f8f9f6;
+  --fg: #18201b;
+  --muted: #59665e;
+  --line: #d2d9d3;
+  --accent: #a85a1b;
+  --accent-soft: #f3e3d3;
+  --ok: #2f7a4b;
+  /* benda fisik: warnanya sama di tema terang dan gelap */
+  --mask: #0f4a2c;
+  --mask-edge: #0a3520;
+  --silk: #eef0e6;
+  --glass: #040506;
+  --metal: #c9cdd0;
+  --cap: #1c1f22;
+  --font-display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1311; --surface: #161c18; --fg: #e3eae5; --muted: #97a59d; --line: #2a3430;
+    --accent: #e3924d; --accent-soft: #3a2817; --ok: #6cc28c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1311; --surface: #161c18; --fg: #e3eae5; --muted: #97a59d; --line: #2a3430;
+  --accent: #e3924d; --accent-soft: #3a2817; --ok: #6cc28c; color-scheme: dark;
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 56px;
+  display: grid;
+  gap: 40px;
+}
+h1, h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: 0.01em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; }
+h2 { font-size: 22px; line-height: 1.2; }
+h3 { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+code, .mono { font-family: var(--font-mono); font-size: 0.92em; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.top { display: grid; gap: 10px; max-width: 70ch; }
+.lede { color: var(--muted); }
+
+/* ---------- alat uji ---------- */
+.sim { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
+@media (max-width: 860px) { .sim { grid-template-columns: minmax(0, 1fr); } }
+
+.device {
+  background: linear-gradient(160deg, var(--mask), var(--mask-edge));
+  border-radius: 10px;
+  padding: clamp(14px, 3vw, 28px);
+  display: grid;
+  gap: 18px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06), 0 10px 30px -18px rgba(0,0,0,0.6);
+  position: relative;
+}
+.device::before, .device::after {
+  /* lubang M2 di pojok papan */
+  content: ""; position: absolute; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--bg); box-shadow: 0 0 0 3px #b8954f; top: 10px; left: 10px;
+}
+.device::after { left: auto; right: 10px; }
+.silk-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-inline: 22px; color: var(--silk); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; opacity: 0.85; }
+.oled-module {
+  background: #10204a;
+  border-radius: 6px;
+  padding: clamp(8px, 2vw, 16px);
+  margin-inline: auto;
+  width: min(100%, 600px);
+  box-shadow: 0 2px 0 rgba(0,0,0,0.35);
+}
+.oled-glass { background: var(--glass); border-radius: 3px; padding: clamp(8px, 2vw, 18px) clamp(10px, 2.4vw, 22px); }
+#oled { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; image-rendering: pixelated; }
+.buttons { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(6px, 1.6vw, 16px); max-width: 600px; width: 100%; margin-inline: auto; }
+.btn {
+  appearance: none; border: 0; background: none; padding: 0; cursor: pointer; color: var(--silk);
+  display: grid; justify-items: center; gap: 6px; font: inherit; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.btn .body {
+  width: clamp(40px, 9vw, 58px); aspect-ratio: 1; border-radius: 4px;
+  background: linear-gradient(145deg, #e3e6e8, var(--metal) 55%, #9da2a6);
+  display: grid; place-items: center; box-shadow: 0 3px 0 #5f6468, 0 4px 6px rgba(0,0,0,0.4);
+  transition: transform 60ms, box-shadow 60ms;
+}
+.btn .body::after { content: ""; width: 58%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #3a3f44, var(--cap) 70%); }
+.btn.down .body, .btn:active .body { transform: translateY(2px); box-shadow: 0 1px 0 #5f6468, 0 1px 2px rgba(0,0,0,0.4); }
+.btn:focus-visible { outline: none; }
+.btn:focus-visible .body { outline: 3px solid var(--accent); outline-offset: 3px; }
+.btn .lbl { font-family: var(--font-mono); font-size: clamp(9px, 1.7vw, 12px); font-weight: 500; letter-spacing: 0.06em; }
+.btn .v { font-family: var(--font-mono); font-size: 10px; opacity: 0.6; font-variant-numeric: tabular-nums; }
+.keys { color: var(--muted); font-size: 13px; }
+.warn { font-size: 14px; color: var(--fg); background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 8px 12px; border-radius: 0 6px 6px 0; }
+kbd { font-family: var(--font-mono); font-size: 12px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--surface); }
+
+.panel { display: grid; gap: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
+.group { display: grid; gap: 10px; }
+.field { display: grid; gap: 4px; }
+.field label, .check { font-size: 14px; }
+select, input[type="range"] { width: 100%; }
+select { font: inherit; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+.check { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.check input { margin-top: 4px; accent-color: var(--accent); }
+input[type="range"] { accent-color: var(--accent); }
+.row-val { display: flex; justify-content: space-between; gap: 8px; }
+.row-val output { font-family: var(--font-mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg label { text-align: center; padding: 6px 4px; font-size: 13px; cursor: pointer; border-left: 1px solid var(--line); }
+.seg label:first-of-type { border-left: 0; }
+.seg input:checked + label { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.seg input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: -2px; }
+.hint { font-size: 12.5px; color: var(--muted); }
+.status { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 13.5px; align-items: center; }
+.status dt { color: var(--muted); }
+.status dd { margin: 0; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.chip { display: inline-flex; align-items: center; gap: 6px; }
+.chip::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.chip.on { color: var(--accent); font-weight: 500; }
+.chip.on::before { background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.reset { font: inherit; font-size: 14px; padding: 8px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; }
+.reset:hover { border-color: var(--accent); }
+.reset:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- galeri ---------- */
+.section-head { display: grid; gap: 6px; max-width: 70ch; }
+.section-head p { color: var(--muted); }
+.gallery { display: grid; gap: 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px 18px; }
+.shot { display: grid; gap: 8px; align-content: start; }
+.shot canvas { width: 100%; height: auto; aspect-ratio: 2 / 1; border-radius: 4px; background: var(--glass); border: 6px solid var(--glass); box-sizing: border-box; image-rendering: pixelated; }
+.shot h4 { margin: 0; font-size: 14.5px; font-weight: 600; display: flex; gap: 8px; align-items: baseline; }
+.shot h4 .n { font-family: var(--font-mono); font-size: 12px; color: var(--accent); font-variant-numeric: tabular-nums; }
+.shot p { font-size: 13.5px; color: var(--muted); }
+
+/* ---------- catatan ---------- */
+.notes { display: grid; gap: 14px; max-width: 75ch; }
+.notes ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.bug { border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; display: grid; gap: 4px; }
+.bug strong { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .btn .body { transition: none; } }
+</style>
+
+<main class="wrap">
+  <header class="top">
+    <p class="eyebrow">LFM X1 · board interface rev B · OLED SSD1306 128 × 64</p>
+    <h1>Layar OLED LFM X1</h1>
+    <p class="lede">Menu di bawah adalah kode firmware yang asli (<code>Ui.cpp</code> dengan font U8g2 yang sama) yang dijalankan di browser. Tekan tombol di papan dengan mouse, jari, atau keyboard. Robotnya tiruan: bacaan sensor, baterai, dan jalannya rute hanya perkiraan.</p>
+  </header>
+
+  <section class="sim" aria-label="Simulator layar">
+    <div class="group">
+      <div class="device">
+        <div class="silk-row"><span>LFM X1 INTERFACE</span><span>rev B · 39 × 45 mm</span></div>
+        <div class="oled-module"><div class="oled-glass"><canvas id="oled" width="512" height="256" aria-label="Layar OLED"></canvas></div></div>
+        <div class="buttons" id="buttons">
+          <button class="btn" type="button" id="b1" data-b="1" aria-label="KEMBALI"><span class="body"></span><span class="lbl">KEMBALI</span><span class="v">1,65 V</span></button>
+          <button class="btn" type="button" id="b2" data-b="2" aria-label="ATAS"><span class="body"></span><span class="lbl">ATAS</span><span class="v">0,30 V</span></button>
+          <button class="btn" type="button" id="b3" data-b="3" aria-label="OK"><span class="body"></span><span class="lbl">OK</span><span class="v">2,05 V</span></button>
+          <button class="btn" type="button" id="b4" data-b="4" aria-label="BAWAH"><span class="body"></span><span class="lbl">BAWAH</span><span class="v">0,93 V</span></button>
+          <button class="btn" type="button" id="b5" data-b="5" aria-label="LANJUT"><span class="body"></span><span class="lbl">LANJUT</span><span class="v">2,53 V</span></button>
+        </div>
+      </div>
+      <p class="warn" id="gagal" role="status" hidden></p>
+      <p class="keys">Keyboard: <kbd>Esc</kbd> KEMBALI, <kbd>↑</kbd> ATAS, <kbd>Enter</kbd> OK, <kbd>↓</kbd> BAWAH, <kbd>→</kbd> LANJUT. Tahan KEMBALI 0,8 detik untuk langsung ke layar utama. Angka volt di bawah tombol = tegangan di GPIO34 yang tercetak oleh perintah <code>btn</code>.</p>
+    </div>
+
+    <aside class="panel" aria-label="Robot tiruan">
+      <div class="group">
+        <h3>Robot tiruan</h3>
+        <div class="field">
+          <label for="bat">Baterai</label>
+          <select id="bat">
+            <option value="0">Hanya USB (belum ada baterai)</option>
+            <option value="8200">8,2 V (penuh)</option>
+            <option value="7600">7,6 V</option>
+            <option value="6600">6,6 V (lemah)</option>
+          </select>
+        </div>
+        <label class="check"><input type="checkbox" id="cal"> Sensor sudah dikalibrasi</label>
+        <div class="field">
+          <div class="row-val"><label for="garis">Posisi garis di bawah sensor</label><output id="garis-v" for="garis">0 mm</output></div>
+          <input type="range" id="garis" min="-60" max="60" step="1" value="0">
+        </div>
+        <label class="check"><input type="checkbox" id="angkat"> Robot diangkat (tidak ada garis)</label>
+      </div>
+      <div class="group">
+        <h3>Coba layar gagal</h3>
+        <label class="check"><input type="checkbox" id="calgagal"> Kalibrasi berikutnya gagal (S4 dan S9 rusak)</label>
+        <label class="check"><input type="checkbox" id="rutegagal"> Rute berikutnya gagal di indeks 2</label>
+      </div>
+      <div class="group">
+        <h3>Warna modul OLED</h3>
+        <div class="seg" role="radiogroup" aria-label="Warna modul OLED">
+          <input type="radio" name="warna" id="w-putih" value="putih" checked><label for="w-putih">Putih</label>
+          <input type="radio" name="warna" id="w-biru" value="biru"><label for="w-biru">Biru</label>
+          <input type="radio" name="warna" id="w-kb" value="kb"><label for="w-kb">Kuning-biru</label>
+        </div>
+        <p class="hint">Modul 0,96" dijual dalam tiga warna. Yang kuning-biru: 16 baris atas kuning, sisanya biru.</p>
+      </div>
+      <div class="group">
+        <h3>Keadaan</h3>
+        <dl class="status">
+          <dt>Buzzer</dt><dd><span class="chip" id="buzz">diam</span></dd>
+          <dt>Motor kiri</dt><dd id="ml">0</dd>
+          <dt>Motor kanan</dt><dd id="mr">0</dd>
+          <dt>Mode</dt><dd id="mode">diam</dd>
+        </dl>
+        <button class="reset" type="button" id="reset">Nyalakan ulang</button>
+      </div>
+    </aside>
+  </section>
+
+  <section class="gallery" aria-label="Semua layar">
+    <div class="section-head">
+      <h2>Semua layar</h2>
+      <p>Diambil dengan menekan tombol menurut urutan tetap saat halaman dibangun dari firmware, jadi gambarnya ikut kode terbaru. Urutan nomor = urutan menekan tombol.</p>
+    </div>
+    <div class="grid" id="galeri"></div>
+  </section>
+
+  <section class="notes">
+    <h2>Catatan</h2>
+    <div class="bug">
+      <strong>Bug yang ketemu di pratinjau</strong>
+      <p>Layar Selesai menulis "Selesai: berhenti di tujuan" (27 huruf), padahal dengan font 5 × 7 satu baris hanya muat 25 huruf, jadi ujungnya terpotong. Pesan "Gagal: garis tidak ketemu saat belok" (36 huruf) akan lebih parah. Firmware belum diubah.</p>
+    </div>
+    <ul>
+      <li>Asli dari firmware: <code>firmware/src/Ui.cpp</code>, <code>Routes.cpp</code>, dan <code>LfRoute.cpp</code> (rute terpendek), library U8g2 yang sama dengan PlatformIO.</li>
+      <li>Tiruan: bacaan 12 sensor (garis hitam 2 cm di bawah busur sensor rev B), baterai, encoder, buzzer, dan jalannya rute (tiap indeks dianggap selesai 1,4 detik).</li>
+      <li>Pengaturan (rute, PID, warna garis, kalibrasi) tidak tersimpan; hilang saat halaman ditutup. Di robot tersimpan di NVS.</li>
+      <li>Saat robot berjalan layar sengaja tidak diperbarui supaya PID tetap 1000 kali per detik.</li>
+      <li>Dibuat ulang dengan <code>python simulasi/oled-pratinjau/bangun.py</code> setiap <code>Ui.cpp</code> berubah.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+const WASM_BASE64 = "__WASM_BASE64__";
+const GALERI = __GALERI__;  // layar hasil skenario.json, dibuat gambar.mjs saat bangun.py
+
+const KEY = { BAT: 0, GARIS: 1, ADA_GARIS: 2, TOMBOL: 3, KAL: 4, KAL_GAGAL: 5, RUTE_GAGAL: 6, BUZZER: 7, MODE: 8, MOTOR_L: 9, MOTOR_R: 10 };
+const MODE_NAMA = ["diam", "ikut garis", "rute berjalan", "kalibrasi", "tes motor"];
+const WARNA = {
+  putih: { off: [6, 8, 11], atas: [232, 244, 255], bawah: [232, 244, 255] },
+  biru: { off: [5, 8, 14], atas: [84, 196, 255], bawah: [84, 196, 255] },
+  kb: { off: [6, 7, 10], atas: [255, 214, 64], bawah: [84, 196, 255] },
+};
+let warna = "putih";
+
+const bytes = Uint8Array.from(atob(WASM_BASE64), (c) => c.charCodeAt(0));
+const modulP = WebAssembly.compile(bytes);
+const wasi = new Proxy({}, { get: () => () => 0 });
+async function buatRobot() {
+  const inst = await WebAssembly.instantiate(await modulP, { wasi_snapshot_preview1: wasi });
+  const x = inst.exports;
+  x._initialize();
+  x.sim_init();
+  return x;
+}
+const framebuffer = (x) => new Uint8Array(x.memory.buffer, x.sim_buffer(), 1024);
+
+// Gambar framebuffer SSD1306 (8 halaman x 128 kolom, bit 0 = baris atas) ke kanvas, tiap piksel = kotak skala-1.
+function gambarLayar(ctx, fb, skala) {
+  const W = 128 * skala, H = 64 * skala, w = WARNA[warna];
+  const img = ctx.createImageData(W, H), d = img.data;
+  const titik = skala >= 3 ? skala - 1 : skala;  // celah 1 px antar piksel kalau cukup besar
+  for (let y = 0; y < 64; y++) {
+    const warnaNyala = y < 16 ? w.atas : w.bawah;
+    for (let x = 0; x < 128; x++) {
+      const nyala = (fb[(y >> 3) * 128 + x] >> (y & 7)) & 1;
+      const c = nyala ? warnaNyala : w.off;
+      for (let dy = 0; dy < skala; dy++) {
+        for (let dx = 0; dx < skala; dx++) {
+          const celah = dx >= titik || dy >= titik;
+          const o = ((y * skala + dy) * W + x * skala + dx) * 4;
+          const k = celah && nyala ? 0.55 : 1;
+          d[o] = c[0] * k; d[o + 1] = c[1] * k; d[o + 2] = c[2] * k; d[o + 3] = 255;
+        }
+      }
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+// ---------------------------------------------------------------- galeri (tidak butuh WebAssembly)
+const galeri = [];
+function buatGaleri() {
+  const wadah = document.getElementById("galeri");
+  GALERI.forEach((g, i) => {
+    const fb = Uint8Array.from(atob(g.fb), (c) => c.charCodeAt(0));
+    const kartu = document.createElement("figure");
+    kartu.className = "shot";
+    kartu.style.margin = "0";
+    const cv = document.createElement("canvas");
+    cv.width = 256; cv.height = 128;
+    cv.setAttribute("aria-label", g.judul);
+    const h = document.createElement("h4");
+    const nomor = document.createElement("span");
+    nomor.className = "n";
+    nomor.textContent = String(i + 1).padStart(2, "0");
+    h.append(nomor, g.judul);
+    const p = document.createElement("p");
+    p.textContent = g.ket;
+    kartu.append(cv, h, p);
+    wadah.append(kartu);
+    galeri.push({ ctx: cv.getContext("2d"), fb });
+  });
+  gambarGaleri();
+}
+function gambarGaleri() { for (const g of galeri) gambarLayar(g.ctx, g.fb, 2); }
+
+// ---------------------------------------------------------------- simulator langsung
+const oled = document.getElementById("oled").getContext("2d");
+const el = (id) => document.getElementById(id);
+let robot = null, simNow = 0, sisa = 0, terakhir = 0;
+let tombol = 0, tekanMulai = 0, lepasPada = -1;
+const TAHAN_MIN_MS = 90;  // ketukan singkat tetap terbaca (debounce 20 ms + poll 5 ms)
+
+function terapkanPanel() {
+  robot.sim_set(KEY.BAT, +el("bat").value);
+  robot.sim_set(KEY.GARIS, +el("garis").value * 10);
+  robot.sim_set(KEY.ADA_GARIS, el("angkat").checked ? 0 : 1);
+  robot.sim_set(KEY.KAL, el("cal").checked ? 1 : 0);
+  robot.sim_set(KEY.KAL_GAGAL, el("calgagal").checked ? 1 : 0);
+  robot.sim_set(KEY.RUTE_GAGAL, el("rutegagal").checked ? 1 : 0);
+}
+async function nyalakan() {
+  robot = await buatRobot();
+  simNow = 0; sisa = 0; tombol = 0; lepasPada = -1;
+  terapkanPanel();
+}
+
+function tekan(b) {
+  if (!robot) return;
+  tombol = b; tekanMulai = simNow; lepasPada = -1;
+  robot.sim_set(KEY.TOMBOL, b);
+  for (const t of document.querySelectorAll(".btn")) t.classList.toggle("down", +t.dataset.b === b);
+}
+function lepas(b) {
+  if (!robot || tombol !== b) return;
+  lepasPada = Math.max(simNow, tekanMulai + TAHAN_MIN_MS);
+}
+
+let geserGaris = false;
+function bingkai(t) {
+  if (robot) {
+    const dt = Math.min(100, t - (terakhir || t));
+    sisa += dt;
+    while (sisa >= 5) {
+      sisa -= 5;
+      simNow += 5;
+      if (lepasPada >= 0 && simNow >= lepasPada) {
+        robot.sim_set(KEY.TOMBOL, 0);
+        tombol = 0; lepasPada = -1;
+        for (const b of document.querySelectorAll(".btn")) b.classList.remove("down");
+      }
+      robot.sim_step(simNow);
+    }
+    gambarLayar(oled, framebuffer(robot), 4);
+    const bunyi = robot.sim_get(KEY.BUZZER);
+    el("buzz").classList.toggle("on", !!bunyi);
+    el("buzz").textContent = bunyi ? "bunyi" : "diam";
+    el("ml").textContent = robot.sim_get(KEY.MOTOR_L);
+    el("mr").textContent = robot.sim_get(KEY.MOTOR_R);
+    const mode = robot.sim_get(KEY.MODE);
+    el("mode").textContent = MODE_NAMA[mode] || mode;
+    el("cal").checked = !!robot.sim_get(KEY.CAL);
+    if (!geserGaris) {
+      const g = Math.round(robot.sim_get(KEY.GARIS) / 10);
+      el("garis").value = g;
+      el("garis-v").textContent = `${g > 0 ? "+" : ""}${g} mm`;
+    }
+  }
+  terakhir = t;
+  requestAnimationFrame(bingkai);
+}
+
+for (const b of document.querySelectorAll(".btn")) {
+  const id = +b.dataset.b;
+  b.addEventListener("pointerdown", (e) => { e.preventDefault(); b.setPointerCapture(e.pointerId); tekan(id); });
+  b.addEventListener("pointerup", () => lepas(id));
+  b.addEventListener("pointercancel", () => lepas(id));
+  b.addEventListener("keydown", (e) => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); e.stopPropagation(); tekan(id); } });
+  b.addEventListener("keyup", (e) => { if (e.key === " " || e.key === "Enter") { e.stopPropagation(); lepas(id); } });
+}
+const TOMBOL_KEY = { Escape: 1, Backspace: 1, ArrowLeft: 1, ArrowUp: 2, Enter: 3, ArrowDown: 4, ArrowRight: 5 };
+function bolehKeyboard(e) {
+  const t = e.target;
+  if (t instanceof HTMLButtonElement && (e.key === "Enter" || e.key === " ")) return false;  // tombol halaman tetap bisa diklik
+  return !(t instanceof HTMLInputElement || t instanceof HTMLSelectElement || t instanceof HTMLTextAreaElement);
+}
+document.addEventListener("keydown", (e) => {
+  const b = TOMBOL_KEY[e.key];
+  if (!b || !bolehKeyboard(e)) return;
+  e.preventDefault();
+  if (!e.repeat) tekan(b);
+});
+document.addEventListener("keyup", (e) => {
+  const b = TOMBOL_KEY[e.key];
+  if (b && bolehKeyboard(e)) lepas(b);
+});
+
+el("bat").addEventListener("change", () => robot && robot.sim_set(KEY.BAT, +el("bat").value));
+el("cal").addEventListener("change", () => robot && robot.sim_set(KEY.KAL, el("cal").checked ? 1 : 0));
+el("garis").addEventListener("pointerdown", () => { geserGaris = true; });
+el("garis").addEventListener("pointerup", () => { geserGaris = false; });
+el("garis").addEventListener("input", () => {
+  const g = +el("garis").value;
+  el("garis-v").textContent = `${g > 0 ? "+" : ""}${g} mm`;
+  if (robot) robot.sim_set(KEY.GARIS, g * 10);
+});
+el("garis").addEventListener("change", () => { geserGaris = false; });
+el("angkat").addEventListener("change", () => robot && robot.sim_set(KEY.ADA_GARIS, el("angkat").checked ? 0 : 1));
+el("calgagal").addEventListener("change", () => robot && robot.sim_set(KEY.KAL_GAGAL, el("calgagal").checked ? 1 : 0));
+el("rutegagal").addEventListener("change", () => robot && robot.sim_set(KEY.RUTE_GAGAL, el("rutegagal").checked ? 1 : 0));
+for (const r of document.querySelectorAll('input[name="warna"]')) {
+  r.addEventListener("change", () => { warna = r.value; gambarGaleri(); });
+}
+el("reset").addEventListener("click", () => nyalakan());
+
+buatGaleri();
+if (galeri.length) gambarLayar(oled, galeri[1].fb, 4);  // layar utama dulu, sebelum simulator siap
+nyalakan()
+  .then(() => requestAnimationFrame(bingkai))
+  .catch((err) => {
+    const pesan = el("gagal");
+    pesan.hidden = false;
+    pesan.textContent = `Simulator tidak bisa dijalankan di penampil ini (${err.message}). Galeri di bawah tetap memakai layar asli; untuk mencoba tombol, buka simulasi/oled-pratinjau/oled-pratinjau.html langsung di Chrome/Edge.`;
+    for (const b of document.querySelectorAll(".btn")) b.disabled = true;
+  });
+</script>

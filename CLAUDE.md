@@ -180,6 +180,8 @@ odejs` ke PATH.
   22/10: kabel JST XH 8 pin, mux I2–I13)
 - Diagram blok (21/10; kendali 03/11: 2 jalur PWM, encoder kiri/kanan): https://claude.ai/artifact/VgPaH3FbRFSDaHB658YTcT (`docs/diagram-blok.png`,
   `docs/diagram-blok-kendali.png`, sumber `docs/diagram-blok-src/`)
+- Pratinjau menu OLED (firmware asli di WebAssembly, 01/12): https://claude.ai/artifact/5214jvQaMXbjTbSZEzdqfG
+  (`simulasi/oled-pratinjau/`; jalankan `bangun.py` lalu publish ulang tiap `Ui.cpp` berubah)
 - Arsitektur sistem: https://claude.ai/artifact/9dNV7sB3TdaNBcSojbtzAa; flowchart 3 slide:
   https://claude.ai/artifact/EMfY1GGrPrx9etNHpKmhEi
 - Model lama: v11 3rW7AaXeb6bug9ahwW6mWv, v12 MjwounZ25sDKUH1FWent3d, v13 MPiswHWgW5SBjHc9BhH8u4,

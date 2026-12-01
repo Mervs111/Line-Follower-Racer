@@ -4,6 +4,14 @@ Catatan apa yang dikerjakan tiap hari di repo (oleh user dan Claude Code), diran
 logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi kegiatan tim yang benar-benar terjadi.
 Entri terbaru di atas.
 
+## 01/12/2026
+- ESP32 X1 terbaca di laptop (COM6, CH340). Daftar tes yang bisa jalan per tahap perakitan (hanya USB, board
+  interface + OLED, encoder, TB6612 + baterai) diberikan ke user dari `docs/firmware-uji.md` + skematik PCB utama.
+- **Pratinjau layar OLED** (`simulasi/oled-pratinjau/`, karena user belum tahu tampilan layar yang harus disetujui):
+  `Ui.cpp` + `Routes.cpp` + `LfRoute.cpp` asli + U8g2 dikompilasi ke WebAssembly (zig) dengan robot tiruan, halaman
+  interaktif 5 tombol + galeri 22 layar https://claude.ai/artifact/5214jvQaMXbjTbSZEzdqfG, PNG di `gambar/`.
+  Temuan: layar Selesai "Selesai: berhenti di tujuan" terpotong (27 huruf, muat 25); firmware belum diubah.
+
 ## 30/11/2026
 - **Tangga tombol board interface pakai resistor yang ada** (8,2k/18k/39k tidak ada di toko): R3 Kembali 10k (1,65 V),
   R4 OK 33k // 33k = 16,5k ditumpuk paralel (2,05 V), R5 Lanjut 33k (2,53 V); R1 1k, R2 3,9k tetap. Dipilih dari
