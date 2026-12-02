@@ -197,3 +197,35 @@ Pelajaran:
   ujung buntu, leher dipotong dengan rule area kecil tanpa pour ("potong leher GND", 0,3 mm melintang; PCB utama F.Cu
   BIN2–U1.30 dan B.Cu antara pad C1). Kalau pour di baliknya ikut hilang (pulau dibuang), lebarkan lehernya dengan
   menggeser rintangan 0,1 mm (sensor: via S8).
+
+## PCB sensor rev D (02/12/2026): via 72 -> 34
+Permintaan user "via diminimalisir". Audit rev C: 24 via wajib (QRE di B.Cu, resistor di F.Cu: 1 via A + 1 via S per
+sensor), 48 sisanya karena lajur S di F.Cu memotong rel +5V/+3V3. Perbaikan tata letak lalu routing ulang:
+
+```bash
+SV=<folder kerja>; T=hardware/tools/autoroute; KPY="/c/Program Files/KiCad/10.0/bin/python.exe"
+cp hardware/sensor-garis/revisi/rev-c/sensor-garis.kicad_* $SV/
+"$KPY" $T/sensor_revd_tata.py $SV/sensor-garis.kicad_pcb          # R10k mundur 3,3 mm, C1 ke J1, rule area U13
+kicad-cli pcb drc --format json --severity-all -o $SV/drc1.json $SV/sensor-garis.kicad_pcb
+W_MIN=0.5 POUR_CLR=0.7 "$KPY" $T/x2_router.py ekspor $SV/sensor-garis.kicad_pcb $SV/drc1.json $SV/eks.json \
+    --ganti $T/sensor_revd_ganti.json                               # +3V3/+5V/GND/SIG lewat batang ke J1
+# di eks.json: sambungan +3V3, +5V, GND, MUX_SIG yang berujung di J1 (y 83,065) dan berpangkal di pita (y < 70)
+# diberi "lapis": "B" (batang daya di B.Cu, 1 via per net)
+py -I -X utf8 $T/x2_cari.py $SV/eks.json $SV/jalur.json 40 W_MIN=0.5 CLR=0.7 CLR_AMAN=0.8 MARGIN=0.02 \
+    GESER=0.005 PRES_NAIK=1.25 RIWAYAT=1.5 BIAYA_B=1.0 "LAPIS=+5V:F,+3V3:F,GND:B,MUX_S*:F" LAPIS_K=3 VIA_COST=8
+```
+
+- `LAPIS=pola:F|B,...` (baru di `x2_cari.py`): sisi yang diutamakan per net (pola fnmatch), sisi lain `LAPIS_K` kali
+  lebih mahal. Field `"lapis"` per sambungan di ekspor.json mengalahkan `LAPIS`. `VIA_COST` 8 menekan via tanpa
+  membuat router macet (6: 38–48 via, 10: tabrakan tidak turun).
+- Router berhenti di ±10 tabrakan. Rute bersih dipasang (`pasang` hanya memasang rute tanpa tabrakan), lalu sisa
+  sambungan diekspor ulang dari papan itu dan dicari lagi (jalur yang sudah ada jadi rintangan tetap).
+- **Grid 0,1 vs pitch 1,27**: pad mux kaki 6/7 dan 18/19 (S2/S1, S11/S12) jatuh di sel 68,455 dan 69,655, berjarak
+  1,2 mm (celah 0,70 < `CLR + MARGIN`), jadi router selalu menandainya tabrakan. Ruas terakhir ke pad digeser tangan ke
+  y pad yang tepat (celah 0,77), lalu dipasang.
+- Ujung kanan (U12): R23 terjepit tepi papan, ruang via A antara pad QRE dan pad R23 menimpa pad. Dirouting tangan
+  seperti rev C (`sensor_revd_u12.json`, pasang dengan `x2_router.py pasang`): A turun di B.Cu ke via (240,9; 70,25),
+  naik di F.Cu x 241,3 ke atas pad +5V R23; +5V masuk R23 dari bawah menyusuri tepi belakang.
+- Teks referensi yang menabrak resistor yang mundur (R3, R14, R19, C1) dipindah otomatis ke tempat kosong terdekat.
+- `x2_gambar.py`: gambar ekspor + hasil router (jalur tetap pudar, rute baru, via, tanda x = tabrakan) untuk mencari
+  letak masalah. Hasil akhir 475 segmen, **34 via**, DRC 0 error / 0 unconnected / parity 0, tanpa `jahit`.

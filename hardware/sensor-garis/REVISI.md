@@ -4,7 +4,25 @@ Proyek KiCad 10 buatan user (skematik + layout), dirapikan dan dirouting bersama
 Buka `sensor-garis.kicad_pro`. File di folder ini selalu revisi **terbaru**; tiap revisi disalin utuh ke
 `revisi/rev-X/` (file KiCad + gambar) supaya perubahan bisa dibandingkan.
 
-## Rev C (20/11/2026), `revisi/rev-c/` = file terbaru
+## Rev D (02/12/2026), `revisi/rev-d/` = file terbaru
+
+![Rev D tampak bawah](revisi/rev-d/rev-d-bawah.png)
+
+Permintaan user: **jumlah via diminimalisir**. Outline, 12 QRE, 12 R220, U13, J1, H1/H2 sama dengan rev C.
+- **72 → 34 via.** Audit rev C: 24 via memang wajib (QRE di B.Cu, resistor di F.Cu: 1 via A + 1 via S per sensor);
+  48 sisanya muncul karena lajur S di F.Cu memotong rel +5V dan +3V3.
+- **12 R10k mundur 3,3 mm** ke belakang sensornya (searah pad +3V3 → pad S). Urutan di F.Cu dari depan: R220, rel +5V,
+  rel +3V3, R10k, via S, lalu lajur S ke mux, jadi tidak ada lagi persilangan. S cukup di B.Cu dari kaki 3 QRE ke via
+  di belakang R10k.
+- **C1 pindah** dari samping pin 24 (bertabrakan dengan R16 yang mundur) ke antara U13 dan J1: (205,5; 78,0), pad +3V3
+  di atas J1.2 dan pad GND di atas J1.3, jalurnya pendek ke konektor.
+- Batang daya ke J1 lewat B.Cu (1 via per net): +5V 0 via, +3V3 3, GND 3, MUX_SIG 1; S1/S4/S9 masing-masing 1 via
+  tambahan. Rule area baru "tanpa via di bawah U13" (badan IC).
+- Routing `hardware/tools/autoroute/` (setelan dan langkah di README sana, bagian rev D), 475 segmen, 34 via, lebar
+  jalur 0,5/0,6, via 1,3/0,7. Ujung kanan U12 dirouting tangan seperti rev C. Teks R3/R14/R19/C1 digeser.
+  DRC 0 error / 0 unconnected / parity 0; peringatan tinggal lib_footprint_mismatch U13 (disengaja, sama seperti rev C).
+
+## Rev C (20/11/2026), `revisi/rev-c/`
 
 ![Rev C tampak bawah](revisi/rev-c/rev-c-bawah.png)
 

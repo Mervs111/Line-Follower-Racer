@@ -19,6 +19,7 @@ mencarinya ulang, radius diperbesar tiap putaran. `bongkar` membongkar per net (
 yang diberikan, atau dekat pad kelompok GND yang masih terpisah dari `x2_router.py gnd`), jalur GND yang sudah ada
 dikunci. Hasil: daftar segmen + via untuk `x2_router.py pasang`.
 """
+import fnmatch
 import heapq
 import json
 import math
@@ -43,6 +44,9 @@ PRES0, PRES_NAIK, RIWAYAT = 0.5, 1.7, 0.5  # PathFinder: faktor tabrakan awal, k
 LEBAR = {"VBAT": 1.0, "BAT+": 1.0, "BUCK_SW": 0.8, "+5V": 0.6, "+5V_BUCK": 0.6, "VBUS": 0.6, "+3V3": 0.5, "GND": 0.5,
          "ML_P": 1.0, "ML_N": 1.0, "MR_P": 1.0, "MR_N": 1.0}            # driver: keluaran motor (16/11)
 USB = ("USB_DP", "USB_DM", "CC1", "CC2")
+# sisi yang diutamakan per net (pola fnmatch), mis. LAPIS=S*:F,+5V:F,GND:B di baris perintah: jalan di sisi lain
+# LAPIS_K kali lebih mahal. Dipakai PCB sensor X1 rev D (02/12) untuk menekan jumlah via.
+LAPIS, LAPIS_K = {}, 4.0
 DIRS = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
 R2 = math.sqrt(2)
 LI = {"F": 0, "B": 1}
@@ -348,11 +352,16 @@ class Router:
             dekat[:] = dekat[0] | dekat[1]
         return tabrak, dekat
 
-    def biaya(self, net, w, rute, pres):
+    def biaya(self, net, w, rute, pres, sisi=None):
         (keras, dekat_t), (vkeras, vdekat_t) = self.peta(net, w)
         tabrak, dekat = self.lunak(rute, net, w / 2, False)
         vtabrak, vdekat = self.lunak(rute, net, VIA_D / 2, True)
-        dasar = np.array([1.0, BIAYA_B])[:, None, None]
+        dasar = np.array([1.0, BIAYA_B])
+        # "lapis" per sambungan (diisi tangan di ekspor.json) mengalahkan LAPIS per net
+        sisi = sisi or next((s for pola, s in LAPIS.items() if fnmatch.fnmatchcase(net, pola)), None)
+        if sisi:
+            dasar[1 if sisi == "F" else 0] *= LAPIS_K
+        dasar = dasar[:, None, None]
         b = dasar * (1 + self.riwayat) * (1 + pres * tabrak) + dasar * BIAYA_DEKAT * (dekat | dekat_t)
         b[keras] = np.inf
         vb = VIA_COST * (1 + self.vriwayat) * (1 + pres * vtabrak[0]) + VIA_COST * BIAYA_DEKAT * (vdekat[0] | vdekat_t[0])
@@ -364,7 +373,7 @@ class Router:
         w0 = p.get("w", LEBAR.get(net, W_MIN))      # lebar khusus per sambungan (mis. jalur balik arus motor)
         for w in [w0] + [x for x in (0.5, 0.3) if W_MIN <= x < w0]:
             src, dst = sel_ujung(self.g, p["A"], w), sel_ujung(self.g, p["B"], w)
-            b, vb = self.biaya(net, w, rute, pres)
+            b, vb = self.biaya(net, w, rute, pres, p.get("lapis"))
             for penuh in (False, True):
                 hh = heuristik(self.g, b, vb, src, dst, penuh)
                 if hh is None:
@@ -559,6 +568,8 @@ if __name__ == "__main__":
         k, v = kv.split("=")
         if k.startswith("LEBAR_"):                     # lebar per net, mis. LEBAR_VBAT=0.6
             LEBAR[k[6:]] = float(v)
+        elif k == "LAPIS":                             # LAPIS=S*:F,+5V:F,GND:B
+            LAPIS.update(x.rsplit(":", 1) for x in v.split(","))
         else:
             globals()[k] = float(v)
     if a[0] == "perbaiki":

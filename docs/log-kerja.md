@@ -4,6 +4,17 @@ Catatan apa yang dikerjakan tiap hari di repo (oleh user dan Claude Code), diran
 logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi kegiatan tim yang benar-benar terjadi.
 Entri terbaru di atas.
 
+## 02/12/2026
+- **PCB sensor X1 rev D: via 72 → 34** (permintaan user "PCB sensor tolong diaudit ulang, via diminimalisir").
+  Audit rev C: 24 via wajib (QRE di B.Cu, resistor di F.Cu), 48 sisanya karena lajur S di F.Cu memotong rel
+  +5V/+3V3. Pilihan user: R10k dipindah supaya lajur S tidak menyeberang rel; dikerjakan dengan menggeser tiap R10k
+  3,3 mm ke belakang sensornya (lebih ringan dari mengumpulkannya di dekat mux, prinsip sama). C1 pindah ke antara U13
+  dan J1. QRE, R220, U13, J1, outline tetap. Routing ulang dengan router sendiri (opsi baru `LAPIS` di `x2_cari.py`,
+  langkah di `hardware/tools/autoroute/README.md`), ujung kanan U12 dirouting tangan seperti rev C. 475 segmen, 34
+  via, DRC 0 error / 0 unconnected / parity 0. Salinan + render di `hardware/sensor-garis/revisi/rev-d/`, gerber +
+  drill di folder proyek diekspor ulang. `hardware/Gerber PCB X1/`, zip, `PDF CETAK/`, dan `hardware/PCB X1/` (milik
+  user) belum diubah.
+
 ## 01/12/2026
 - ESP32 X1 terbaca di laptop (COM6, CH340). Daftar tes yang bisa jalan per tahap perakitan (hanya USB, board
   interface + OLED, encoder, TB6612 + baterai) diberikan ke user dari `docs/firmware-uji.md` + skematik PCB utama.

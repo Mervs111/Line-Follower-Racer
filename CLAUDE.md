@@ -58,6 +58,10 @@ memakai pin map yang sama.
   dan riwayat revisi di `hardware/sensor-garis/REVISI.md`. **Rev C (20/11, aturan 0,5/0,7)**: posisi QRE sama, pita
   busur lebih tebal ke belakang, U13/C1/J1 mundur 2,5 mm, 24 resistor di F.Cu, GND dirouting sebagai jalur; DRC 0 /
   0 unconnected / parity 0. 21/11: leher pour 0,48 dirapikan (via S8 geser 0,1 mm), warning tinggal footprint U13.
+  **Rev D (02/12, permintaan user "via diminimalisir")**: 12 R10k mundur 3,3 mm ke belakang sensornya, C1 pindah ke
+  antara U13 dan J1, routing ulang (`autoroute/README.md` bagian rev D): **72 → 34 via**, DRC 0 / 0 unconnected /
+  parity 0. Gerber di folder proyek sudah rev D; `hardware/Gerber PCB X1/sensor-garis/`, zip, dan `PDF CETAK/` (buatan
+  user) masih rev C sampai diekspor ulang. Salinan `hardware/PCB X1/` milik user (dibuka di KiCad) masih rev C.
 - **PCB utama baru**: `hardware/pcb-utama/` (KiCad 10, dibuat 22/10 oleh `hardware/tools/gen_pcb_utama_awal.py`;
   nama folder boleh diganti user). Isi awal: outline **"mobil F1"** 100 × 127 (pilihan user 22/10, `MAIN_R` di
   `ltm_v16.py`; perbandingan opsi https://claude.ai/artifact/PYASQTHgLPKjVaxw33yyMZ), lubang, gambar bantu penempatan
