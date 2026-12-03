@@ -4,6 +4,11 @@ Catatan apa yang dikerjakan tiap hari di repo (oleh user dan Claude Code), diran
 logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi kegiatan tim yang benar-benar terjadi.
 Entri terbaru di atas.
 
+## 03/12/2026
+- Barang datang (info user): QRE1113GR ×12, CD74HC4067M, motor N20 ×2, OLED, TB6612, MP1584, 2× 18650,
+  modul charger, BMS (kemungkinan). Sisa belanja: R SMD 0805 220/10k, elco 100 µF, 1N5819, S8050, buzzer, JST XH 2/8 pin,
+  holder 2× 18650, timah/flux, kabel, baut M2/M3. Catatan: sasis cetak X1 dirancang untuk pack 14500 2S, bukan 2× 18650.
+
 ## 02/12/2026
 - **PCB sensor X1 rev D: via 72 → 34** (permintaan user "PCB sensor tolong diaudit ulang, via diminimalisir").
   Audit rev C: 24 via wajib (QRE di B.Cu, resistor di F.Cu), 48 sisanya karena lajur S di F.Cu memotong rel

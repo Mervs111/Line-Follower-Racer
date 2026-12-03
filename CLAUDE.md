@@ -27,7 +27,7 @@ Program onsite pakai **Ardublock** (wajib di Day 2), belum dibahas terhadap renc
 - **Mux: IC CD74HC4067M SOIC-24W** (`Package_SO:SOIC-24W_7.5x15.4mm_P1.27mm`) disolder di PCB sensor: VCC +3V3 +
   C 100 nF, E̅ → GND, **S1–S12 = I2–I13**, I0/I1/I14/I15 tidak tersambung, COM → `MUX_SIG`, select → `MUX_S0`…`MUX_S3`.
   **Dipilih: CD74HC4067M SOP-24 (SOIC, bukan SSOP; dikonfirmasi penjual) Rp20.000 di WKH Electronic (Tokopedia), 1 pcs
-  tanpa cadangan** (26/10; belum dibeli, dana belum turun per 03/11). Cadangan toko: 74HC4067D (SO-24) Rp35.000 di marconijawa. Hindari akhiran DB/SM (SSOP).
+  tanpa cadangan** (26/10; **sudah datang**, info user 03/12). Cadangan toko: 74HC4067D (SO-24) Rp35.000 di marconijawa. Hindari akhiran DB/SM (SSOP).
 - **J1 PCB sensor = JST XH 8 pin** (B8B-XH-A): 1 +5V, 2 +3V3, 3 GND, 4 MUX_S3, 5 MUX_S2, 6 MUX_S1, 7 MUX_S0,
   8 MUX_SIG. Konektor pasangannya di PCB utama **wajib urutan sama**.
 - Motor N20 6V 500 RPM + encoder, **roda Ø34**; driver TB6612FNG (modul).
@@ -168,7 +168,8 @@ memakai pin map yang sama.
   **Batas anggaran Rp1.000.000** (naik dari Rp900.000 pada 26/10) → **sisa Rp62.610**. Mux tetap IC WKH Rp20.000
   (spreadsheet masih menulis modul kakarobot Rp35.000, perlu dikoreksi kelompok). QRE1113GR Rp15.000/pcs, 12 tanpa
   cadangan. Breadboard dipinjam lab; lintasan uji di luar RAB. Tautan toko di `docs/charter.md` bagian 8.
-  **Dana belum turun, belum ada barang yang dibeli (03/11)**, jadi pilihan komponen masih bisa diganti.
+  **03/12 (info user): QRE ×12, CD74HC4067M, motor N20, OLED, TB6612, MP1584, 2× 18650, modul charger sudah
+  ada (BMS kemungkinan sudah).** Resistor THT, kapasitor 100 nF, tombol 6×6, MSK-12D19, header dibeli offline 30/11.
 - Charter: `docs/charter.md`; docx dibuat ulang dengan `docs/charter-docx/gen_charter.js` (`npm i docx`, lalu
   `node gen_charter.js ../Project_Charter_PJBL.docx`; isinya harus sama dengan `charter.md`). Node.js 24 LTS sudah
   terpasang di laptop (22/10); di shell lama tambahkan `C:Program Files
