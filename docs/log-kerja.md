@@ -5,6 +5,10 @@ logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi k
 Entri terbaru di atas.
 
 ## 03/12/2026
+- **Konsep v19: holder 2× 18650** (komentar user di artifact konsep v18 "aku jadinya pake baterai 18650 dengan
+  holder"; `mechanical/konsep-v19/`, artifact v18 diperbarui ke v19). Holder 76 × 42 × 20 mm dimundurkan supaya lepas
+  dari ban, ekor skid plate +21 mm: 195 × 115 × 51 mm, ±295 g, beban caster ±11% (risiko hidung terangkat saat
+  akselerasi). Sasis cetak X1 belum diubah.
 - Barang datang (info user): QRE1113GR ×12, CD74HC4067M, motor N20 ×2, OLED, TB6612, MP1584, 2× 18650,
   modul charger, BMS (kemungkinan). Sisa belanja: R SMD 0805 220/10k, elco 100 µF, 1N5819, S8050, buzzer, JST XH 2/8 pin,
   holder 2× 18650, timah/flux, kabel, baut M2/M3. Catatan: sasis cetak X1 dirancang untuk pack 14500 2S, bukan 2× 18650.

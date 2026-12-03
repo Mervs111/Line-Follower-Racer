@@ -151,6 +151,10 @@ memakai pin map yang sama.
   1×6 atau header pin ±19 mm. Belum diputuskan: cas di luar robot (charger balance; modul charger + BMS keluar) atau
   tetap USB-C di robot, harga pack, label 5.000 mAh vs batas 4.000 mAh guidebook, ukuran lubang modul OLED (belum
   diukur). Model dirakit skrip dari mesh v16 (CadQuery tidak ada di laptop); belum ada STEP.
+- **Konsep v19** (`mechanical/konsep-v19/`, 02/12, artifact v18 yang sama diperbarui): **holder 2× 18650** 76 × 42 × 20
+  mm menggantikan pack 14500 (keputusan user). Holder dimundurkan sampai lepas dari ban, ekor skid plate y −43 → −64;
+  2 baut M3 × 8 kepala benam + strap velcro. 195 × 115 × 51 mm, ±295 g, beban caster ±11% (soft-start PWM atau pemberat
+  hidung). Charger/BMS belum dimodelkan; STL cetak X1 belum diubah.
 - **Badan cetak X1** (`mechanical/cetak-x1/`, 22/11, permintaan user "siapkan file 3d ... untuk badannya"): STL siap
   cetak dari konsep v18 untuk **Bambu Lab A1** milik user (PLA/PETG/TPU): sasis (bawah rata, kantong THT/encoder buntu dari atas, 22/11; **25/11 kantong THT jadi satu kantong polos simetris**, permintaan user) + dudukan motor/pack, 2 tutup klem
   motor (M3 × 16), rangka interface, velg Ø34 × 18 **5 jari-jari Y** (gaya velg forged, permintaan user) + ban TPU (**24/11 cetakan pertama: lubang D

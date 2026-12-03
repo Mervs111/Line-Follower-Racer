@@ -1,5 +1,21 @@
 # Mekanik — Robot Line Tracer Micro
 
+## Konsep v19 (02/12/2026): holder 2× 18650 menggantikan pack 14500
+
+Permintaan user (komentar artifact): "aku jadinya pake baterai 18650 dengan holder". Artifact yang sama dengan v18
+(sudah diperbarui ke v19): https://claude.ai/artifact/Q4KdmPtV6vY7v5J78FXZrm
+(`konsep-v19/gen_konsep.py` membaca `../konsep-v18/konsep-v18-model.json` → `konsep-v19-model.json`; `konsep-v19.html`
+= halaman v18 dengan teks v19; cara melihat lokal sama dengan v18).
+
+- **Holder 2× 18650 seri** 76 × 42 × 20 mm rebah melintang di belakang motor, 2 baut M3 × 8 kepala benam dari bawah
+  skid plate (mur di lantai holder, di sela sel), sel ditahan strap velcro 16 mm melintang lewat 2 celah skid plate.
+- Ujung holder (x ±38) akan mepet 1,5 mm ke ban kalau tepat di belakang motor, jadi holder dimundurkan sampai lepas dari
+  lingkaran ban (tepi depan y −20, celah 3 mm). **Ekor skid plate y −43 → −64**, ujung ekor ±30 → ±40,8 mm.
+- 195 × 115 × 51 mm, perkiraan ±295 g (batas 250 × 200 × 100 mm, 350 g), puncak sel 32 mm. Berat di roda penggerak
+  ±89%, beban caster ±11%: hitungan kasar caster terangkat di atas ±3,5 m/s² → PWM dinaikkan bertahap (±0,2 s) atau
+  pemberat ±20 g di hidung.
+- Belum: modul charger USB-C + BMS 2S belum dimodelkan, holder belum diukur, **STL `cetak-x1/` masih untuk pack 14500**.
+
 ## Badan cetak X1 (22/11/2026): STL siap cetak dari konsep v18
 
 Sasis, tutup klem motor, rangka interface, velg + ban TPU, skid sensor, dan potongan uji untuk Bambu Lab A1, semua di
