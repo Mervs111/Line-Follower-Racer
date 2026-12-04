@@ -20,13 +20,16 @@ constexpr uint8_t MUX_FIRST_CHANNEL = 2;   // S1 = I2
 constexpr uint8_t VBAT_SENSE = 39;         // ADC1_CH3 (SENSOR_VN)
 
 // ---- TB6612FNG: kanal A = motor kiri (J2), kanal B = motor kanan (J3)
-constexpr uint8_t MOTOR_PWMA = 18;
-constexpr uint8_t MOTOR_AIN1 = 5;
-constexpr uint8_t MOTOR_AIN2 = 17;
-constexpr uint8_t MOTOR_PWMB = 16;
-constexpr uint8_t MOTOR_BIN1 = 4;
-constexpr uint8_t MOTOR_BIN2 = 15;
-constexpr uint8_t MOTOR_STBY = 2;          // LOW saat boot (GPIO2 strapping)
+// 05/12: urutan PCB utama tanpa PTH (hardware/pcb-utama/tanpa-pth/jadi/, remap.py): pin ESP32 28..22 berurutan ke
+// pin modul TB6612 1..7. Semua input TB6612 punya pull-down 200k: STBY (GPIO16) LOW saat boot -> motor mati;
+// GPIO2 (AIN2) tetap LOW saat boot; GPIO5/GPIO15 tetap HIGH (pull-up internal ESP32 lebih kuat).
+constexpr uint8_t MOTOR_PWMA = 15;
+constexpr uint8_t MOTOR_AIN1 = 4;
+constexpr uint8_t MOTOR_AIN2 = 2;
+constexpr uint8_t MOTOR_PWMB = 18;
+constexpr uint8_t MOTOR_BIN1 = 17;
+constexpr uint8_t MOTOR_BIN2 = 5;
+constexpr uint8_t MOTOR_STBY = 16;
 
 // ---- Encoder motor N20 (dibaca PCNT)
 constexpr uint8_t ENC_L_A = 13;

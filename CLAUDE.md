@@ -39,11 +39,13 @@ Program onsite pakai **Ardublock** (wajib di Day 2), belum dibahas terhadap renc
   indikator**. I2C hanya untuk OLED.
 
 ### Pin ESP32 (dari `docs/skematik-v1.md`, 13/10; sudah di `firmware/lib/LineFollower/src/Pins.h` sejak 28/11)
+TB6612 sejak 05/12 mengikuti **PCB utama tanpa PTH** (keputusan user); PCB utama versi PTH masih PWMA/AIN1/AIN2
+18/5/17, PWMB/BIN1/BIN2 16/4/15, STBY 2.
 | Fungsi | GPIO | | Fungsi | GPIO |
 |---|---|---|---|---|
-| MUX_SIG (ADC1) | 36 | | TB6612 PWMA / AIN1 / AIN2 | 18 / 5 / 17 |
-| VBAT_SENSE (ADC1) | 39 | | TB6612 PWMB / BIN1 / BIN2 | 16 / 4 / 15 |
-| MUX_S0 / S1 / S2 / S3 | 26 / 25 / 33 / 32 | | TB6612 STBY (LOW saat boot) | 2 |
+| MUX_SIG (ADC1) | 36 | | TB6612 PWMA / AIN1 / AIN2 | 15 / 4 / 2 |
+| VBAT_SENSE (ADC1) | 39 | | TB6612 PWMB / BIN1 / BIN2 | 18 / 17 / 5 |
+| MUX_S0 / S1 / S2 / S3 | 26 / 25 / 33 / 32 | | TB6612 STBY (pull-down TB6612, LOW saat boot) | 16 |
 | BTN tangga 5 tombol (R5 10k pull-up) / AUX | 34 / 35 | | ENC_L A / B | 13 / 14 |
 | Buzzer (R4 pull-down, LOW saat boot) | 12 | | ENC_R A / B | 23 / 19 |
 | I2C SDA / SCL | 21 / 22 | | IR_EN (tidak dipakai lagi) | 27 |
@@ -96,7 +98,11 @@ memakai pin map yang sama.
   (`hardware/pcb-utama/tanpa-pth/jadi/`, README di folder induknya): **R1–R5 jadi SMD 0805 di B.Cu** (keputusan user;
   C1/C2/Q1/D1 tetap THT), cincin F.Cu pad tertutup dibuang (jalur F.Cu 0,45 mm dari tepi lubang, perlu dicek ke
   tempat cetak), AUX diputus, DRC 0 / 0 unconnected, **51 via**. **Pin TB6612 versi ini beda** (PWMA 15, AIN1 4,
-  AIN2 2, STBY 16, BIN1 17, BIN2 5, PWMB 18): `Pins.h`, belajar-wifi, Wokwi belum diganti (menunggu jawaban user). Maksimal 1–2 router `x2_cari.py` sekaligus (4 proses memenuhi disk lewat pagefile).
+  AIN2 2, STBY 16, BIN1 17, BIN2 5, PWMB 18): `Pins.h`, belajar-wifi, Wokwi **sudah diganti 05/12** (versi PTH jadi
+  tidak cocok dengan firmware). **Audit 05/12 siang** (`skrip/audit.py`): SW1 diganti footprint **MSK-12D19 3 kaki
+  2,5 mm** (`ltm:SW_Slide_SPDT_Angled_MSK-12D19_P2.50mm`; CK lama 2,0 mm salah, dikonfirmasi user), via VBAT dipindah
+  keluar dari boss baut H3, Gerber diekspor ulang; DRC 0 / ERC 0 / netlist cocok. PCB utama versi PTH di
+  `hardware/pcb-utama/` masih footprint CK. Maksimal 1–2 router `x2_cari.py` sekaligus (4 proses memenuhi disk lewat pagefile).
 - **Aturan cetak (tempat cetak user, 21/10)**: jalur min **0,3 mm**, jarak beda net 0,254, ke ground pour **0,5**,
   via 0,6/1,0 (2 layer 1,27), slot 1/1,5, silkscreen 0,2, mask expansion 0,1. SOIC aman, SSOP 0,65 tidak. Isian
   KiCad di `docs/aturan-cetak-pcb.md`, template impor di `hardware/aturan-cetak-template/`. **SPECTRA pcb (17/11, chat)**: lubang

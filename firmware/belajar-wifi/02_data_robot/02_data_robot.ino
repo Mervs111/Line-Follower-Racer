@@ -28,7 +28,7 @@ const uint8_t PIN_VBAT = 39;
 const uint8_t PIN_BUTTONS = 34;
 const uint8_t PIN_ENC_L_A = 13, PIN_ENC_L_B = 14;
 const uint8_t PIN_ENC_R_A = 23, PIN_ENC_R_B = 19;
-const uint8_t PIN_MOTOR_STBY = 2;
+const uint8_t PIN_MOTOR_STBY = 16;
 
 WebServer server(80);
 

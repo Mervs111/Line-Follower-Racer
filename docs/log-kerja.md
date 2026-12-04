@@ -5,6 +5,18 @@ logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi k
 Entri terbaru di atas.
 
 ## 05/12/2026
+- **Audit PCB utama tanpa PTH sebelum cetak** (permintaan user "pastikan semua jalur sudah terverifikasi dan aman",
+  `skrip/audit.py` baru): DRC 0 error / 0 unconnected, ERC 0, netlist 32/33 net sama persis (GND beda hanya pad U2
+  11/16 yang sengaja dihapus), DRC ulang tanpa aturan kelonggaran: semua 26 "pelanggaran" F.Cu ternyata jalur ke lubang
+  tanpa tembaga (terdekat 0,476 mm, aman), tembaga-tembaga ≥ 0,7 mm, tidak ada pad tertutup badan yang disambung di
+  F.Cu. Dua temuan diperbaiki:
+  - **SW1 belum dibenerin** (masih CK OS102011MA1Q, kaki 2,0 mm): diganti footprint baru **MSK-12D19 3 kaki 2,5 mm**
+    (jarak dikonfirmasi user, listing toko juga 2,5 mm), tanpa lubang penahan, pad 1,6 × 2,6 mm, di pustaka `ltm`.
+  - Via VBAT 2,17 mm dari pusat lubang H3, tertindih boss sasis r 3,5 / kaki rangka interface: dipindah ke
+    (171,25; 120,9). Via tetap 51. Gerber + bor + render `jadi/` diekspor ulang (lubang 143 → 141).
+- **Firmware ikut pin TB6612 PCB tanpa PTH** (jawaban user): `Pins.h` PWMA 15, AIN1 4, AIN2 2, PWMB 18, BIN1 17,
+  BIN2 5, STBY 16; sketch belajar Wi-Fi 02/03 dan diagram + README Wokwi ikut. Lolos build core 2.0.17 dan 4.0.0.
+  PCB utama versi PTH (`hardware/pcb-utama/`) masih pin lama + footprint SW1 lama.
 - **PCB utama tanpa PTH selesai dirouting** (`hardware/pcb-utama/tanpa-pth/jadi/`): R1–R5 diganti **SMD 0805 di sisi
   bawah** dekat pin tujuannya (usul user; C1, C2, Q1, D1 tetap THT), cincin F.Cu pad THT tertutup dibuang (jalur F.Cu
   lewat di antara kaki header, 0,45 mm dari tepi lubang), AUX diputus (pin 6 board interface memang kosong). Router

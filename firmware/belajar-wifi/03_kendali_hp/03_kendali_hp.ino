@@ -27,9 +27,9 @@ const char* WIFI_NAME = "LFM-X1";
 const char* WIFI_PASSWORD = "lfmx1234";
 
 // ---- pin (sama dengan Pins.h). Kanal A TB6612 = motor kiri (J2), kanal B = motor kanan (J3).
-const uint8_t PIN_PWMA = 18, PIN_AIN1 = 5, PIN_AIN2 = 17;
-const uint8_t PIN_PWMB = 16, PIN_BIN1 = 4, PIN_BIN2 = 15;
-const uint8_t PIN_STBY = 2;
+const uint8_t PIN_PWMA = 15, PIN_AIN1 = 4, PIN_AIN2 = 2;
+const uint8_t PIN_PWMB = 18, PIN_BIN1 = 17, PIN_BIN2 = 5;
+const uint8_t PIN_STBY = 16;
 const uint8_t PIN_BUZZER = 12;
 const uint8_t PIN_VBAT = 39;
 const uint8_t PIN_ENC_L_A = 13, PIN_ENC_L_B = 14;

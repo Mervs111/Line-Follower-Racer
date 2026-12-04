@@ -1,0 +1,151 @@
+(footprint "SW_Slide_SPDT_Angled_MSK-12D19_P2.50mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Saklar geser SPDT MSK-12D19 tegak lurus (tuas sejajar PCB), 3 kaki jarak 2,5 mm, badan 9 x 3,5 x 3,5 mm (dari listing toko, cek dengan saklar asli). Tanpa kaki penahan.")
+	(tags "switch slide SPDT MSK-12D19 MSK12D19")
+	(property "Reference" "SW1"
+		(at 2.5 -2.8 0)
+		(layer "F.SilkS")
+		(uuid "14487bce-c0ad-46a5-955c-b1fb03fa4ce2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "SW_Slide_SPDT_Angled_MSK-12D19_P2.50mm"
+		(at 2.5 6 0)
+		(layer "F.Fab")
+		(uuid "a9b871f4-aaf6-4a7b-812c-e38aa4b18f80")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f12279d9-8ca9-4d7f-8ef9-3e9c24186fdd")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7082c4a8-8f82-40f8-843f-5be0788e5bca")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(sheetname "/")
+	(sheetfile "pcb-utama.kicad_sch")
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -2.1 1.85)
+		(end 7.1 -1.85)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "2880a2ee-6e00-460d-b7e7-5e89634a07c1")
+	)
+	(fp_rect
+		(start -2.25 5)
+		(end 7.25 -2)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "a2496a2b-7bc8-4e40-ad34-0a3a65d9f96c")
+	)
+	(fp_rect
+		(start -2 1.75)
+		(end 7 -1.75)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "e42cf450-1357-4d42-be9d-f6eb362efeb4")
+	)
+	(fp_rect
+		(start 0.75 4.75)
+		(end 4.25 1.75)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "0e663c29-3ca4-4907-b9e0-79c6d8d82421")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 2.3 1.7 0)
+		(layer "F.Fab")
+		(uuid "6a6536ac-233b-47e3-9166-32ccdc9ce8cd")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.1)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 1.6 2.6)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "cd922c1f-4b49-4b31-bfaf-04ba6c6cda2f")
+	)
+	(pad "2" thru_hole oval
+		(at 2.5 0)
+		(size 1.6 2.6)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "697bc26a-59d2-4dfd-8e46-4b29abaefac9")
+	)
+	(pad "3" thru_hole oval
+		(at 5 0)
+		(size 1.6 2.6)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "b8ba571a-67e3-4060-b5d1-4da1dbbb28bf")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Button_Switch_THT.3dshapes/SW_Slide_SPDT_Angled_CK_OS102011MA1Q.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

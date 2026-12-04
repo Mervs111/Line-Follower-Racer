@@ -20,8 +20,31 @@ Isi `jadi/`: proyek KiCad (pcb, sch, pro, dru), `gerber/` (Gerber + bor PTH/NPTH
 SW1 pad 3 tanpa net, dan nama net otomatis buzzer; pembagian pin per net sudah dicocokkan dengan netlist skematik
 (32 net sama persis). Peringatan sisa hanya silkscreen/pustaka.
 
-**Pin TB6612 versi ini beda dengan firmware** (lihat "Pemetaan pin" di bawah): `Pins.h`, sketch belajar Wi-Fi, dan
-Wokwi harus diganti sebelum PCB ini dipakai.
+**Pin TB6612 versi ini sudah dipakai firmware sejak 05/12** (lihat "Pemetaan pin" di bawah): `Pins.h`, sketch
+belajar Wi-Fi, dan Wokwi sudah diganti (keputusan user). PCB utama versi PTH di `hardware/pcb-utama/` masih memakai
+pin lama, jadi firmware sekarang **tidak cocok** dengan PCB versi PTH itu.
+
+### Revisi 05/12 siang: SW1 + via H3 (audit `skrip/audit.py`)
+
+Audit ulang sebelum cetak (permintaan user "pastikan semua jalur terverifikasi"):
+- **SW1 diganti footprint MSK-12D19** (`ltm:SW_Slide_SPDT_Angled_MSK-12D19_P2.50mm`, file di
+  `hardware/ltm-lib/ltm.pretty/`): saklar yang dibeli (MSK-12D19, 3 kaki) berjarak kaki **2,5 mm** (dikonfirmasi user;
+  semua listing toko juga 2,5 mm), footprint lama CK OS102011MA1Q 2,0 mm + 2 lubang penahan. Footprint baru: 3 pad
+  1,6 × 2,6 mm bor 0,9 (cincin 0,35, celah antar pad 0,9), tanpa lubang penahan, kaki 3 (NC) tetap bertembaga supaya
+  ikut disolder untuk kekuatan. Baris kaki x 162,5 (0,5 mm lebih dekat ke tepi papan), pad 1 BAT+ y 139,55, pad 2 VBAT
+  y 142,05 (sama seperti dulu), pad 3 y 144,55. Badan 9 × 3,5 mm dan tuas 3 mm di F.Fab = perkiraan dari listing
+  (letak kaki di tengah tebal badan belum diukur); tuas kira-kira 2 mm keluar dari tepi papan. Saklar sebaiknya diberi
+  lem di bawah badannya karena hanya bertumpu di 3 kaki.
+- **Via VBAT (170,55; 124,16) dipindah ke (171,25; 120,9)**: dulu 2,17 mm dari pusat H3, jadi kawat via yang menonjol
+  tertindih boss sasis (r 3,5, di bawah PCB) dan kaki rangka interface (r 3,25, di atas). Sekarang jalur F.Cu lurus
+  dari via (171,25; 129,06) ke atas, lalu B.Cu ke U3.1. Jumlah via tetap 51.
+- Hasil: DRC 0 error / 0 unconnected, ERC 0, netlist 32 dari 33 net sama persis (GND beda hanya di pad U2 11/16 yang
+  sengaja dihapus), tembaga-tembaga beda net ≥ 0,7 mm, jalur ke tepi lubang tanpa tembaga ≥ 0,476 mm, tidak ada pad
+  tertutup badan yang disambung di F.Cu, tidak ada via di courtyard komponen selain modul. Gerber + bor + render
+  diekspor ulang (lubang 143 → 141). Skrip: `skrip/sw1_msk.py` (langkah `jalur`, `sw1`, `isi`, `pustaka`, satu proses
+  per langkah), `skrip/audit.py`.
+- Catatan perakitan tanpa PTH: D1 kaki 1 (+5V) dan Q1 kaki 3 (buzzer −) disambung **di F.Cu saja**, jadi wajib disolder
+  dari atas; C2, D1 kaki 2, Q1 kaki 1/2 dari bawah. Ke-51 via diisi kawat dan disolder di kedua sisi.
 
 Urutan perintah (dari `kerja/pcb-utama.kicad_pcb`, folder sementara `$O`, `$W` = path Windows-nya):
 ```bash
@@ -78,10 +101,11 @@ J5, J6 jadi tembok; jalur hanya bisa lewat ujung baris. Simpul utama:
 | `hasil/` | ekspor router (`eks2_A/B.json`, sudah lewat `npth_siapkan.py`), hasil terbaik `j2_A8/B8.json`, log, gambar |
 | `skrip/` | skrip di atas + `dump.py` (posisi, pad, courtyard) + `balik_j1.py` (J1 board interface dibalik ke sisi atas) |
 
-**Pemetaan pin di `kerja/` beda dengan firmware.** `remap.py`: PWMA GPIO15, AIN2 GPIO2, AIN1 GPIO4, STBY GPIO16, BIN1
-GPIO17, BIN2 GPIO5, PWMB GPIO18 (STBY tetap LOW saat boot karena TB6612 punya pull-down internal). `Pins.h`, sketch
-belajar Wi-Fi, dan Wokwi **tetap memakai pin lama** (PCB utama di repo tidak berubah). Kalau versi ini dipakai,
-ubah ketiganya bersamaan dengan skematik repo.
+**Pemetaan pin `kerja/` dan `jadi/` = firmware sejak 05/12.** `remap.py`: PWMA GPIO15, AIN2 GPIO2, AIN1 GPIO4, STBY
+GPIO16, BIN1 GPIO17, BIN2 GPIO5, PWMB GPIO18 (STBY tetap LOW saat boot karena TB6612 punya pull-down internal).
+`Pins.h`, sketch belajar Wi-Fi, dan Wokwi sudah memakai pin ini (keputusan user 05/12). PCB utama versi PTH di
+`hardware/pcb-utama/` (dan skematiknya) masih memakai pin lama (PWMA 18, AIN1 5, AIN2 17, PWMB 16, BIN1 4, BIN2 15,
+STBY 2); kalau versi PTH itu yang dipakai, `Pins.h` harus dikembalikan.
 
 ## Melanjutkan
 
