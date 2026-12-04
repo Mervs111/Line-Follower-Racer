@@ -5,6 +5,8 @@ logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi k
 Entri terbaru di atas.
 
 ## 04/12/2026
+- Resistor 8,2k / 18k / 39k sudah didapat (info user): board interface kembali ke **nilai asli** (R3 8,2k, R4 18k, R5 39k);
+  batas `BTN_EDGE_*` kembali 615/1210/1805/2375/2965 mV, chip Wokwi dan README board interface ikut.
 - **Tes pertama hardware X1 (user)**: ESP32-D0WD-V3 (rev 3.1, COM6, Arduino core 3.3.12) + OLED 0,96" di breadboard
   (SDA 21, SCL 22, 3V3): sketch tes U8g2 jalan, **OLED SSD1306 terbaca di 0x3C** dan tampil. Upload gagal "Wrong boot
   mode" tanpa menahan tombol BOOT (auto-reset tidak jalan); solusi tahan BOOT saat Connecting, atau 10 µF EN-GND.

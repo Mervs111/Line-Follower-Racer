@@ -33,7 +33,7 @@ static const float SENSOR_GAIN[N_SENSOR] = {0.92f, 1.05f, 0.97f, 1.08f, 0.95f, 1
 
 // tegangan tangga resistor (V), urutan pin KEMBALI, ATAS, OK, BAWAH, LANJUT (RobotConfig.h)
 static const char *const BTN_NAMES[N_BTN] = {"KEMBALI", "ATAS", "OK", "BAWAH", "LANJUT"};
-static const float BTN_V[N_BTN] = {1.65f, 0.30f, 2.05f, 0.93f, 2.53f};  // rakitan 30/11 (10k, 1k, 33k//33k, 3k9, 33k)
+static const float BTN_V[N_BTN] = {1.49f, 0.30f, 2.12f, 0.93f, 2.63f};
 #define BTN_RELEASED_V 3.30f
 
 #define TICK_US 103          // 103 us: fase sampel PWM 20 kHz (periode 50 us) bergeser 3 us tiap tick
