@@ -4,6 +4,11 @@ Catatan apa yang dikerjakan tiap hari di repo (oleh user dan Claude Code), diran
 logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi kegiatan tim yang benar-benar terjadi.
 Entri terbaru di atas.
 
+## 04/12/2026
+- **Tes pertama hardware X1 (user)**: ESP32-D0WD-V3 (rev 3.1, COM6, Arduino core 3.3.12) + OLED 0,96" di breadboard
+  (SDA 21, SCL 22, 3V3): sketch tes U8g2 jalan, **OLED SSD1306 terbaca di 0x3C** dan tampil. Upload gagal "Wrong boot
+  mode" tanpa menahan tombol BOOT (auto-reset tidak jalan); solusi tahan BOOT saat Connecting, atau 10 µF EN-GND.
+
 ## 03/12/2026
 - **Konsep v19: holder 2× 18650** (komentar user di artifact konsep v18 "aku jadinya pake baterai 18650 dengan
   holder"; `mechanical/konsep-v19/`, artifact v18 diperbarui ke v19). Holder 76 × 42 × 20 mm dimundurkan supaya lepas
