@@ -1,0 +1,37 @@
+(version 1)
+# ESP32 DevKit duduk di socket 8,5 mm: TB6612, Q1, R3-R5, C2 (rendah) boleh berada di bawahnya
+(rule "Komponen rendah di bawah ESP32"
+  (constraint courtyard_clearance)
+  (severity ignore)
+  (condition "A.Reference == 'U1' || B.Reference == 'U1'"))
+
+# Pad GND yang terkepung jalur: 1 spoke per layer (tersambung di F.Cu dan B.Cu), cukup untuk arus kecil
+# (emitor S8050 buzzer ±30 mA, GND header board interface; 20/11: GND encoder J2 dan kabel sensor J5, keduanya juga
+# disambung jalur GND 0,5 mm). GND baterai J1 tidak di sini: pad-nya disambung penuh ke pour.
+(rule "Spoke GND Q1, J2, J5, J6"
+  (constraint min_resolved_spokes 1)
+  (condition "A.Type == 'Pad' && (A.memberOfFootprint('Q1') || A.memberOfFootprint('J2') || A.memberOfFootprint('J5') || A.memberOfFootprint('J6'))"))
+
+# Aturan cetak 20/11 (jarak 0,7 lewat net class): pad pemasang SW1 tanpa net, jaraknya ke kaki SW1 ditentukan bentuk
+# saklar (kaki 1-3 disempitkan jadi 1,3 mm supaya BAT+/VBAT tetap berjarak 0,7). Sentuhan ke pad tanpa net tidak
+# berbahaya. Minimum clearance papan 0,3 supaya aturan ini berlaku; nilai wajib bersatuan (0.3mm).
+(rule "Pad pemasang SW1"
+  (constraint clearance (min 0.3mm))
+  (condition "A.memberOfFootprint('SW1') && B.memberOfFootprint('SW1')"))
+
+# Tanpa PTH (04/12): cincin F.Cu pad yang tertutup badan dibuang (npth_cincin.py), jalur F.Cu boleh lewat di antara
+# kaki header. Jarak tembaga ke tepi lubang 0,45 mm (aturan 0,7 berlaku antar-tembaga).
+(rule "Jarak lubang tanpa PTH"
+  (constraint hole_clearance (min 0.45mm)))
+
+# Di F.Cu, pad THT tanpa cincin (npth_cincin.py) tinggal lubangnya: jalur F.Cu cukup 0,45 mm dari tepi lubang, sama
+# dengan hole_clearance di atas. Pad yang kakinya kelihatan dari atas (D*, Q*, C2) tetap bercincin, aturan 0,7 berlaku.
+(rule "F.Cu dekat lubang tanpa cincin"
+  (layer F.Cu)
+  (constraint clearance (min 0.45mm))
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && !A.memberOfFootprint('D*') && !A.memberOfFootprint('Q*') && !A.memberOfFootprint('C2')"))
+
+# GND J3.5 tersambung lewat jalur GND; thermal pour cukup 1 jari-jari di titik ini.
+(rule "Thermal GND J3"
+  (constraint min_resolved_spokes 1)
+  (condition "A.memberOfFootprint('J3') && A.Pad_Number == '5'"))

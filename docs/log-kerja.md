@@ -4,6 +4,17 @@ Catatan apa yang dikerjakan tiap hari di repo (oleh user dan Claude Code), diran
 logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi kegiatan tim yang benar-benar terjadi.
 Entri terbaru di atas.
 
+## 05/12/2026
+- **PCB utama tanpa PTH selesai dirouting** (`hardware/pcb-utama/tanpa-pth/jadi/`): R1–R5 diganti **SMD 0805 di sisi
+  bawah** dekat pin tujuannya (usul user; C1, C2, Q1, D1 tetap THT), cincin F.Cu pad THT tertutup dibuang (jalur F.Cu
+  lewat di antara kaki header, 0,45 mm dari tepi lubang), AUX diputus (pin 6 board interface memang kosong). Router
+  `x2_cari.py` VIA_COST 8/12/16 → 70/62/56 via, dipakai 16: **DRC 0 error / 0 unconnected, ERC 0, 51 via** sesudah via
+  berimpit digabung; netlist dicocokkan pin per pin (32 net sama). Gerber + bor + render di `jadi/`. Skrip baru
+  `skrip/r_smd.py`, `npth_cincin.py`, `npth_lubang.py`. Catatan: run pertama salah (pad 5 resistor menumpuk karena
+  salinan footprint SWIG), diulang. **Belum**: pin TB6612 versi ini (PWMA 15, AIN1 4, AIN2 2, STBY 16, BIN1 17,
+  BIN2 5, PWMB 18) belum dipindah ke `Pins.h`/belajar-wifi/Wokwi; jarak 0,45 mm tembaga-lubang belum dicek ke tempat
+  cetak; beli R 0805 100k, 33k, 1k (10k sudah ada di daftar belanja).
+
 ## 04/12/2026
 - Resistor 8,2k / 18k / 39k sudah didapat (info user): board interface kembali ke **nilai asli** (R3 8,2k, R4 18k, R5 39k);
   batas `BTN_EDGE_*` kembali 615/1210/1805/2375/2965 mV, chip Wokwi dan README board interface ikut.

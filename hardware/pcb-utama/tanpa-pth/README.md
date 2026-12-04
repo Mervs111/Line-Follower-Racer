@@ -1,4 +1,42 @@
-# PCB utama tanpa PTH: percobaan 04/12/2026 (BELUM JADI)
+# PCB utama tanpa PTH (04–05/12/2026)
+
+## Hasil: `jadi/` (05/12, siap cetak)
+
+**Tersambung semua: DRC 0 error / 0 unconnected, ERC 0, 51 via** (via 1,8 / 0,8 = kawat disolder atas-bawah). Kunci
+berhasilnya (sesudah >10 percobaan gagal, lihat bawah):
+1. **R1–R5 jadi SMD 0805 di B.Cu** (permintaan user 04/12; C1, C2, Q1, D1 tetap THT), ditaruh dekat pin tujuannya:
+   R2 di bawah U1.3 (VBAT_SENSE), R1 di samping C2, R3/R4 di atas/bawah basis Q1, R5 di bawah J5.2 (+3V3).
+   Skrip `skrip/r_smd.py` (satu resistor per proses, lihat docstring).
+2. **Cincin F.Cu pad THT yang tertutup badan dibuang** (`npth_cincin.py`, padstack "remove unconnected layers"): di
+   F.Cu tinggal lubangnya, jalur F.Cu boleh lewat di antara kaki header dengan jarak **0,45 mm ke tepi lubang**
+   (`.kicad_dru`: `hole_clearance` + aturan "F.Cu dekat lubang tanpa cincin"). D*, Q*, C2 tetap bercincin di kedua sisi
+   (kakinya kelihatan dari atas, dipakai sebagai via). **Cek ke tempat cetak: jarak tembaga ke lubang 0,45 mm.**
+3. AUX (GPIO35 ↔ J6.6) diputus: pin 6 board interface memang tidak tersambung.
+4. Router `x2_cari.py` dengan `VIA_COST=16` (0 tabrakan di iterasi 18, 56 via → 51 sesudah via berimpit digabung);
+   `VIA_COST=8`: 70 via, `12`: 62 via.
+
+Isi `jadi/`: proyek KiCad (pcb, sch, pro, dru), `gerber/` (Gerber + bor PTH/NPTH terpisah), `render-atas/bawah.png`,
+`jalur.json` (hasil router). Parity sisa 8 = disengaja: pad GND U2 11/16 dihapus (`celah.py`, modul punya 3 GND),
+SW1 pad 3 tanpa net, dan nama net otomatis buzzer; pembagian pin per net sudah dicocokkan dengan netlist skematik
+(32 net sama persis). Peringatan sisa hanya silkscreen/pustaka.
+
+**Pin TB6612 versi ini beda dengan firmware** (lihat "Pemetaan pin" di bawah): `Pins.h`, sketch belajar Wi-Fi, dan
+Wokwi harus diganti sebelum PCB ini dipakai.
+
+Urutan perintah (dari `kerja/pcb-utama.kicad_pcb`, folder sementara `$O`, `$W` = path Windows-nya):
+```bash
+cp kerja/pcb-utama.kicad_{pcb,pro,dru} $O/; for r in R1 R2 R3 R4 R5; do "$KPY" skrip/r_smd.py $O/pcb-utama.kicad_pcb $r; done
+# drc + ekspor + npth_pad_atas + npth_courtyard seperti "Melanjutkan" di bawah, lalu:
+"$KPY" $A/npth_lubang.py $B $O/lubang.json
+LUBANG=$W/lubang.json HOLE_CLR=0.45 CLR=0.7 BUANG_NET=AUX py -I -X utf8 $A/npth_siapkan.py eks0.json eks.json atas.json cy.json
+py -u -I -X utf8 $A/x2_cari.py eks.json jalur.json 40 <pengaturan di bawah> VIA_COST=16
+"$KPY" $A/npth_cincin.py $B 'R*' 'D*' 'Q*' C2
+VIA_D=1.8 VIA_DRILL=0.8 POUR_LAPIS=B W_MIN=0.5 POUR_CLR=0.7 "$KPY" $A/x2_router.py pasang $B jalur.json   # lalu pour
+# lalu: net AUX dilepas, R1 diputar 180° (pad 1 = VBAT), FPID R = Resistor_SMD:R_0805_2012Metric, via berjarak 1,0 mm
+# digabung, skematik: footprint R diganti 0805
+```
+
+## Percobaan 04/12 (sebelum R SMD, tidak konvergen)
 
 Tempat cetak di Surabaya tidak bisa PTH (lubang tidak berlapis tembaga). Permintaan user: kaki THT yang tertutup badan
 komponen hanya disambung di sisi solder (B.Cu, "opsi 1"), via sesedikit mungkin, via 1,8 / 0,8 mm = kawat yang
@@ -65,7 +103,7 @@ py -I -X utf8 $A/x2_gambar.py $O/eks.json $O/jalur.json $O/gambar.png
 **Jangan jalankan lebih dari 1–2 `x2_cari.py` sekaligus**: 4 proses paralel (04/12) menghabiskan RAM, pagefile
 Windows membesar sampai 27 GB, dan disk C: penuh (pagefile baru menyusut sesudah restart).
 
-## Pilihan yang ditawarkan ke user (04/12, belum dijawab)
+## Pilihan yang ditawarkan ke user (04/12; dijawab: R jadi SMD di bawah → `jadi/`)
 
 1. Cetak PCB utama repo (sudah DRC 0, dengan PTH) di tempat cetak yang bisa PTH (mis. JLCPCB, ±1 minggu); board
    interface tetap dicetak di Surabaya.

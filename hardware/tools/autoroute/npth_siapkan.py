@@ -20,6 +20,15 @@ import sys
 
 d = json.load(open(sys.argv[1], encoding="utf8"))
 atas = json.load(open(sys.argv[3], encoding="utf8")) if len(sys.argv) > 3 else []
+# lubang.json (opsional, env LUBANG, dari npth_lubang.py): cincin F.Cu pad tertutup dibuang, rintangan F.Cu tinggal
+# lubangnya. Jari-jari rintangan = r_bor + HOLE_CLR - CLR, karena router memakai jarak CLR untuk semua rintangan.
+import os
+lubang = json.load(open(os.environ["LUBANG"], encoding="utf8")) if os.environ.get("LUBANG") else []
+HOLE_CLR, CLR = float(os.environ.get("HOLE_CLR", 0.45)), float(os.environ.get("CLR", 0.7))
+
+
+def bor(x, y):
+    return next((d for a, b, d in lubang if abs(x - a) < 0.05 and abs(y - b) < 0.05), None)
 
 
 def di_atas(x, y):
@@ -30,11 +39,18 @@ def pusat(kind, data):
     return (data[0], data[1]) if kind == "circ" else ((data[0] + data[2]) / 2, (data[1] + data[3]) / 2)
 items = []
 n_tht = 0
+BUANG = set(filter(None, os.environ.get("BUANG_NET", "").split(",")))   # net yang tidak dirouting, mis. AUX
+d["pasang"] = [p for p in d["pasang"] if p["net"] not in BUANG]
 for n, lay, kind, data, smd in d["items"]:
     if n != "#lubang" and not smd and lay == "FB" and not di_atas(*pusat(kind, data)):
         n_tht += 1
         items.append([n, "B", kind, data, smd])
-        items.append(["#tht", "F", kind, data, smd])
+        cx, cy = pusat(kind, data)
+        d_bor = bor(cx, cy)
+        if d_bor:
+            items.append(["#tht", "F", "circ", [cx, cy, max(0.05, d_bor / 2 + HOLE_CLR - CLR)], smd])
+        else:
+            items.append(["#tht", "F", kind, data, smd])
     else:
         items.append([n, lay, kind, data, smd])
 d["items"] = items

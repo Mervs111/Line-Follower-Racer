@@ -18,3 +18,8 @@
 (rule "Pad pemasang SW1"
   (constraint clearance (min 0.3mm))
   (condition "A.memberOfFootprint('SW1') && B.memberOfFootprint('SW1')"))
+
+# Tanpa PTH (04/12): cincin F.Cu pad yang tertutup badan dibuang (npth_cincin.py), jalur F.Cu boleh lewat di antara
+# kaki header. Jarak tembaga ke tepi lubang 0,45 mm (aturan 0,7 berlaku antar-tembaga).
+(rule "Jarak lubang tanpa PTH"
+  (constraint hole_clearance (min 0.45mm)))

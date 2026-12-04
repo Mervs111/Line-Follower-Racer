@@ -92,9 +92,11 @@ memakai pin map yang sama.
 - **Tanpa PTH (04/12, tempat cetak Surabaya)**: kaki THT tertutup badan hanya di B.Cu, via 1,8/0,8 = kawat solder
   atas-bawah, tidak di bawah badan komponen (boleh di bawah badan modul, bukan di jalur header). **Board interface
   selesai, 0 via** (J1 dibalik ke sisi atas: header pin extra long atau ganjal 2,54 mm), Gerber baru di
-  `hardware/board-interface/*.gbr` (`Gerber PCB X1/` masih versi lama). **PCB utama gagal dirouting** (±30 tabrakan):
-  catatan + file kerja `hardware/pcb-utama/tanpa-pth/README.md`; menunggu pilihan user: cetak PTH / protoboard / tata
-  manual. Firmware tetap memakai pin lama. Maksimal 1–2 router `x2_cari.py` sekaligus (4 proses memenuhi disk lewat pagefile).
+  `hardware/board-interface/*.gbr` (`Gerber PCB X1/` masih versi lama). **PCB utama tanpa PTH selesai 05/12**
+  (`hardware/pcb-utama/tanpa-pth/jadi/`, README di folder induknya): **R1–R5 jadi SMD 0805 di B.Cu** (keputusan user;
+  C1/C2/Q1/D1 tetap THT), cincin F.Cu pad tertutup dibuang (jalur F.Cu 0,45 mm dari tepi lubang, perlu dicek ke
+  tempat cetak), AUX diputus, DRC 0 / 0 unconnected, **51 via**. **Pin TB6612 versi ini beda** (PWMA 15, AIN1 4,
+  AIN2 2, STBY 16, BIN1 17, BIN2 5, PWMB 18): `Pins.h`, belajar-wifi, Wokwi belum diganti (menunggu jawaban user). Maksimal 1–2 router `x2_cari.py` sekaligus (4 proses memenuhi disk lewat pagefile).
 - **Aturan cetak (tempat cetak user, 21/10)**: jalur min **0,3 mm**, jarak beda net 0,254, ke ground pour **0,5**,
   via 0,6/1,0 (2 layer 1,27), slot 1/1,5, silkscreen 0,2, mask expansion 0,1. SOIC aman, SSOP 0,65 tidak. Isian
   KiCad di `docs/aturan-cetak-pcb.md`, template impor di `hardware/aturan-cetak-template/`. **SPECTRA pcb (17/11, chat)**: lubang
