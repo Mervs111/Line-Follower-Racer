@@ -229,3 +229,24 @@ py -I -X utf8 $T/x2_cari.py $SV/eks.json $SV/jalur.json 40 W_MIN=0.5 CLR=0.7 CLR
 - Teks referensi yang menabrak resistor yang mundur (R3, R14, R19, C1) dipindah otomatis ke tempat kosong terdekat.
 - `x2_gambar.py`: gambar ekspor + hasil router (jalur tetap pudar, rute baru, via, tanda x = tabrakan) untuk mencari
   letak masalah. Hasil akhir 475 segmen, **34 via**, DRC 0 error / 0 unconnected / parity 0, tanpa `jahit`.
+
+## Tanpa PTH (04/12/2026, tempat cetak Surabaya)
+
+Lubang tidak berlapis tembaga: kaki THT hanya tersambung ke tembaga di sisi tempat ia disolder, via = kawat yang
+disolder di atas dan bawah. Aturan yang dipakai (permintaan user): kaki yang tertutup badan komponen (socket, JST,
+header modul, buzzer, elko) hanya di B.Cu; kaki yang bisa disolder dari atas (resistor, dioda, transistor, kapasitor
+keramik) boleh dua sisi; via 1,8 / 0,8 (`VIA_D`, `VIA_DRILL` di `x2_router.py`), tidak di bawah badan komponen, boleh
+di bawah badan modul (ESP32 di socket, TB6612, MP1584) karena kawatnya disolder sebelum modul dipasang.
+
+- `npth_pad_atas.py <board> <out.json> <pola ref...>`: titik pad PTH yang boleh disolder dari atas.
+- `npth_courtyard.py <board> <out.json> [ref dikecualikan...]`: kotak courtyard sebagai larangan via.
+- `npth_siapkan.py <ekspor.json> <ekspor-npth.json> [pad-atas.json] [courtyard.json]`: pad THT lain dikunci ke B.Cu
+  (di F.Cu jadi rintangan `#tht`, cincin tembaganya tetap ada), ujung sambungan dipindah ke B.Cu.
+- Router: `x2_cari.py ... VIA_D=1.8 LAPIS=*:B`; pasang dan pour: `VIA_D=1.8 VIA_DRILL=0.8 POUR_LAPIS=B
+  x2_router.py pasang|pour ...` (pour GND hanya di B.Cu).
+
+Hasil: **board interface 0 via** (J1 dibalik ke sisi atas dengan `hardware/pcb-utama/tanpa-pth/skrip/balik_j1.py`,
+semua jalur B.Cu, DRC 0 / parity 0). **PCB utama tidak konvergen** (±30 tabrakan): dengan jarak 0,7 tidak ada jalur di
+antara kaki 2,54 mm, baris pin jadi tembok di kedua sisi. Catatan, file kerja, dan pilihan lanjutan di
+`hardware/pcb-utama/tanpa-pth/README.md`. Jangan menjalankan lebih dari 1–2 `x2_cari.py` sekaligus (4 proses
+menghabiskan RAM dan pagefile memenuhi disk C:).

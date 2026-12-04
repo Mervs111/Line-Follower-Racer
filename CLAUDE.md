@@ -89,6 +89,12 @@ memakai pin map yang sama.
   interface di PCB utama masih rev A). `hardware/ltm-main/` = PCB utama v2 lama (13/10, kabel pita IDC), tidak dipakai.
 - **Aturan cetak terbaru (20/11, info user) untuk LFM X1: jalur min 0,5 mm, clearance 0,7 mm**, via 1,3/0,7; ketiga
   PCB X1 sudah ikut (gerber + PDF cetak di `hardware/Gerber PCB X1/` + zip dan `hardware/PDF CETAK/`). LFM X2 belum.
+- **Tanpa PTH (04/12, tempat cetak Surabaya)**: kaki THT tertutup badan hanya di B.Cu, via 1,8/0,8 = kawat solder
+  atas-bawah, tidak di bawah badan komponen (boleh di bawah badan modul, bukan di jalur header). **Board interface
+  selesai, 0 via** (J1 dibalik ke sisi atas: header pin extra long atau ganjal 2,54 mm), Gerber baru di
+  `hardware/board-interface/*.gbr` (`Gerber PCB X1/` masih versi lama). **PCB utama gagal dirouting** (±30 tabrakan):
+  catatan + file kerja `hardware/pcb-utama/tanpa-pth/README.md`; menunggu pilihan user: cetak PTH / protoboard / tata
+  manual. Firmware tetap memakai pin lama. Maksimal 1–2 router `x2_cari.py` sekaligus (4 proses memenuhi disk lewat pagefile).
 - **Aturan cetak (tempat cetak user, 21/10)**: jalur min **0,3 mm**, jarak beda net 0,254, ke ground pour **0,5**,
   via 0,6/1,0 (2 layer 1,27), slot 1/1,5, silkscreen 0,2, mask expansion 0,1. SOIC aman, SSOP 0,65 tidak. Isian
   KiCad di `docs/aturan-cetak-pcb.md`, template impor di `hardware/aturan-cetak-template/`. **SPECTRA pcb (17/11, chat)**: lubang

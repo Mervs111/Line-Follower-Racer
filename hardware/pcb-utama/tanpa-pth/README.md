@@ -1,0 +1,75 @@
+# PCB utama tanpa PTH: percobaan 04/12/2026 (BELUM JADI)
+
+Tempat cetak di Surabaya tidak bisa PTH (lubang tidak berlapis tembaga). Permintaan user: kaki THT yang tertutup badan
+komponen hanya disambung di sisi solder (B.Cu, "opsi 1"), via sesedikit mungkin, via 1,8 / 0,8 mm = kawat yang
+disolder di atas dan bawah, **via tidak boleh di bawah badan komponen / plastik header**, tetapi boleh di bawah badan
+modul (ESP32 di socket, TB6612, MP1584) selama tidak di jalur pin (jawaban user 04/12). Area J6 + GPIO interface (SDA
+21, SCL 22, BTN 34, AUX 35) tidak boleh diubah. **Board interface sudah selesai** (0 via, lihat
+`hardware/board-interface/README.md`); folder ini hanya PCB utama.
+
+**Status: router `x2_cari.py` tidak konvergen.** Lebih dari 10 percobaan, sisa tabrakan selalu ±20–40 rute:
+
+| Percobaan | Pengaturan | Hasil terbaik |
+|---|---|---|
+| tata letak asli, semua net | LAPIS_K 2–8, VIA_COST 3–12 | 64–93 via, 31–37 tabrakan |
+| kendali TB6612 diurutkan ulang (`remap.py`), via dilarang di semua courtyard | LAPIS_K 4/8, VIA_COST 4/8 | 21–48 via, 36–47 tabrakan |
+| sama, tanpa GND (GND lewat pour) | LAPIS_K 4, VIA_COST 8 | 37 via, 20–23 tabrakan |
+| + celah (`celah.py`) + D1 pindah, varian A (MUX tetap) / B (MUX dibalik, `muxbalik.py`) | VIA_COST 4/8 | 31–57 via, 30–39 tabrakan |
+| + via boleh di bawah U1/U2/U3 | sama | A8: 31 via, 33 tabrakan (`hasil/`) |
+
+**Penyebab** (bukan pengaturan router): dengan jalur 0,5 / jarak 0,7 tidak ada jalur yang muat di antara kaki 2,54 mm
+(celah pad 0,84 < 1,9), di B.Cu maupun F.Cu (cincin tembaga THT tetap ada di F.Cu). Baris pin ESP32, TB6612, J2, J3,
+J5, J6 jadi tembok; jalur hanya bisa lewat ujung baris. Simpul utama:
+- **J6 (tetap) duduk di antara pin MUX ESP32 (pin 6–9) dan J5.** Lewat kiri J6 hanya muat 1–2 jalur (pad kanan U3 di
+  x 190,45 ke J6.1 2,25 mm); lewat kanan J6 memotong AUX/BTN (pin 4/5 → J6.5/J6.6), dan celah J6–ESP32 (6,95 mm)
+  tidak cukup untuk 2 via + 4 jalur.
+- Kalau MUX turun ke dalam ESP32 lalu kembali ke J5 dari kanan, pin daya J5 (+5V, +3V3, GND di ujung kanan) terkurung
+  di bawah berkas MUX; kalau J5 diputar, SIG yang terkurung.
+- Bagian dalam ESP32 (antara dua baris pin) berisi TB6612 + R3/R4/R5/Q1/C2: keluar masuk hanya lewat ujung kiri/kanan;
+  zona antena (x 219–226,5, y 124,85–143,95, tanpa jalur) menyempitkan jalan keluar kanan jadi ±4 mm.
+- Encoder kanan, motor kanan, dan kabel motor (pin 1 dan 6 di ujung J2/J3) saling silang di jalur belakang.
+
+## Isi folder
+
+| Folder | Isi |
+|---|---|
+| `kerja/pcb-utama-sebelum-celah.kicad_pcb` | papan repo dikosongkan (`kosongkan.py`) + kendali TB6612 diurutkan ulang (`remap.py`) |
+| `kerja/pcb-utama.kicad_pcb` | + celah: pad U1 1/10/18/19 (EN, IO27, TX, RX, tidak dipakai) dan U2 11/16 (GND, modul punya 3 GND) dihapus, D1 tegak di (175,5; 120,5–130,66) di bawah ujung USB ESP32 (`celah.py`) |
+| `kerja/pcb-utama-muxb.kicad_pcb` | + urutan MUX dibalik: pin 6..9 = MUX_S0..S3 (`muxbalik.py`) |
+| `kerja/pcb-utama.kicad_sch` | skematik dengan label kendali sisi ESP32 diurutkan ulang (`remap_sch.py`; netlist dicek: U1.28↔U2.1 … U1.22↔U2.7) |
+| `hasil/` | ekspor router (`eks2_A/B.json`, sudah lewat `npth_siapkan.py`), hasil terbaik `j2_A8/B8.json`, log, gambar |
+| `skrip/` | skrip di atas + `dump.py` (posisi, pad, courtyard) + `balik_j1.py` (J1 board interface dibalik ke sisi atas) |
+
+**Pemetaan pin di `kerja/` beda dengan firmware.** `remap.py`: PWMA GPIO15, AIN2 GPIO2, AIN1 GPIO4, STBY GPIO16, BIN1
+GPIO17, BIN2 GPIO5, PWMB GPIO18 (STBY tetap LOW saat boot karena TB6612 punya pull-down internal). `Pins.h`, sketch
+belajar Wi-Fi, dan Wokwi **tetap memakai pin lama** (PCB utama di repo tidak berubah). Kalau versi ini dipakai,
+ubah ketiganya bersamaan dengan skematik repo.
+
+## Melanjutkan
+
+```bash
+KPY="/c/Program Files/KiCad/10.0/bin/python.exe"; K="/c/Program Files/KiCad/10.0/bin/kicad-cli.exe"
+A=hardware/tools/autoroute; P=hardware/pcb-utama/tanpa-pth; B=$P/kerja/pcb-utama.kicad_pcb; O=<folder sementara>
+"$K" pcb drc --format json --severity-all -o $O/drc.json $B
+W_MIN=0.5 POUR_CLR=0.7 "$KPY" $A/x2_router.py ekspor $B $O/drc.json $O/eks0.json
+"$KPY" $A/npth_pad_atas.py $B $O/atas.json 'R*' 'D*' 'Q*' C2          # pad yang bisa disolder dari atas
+"$KPY" $A/npth_courtyard.py $B $O/cy.json U1 U2 U3                    # larangan via, kecuali badan modul
+py -I -X utf8 $A/npth_siapkan.py $O/eks0.json $O/eks.json $O/atas.json $O/cy.json
+py -u -I -X utf8 $A/x2_cari.py $O/eks.json $O/jalur.json 40 W_MIN=0.5 CLR=0.7 CLR_AMAN=0.8 MARGIN=0.02 GESER=0.005 \
+  VIA_D=1.8 LAPIS=*:B LEBAR_VBAT=0.8 LEBAR_BAT+=0.8 LEBAR_ML_P=0.6 LEBAR_ML_N=0.6 LEBAR_MR_P=0.6 LEBAR_MR_N=0.6 \
+  RIWAYAT=1.0 BIAYA_B=1.0 PRES_NAIK=1.4 LAPIS_K=4 VIA_COST=8
+py -I -X utf8 $A/x2_gambar.py $O/eks.json $O/jalur.json $O/gambar.png
+# kalau 0 tabrakan: VIA_D=1.8 VIA_DRILL=0.8 POUR_LAPIS=B W_MIN=0.5 POUR_CLR=0.7 "$KPY" $A/x2_router.py pasang ...
+```
+
+**Jangan jalankan lebih dari 1–2 `x2_cari.py` sekaligus**: 4 proses paralel (04/12) menghabiskan RAM, pagefile
+Windows membesar sampai 27 GB, dan disk C: penuh (pagefile baru menyusut sesudah restart).
+
+## Pilihan yang ditawarkan ke user (04/12, belum dijawab)
+
+1. Cetak PCB utama repo (sudah DRC 0, dengan PTH) di tempat cetak yang bisa PTH (mis. JLCPCB, ±1 minggu); board
+   interface tetap dicetak di Surabaya.
+2. PCB utama dirakit di PCB lubang (protoboard) dengan kabel; isinya hanya modul + konektor.
+3. Tata ulang manual versi tanpa PTH (beberapa jam, kemungkinan tetap ±10–15 kawat jumper). Arah yang sudah
+   terlihat: pindahkan R3/R4/Q1 (buzzer), R5, C2 keluar dari dalam ESP32; tentukan dulu topologi berkas MUX
+   (J5 mungkin perlu pindah/diputar, pin MUX boleh diurutkan ulang di firmware) sebelum router dijalankan.

@@ -19,7 +19,9 @@ import sys
 
 import pcbnew
 
-VIA_D, VIA_DRILL = 1.3, 0.7     # bor 0,7: lubang minimal SPECTRA pcb (17/11)
+VIA_D = float(os.environ.get("VIA_D", "1.3"))          # bor 0,7: lubang minimal SPECTRA pcb (17/11)
+VIA_DRILL = float(os.environ.get("VIA_DRILL", "0.7"))  # tanpa PTH (04/12): VIA_D=1.8 VIA_DRILL=0.8, disolder kawat
+POUR_LAPIS = os.environ.get("POUR_LAPIS", "FB")        # tanpa PTH: POUR_LAPIS=B (pour atas tidak tersambung)
 W_MIN = float(os.environ.get("W_MIN", "0.3"))         # lebar jalur minimum (X1 aturan 20/11: 0,5)
 POUR_CLR = float(os.environ.get("POUR_CLR", "0.5"))   # jarak pour GND ke net lain (X1: 0,7)
 _SIMPAN = []                              # referensi objek SWIG yang dibuang (lihat gen_pcb_utama_v17.py)
@@ -292,7 +294,7 @@ def pour(brd):
         b.Remove(z)
     bb = b.GetBoardEdgesBoundingBox()
     x0, y0, x1, y1 = bb.GetLeft() - 1000000, bb.GetTop() - 1000000, bb.GetRight() + 1000000, bb.GetBottom() + 1000000
-    for lay in (pcbnew.F_Cu, pcbnew.B_Cu):
+    for lay in [L for c, L in (("F", pcbnew.F_Cu), ("B", pcbnew.B_Cu)) if c in POUR_LAPIS]:
         z = pcbnew.ZONE(b)
         z.SetLayer(lay)
         z.SetNet(b.FindNet("GND"))

@@ -27,6 +27,16 @@ Entri terbaru di atas.
   4.0.0 tanpa warning (`-Wall -Wextra`), pratinjau OLED dikompilasi ulang (layar sama). `docs/firmware-uji.md` bagian 4
   + tabel konstanta, `docs/panduan-blok.md` ikut. Belum dites di robot.
 - Berkas `konsep-v19.patch` (sisa sesi cloud, isinya sudah di commit 25eca9c) dihapus.
+- **Revisi tanpa PTH** (tempat cetak di Surabaya tidak bisa PTH, permintaan user): kaki THT yang tertutup badan
+  komponen hanya disambung di B.Cu, via 1,8 / 0,8 = kawat solder atas-bawah, via tidak di bawah badan komponen (boleh di
+  bawah badan modul). Alat baru `hardware/tools/autoroute/npth_*.py` + `VIA_D/VIA_DRILL/POUR_LAPIS` di `x2_router.py`.
+  **Board interface selesai: 0 via**, semua jalur B.Cu, J1 dibalik ke sisi atas (pin tidak bergeser), pour GND hanya
+  B.Cu, DRC 0 / parity 0; Gerber + render baru di folder proyek (`Gerber PCB X1/` milik user belum diganti).
+  **PCB utama belum berhasil**: lebih dari 10 percobaan router (urutan kendali TB6612 diubah, pad tak terpakai dihapus,
+  D1 dipindah, MUX dibalik, via boleh di bawah modul) tetap ±30 tabrakan, karena jarak 0,7 tidak muat di antara kaki
+  2,54 mm dan J6 duduk di antara pin MUX ESP32 dan J5. File kerja + analisis + pilihan lanjutan disimpan di
+  `hardware/pcb-utama/tanpa-pth/`; firmware tetap memakai pin lama. Catatan: 4 router paralel menghabiskan RAM dan
+  pagefile memenuhi disk C: (sembuh sesudah restart).
 
 ## 03/12/2026
 - **Konsep v19: holder 2× 18650** (komentar user di artifact konsep v18 "aku jadinya pake baterai 18650 dengan
