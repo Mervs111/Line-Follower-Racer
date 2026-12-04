@@ -152,11 +152,15 @@ memakai pin map yang sama.
   tetap USB-C di robot, harga pack, label 5.000 mAh vs batas 4.000 mAh guidebook, ukuran lubang modul OLED (belum
   diukur). Model dirakit skrip dari mesh v16 (CadQuery tidak ada di laptop); belum ada STEP.
 - **Konsep v19** (`mechanical/konsep-v19/`, 02/12, artifact v18 yang sama diperbarui): **holder 2× 18650** 76 × 42 × 20
-  mm menggantikan pack 14500 (keputusan user). Holder dimundurkan sampai lepas dari ban, ekor skid plate y −43 → −64;
-  2 baut M3 × 8 kepala benam + strap velcro. 195 × 115 × 51 mm, ±295 g, beban caster ±11% (soft-start PWM atau pemberat
-  hidung). Charger/BMS belum dimodelkan; STL cetak X1 belum diubah.
+  mm menggantikan pack 14500 (keputusan user). Holder dimundurkan sampai lepas dari ban; 2 baut M3 × 6 kepala benam +
+  strap velcro. **04/12**: charger USB-C (muka luar, lubang ke atas) + BMS 2S (muka dalam) di **dinding belakang**
+  yang dicetak menyatu dengan ekor sasis (pilihan user 03/12; ukuran modul masih perkiraan), ekor y −72,2.
+  207,6 × 115 × 51,4 mm, ±318 g; beban tumpuan depan ±4,5% (hidung naik > ±1,6 m/s²) → pilihan user "keduanya":
+  batas percepatan firmware (`ACCEL_MAX_MM_S2` 800, serial `acc`) + 2 kantong pemberat di hidung sasis (4 mur M8 →
+  ±12%, ±339 g). Konstanta sasis/holder/dinding/kantong di `cetak-x1/gen_cetak_x1.py`, dibaca `gen_konsep.py`
+  (jalankan konsep v19 dulu, lalu cetak X1). STL cetak X1 sudah ikut.
 - **Badan cetak X1** (`mechanical/cetak-x1/`, 22/11, permintaan user "siapkan file 3d ... untuk badannya"): STL siap
-  cetak dari konsep v18 untuk **Bambu Lab A1** milik user (PLA/PETG/TPU): sasis (bawah rata, kantong THT/encoder buntu dari atas, 22/11; **25/11 kantong THT jadi satu kantong polos simetris**, permintaan user) + dudukan motor/pack, 2 tutup klem
+  cetak dari konsep v18 untuk **Bambu Lab A1** milik user (PLA/PETG/TPU): sasis (bawah rata, kantong THT/encoder buntu dari atas, 22/11; **25/11 kantong THT jadi satu kantong polos simetris**, permintaan user; **04/12 ekor untuk holder 18650 + dinding belakang charger/BMS + kantong pemberat hidung**, lihat Konsep v19) + dudukan motor, 2 tutup klem
   motor (M3 × 16), rangka interface, velg Ø34 × 18 **5 jari-jari Y** (gaya velg forged, permintaan user) + ban TPU (**24/11 cetakan pertama: lubang D
   as terlalu sesak, ban tidak bisa dipasang → lubang Ø3,4 / sisi rata 1,2, Ø dalam ban 28,0, flens dalam landai**), skid
   sensor + 2 spacer, 2 potongan uji (dudukan motor,
@@ -303,7 +307,9 @@ odejs` ke PATH.
 Sumber kebenaran: `firmware/lib/LineFollower/src/LineFollower.h` (sensor, kalibrasi NVS, posisi, cabang/persimpangan,
 motor + kompensasi tegangan, encoder PCNT, `follow()`, rute per indeks `routeBegin/routeUpdate` untuk menu dan
 `runIndex()` menunggu untuk blok, `forwardMm/turnDegrees/turnToLine`, `planGridRoute/runShortestRoute`, buzzer,
-tombol, baterai). Konstanta di `RobotConfig.h`; yang bertanda (UKUR) wajib diukur di robot. Program bawaan
+tombol, baterai). Konstanta di `RobotConfig.h`; yang bertanda (UKUR) wajib diukur di robot. Batas percepatan
+(`setAccelLimit`, serial `acc`, 04/12) hanya di `follow()`, maju lurus rute, dan `forwardMm()` lewat `driveBase()`;
+`motor()` langsung (dipakai blok Mind+ motor + `delay`) sengaja tidak dibatasi. Program bawaan
 (`firmware/src/`): menu OLED (`Ui.cpp`), perintah serial (`Console.cpp`), rute contoh (`Routes.cpp`). Tidak ada
 `led()` (WS2812 tidak di rancangan).
 

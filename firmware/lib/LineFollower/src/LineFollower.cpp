@@ -369,10 +369,12 @@ void LineFollower::driveRaw(int left, int right) {
 // Pengaman runIndex(): sesudah satu indeks selesai robot tetap jalan supaya indeks berikutnya menyambung. Kalau
 // program tidak memanggil motor()/runIndex() lagi dalam 300 ms (mis. lupa aksi berhenti), timer ini mengerem.
 static esp_timer_handle_t chainTimer = nullptr;
+static volatile bool chainBraked = false;  // pengaman sudah mengerem: batas percepatan mulai lagi dari 0
 
 static void chainWatchdogFire(void*) {
   driveChannel(Pins::MOTOR_AIN1, Pins::MOTOR_AIN2, Pins::MOTOR_PWMA, PWM_CH_LEFT, 0);
   driveChannel(Pins::MOTOR_BIN1, Pins::MOTOR_BIN2, Pins::MOTOR_PWMB, PWM_CH_RIGHT, 0);
+  chainBraked = true;
 }
 
 void LineFollower::armChainWatchdog() {
@@ -392,6 +394,9 @@ void LineFollower::motor(int left, int right) {
   disarmChainWatchdog();
   lastLeft_ = constrain(left, -255, 255);
   lastRight_ = constrain(right, -255, 255);
+  basePwm_ = (float)(lastLeft_ + lastRight_) * 0.5f;
+  baseUs_ = micros();
+  chainBraked = false;
   int l = lastLeft_, r = lastRight_;
   if (voltageComp_) {
     updateBattery();
@@ -405,12 +410,30 @@ void LineFollower::motor(int left, int right) {
 
 void LineFollower::stop() { motor(0, 0); }
 
+// Batas percepatan maju: rata-rata kiri-kanan (base) naik paling cepat accelMmS2_ dari rata-rata yang terakhir
+// diperintah motor(); turun langsung. Selisih kiri-kanan (corr) tidak dibatasi. Pemanggil (follow, maju lurus) jalan
+// ±1 kHz; jeda lebih dari 20 ms (mis. layar OLED) dihitung 20 ms supaya tidak melompat.
+void LineFollower::driveBase(int base, int corr) {
+  if (chainBraked) basePwm_ = 0.0f;
+  float b = (float)base;
+  if (accelMmS2_ > 0.0f && b > basePwm_) {
+    float dt = (float)(uint32_t)(micros() - baseUs_) * 1e-6f;
+    if (dt > 0.02f) dt = 0.02f;
+    float next = basePwm_ + accelMmS2_ * (255.0f / Config::MOTOR_MAX_MM_S) * dt;
+    if (next < b) b = next;
+  }
+  int bi = (int)lroundf(b);
+  motor(bi + corr, bi - corr);
+  basePwm_ = b;  // simpan pecahannya: kenaikan tiap 1 ms (±0,2 PWM) tidak hilang karena pembulatan
+}
+
 void LineFollower::release() {
   driveChannel(Pins::MOTOR_AIN1, Pins::MOTOR_AIN2, Pins::MOTOR_PWMA, PWM_CH_LEFT, 0);
   driveChannel(Pins::MOTOR_BIN1, Pins::MOTOR_BIN2, Pins::MOTOR_PWMB, PWM_CH_RIGHT, 0);
   digitalWrite(Pins::MOTOR_STBY, LOW);
   motorsEnabled_ = false;
   lastLeft_ = lastRight_ = 0;
+  basePwm_ = 0.0f;
 }
 
 // ==================================================================== PID ikut garis
@@ -434,7 +457,7 @@ void LineFollower::follow(int speed, float kp, float kd) {
   float u = kp * (float)err + kd * (float)d;
   int corr = (int)constrain(u, -510.0f, 510.0f);
   lastCorrection_ = corr;
-  motor(speed + corr, speed - corr);  // garis di kanan (err > 0) -> roda kiri lebih cepat -> belok kanan
+  driveBase(speed, corr);  // garis di kanan (err > 0) -> roda kiri lebih cepat -> belok kanan
 }
 
 // ==================================================================== begin

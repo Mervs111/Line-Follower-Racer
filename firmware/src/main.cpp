@@ -50,11 +50,13 @@ static void loadSettings() {
   cfg.kp1000 = constrain(cfg.kp1000, 0, 999);
   cfg.kd10 = constrain(cfg.kd10, 0, 999);
   cfg.speedPwm = constrain(cfg.speedPwm, 0, 255);
+  cfg.accel = constrain(cfg.accel, 0, 9990);
 }
 
 void applySettings() {
   robot.setLineColor(cfg.blackLine);
   robot.setPID(cfgKp(), cfgKd());
+  robot.setAccelLimit(cfg.accel);
 }
 
 // ---------------------------------------------------------------- mulai / berhenti

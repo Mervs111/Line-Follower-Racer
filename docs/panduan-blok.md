@@ -13,6 +13,9 @@ Kp, Kd) masih dari simulasi dan perlu disetel di robot asli (lihat [`firmware-uj
 - `posisi garis`: −1000 (garis di kiri robot) … 0 (tengah) … +1000 (kanan). Nilai sensor: 0 = lantai, 1000 = garis.
 - Kecepatan memakai skala PWM 0–255 (120 ≈ 0,4 m/s). Tegangan baterai dikompensasi otomatis, jadi kecepatan tidak
   turun saat baterai melemah.
+- Blok ikut garis, maju sejauh, dan indeks rute menaikkan kecepatan **bertahap** (batas percepatan 0,8 m/s², 04/12)
+  supaya hidung robot tidak terangkat: dari diam ke 120 butuh ±0,5 detik. Blok motor langsung (kiri/kanan) tidak
+  dibatasi, jadi mulailah dari kecepatan kecil kalau memakainya.
 
 ## Daftar blok
 

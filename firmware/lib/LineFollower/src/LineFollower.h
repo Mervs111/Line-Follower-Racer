@@ -112,6 +112,11 @@ class LineFollower {
   // Kompensasi tegangan (default nyala): PWM dikali 6,0 V / V_baterai supaya motor 6 V tidak kelebihan tegangan
   // dan kecepatan tidak berubah saat baterai turun. motor(255, 255) = setara 6 V di motor.
   void setVoltageCompensation(bool on) { voltageComp_ = on; }
+  // Batas percepatan maju (mm/s², 0 = mati) untuk follow(), maju lurus di rute, dan forwardMm(): PWM dasar naik
+  // bertahap supaya hidung robot tidak terangkat. Rem, belok, dan motor() langsung tidak dibatasi.
+  // Default Config::ACCEL_MAX_MM_S2.
+  void setAccelLimit(float mmPerS2) { accelMmS2_ = mmPerS2 > 0.0f ? mmPerS2 : 0.0f; }
+  float accelLimit() const { return accelMmS2_; }
 
   // ---------------------------------------------------------------- encoder
   // Hitungan encoder sejak begin()/resetEncoders() (+ = maju). 840 hitungan per putaran roda (RobotConfig.h).
@@ -205,6 +210,7 @@ class LineFollower {
 
  private:
   void driveRaw(int left, int right);
+  void driveBase(int base, int corr);  // motor(base + corr, base - corr) dengan batas percepatan pada base
   void refreshSensors();
   void updateButtons();
   void updateBattery(bool force = false);
@@ -287,4 +293,7 @@ class LineFollower {
 
   bool motorsEnabled_ = false;
   int lastLeft_ = 0, lastRight_ = 0;
+  float accelMmS2_ = Config::ACCEL_MAX_MM_S2;
+  float basePwm_ = 0;     // rata-rata PWM kiri-kanan terakhir (dengan pecahan, untuk batas percepatan)
+  uint32_t baseUs_ = 0;   // waktu motor() terakhir
 };

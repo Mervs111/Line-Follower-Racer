@@ -67,11 +67,12 @@ section { min-width: 0; }
 
 <main>
   <header>
-    <div class="eyebrow">Mekanik LFM X1 · konsep v18 · Bambu Lab A1</div>
+    <div class="eyebrow">Mekanik LFM X1 · konsep v19 · Bambu Lab A1</div>
     <h1>Badan cetak LFM X1</h1>
     <p class="lead">Sasis, tutup klem motor, rangka interface, velg + ban TPU, skid sensor, dan dua potongan uji. Semua STL
       sudah di posisi cetak (alas di bawah), tertutup rapat, dan bisa dicetak tanpa support. Lubang dan kaki THT dibaca
-      langsung dari file KiCad yang sama dengan Gerber X1.</p>
+      langsung dari file KiCad yang sama dengan Gerber X1. <b>Revisi 04/12:</b> ekor sasis untuk holder 2 × 18650, dinding
+      belakang tempat BMS dan charger USB-C, dan kantong pemberat di hidung.</p>
   </header>
 
   <section aria-label="Model 3D">
@@ -110,7 +111,7 @@ section { min-width: 0; }
       <table>
         <thead><tr><th>Bagian</th><th>Jml</th><th>Ukuran cetak (mm)</th><th>Massa</th></tr></thead>
         <tbody>
-          <tr><td><span class="tag t1">1</span> Sasis<br><code>x1_sasis.stl</code></td><td class="n">1</td><td class="n">114,2 × 140,5 × 11,6</td><td class="n">29,8 g</td></tr>
+          <tr><td><span class="tag t1">1</span> Sasis<br><code>x1_sasis.stl</code></td><td class="n">1</td><td class="n">114,3 × 173,2 × 33,5</td><td class="n">44,9 g</td></tr>
           <tr><td><span class="tag t1">1</span> Tutup klem motor<br><code>x1_tutup_klem_kanan.stl</code>, <code>…_kiri.stl</code></td><td class="n">1 + 1</td><td class="n">21,2 × 32,1 × 3,0</td><td class="n">1,9 g</td></tr>
           <tr><td><span class="tag t2">1</span> Rangka interface<br><code>x1_rangka_interface.stl</code></td><td class="n">1</td><td class="n">83,5 × 53,5 × 19,5</td><td class="n">5,4 g</td></tr>
           <tr><td><span class="tag t2">1</span> Velg Ø34 × 18, 5 jari-jari Y<br><code>x1_velg.stl</code></td><td class="n">2</td><td class="n">29,6 × 29,6 × 18,0</td><td class="n">5,3 g</td></tr>
@@ -119,7 +120,7 @@ section { min-width: 0; }
           <tr><td><span class="tag t3">2</span> Ban TPU<br><code>x1_ban_tpu.stl</code></td><td class="n">2</td><td class="n">34,0 × 34,0 × 15,4</td><td class="n">5,3 g</td></tr>
           <tr class="sub"><td><span class="tag t1">3</span> Uji dudukan motor<br><code>x1_uji_dudukan_motor.stl</code></td><td class="n">1</td><td class="n">27,0 × 35,0 × 11,6</td><td class="n">4,3 g</td></tr>
           <tr class="sub"><td><span class="tag t1">3</span> Uji lubang as<br><code>x1_uji_lubang_as.stl</code></td><td class="n">1</td><td class="n">30,0 × 10,0 × 10,0</td><td class="n">3,5 g</td></tr>
-          <tr><td colspan="3"><b>Total badan</b> (tanpa uji, padat)</td><td class="n"><b>61 g</b></td></tr>
+          <tr><td colspan="3"><b>Total badan</b> (tanpa uji, padat)</td><td class="n"><b>76 g</b></td></tr>
         </tbody>
       </table>
       </div>
@@ -142,8 +143,11 @@ section { min-width: 0; }
           <tr><td class="n">4 ×</td><td>M3 × 30 <b>kepala benam</b> + 4 mur</td><td>PCB utama + rangka interface, dari bawah sasis</td></tr>
           <tr><td class="n">4 ×</td><td>M3 × 16 + 4 mur</td><td>tutup klem motor; mur di kantong heksagon bawah sasis</td></tr>
           <tr><td class="n">2 ×</td><td>M3 × 10 + 2 mur</td><td>PCB sensor; kepala di atas hidung sasis, mur di skid</td></tr>
+          <tr><td class="n">2 ×</td><td>M3 × 6 <b>kepala benam</b> + 2 mur</td><td>holder 2 × 18650 dari bawah sasis; mur di lantai holder di sela sel (M3 × 8 masih muat, lebih panjang menyentuh sel)</td></tr>
           <tr><td class="n">4 ×</td><td>sekrup M2 × 6</td><td>board interface ke rangka (langsung ke plastik)</td></tr>
-          <tr><td class="n">±15 cm</td><td>strap velcro 16 mm</td><td>pengikat pack 2S, lewat 2 celah sasis</td></tr>
+          <tr><td class="n">±15 cm</td><td>strap velcro 16 mm</td><td>pengikat 2 sel 18650, lewat celah sasis di depan dan belakang holder</td></tr>
+          <tr><td class="n">sedikit</td><td>selotip busa 2 sisi</td><td>BMS ke muka dalam dinding belakang, charger ke ceruk muka luar</td></tr>
+          <tr><td class="n">opsional</td><td>4 mur M8 + lem tembak</td><td>kantong pemberat hidung, hanya kalau hidung masih terangkat</td></tr>
         </tbody>
       </table>
       </div>
@@ -168,7 +172,15 @@ section { min-width: 0; }
       <li>Ban TPU dipasang dari sisi motor (flens dalam yang landai, Ø28,2 → 28,8), lalu digulung sampai duduk di antara
         dua flens (rendam air panas kalau seret). Velg ditekan ke as sampai mentok: lubang D Ø3,4 sedalam 8 mm dengan
         mulut serong, jadi celah 2 mm ke gearbox terbentuk sendiri. Setetes lem CA di sisi rata kalau longgar.</li>
-      <li>Pack 2S masuk kantong di belakang motor, strap dilewatkan 2 celah sasis lalu diikat di atas pack.</li>
+      <li>Holder 2 × 18650 (tipe <b>seri</b>, tanpa sel) diletakkan di antara bibir di ekor sasis. Bor lantai holder Ø3,2
+        dari bawah lewat 2 lubang sasis (jangan kena pelat kontak di dalam), lalu baut M3 × 6 kepala benam dari bawah,
+        mur di lantai holder.</li>
+      <li>BMS ditempel di muka dalam dinding belakang (komponen menghadap holder), charger di ceruk muka luar dengan
+        lubang USB-C di atas. Kabel OUT charger lewat lubang di kiri bawah dinding ke P+/P− BMS; B+, B−, dan BM BMS ke
+        holder; P+/P− BMS ke J1 PCB utama (steker XH 2 pin, ukur polaritas dulu).</li>
+      <li>Sel 18650 masuk holder. Strap dilewatkan celah sasis di depan dan belakang holder, lalu diikat di atas sel.</li>
+      <li>Kantong pemberat di hidung dibiarkan kosong dulu. Kalau saat dites hidung masih terangkat waktu start, isi
+        2 mur M8 per kantong lalu kunci dengan lem tembak.</li>
     </ol>
   </section>
 
@@ -176,25 +188,34 @@ section { min-width: 0; }
     <section>
       <h2>Hasil cek otomatis</h2>
       <ul class="plain">
-        <li><span class="check">0 tabrakan</span> antara bagian cetak dan komponen konsep v18 + KiCad (PCB utama, PCB
-          sensor rev C, board interface rev B, motor, pack).</li>
+        <li><span class="check">0 tabrakan</span> antara bagian cetak dan komponen konsep v19 + KiCad (PCB utama, PCB
+          sensor, board interface rev B, motor, holder, sel, BMS, charger).</li>
         <li>Semua STL tertutup rapat (dicek trimesh); sasis satu keping.</li>
         <li>Bawah sasis rata: kaki THT PCB utama masuk satu kantong polos dari atas (lantai 1,0 mm), piringan encoder ke
           kantongnya sendiri (lantai 0,6 mm). Ekor kaki THT (3 mm) ke lantai 1,0 mm, ke dinding kantong 0,9 mm; PCB encoder
           ke lantai 0,2 mm.</li>
-        <li>Steker J1 PCB sensor ke hidung sasis 1,6 mm; pack ke rel motor 0,2 mm; kaki rangka ke PCB ESP32 3,5 mm.</li>
-        <li>Panjang robot 178,5 mm, lebar 115 mm (batas lomba 250 × 200 × 100).</li>
+        <li>Steker J1 PCB sensor ke hidung sasis 1,6 mm; kaki rangka ke PCB ESP32 3,5 mm; kantong pemberat ke tepi PCB
+          utama 0,5 mm.</li>
+        <li>Holder ke bibir 0,5 mm; tepi depan holder ke lingkaran ban 3,0 mm; BMS ke dinding 0,5 mm (tempat selotip);
+          strap ke muka BMS 1,0 mm.</li>
+        <li>Robot 207,6 × 115 × 51,4 mm (batas lomba 250 × 200 × 100). Massa perkiraan ±318 g, atau ±339 g dengan 4 mur
+          M8 di kantong pemberat (batas 350 g).</li>
+        <li>Keseimbangan (perkiraan): beban di tumpuan depan ±4,5 % kalau kantong kosong (hidung terangkat di atas
+          ±1,6 m/s²), ±12 % dengan 4 mur M8 (±4,3 m/s²). Firmware membatasi percepatan maju 0,8 m/s²; ubah lewat
+          perintah serial <code>acc</code>.</li>
       </ul>
     </section>
     <section>
       <h2>Yang belum pasti</h2>
       <ul class="plain">
         <li>Ukuran motor dari model v16 (12 × 10 mm, gearbox 9 mm, piringan encoder ≤ Ø14). Cetak uji yang menjawab.</li>
-        <li>Kantong pack 54 × 31 mm untuk listing 50 × 30 × 15 mm.</li>
+        <li>Holder 76 × 42 × 20 mm dari listing, belum diukur. Lubang baut di lantai holder dibor sendiri.</li>
+        <li><b>Ukuran modul charger (20 × 32 × 5,2 mm) dan BMS (45 × 16 × 4 mm) masih perkiraan.</b> Kirim ukuran modul
+          asli (panjang, lebar, tebal, letak lubang USB-C), nanti ceruk dan dinding saya sesuaikan.</li>
         <li><b>Ball caster</b> di RAB belum punya ukuran, jadi tumpuan depan sementara skid cetak di bawah PCB sensor.
           Kalau tetap mau ball caster, kirim link barangnya dan saya tambahkan dudukannya.</li>
         <li>Tinggi rangka interface mengikuti socket J6 8,5 mm + header susun (board di z 36,1 mm).</li>
-        <li>Ekor sasis 4,5 mm lebih panjang dari konsep v18 supaya celah strap belakang muat.</li>
+        <li>Massa dan keseimbangan dihitung dari perkiraan berat tiap bagian, belum ditimbang.</li>
       </ul>
     </section>
   </div>

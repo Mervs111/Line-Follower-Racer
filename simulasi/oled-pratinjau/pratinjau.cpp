@@ -154,6 +154,7 @@ void LineFollower::motor(int left, int right) {
   lastRight_ = constrain(right, -255, 255);
 }
 void LineFollower::stop() { lastLeft_ = lastRight_ = 0; }
+void LineFollower::driveBase(int base, int corr) { motor(base + corr, base - corr); }
 void LineFollower::release() { stop(); }
 long LineFollower::encoderLeft() { return (long)encL; }
 long LineFollower::encoderRight() { return (long)encR; }

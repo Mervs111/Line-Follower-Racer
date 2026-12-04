@@ -55,7 +55,8 @@ static void printCalibration() {
 }
 
 static void printPid() {
-  Serial.printf("kp %.3f  kd %.1f  spd %d (simpan = tulis ke NVS)\n", cfgKp(), cfgKd(), cfgSpeedPwm());
+  Serial.printf("kp %.3f  kd %.1f  spd %d  acc %d mm/s2 (simpan = tulis ke NVS)\n", cfgKp(), cfgKd(), cfgSpeedPwm(),
+                cfg.accel);
 }
 
 static void printHelp() {
@@ -73,7 +74,8 @@ static void printHelp() {
   Serial.println(F("  warna hitam|putih  warna garis"));
   Serial.println(F("--- ikut garis"));
   Serial.println(F("  kp <v> | kd <v> | spd <pwm>   atur PID dan kecepatan (tanpa angka = tampilkan)"));
-  Serial.println(F("  simpan             simpan kp/kd/spd/warna/rute ke NVS"));
+  Serial.println(F("  acc <mm/s2>        batas percepatan maju supaya hidung tidak terangkat (0 = mati)"));
+  Serial.println(F("  simpan             simpan kp/kd/spd/acc/warna/rute ke NVS"));
   Serial.println(F("  jalan              ikuti garis sampai stop (berhenti sendiri kalau garis hilang 1 s)"));
   Serial.println(F("--- gerak terukur & path planning (tombol apa pun = batal)"));
   Serial.println(F("  maju <mm> [pwm]    maju lurus (encoder), negatif = mundur"));
@@ -159,6 +161,10 @@ static void handle(int argc, char** argv) {
     printPid();
   } else if (!strcmp(c, "spd")) {
     if (argc > 1) cfg.speedPwm = (int16_t)constrain(atoi(argv[1]), 0, 255);
+    printPid();
+  } else if (!strcmp(c, "acc")) {
+    if (argc > 1) cfg.accel = (int16_t)constrain(atoi(argv[1]), 0, 9990);
+    applySettings();
     printPid();
   } else if (!strcmp(c, "simpan")) {
     saveSettings();

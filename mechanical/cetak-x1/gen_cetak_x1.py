@@ -1,11 +1,14 @@
-"""Bagian cetak 3D LFM X1 (badan robot konsep v18), siap slice untuk Bambu Lab A1 (22/11/2026).
+"""Bagian cetak 3D LFM X1 (badan robot konsep v18/v19), siap slice untuk Bambu Lab A1 (22/11/2026; 03/12: holder
+2x18650 + dinding belakang charger/BMS dari konsep v19).
 
 Konsep v18 (mechanical/konsep-v18/) baru berupa kotak-kotak. Skrip ini membuat versi cetaknya dengan ukuran yang sama;
 posisi lubang dan kaki THT dibaca langsung dari KiCad (PCB utama rev B, PCB sensor rev C, board interface rev B):
   sasis             skid plate 2 mm + bibir tepi, dudukan kedua motor N20 (rel + ganjal gearbox), 4 boss M3 PCB utama
                     (baut kepala benam dari bawah), 4 boss baut tutup klem (mur di kantong bawah), lubang PCB sensor,
-                    bibir + 2 celah strap pack 2S, kantong buntu dari atas untuk kaki THT PCB utama dan piringan
-                    encoder (bawah sasis rata, permintaan user 22/11)
+                    kantong buntu dari atas untuk kaki THT PCB utama dan piringan encoder (bawah sasis rata,
+                    permintaan user 22/11); 03/12: ekor untuk holder 2x18650 (bibir sudut, 2 lubang baut kepala
+                    benam, 2 celah strap) + dinding belakang (BMS di muka dalam, ceruk charger USB-C di muka luar,
+                    lubang kabel)
   tutup klem        menekan motor dari atas, 2 baut M3 x 16 per motor (kiri = cermin kanan)
   rangka interface  pelat 2,5 mm + 4 kaki di baut M3 PCB utama, memikul board interface (dari konsep v18; boss depan
                     dipapas supaya tidak di atas tepi ESP32 DevKit)
@@ -19,8 +22,10 @@ semua bagian bisa dicetak tanpa support pada posisi cetaknya.
 
 Keluaran (folder ini):
   stl/*.stl              posisi cetak (alas di z = 0), mm
-  cetak-x1-model.json    mesh untuk index.html: rakitan (mesh konsep v18 + bagian cetak) dan susunan di alas cetak A1
-Hasil cek (STL tertutup, tabrakan terhadap komponen konsep v18 dan KiCad, panjang baut, massa) dicetak di akhir.
+  cetak-x1-model.json    mesh untuk index.html: rakitan (mesh konsep v19 + bagian cetak) dan susunan di alas cetak A1
+Hasil cek (STL tertutup, tabrakan terhadap komponen konsep v19 dan KiCad, panjang baut, massa) dicetak di akhir.
+Ukuran holder, strap, dinding, BMS, dan charger di bawah ini juga dibaca ../konsep-v19/gen_konsep.py (satu sumber):
+jalankan gen_konsep.py v19 dulu, lalu skrip ini.
 
 Koordinat robot (mm): x kanan, y maju, z naik dari lantai, (0, 0) = tengah poros roda; KiCad X = 200 + x,
 Y = 180,55 - y (sama di semua proyek PCB X1).
@@ -47,7 +52,6 @@ RIM_W, RIM_Z = 1.6, 14.5                    # bibir tepi (pengaku), puncaknya 0,
 WELL = 20.5                                 # coakan roda: setengah panjang
 NOSE_HW, NOSE_Y = 31.0, 93.0                # hidung sasis
 K_SIDE = (57.5 - NOSE_HW) / 125.0           # kemiringan sisi = sisi PCB utama trapesium
-TAIL_Y = -47.5                              # v18 -43: ekor diperpanjang supaya celah strap belakang muat
 
 MB_Z0 = 15.0                                # PCB utama rev B
 MBT = MB_Z0 + 1.6
@@ -80,10 +84,37 @@ CAP_BOLT = [(26.0, 12.6), (33.0, -12.0)]    # baut tutup klem (sisi kanan), mur 
 CAP_BOSS_R, CAP_BOSS_Z = 3.75, MOT_Z1 - 0.4  # boss 0,4 mm di bawah tutup: tutup melentur menekan motor
 CAP_Z1 = MOT_Z1 + 3.0
 
-PACK = (-27.0, 27.0, -42.3, -11.3)          # kantong pack 14500 2S (listing 50 x 30 x 15) + kelonggaran
+# holder 2x18650 seri (konsep v19, 02/12; ukuran listing 76 x 42 x 20, belum diukur): rebah melintang di belakang
+# motor, tepi depan lepas 3 mm dari lingkaran ban; 2 baut M3 kepala benam dari bawah sasis, mur di lantai holder di
+# sela sel; sel ditahan strap velcro 16 mm lewat 2 celah sasis
+HOLDER = (-38.0, 38.0, -62.0, -20.0)        # x0, x1, y0, y1
+HOLD_H, HOLD_FLOOR, HOLD_CLR = 20.0, 1.5, 0.5   # tinggi, tebal lantai holder, kelonggaran tiap sisi ke bibir
+HOLD_BOLT = [(-22.0, -41.0), (22.0, -41.0)]
 LIP_Z = CH_Z1 + 4.0
-STRAP_HW = 8.75                             # strap velcro 16 mm
-SLOTS = [(-44.3, -42.1), (-11.1, -8.9)]     # celah strap di belakang dan di depan pack
+STRAP_HW, STRAP_T = 8.75, 1.2               # strap velcro 16 mm
+SLOTS = [(-64.4, -62.2), (-19.4, -17.2)]    # celah strap di belakang dan di depan holder
+# dinding belakang (03/12, pilihan user): BMS 2S di muka dalam, charger USB-C 2S di ceruk muka luar, lubang USB-C ke
+# atas. Ukuran modul = PERKIRAAN modul umum (lebar x, tinggi z, tebal y termasuk komponen), modul asli belum diukur
+BMS = (45.0, 16.0, 4.0)
+CHG = (20.0, 32.0, 5.2)
+TAPE = 0.5                                  # selotip busa 2 sisi di punggung BMS
+BMS_Y0 = SLOTS[0][0] - 0.5                  # muka depan BMS (sisi komponen), di belakang strap
+WALL_T = 2.8
+WALL_Y1 = BMS_Y0 - BMS[2] - TAPE            # muka dalam dinding
+TAIL_Y = WALL_Y1 - WALL_T                   # muka luar dinding = ekor sasis (v19 -64, v18 cetak -47,5)
+TAIL_HW = 40.8                              # setengah lebar ekor: holder 38 + kelonggaran 0,5 + bibir tepi 1,6 + 0,7
+CHG_RECESS = 0.8                            # ceruk charger di muka luar dinding
+CHG_Y1 = TAIL_Y + CHG_RECESS                # punggung PCB charger
+CHG_Z0 = CH_Z1 + 0.5
+WALL_Z1 = CHG_Z0 + CHG[1] - 1.0             # puncak dinding 1 mm di bawah ujung charger: steker USB-C masuk dari atas
+WALL_TAPER = (CH_Z1 + 18.0, 13.5)           # dinding selebar ekor sampai z 30, lalu menyempit ke ±13,5 di puncak
+WIRE_HOLE = (-33.0, -27.0, CH_Z1 + 1.5, CH_Z1 + 5.5)   # lubang kabel charger -> BMS (x0, x1, z0, z1)
+# kantong pemberat hidung (04/12, pilihan user: batas percepatan di firmware + kantong pemberat): 2 kantong terbuka di
+# kiri-kanan hidung, di luar jalur kabel sensor (x -9,2..13,5) dan di depan tepi PCB utama (y 82). Dicetak kosong;
+# kalau hidung masih terangkat, isi mur/ring baja (2 mur M8 bertumpuk per kantong = ±21 g total) + lem tembak.
+# Lantainya = plat hidung yang diberi "telinga" sampai y 101 (dicetak di alas, tanpa overhang).
+BAL_IN = (15.0, 29.5, 83.7, 99.8)           # bagian dalam kantong kanan (x0, x1, y0, y1); kiri = cermin
+BAL_WALL, BAL_Z1 = 1.2, CH_Z1 + 13.5
 
 M3, M3_TAP, M2_TAP, NUT_AF, NUT_H = 3.4, 2.5, 1.7, 5.7, 2.6
 CSK = [(10.0, 3.2), (10.4, 2.8), (10.8, 2.4), (11.2, 2.0), (11.5, M3 / 2)]   # kepala benam M3 90 derajat (z, r)
@@ -333,7 +364,24 @@ def plate_outline():
         return min(NOSE_HW + (NOSE_Y - y) * K_SIDE, WO)
     front = [(WI, WELL, 1.5), (sx(WELL), WELL, 1.5), (NOSE_HW, NOSE_Y, 5)]
     wing = [(WO, -32.0, 3), (sx(-WELL), -WELL, 1.5), (WI, -WELL, 1.5)]
-    return Polygon(fillet_dense([(30.0, TAIL_Y, 4)] + wing + front))
+    tail = [(TAIL_HW, TAIL_Y, 3), (TAIL_HW, -44.0, 3)]       # ekor lurus selebar holder sampai dinding belakang
+    x0, x1, y0, y1 = BAL_IN
+    w = BAL_WALL
+    ears = both(rrect(x0 - w, x1 + w, 80.0, y1 + w, 2.0))   # lantai kantong pemberat
+    return clean(unary_union([Polygon(fillet_dense(tail + wing + front)), ears]))
+
+
+def ballast_inner():
+    x0, x1, y0, y1 = BAL_IN
+    return both(sbox(x0, y0, x1, y1))
+
+
+def add_ballast(p):
+    """dinding 2 kantong pemberat hidung (dipakai juga konsep v19)"""
+    x0, x1, y0, y1 = BAL_IN
+    w = BAL_WALL
+    p.add(CH_Z1, BAL_Z1, both(rrect(x0 - w, x1 + w, y0 - w, y1 + w, 1.5)).difference(ballast_inner()))
+    return p
 
 
 def tht_windows(utama, outline):
@@ -348,13 +396,35 @@ def tht_windows(utama, outline):
     return clean(win)
 
 
+def add_wall(p, out):
+    """dinding belakang (dipakai juga konsep v19): selebar ekor sampai WALL_TAPER, lalu menyempit bertangga 0,5 mm (tanpa
+    overhang); ceruk charger di muka luar (terbuka ke atas) dan lubang kabel charger -> BMS"""
+    band = out.intersection(sbox(-WO, TAIL_Y - 1.0, WO, WALL_Y1))
+    zt, hw_top = WALL_TAPER
+    p.add(CH_Z1, zt, band)
+    n = int(round((WALL_Z1 - zt) / 0.5))
+    for k in range(n):
+        hw = TAIL_HW + (hw_top - TAIL_HW) * (k + 1) / n
+        p.add(zt + (WALL_Z1 - zt) * k / n, zt + (WALL_Z1 - zt) * (k + 1) / n,
+              band.intersection(sbox(-hw, TAIL_Y - 1.0, hw, WALL_Y1)))
+    p.cut(CHG_Z0 - 0.3, WALL_Z1, sbox(-CHG[0] / 2 - 0.4, TAIL_Y - 1.0, CHG[0] / 2 + 0.4, CHG_Y1))
+    wx0, wx1, wz0, wz1 = WIRE_HOLE
+    p.cut(wz0, wz1, sbox(wx0, TAIL_Y - 1.0, wx1, WALL_Y1 + 1.0))
+    return p
+
+
 def make_sasis(utama, clip=None):
     p = Layered("Sasis", clip)
     out = plate_outline()
     win = tht_windows(utama, out)
     motor_zone = both(sbox(3.0, -6.5, 39.0, 6.5))
     p.add(CH_Z0, CH_Z1, out)
-    p.add(CH_Z1, RIM_Z, out.difference(out.buffer(-RIM_W)).difference(motor_zone))
+    hx0, hx1, hy0, hy1 = HOLDER
+    c = HOLD_CLR
+    hold_zone = sbox(hx0 - c, hy0 - c, hx1 + c, hy1 + c)     # rim di sudut coakan roda (38; -20,5) kena sudut holder
+    p.add(CH_Z1, RIM_Z, out.difference(out.buffer(-RIM_W)).difference(motor_zone).difference(hold_zone)
+          .difference(ballast_inner()))
+    add_ballast(p)
     # dudukan motor: rel kiri-kanan alur, ganjal gearbox, boss baut tutup klem
     x0, x1 = RAIL_X
     p.add(CH_Z1, RAIL_Z, both(unary_union([sbox(x0, SLOT_HW, x1, RAIL_FY), sbox(x0, -RAIL_RY, x1, -SLOT_HW)])))
@@ -363,16 +433,21 @@ def make_sasis(utama, clip=None):
     p.add(CH_Z1, CAP_BOSS_Z, both(unary_union([circ(x, y, CAP_BOSS_R) for x, y in CAP_BOLT])))
     # boss PCB utama
     p.add(CH_Z1, MB_Z0, unary_union([circ(x, y, 3.5) for x, y in MB_HOLE]))
-    # bibir pack: belakang (di kiri-kanan strap) + 4 sudut; depan = rel belakang motor
-    px0, px1, py0, py1 = PACK
-    lips = both(unary_union([sbox(10.0, py0 - 1.6, px1 + 1.6, py0), sbox(px1, py0, px1 + 1.6, py0 + 6.0),
-                             sbox(px1, py1 - 6.0, px1 + 1.6, py1)]))
+    # bibir holder di sudut depan/belakang + sisi di belakang coakan roda (sisi lain = bibir tepi): holder duduk di
+    # tempatnya saat lantainya dibor lewat lubang sasis
+    lips = both(unary_union([sbox(31.0, hy1 + c, hx1 + c, hy1 + c + 1.6), sbox(31.0, hy0 - c - 1.6, hx1 + c, hy0 - c),
+                             sbox(hx1 + c, -30.0, hx1 + c + 1.6, -WELL - 0.1)]))
     p.add(CH_Z1, LIP_Z, lips)
+    add_wall(p, out)
     # potongan: kantong THT dan encoder buntu dari atas, bawah sasis rata (hanya lubang baut, kantong mur, celah strap)
     p.cut(CH_Z0 + THT_FLOOR, RIM_Z, win)
     p.cut(CH_Z0 + ENC_FLOOR, CH_Z1, both(sbox(ENC_WIN[0], -ENC_WIN[2], ENC_WIN[1], ENC_WIN[2])))
     for y0, y1 in SLOTS:
         p.cut(CH_Z0, CH_Z1, sbox(-STRAP_HW, y0, STRAP_HW, y1))
+    for x, y in HOLD_BOLT:                                          # baut holder, kepala benam dari bawah
+        p.cut(CH_Z0, CH_Z1, circ(x, y, M3 / 2, 32))
+        for (za, r), (zb, _) in zip(CSK, CSK[1:]):
+            p.cut(za, zb, circ(x, y, r, 32))
     for x, y in CAP_BOLT:
         for s in (1, -1):
             p.cut(CH_Z0, CAP_BOSS_Z, circ(s * x, y, M3 / 2, 32))
@@ -569,10 +644,12 @@ def watertight(tri):
 
 
 # ------------------------------ viewer ------------------------------
-V18_DROP = ("Skid plate 3D print", "Klem motor", "Boss M3 skid plate", "Bibir penahan pack", "Rangka interface",
-            "Ban merah", "Velg", "Ball caster", "Mur M3", "Spacer nilon", "Baut M3 x 10 sensor", "Strap velcro",
-            "Gesper strap")
-REV_C_SHIFT = ("Header JST XH J1", "Steker JST XH J1", "IC mux", "C 100 nF mux")   # rev C: U13/C1/J1 mundur 2,5 mm
+# mesh konsep v19 yang diganti bagian cetak (awalan nama); "Mur M3" = mur sensor saja (nama persis)
+V19_DROP = ("Skid plate 3D print", "Klem motor", "Boss M3 skid plate", "Rangka interface", "Ban merah",
+            "Velg", "Ball caster", "Spacer nilon", "Baut M3 x 10 sensor")
+V19_DROP_EXACT = ("Mur M3",)
+# rev C: U13/C1/J1 PCB sensor mundur 2,5 mm (nama persis/awalan; "... utama" = konektor PCB utama, tidak ikut)
+REV_C_SHIFT = ("Header JST XH J1", "Steker JST XH J1", "IC mux", "C 100 nF mux")
 
 
 def b64(a, dt):
@@ -587,28 +664,6 @@ def mesh_obj(name, mat, group, tri=None, dbl=False, p=None, i=None):
     if dbl:
         o["d"] = 1
     return o
-
-
-def strap_tri():
-    """strap velcro 16 mm: naik dari celah belakang, melingkari pack, turun ke celah depan, kembali di bawah sasis"""
-    pz0, pz1, t = CH_Z1, CH_Z1 + 15.0, 1.0
-    ya, yb = SLOTS[0][1] - 0.6, SLOTS[1][0] + 0.6
-    r = 7.5
-    path = [(ya, CH_Z0 - 0.5), (ya, pz1 - r)]
-    path += [(ya + r - r * math.cos(math.pi / 2 * k / 8), pz1 - r + r * math.sin(math.pi / 2 * k / 8) + 0.6) for k in range(9)]
-    path += [(yb - r + r * math.sin(math.pi / 2 * k / 8), pz1 - r + r * math.cos(math.pi / 2 * k / 8) + 0.6) for k in range(9)]
-    path += [(yb, CH_Z0 - 0.5)]
-    tri = []
-    for (y0, z0), (y1, z1) in zip(path + [path[0]], path[1:] + [path[0]]):
-        q = lambda x, y, z: (x, y, z)
-        d = np.array([y1 - y0, z1 - z0])
-        nrm = np.array([d[1], -d[0]]) / (np.linalg.norm(d) or 1) * t
-        a, b = (y0, z0), (y1, z1)
-        c, e = (y1 + nrm[0], z1 + nrm[1]), (y0 + nrm[0], z0 + nrm[1])
-        for x0, x1 in ((-8.0, 8.0),):
-            tri += [(q(x0, *a), q(x1, *a), q(x1, *b)), (q(x0, *a), q(x1, *b), q(x0, *b)),
-                    (q(x0, *e), q(x0, *c), q(x1, *c)), (q(x0, *e), q(x1, *c), q(x1, *e))]
-    return np.array(tri, float)
 
 
 def bolt_tri(x, y, z_head, up, L, head="socket"):
@@ -679,14 +734,14 @@ if __name__ == "__main__":
         assert d["tertutup"], name
         assert max(d["ukuran"][:2]) <= BED - 10, name
 
-    # ---- cek tabrakan terhadap mesh konsep v18 (kotak pembatas) + komponen KiCad ----
-    V18 = json.load(open(os.path.join(REPO, "mechanical", "konsep-v18", "konsep-v18-model.json"), encoding="utf-8"))
+    # ---- cek tabrakan terhadap mesh konsep v19 (kotak pembatas) + komponen KiCad ----
+    V19 = json.load(open(os.path.join(REPO, "mechanical", "konsep-v19", "konsep-v19-model.json"), encoding="utf-8"))
     keep, obst = [], []
-    for o in V18["meshes"]:
-        if o["n"].startswith(V18_DROP):
+    for o in V19["meshes"]:
+        if o["n"].startswith(V19_DROP) or o["n"] in V19_DROP_EXACT:
             continue
         p = np.array(o["p"], float).reshape(-1, 3)
-        if o["n"].startswith(REV_C_SHIFT):
+        if o["n"].startswith(REV_C_SHIFT) and not o["n"].endswith(" utama"):
             p[:, 1] -= 2.5
             o = dict(o, p=np.round(p, 2).ravel().tolist())
         keep.append(o)
@@ -709,7 +764,8 @@ if __name__ == "__main__":
     wheel_box = [("ban kanan", WX, WO, -R_W, R_W, 0.0, 2 * R_W), ("ban kiri", -WO, -WX, -R_W, R_W, 0.0, 2 * R_W)]
     probs = []
     motor_ok = ("Gearbox N20", "Motor N20", "Tutup motor", "Encoder PCB", "Magnet encoder", "Konektor encoder", "As roda")
-    probs += clash("sasis", slabs["x1_sasis"], obst, ignore=("Baut M3 x 30", "Kabel", "Pack", "Steker balancer") + motor_ok)
+    probs += clash("sasis", slabs["x1_sasis"], obst,
+                   ignore=("Baut M3 x 30", "Baut M3 x 6 holder", "Kabel", "Strap velcro") + motor_ok)
     probs += clash("tutup klem", slabs["x1_tutup_klem_kanan"] + slabs["x1_tutup_klem_kiri"], obst,
                    ignore=("Kabel",) + motor_ok)
     probs += clash("rangka interface", slabs["x1_rangka_interface"], obst, ignore=("Baut M3 x 30", "Mur M3 rangka", "Kabel",
@@ -728,13 +784,21 @@ if __name__ == "__main__":
     # motor di alur: alur 12,4, ganjal tidak menyentuh kaleng (r 6, rata di z 12/22), atap tutup = puncak motor
     lx0, lx1, ly, lz = LEDGE
     assert math.hypot(ly, AX_Z - lz) > 6.0 + 0.05, "ganjal menabrak kaleng motor"
-    pack_box = [o for o in obst if o[0].startswith("Pack Li-ion")][0]
+    def bbox(prefix):
+        bs = [o for o in obst if o[0].startswith(prefix)]
+        return (prefix, min(b[1] for b in bs), max(b[2] for b in bs), min(b[3] for b in bs), max(b[4] for b in bs),
+                min(b[5] for b in bs), max(b[6] for b in bs))
+    hold_box, bms_box = bbox("Holder 2x18650"), bbox("BMS 2S")
     gaps = {
         "kaki THT terdekat ke dinding kantong": min(gap(slabs["x1_sasis"], *o[1:]) for o in obst if o[0].startswith("kaki THT")),
         "ekor kaki THT ke lantai kantong (tegak)": (MB_Z0 - THT_TAIL) - (CH_Z0 + THT_FLOOR),
         "PCB encoder ke lantai kantong (tegak)": (AX_Z - ENC_R) - (CH_Z0 + ENC_FLOOR),
         "steker J1 sensor ke hidung sasis": gap(slabs["x1_sasis"], *[o for o in obst if o[0] == "sensor J1 + steker"][0][1:]),
-        "pack ke rel/bibir": gap(slabs["x1_sasis"], *pack_box[1:]),
+        "holder ke bibir": gap(slabs["x1_sasis"], *hold_box[1:]),
+        "tepi depan holder ke lingkaran ban": abs(HOLDER[3]) - R_W,
+        "BMS ke dinding": gap(slabs["x1_sasis"], *bms_box[1:]),
+        "strap (tebal 1,2 di tengah celah) ke muka BMS": (sum(SLOTS[0]) / 2 - STRAP_T / 2) - bms_box[4],
+        "kantong pemberat ke tepi PCB utama": gap(slabs["x1_sasis"], *[o for o in obst if o[0] == "PCB utama rev B"][0][1:]),
         "rangka ke ESP32 PCB": gap(slabs["x1_rangka_interface"], *[o for o in obst if o[0] == "ESP32 PCB"][0][1:]),
         "skid ke QRE terdekat": min(gap(slabs["x1_skid_sensor"], *o[1:]) for o in obst if o[0].startswith("sensor U")),
     }
@@ -750,6 +814,8 @@ if __name__ == "__main__":
         ("M3 x 30 kepala benam", 4, "PCB utama + rangka interface, dari bawah sasis", CH_Z0, FR_Z1 + 2.4),
         ("M3 x 16", 4, "tutup klem motor, mur di kantong bawah sasis", CAP_Z1, CH_Z0 + 0.2),
         ("M3 x 10", 2, "PCB sensor, kepala di atas hidung sasis, mur di skid", CH_Z1, SB_Z - NUT_H + 0.2),
+        ("M3 x 6 kepala benam", 2, "holder 2x18650 dari bawah sasis, mur di lantai holder di sela sel (M3 x 8 maks)",
+         CH_Z0, CH_Z1 + HOLD_FLOOR + 2.4),
     ]
     print("Baut (panjang minimum = sampai ujung mur):")
     for nm, n, guna, za, zb in bolts:
@@ -773,14 +839,13 @@ if __name__ == "__main__":
                 meshes.append(mesh_obj("Spacer sensor", col[name], "cetak", make_spacer(x, y).triangles()))
         else:
             meshes.append(mesh_obj(info[name]["nama"], col[name], "cetak", t))
-    hw = []                                              # baut M3 x 30 + mur rangka ikut dari mesh konsep v18
+    hw = []                                              # baut M3 x 30 + mur rangka + baut holder dari konsep v19
     for x, y in CAP_BOLT:
         for s in (1, -1):
             hw += [bolt_tri(s * x, y, CAP_Z1, -1, 16), nut_tri(s * x, y, CH_Z0 + 0.2, CH_Z0 + 2.6)]
     for x, y in SENS_H:
         hw += [bolt_tri(x, y, CH_Z1, -1, 10), nut_tri(x, y, SB_Z - NUT_H, SB_Z - 0.2)]
     meshes.append(mesh_obj("Baut + mur", "chrome", "base", np.concatenate(hw)))
-    meshes.append(mesh_obj("Strap velcro 16 mm", "strap", "pack", strap_tri(), dbl=True))
 
     # alas cetak A1: alas 1 PETG/PLA, alas 2 TPU, alas 3 potongan uji
     plates = [["x1_sasis", "x1_rangka_interface", "x1_tutup_klem_kanan", "x1_tutup_klem_kiri", "x1_velg", "x1_velg",
@@ -797,7 +862,7 @@ if __name__ == "__main__":
             m = {"x1_ban_tpu": "tpu", "x1_rangka_interface": "print2", "x1_velg": "print2"}.get(n, "print")
             meshes.append(mesh_obj(info[n]["nama"], m, "alas", tri_bed[n] + np.array([ox + x, y, 0.0])))
         plate_meta.append(dict(x=ox, judul=["Alas 1: PETG atau PLA", "Alas 2: TPU 95A", "Alas 3: cetak uji dulu"][k]))
-    mats = dict(V18["mats"])
+    mats = dict(V19["mats"])
     mats.update({"print": ["#e4572e", 0.62, 0.0], "print2": ["#3a7bd5", 0.62, 0.0], "tpu": ["#2b2d31", 0.85, 0.0],
                  "strap": ["#f08a1c", 0.92, 0.0]})
     out = {"mats": mats, "meshes": meshes, "plates": plate_meta, "bed": BED,

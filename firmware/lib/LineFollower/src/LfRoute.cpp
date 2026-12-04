@@ -64,7 +64,7 @@ void LineFollower::straight() {
   // lurus dengan menahan arah dari encoder (miring ke kiri -> roda kiri dipercepat)
   float c = Config::HEADING_KP * phaseDeg();
   c = constrain(c, -60.0f, 60.0f);
-  motor(Config::APPROACH_PWM + (int)c, Config::APPROACH_PWM - (int)c);
+  driveBase(Config::APPROACH_PWM, (int)c);
 }
 
 void LineFollower::routeFail(const char* msg) {
@@ -387,7 +387,7 @@ bool LineFollower::forwardMm(int speed, int mm) {
     if ((uint32_t)(micros() - lastUs) >= 1000) {
       lastUs = micros();
       float c = constrain(Config::HEADING_KP * phaseDeg(), -80.0f, 80.0f);
-      motor(dir * speed + (int)c, dir * speed - (int)c);
+      driveBase(dir * speed, (int)c);
     }
     if (waitAbort()) return false;
     yield();

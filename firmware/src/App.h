@@ -13,6 +13,7 @@ struct Settings {
   int16_t kd10 = 35;       // Kd x 10 (3,5)
   int16_t speedPwm = 120;  // kecepatan dasar ikut garis (PWM 0..255, setara 6 V = 255)
   bool blackLine = true;   // garis hitam di lantai putih
+  int16_t accel = (int16_t)Config::ACCEL_MAX_MM_S2;  // batas percepatan maju mm/s² (0 = mati), lihat RobotConfig.h
 };
 extern Settings cfg;
 

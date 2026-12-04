@@ -4,19 +4,24 @@
 
 Permintaan user (komentar artifact): "aku jadinya pake baterai 18650 dengan holder". Artifact yang sama dengan v18
 (sudah diperbarui ke v19): https://claude.ai/artifact/Q4KdmPtV6vY7v5J78FXZrm
-(`konsep-v19/gen_konsep.py` membaca `../konsep-v18/konsep-v18-model.json` → `konsep-v19-model.json`; `konsep-v19.html`
-= halaman v18 dengan teks v19; cara melihat lokal sama dengan v18).
+(`konsep-v19/gen_konsep.py` membaca `../konsep-v18/konsep-v18-model.json` + konstanta/fungsi sasis dari
+`../cetak-x1/gen_cetak_x1.py` → `konsep-v19-model.json`; `konsep-v19.html` = halaman v18 dengan teks v19; cara melihat
+lokal sama dengan v18). Urutan jalan: konsep v19 dulu, lalu cetak X1.
 
-- **Holder 2× 18650 seri** 76 × 42 × 20 mm rebah melintang di belakang motor, 2 baut M3 × 8 kepala benam dari bawah
+- **Holder 2× 18650 seri** 76 × 42 × 20 mm rebah melintang di belakang motor, 2 baut M3 × 6 kepala benam dari bawah
   skid plate (mur di lantai holder, di sela sel), sel ditahan strap velcro 16 mm melintang lewat 2 celah skid plate.
 - Ujung holder (x ±38) akan mepet 1,5 mm ke ban kalau tepat di belakang motor, jadi holder dimundurkan sampai lepas dari
   lingkaran ban (tepi depan y −20, celah 3 mm). **Ekor skid plate y −43 → −64**, ujung ekor ±30 → ±40,8 mm.
-- 195 × 115 × 51 mm, perkiraan ±295 g (batas 250 × 200 × 100 mm, 350 g), puncak sel 32 mm. Berat di roda penggerak
-  ±89%, beban caster ±11%: hitungan kasar caster terangkat di atas ±3,5 m/s² → PWM dinaikkan bertahap (±0,2 s) atau
-  pemberat ±20 g di hidung.
-- Belum: modul charger USB-C + BMS 2S belum dimodelkan, holder belum diukur, **STL `cetak-x1/` masih untuk pack 14500**.
+- **04/12: charger + BMS di dinding belakang** (pilihan user 03/12): dinding 2,8 mm dicetak menyatu dengan ekor sasis
+  (y −72,2…−69,4, sampai z 43,5); BMS 2S di muka dalam (di belakang strap), charger USB-C 2S di ceruk muka luar,
+  lubang USB-C ke atas. Ukuran modul masih perkiraan (charger 20 × 32 × 5,2, BMS 45 × 16 × 4).
+- 207,6 × 115 × 51,4 mm, perkiraan ±318 g (batas 250 × 200 × 100 mm, 350 g), puncak sel 32 mm. Beban di tumpuan
+  depan ±4,5% → hidung terangkat di atas ±1,6 m/s². Pilihan user 04/12 "keduanya": **batas percepatan di firmware**
+  (`Config::ACCEL_MAX_MM_S2` 800 mm/s², perintah serial `acc`) + **2 kantong pemberat terbuka di hidung sasis**
+  (kosong dulu; 4 mur M8 ±21 g → ±12%, ±4,3 m/s², ±339 g).
+- Belum: holder, charger, BMS belum diukur; massa belum ditimbang.
 
-## Badan cetak X1 (22/11/2026): STL siap cetak dari konsep v18
+## Badan cetak X1 (22/11/2026, sasis direvisi 04/12 untuk konsep v19): STL siap cetak
 
 Sasis, tutup klem motor, rangka interface, velg + ban TPU, skid sensor, dan potongan uji untuk Bambu Lab A1, semua di
 `cetak-x1/stl/` (posisi cetak, tanpa support). Viewer + petunjuk: https://claude.ai/artifact/PNojYiuq8fW5ogUY8qWuLw.

@@ -11,6 +11,22 @@ Entri terbaru di atas.
 - **Tes pertama hardware X1 (user)**: ESP32-D0WD-V3 (rev 3.1, COM6, Arduino core 3.3.12) + OLED 0,96" di breadboard
   (SDA 21, SCL 22, 3V3): sketch tes U8g2 jalan, **OLED SSD1306 terbaca di 0x3C** dan tampil. Upload gagal "Wrong boot
   mode" tanpa menahan tombol BOOT (auto-reset tidak jalan); solusi tahan BOOT saat Connecting, atau 10 µF EN-GND.
+- **Sasis cetak X1 untuk holder 2× 18650 + charger/BMS + kantong pemberat** (permintaan user "oke ayo selesaikan
+  semuanya"; pilihan lewat AskUserQuestion: charger/BMS di dinding belakang, ukuran modul pakai perkiraan dulu, hidung
+  terangkat diatasi keduanya). `gen_cetak_x1.py`: ekor sasis ke y −72,2, bibir holder + 2 lubang M3 × 6 kepala benam +
+  2 celah strap, rim tepi dibuang di daerah holder (sebelumnya menabrak sudut holder), **dinding belakang** 2,8 mm
+  (BMS 45 × 16 × 4 di muka dalam, charger USB-C 20 × 32 × 5,2 di ceruk muka luar, lubang USB-C ke atas, lubang kabel),
+  **2 kantong pemberat terbuka** di hidung (dalam 14,5 × 16,1 × 13,5, muat 2 mur M8 per kantong). Sasis 44,9 g padat,
+  0 tabrakan, STL tertutup. Viewer cetak X1 dan halaman/README diperbarui.
+- **Konsep v19** memakai konstanta + fungsi sasis dari `gen_cetak_x1.py` (satu sumber), memodelkan BMS, charger,
+  kabel, dan dinding. Robot 207,6 × 115 × 51,4 mm, ±318 g; beban tumpuan depan ±4,5% (hidung naik > ±1,6 m/s²); dengan
+  4 mur M8 ±339 g, ±12%, ±4,3 m/s². Artifact konsep v19 diperbarui.
+- **Firmware: batas percepatan maju** `Config::ACCEL_MAX_MM_S2` = 800 mm/s² lewat `driveBase()` di `follow()`, maju
+  lurus rute, dan `forwardMm()`; `motor()` langsung tidak dibatasi (blok Mind+ motor). Perintah serial `acc`, ikut
+  `simpan` ke NVS (struct Settings berubah → setelan NVS lama kembali ke default sekali). Lolos build core 2.0.17 dan
+  4.0.0 tanpa warning (`-Wall -Wextra`), pratinjau OLED dikompilasi ulang (layar sama). `docs/firmware-uji.md` bagian 4
+  + tabel konstanta, `docs/panduan-blok.md` ikut. Belum dites di robot.
+- Berkas `konsep-v19.patch` (sisa sesi cloud, isinya sudah di commit 25eca9c) dihapus.
 
 ## 03/12/2026
 - **Konsep v19: holder 2× 18650** (komentar user di artifact konsep v18 "aku jadinya pake baterai 18650 dengan

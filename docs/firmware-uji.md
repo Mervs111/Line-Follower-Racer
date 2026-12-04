@@ -54,6 +54,17 @@ Ketik `help` untuk daftar perintah. Untuk tes pertama **angkat robot** (roda tid
 3. Naikkan `spd` sedikit demi sedikit, ulangi 1–2 kalau mulai lepas di tikungan.
 4. `simpan` (tersimpan ke NVS, sama dengan menu Atur PID).
 
+**Batas percepatan (`acc`, 04/12).** Holder 18650 + charger + BMS di ekor membuat tumpuan depan ringan: kalau robot
+dipercepat terlalu cepat, hidung (dan sensor) terangkat. `follow()`, maju lurus di rute, dan `maju` menaikkan
+kecepatan paling cepat `acc` mm/s² (default 800). Rem, belok, dan perintah `m` tidak dibatasi.
+
+1. Robot di garis lurus, `spd 200`, lalu `jalan` beberapa kali dengan `acc 800`, `1200`, `1600`, ... Lihat dari
+   samping (rekam video HP kalau bisa): catat nilai terkecil yang membuat hidung atau ball caster/skid terangkat.
+2. Pakai ±80 % nilai itu, lalu `simpan`.
+3. Kalau hidung sudah terangkat di `acc 800`, isi kantong pemberat di hidung sasis (2 mur M8 per kantong + lem
+   tembak) lalu ulangi. Perkiraan: kosong ±1,6 m/s², berpemberat ±4,3 m/s².
+4. `acc 0` = tanpa batas (hanya untuk membandingkan).
+
 ## 5. Encoder, tombol, baterai (M5)
 
 | Perintah | Harus terjadi | Kalau tidak |
@@ -103,3 +114,4 @@ diketahui.
 | `VBAT_TRIM` | 1,0 | bagian 5 |
 | `CAL_SWING_MS` | 150 | bagian 3 |
 | `APPROACH_OFFSET_MM`, `TURN_PWM`, `APPROACH_PWM` | 0 / 90 / 90 | bagian 6 |
+| `ACCEL_MAX_MM_S2` | 800 | bagian 4 (`acc`; nilai di NVS menimpa default) |

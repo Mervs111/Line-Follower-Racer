@@ -52,6 +52,12 @@ constexpr uint16_t COMP_MIN_VBAT_MV = 5000; // di bawah ini (mis. hanya USB) kom
 
 // ---------------------------------------------------------------- kendali
 constexpr uint16_t FOLLOW_HZ = 1000;        // laju PID follow()
+// Batas percepatan maju (mm/s², 0 = mati). Holder 2x18650 + charger + BMS di ekor (konsep v19): perkiraan beban di
+// tumpuan depan tinggal ±4,5% dan hidung (dengan sensor) terangkat kalau robot dipercepat di atas ±1,6 m/s². follow(),
+// maju lurus di rute, dan forwardMm() menaikkan PWM dasar paling cepat sebesar ini; rem, belok/putar di tempat, dan
+// motor() langsung tidak dibatasi. Kantong pemberat hidung diisi 4 mur M8 (±21 g): batas teori naik ke ±4,3 m/s².
+// (UKUR: naikkan lewat serial "acc" sampai hidung mulai terangkat saat start, lalu turunkan 20%.)
+constexpr float ACCEL_MAX_MM_S2 = 800.0f;
 
 // ---------------------------------------------------------------- path planning (dari simulasi/lfm_control.py)
 constexpr uint8_t APPROACH_PWM = 90;        // maju lurus melewati / menuju tengah persimpangan
