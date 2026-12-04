@@ -15,14 +15,14 @@ untuk menu OLED. **PCB rev B (14/11/2026)**: 39 × 45 mm, simetris terhadap gari
 
 | Tombol (kiri → kanan, dilihat dari belakang robot) | Rk | Tegangan BTN |
 |---|---|---|
-| SW3 Kembali | 8,2k | 1,49 V |
+| SW3 Kembali | **10k** (desain 8,2k, tidak ada di toko) | 1,65 V |
 | SW1 Atas | 1k | 0,30 V |
 | SW4 OK (tengah) | 18k | 2,12 V |
 | SW2 Bawah | 3,9k | 0,93 V |
 | SW5 Lanjut | 39k | 2,63 V |
 | tidak ditekan | – | 3,3 V |
 
-Dirakit dengan nilai asli (resistor lengkap, info user 04/12). Pengganti darurat kalau 8,2k/18k/39k tidak ada: R3 10k,
+Dirakit 04/12 dengan nilai asli kecuali R3 = 10k (8,2k tidak ada); batas firmware DOWN 1290, BACK 1885 mV. Pengganti darurat kalau 8,2k/18k/39k tidak ada: R3 10k,
 R4 33k // 33k, R5 33k, lalu batas `BTN_EDGE_*` di `RobotConfig.h` jadi 615 / 1290 / 1850 / 2295 / 2915 mV.
 
 Hanya satu tombol terbaca dalam satu waktu (cukup untuk menu). C1 100 nF di BTN meredam derau.
