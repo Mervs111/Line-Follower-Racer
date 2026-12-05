@@ -94,8 +94,10 @@ memakai pin map yang sama.
   PCB X1 sudah ikut (gerber + PDF cetak di `hardware/Gerber PCB X1/` + zip dan `hardware/PDF CETAK/`). LFM X2 belum.
 - **Tanpa PTH (04/12, tempat cetak Surabaya)**: kaki THT tertutup badan hanya di B.Cu, via 1,8/0,8 = kawat solder
   atas-bawah, tidak di bawah badan komponen (boleh di bawah badan modul, bukan di jalur header). **Board interface
-  selesai, 0 via** (J1 dibalik ke sisi atas: header pin extra long atau ganjal 2,54 mm), Gerber baru di
-  `hardware/board-interface/*.gbr` (`Gerber PCB X1/` masih versi lama). **PCB utama tanpa PTH selesai 05/12**
+  tanpa PTH (04/12) DIBATALKAN 05/12** (user: board interface lama ber-PTH yang sudah dicetak masih bisa dipakai):
+  file revisinya di `arsip/hardware/board-interface-tanpa-pth/`; `hardware/board-interface/` dikembalikan ke versi
+  lama (rev B 20/11, Gerber di `Gerber PCB X1/board-interface/`). Pin J1 (B.Cu) dan 8 lubang board interface lama
+  berimpit tepat dengan J6 / rangka PCB utama tanpa PTH (dicek 05/12). **PCB utama tanpa PTH selesai 05/12**
   (`hardware/pcb-utama/tanpa-pth/jadi/`, README di folder induknya): **R1–R5 jadi SMD 0805 di B.Cu** (keputusan user;
   C1/C2/Q1/D1 tetap THT), cincin F.Cu pad tertutup dibuang (jalur F.Cu 0,45 mm dari tepi lubang, perlu dicek ke
   tempat cetak), AUX diputus, DRC 0 / 0 unconnected, **51 via**. **Pin TB6612 versi ini beda** (PWMA 15, AIN1 4,
@@ -104,9 +106,8 @@ memakai pin map yang sama.
   2,5 mm** (`ltm:SW_Slide_SPDT_Angled_MSK-12D19_P2.50mm`; CK lama 2,0 mm salah, dikonfirmasi user), via VBAT dipindah
   keluar dari boss baut H3, Gerber diekspor ulang; DRC 0 / ERC 0 / netlist cocok. PCB utama versi PTH di
   `hardware/pcb-utama/` masih footprint CK. **05/12 sore: tempat cetak = ELMECH PCB** (jalur >= 0,5, lubang >= 0,6,
-  jarak jalur >= 0,35, **jarak pour >= 0,8**, PDF hitam-putih tanpa mirror): pour kedua papan 0,8, J1 geser 2,5 mm kiri,
-  via keluar dari bawah plastik header (sisa ML_P 0,55 mm di header TB6612), PDF cetak di `jadi/pdf-cetak/` dan
-  `board-interface/pdf-cetak/`. Maksimal 1–2 router `x2_cari.py` sekaligus (4 proses memenuhi disk lewat pagefile).
+  jarak jalur >= 0,35, **jarak pour >= 0,8**, PDF hitam-putih tanpa mirror): pour PCB utama 0,8, J1 geser 2,5 mm kiri,
+  via keluar dari bawah plastik header (sisa ML_P 0,55 mm di header TB6612), PDF cetak di `jadi/pdf-cetak/`. Maksimal 1–2 router `x2_cari.py` sekaligus (4 proses memenuhi disk lewat pagefile).
 - **Aturan cetak (tempat cetak user, 21/10)**: jalur min **0,3 mm**, jarak beda net 0,254, ke ground pour **0,5**,
   via 0,6/1,0 (2 layer 1,27), slot 1/1,5, silkscreen 0,2, mask expansion 0,1. SOIC aman, SSOP 0,65 tidak. Isian
   KiCad di `docs/aturan-cetak-pcb.md`, template impor di `hardware/aturan-cetak-template/`. **SPECTRA pcb (17/11, chat)**: lubang

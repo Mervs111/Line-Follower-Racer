@@ -75,7 +75,8 @@ Ketentuan tempat cetak (ELMECH PCB, info user): jalur >= 0,5; lubang >= 0,6; jar
   lubangnya dihapus) dan cek 7 (ketentuan ELMECH).
 - DRC 0 error / 0 unconnected; 3 peringatan leher pour 0,486 < 0,5 (B.Cu, sekitar (156,6; 97,5) dan (197,1; 116)).
 - **PDF cetak** `jadi/pdf-cetak/` (F_Cu, B_Cu; skala 1:1, A3, hitam-putih, tanpa mirror, lubang putih), Gerber dan
-  render diekspor ulang. Board interface: `hardware/board-interface/pdf-cetak/`.
+  render diekspor ulang. Board interface: tidak dicetak ulang, pakai board interface lama ber-PTH (revisi tanpa PTH dibatalkan 05/12, arsip di
+  `arsip/hardware/board-interface-tanpa-pth/`).
 
 ## Percobaan 04/12 (sebelum R SMD, tidak konvergen)
 

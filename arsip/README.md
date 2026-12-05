@@ -13,3 +13,5 @@ lengkap tetap ada di git.
 
 Penjelasan tiap versi mekanik: `mechanical/README.md` di folder ini. Proyek KiCad `ltm-sensor` tetap bisa dibuka
 (library `ltm` dirujuk ke `hardware/ltm-lib/`).
+- `hardware/board-interface-tanpa-pth/` (05/12/2026): board interface revisi tanpa PTH (04–05/12, 0 via, J1 di sisi atas,
+  Gerber + PDF cetak ELMECH). Dibatalkan: board interface lama ber-PTH yang sudah dicetak tetap dipakai.

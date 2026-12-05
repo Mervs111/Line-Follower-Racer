@@ -5,6 +5,10 @@ logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi k
 Entri terbaru di atas.
 
 ## 05/12/2026
+- **Board interface tanpa PTH dibatalkan** (info user: board interface lama yang sudah dicetak masih bisa dipakai):
+  `hardware/board-interface/` dikembalikan ke versi sebelum `ca999bc` (rev B 20/11, ber-PTH, tangga R3 10k), file revisi
+  tanpa PTH (kicad, Gerber, PDF cetak) dipindah ke `arsip/hardware/board-interface-tanpa-pth/`. Dicek: 6 pin J1 lama
+  berimpit tepat dengan J6 PCB utama tanpa PTH, 8 lubang tidak berubah. CLAUDE.md + README tanpa-pth ikut.
 - **Ketentuan cetak ELMECH PCB** (info user: jalur >= 0,5, lubang >= 0,6, jarak jalur >= 0,35, jarak polygon >= 0,8,
   PDF hitam-putih tanpa mirror, tanpa through hole): kedua papan sudah sesuai kecuali jarak pour 0,7 -> dinaikkan
   ke 0,8 (PCB utama + board interface). Waktu menyiapkan PDF ketemu via ENC_R_B di bawah plastik socket ESP32 (lolos

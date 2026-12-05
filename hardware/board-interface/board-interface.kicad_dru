@@ -7,7 +7,7 @@
   (condition "(A.Reference == 'SW*' || A.Reference == 'H*') && (B.Reference == 'SW*' || B.Reference == 'H*')"))
 
 # Aturan cetak 20/11 (jalur 0,5, jarak 0,7): pad GND header J1 terkepung jalur, cukup 1 jari thermal per sisi
-# (arus OLED + tangga tombol kecil). 04/12 (tanpa PTH, pour hanya B.Cu): GND OLED J2 juga, sudah disambung jalur.
+# (arus OLED + tangga tombol kecil).
 (rule "Spoke GND J1"
   (constraint min_resolved_spokes 1)
-  (condition "A.Type == 'Pad' && (A.memberOfFootprint('J1') || A.memberOfFootprint('J2'))"))
+  (condition "A.Type == 'Pad' && A.memberOfFootprint('J1')"))
