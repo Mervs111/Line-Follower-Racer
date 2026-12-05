@@ -563,7 +563,7 @@
       "netlist": "",
       "plot": "",
       "specctra_dsn": "",
-      "step": "",
+      "step": "pcb-utama.step",
       "vrml": ""
     },
     "page_layout_descr_file": ""

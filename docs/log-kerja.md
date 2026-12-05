@@ -5,6 +5,10 @@ logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi k
 Entri terbaru di atas.
 
 ## 05/12/2026
+- **Semua file kerja user diunggah ke GitHub** (permintaan user, supaya Claude Code di app bisa membaca): folder
+  `Gerber PCB X1/`, `GERBER PCB X2/`, `PDF CETAK/`, `PCB X1/` + zip-nya (versi 20–21/11), Gerber board interface
+  04/12 dan Gerber LFM X2 di folder proyek, `pcb-utama.step`, `firmware/uji-oled/` (tes OLED 04/12), dan perubahan
+  user yang belum di-commit (file KiCad lfm-x2, ltm-main, sensor-garis, `simulasi/lfm_control.py`).
 - **Audit ulang** (permintaan user, sesudah perbaikan SW1/H3): PCB utama tanpa PTH `audit.py` tidak ada masalah, DRC
   0 error / 0 unconnected, ERC 0, netlist 32/33 (GND U2 11/16 disengaja), **21/21 sinyal ESP32 di PCB = `Pins.h`**,
   Gerber + bor di `jadi/gerber/` sama dengan papan (diekspor ulang lalu dibandingkan). Board interface DRC 0, Gerber

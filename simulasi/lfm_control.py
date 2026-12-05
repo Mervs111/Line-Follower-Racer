@@ -295,7 +295,6 @@ def plan_from_route(route, speed=0.40, follow=0.08):
     return plan
 
 
-# rute contoh slide 8 deck pitching: S (0,0) -> T (3,3), indeks 1 kiri, 2 kanan, 3 kiri, 4 kanan, 5 kiri, 6 berhenti
 SLIDE_PLAN = [
     {"trigger": "left", "action": "left", "speed": 0.40, "follow": 0.08},
     {"trigger": "junction", "action": "right", "speed": 0.40, "follow": 0.08},

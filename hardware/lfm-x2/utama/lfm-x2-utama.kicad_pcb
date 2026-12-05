@@ -89,9 +89,9 @@
 			(subtractmaskfromsilk no)
 			(outputformat 1)
 			(mirror no)
-			(drillshape 1)
+			(drillshape 0)
 			(scaleselection 1)
-			(outputdirectory "")
+			(outputdirectory "../Gerber/")
 		)
 	)
 	(footprint "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
@@ -13795,17 +13795,6 @@
 			)
 		)
 	)
-	(gr_text "ANTENA"
-		(at 200 123.55 0)
-		(layer "F.SilkS")
-		(uuid "c22dc7e5-d896-4c96-b1ba-1d313bac53af")
-		(effects
-			(font
-				(size 0.9 0.9)
-				(thickness 0.2)
-			)
-		)
-	)
 	(gr_text "LIPO 2S"
 		(at 223.25 144.35 0)
 		(layer "F.SilkS")
@@ -13835,17 +13824,6 @@
 		(effects
 			(font
 				(size 0.9 0.9)
-				(thickness 0.2)
-			)
-		)
-	)
-	(gr_text "rev B - papan utama"
-		(at 200 136.75 0)
-		(layer "F.SilkS")
-		(uuid "ab00f88e-8198-45ac-b7f6-351ef5f8fce3")
-		(effects
-			(font
-				(size 1 1)
 				(thickness 0.2)
 			)
 		)
