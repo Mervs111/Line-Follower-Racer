@@ -62,7 +62,8 @@ memakai pin map yang sama.
   0 unconnected / parity 0. 21/11: leher pour 0,48 dirapikan (via S8 geser 0,1 mm), warning tinggal footprint U13.
   **Rev D (02/12, permintaan user "via diminimalisir")**: 12 R10k mundur 3,3 mm ke belakang sensornya, C1 pindah ke
   antara U13 dan J1, routing ulang (`autoroute/README.md` bagian rev D): **72 → 34 via**, DRC 0 / 0 unconnected /
-  parity 0. Gerber di folder proyek sudah rev D; `hardware/Gerber PCB X1/sensor-garis/`, zip, dan `PDF CETAK/` (buatan
+  parity 0. **PCB sensor sudah dicetak dengan PTH (info user 05/12): jangan diubah lagi**, aturan tanpa PTH tidak
+  berlaku untuknya (revisi yang dicetak belum dicatat). Gerber di folder proyek sudah rev D; `hardware/Gerber PCB X1/sensor-garis/`, zip, dan `PDF CETAK/` (buatan
   user) masih rev C sampai diekspor ulang. Salinan `hardware/PCB X1/` milik user (dibuka di KiCad) masih rev C.
 - **PCB utama baru**: `hardware/pcb-utama/` (KiCad 10, dibuat 22/10 oleh `hardware/tools/gen_pcb_utama_awal.py`;
   nama folder boleh diganti user). Isi awal: outline **"mobil F1"** 100 × 127 (pilihan user 22/10, `MAIN_R` di
