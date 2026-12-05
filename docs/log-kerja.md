@@ -5,6 +5,13 @@ logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi k
 Entri terbaru di atas.
 
 ## 05/12/2026
+- **Audit ulang** (permintaan user, sesudah perbaikan SW1/H3): PCB utama tanpa PTH `audit.py` tidak ada masalah, DRC
+  0 error / 0 unconnected, ERC 0, netlist 32/33 (GND U2 11/16 disengaja), **21/21 sinyal ESP32 di PCB = `Pins.h`**,
+  Gerber + bor di `jadi/gerber/` sama dengan papan (diekspor ulang lalu dibandingkan). Board interface DRC 0, Gerber
+  `hardware/board-interface/*.gbr` sama dengan papan, pin J1 berimpit tepat dengan J6 PCB utama. Urutan J5 = J1 sensor.
+  Ambang tombol firmware cocok dengan tangga R3 10k. Tidak ada file papan yang diubah. Catatan: folder milik user
+  `Gerber PCB X1/` dan `PDF CETAK/` masih versi 20–21/11. **PCB sensor sudah dicetak dengan PTH (info user), tidak
+  diubah**; temuan J1 sensor (5 kaki hanya di F.Cu) tidak berlaku karena papannya ber-PTH.
 - **Audit PCB utama tanpa PTH sebelum cetak** (permintaan user "pastikan semua jalur sudah terverifikasi dan aman",
   `skrip/audit.py` baru): DRC 0 error / 0 unconnected, ERC 0, netlist 32/33 net sama persis (GND beda hanya pad U2
   11/16 yang sengaja dihapus), DRC ulang tanpa aturan kelonggaran: semua 26 "pelanggaran" F.Cu ternyata jalur ke lubang
