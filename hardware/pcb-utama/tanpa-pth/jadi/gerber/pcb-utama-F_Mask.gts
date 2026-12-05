@@ -1,12 +1,12 @@
 %TF.GenerationSoftware,KiCad,Pcbnew,10.0.6*%
-%TF.CreationDate,2026-12-05T02:23:21+07:00*%
+%TF.CreationDate,2026-12-05T10:14:28+07:00*%
 %TF.ProjectId,pcb-utama,7063622d-7574-4616-9d61-2e6b69636164,rev?*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Soldermask,Top*%
 %TF.FilePolarity,Negative*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 10.0.6) date 2026-12-05 02:23:21*
+G04 Created by KiCad (PCBNEW 10.0.6) date 2026-12-05 10:14:28*
 %MOMM*%
 %LPD*%
 G01*
@@ -82,9 +82,9 @@ X195600000Y-126880000D03*
 %TD*%
 D15*
 %TO.C,J1*%
-X198750000Y-151950000D03*
+X196250000Y-151950000D03*
 D16*
-X201250000Y-151950000D03*
+X198750000Y-151950000D03*
 %TD*%
 D12*
 %TO.C,H3*%

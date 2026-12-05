@@ -103,7 +103,10 @@ memakai pin map yang sama.
   tidak cocok dengan firmware). **Audit 05/12 siang** (`skrip/audit.py`): SW1 diganti footprint **MSK-12D19 3 kaki
   2,5 mm** (`ltm:SW_Slide_SPDT_Angled_MSK-12D19_P2.50mm`; CK lama 2,0 mm salah, dikonfirmasi user), via VBAT dipindah
   keluar dari boss baut H3, Gerber diekspor ulang; DRC 0 / ERC 0 / netlist cocok. PCB utama versi PTH di
-  `hardware/pcb-utama/` masih footprint CK. Maksimal 1–2 router `x2_cari.py` sekaligus (4 proses memenuhi disk lewat pagefile).
+  `hardware/pcb-utama/` masih footprint CK. **05/12 sore: tempat cetak = ELMECH PCB** (jalur >= 0,5, lubang >= 0,6,
+  jarak jalur >= 0,35, **jarak pour >= 0,8**, PDF hitam-putih tanpa mirror): pour kedua papan 0,8, J1 geser 2,5 mm kiri,
+  via keluar dari bawah plastik header (sisa ML_P 0,55 mm di header TB6612), PDF cetak di `jadi/pdf-cetak/` dan
+  `board-interface/pdf-cetak/`. Maksimal 1–2 router `x2_cari.py` sekaligus (4 proses memenuhi disk lewat pagefile).
 - **Aturan cetak (tempat cetak user, 21/10)**: jalur min **0,3 mm**, jarak beda net 0,254, ke ground pour **0,5**,
   via 0,6/1,0 (2 layer 1,27), slot 1/1,5, silkscreen 0,2, mask expansion 0,1. SOIC aman, SSOP 0,65 tidak. Isian
   KiCad di `docs/aturan-cetak-pcb.md`, template impor di `hardware/aturan-cetak-template/`. **SPECTRA pcb (17/11, chat)**: lubang

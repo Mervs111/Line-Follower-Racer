@@ -59,6 +59,24 @@ VIA_D=1.8 VIA_DRILL=0.8 POUR_LAPIS=B W_MIN=0.5 POUR_CLR=0.7 "$KPY" $A/x2_router.
 # digabung, skematik: footprint R diganti 0805
 ```
 
+## Revisi 05/12 sore: ketentuan ELMECH PCB + via di bawah plastik header
+
+Ketentuan tempat cetak (ELMECH PCB, info user): jalur >= 0,5; lubang >= 0,6; jarak antar jalur >= 0,35; **jarak polygon
+>= 0,8**; PDF hitam (jalur) putih (latar) tanpa mirror; belum bisa through hole. Perubahan (`skrip/elmech.py`,
+`skrip/geser_via.py`):
+- Jarak pour GND 0,7 -> **0,8** (PCB utama dan board interface), diukur dari isi zona: terdekat 0,800.
+- Via ENC_R_B pindah dari bawah plastik socket ESP32 (dekat posisi kaki 18/19) ke (203,25; 149,8); **J1 baterai geser
+  2,5 mm ke kiri** (pad 1 BAT+ x 196,25) supaya via itu tidak di bawah badan J1.
+- 4 via digeser 0,1–0,8 mm keluar dari tepi plastik header (+3V3, +5V, SDA dekat socket ESP32; GND dekat ujung header
+  TB6612). Sisa: **via ML_P (186,65; 125,25) masih 0,55 mm di bawah tepi plastik header TB6612** (tidak ada ruang
+  geser, jalur BUZ di atasnya): lepas plastik spacer header TB6612 (geser keluar sesudah kaki disolder ke modul) atau
+  ratakan solderan via itu. Via ENC_L_A 0,01 mm (diabaikan).
+- `audit.py` ditambah cek 6 (via di bawah plastik header modul, dari footprint pustaka asli termasuk kaki yang
+  lubangnya dihapus) dan cek 7 (ketentuan ELMECH).
+- DRC 0 error / 0 unconnected; 3 peringatan leher pour 0,486 < 0,5 (B.Cu, sekitar (156,6; 97,5) dan (197,1; 116)).
+- **PDF cetak** `jadi/pdf-cetak/` (F_Cu, B_Cu; skala 1:1, A3, hitam-putih, tanpa mirror, lubang putih), Gerber dan
+  render diekspor ulang. Board interface: `hardware/board-interface/pdf-cetak/`.
+
 ## Percobaan 04/12 (sebelum R SMD, tidak konvergen)
 
 Tempat cetak di Surabaya tidak bisa PTH (lubang tidak berlapis tembaga). Permintaan user: kaki THT yang tertutup badan

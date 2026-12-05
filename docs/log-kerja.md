@@ -5,6 +5,13 @@ logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi k
 Entri terbaru di atas.
 
 ## 05/12/2026
+- **Ketentuan cetak ELMECH PCB** (info user: jalur >= 0,5, lubang >= 0,6, jarak jalur >= 0,35, jarak polygon >= 0,8,
+  PDF hitam-putih tanpa mirror, tanpa through hole): kedua papan sudah sesuai kecuali jarak pour 0,7 -> dinaikkan
+  ke 0,8 (PCB utama + board interface). Waktu menyiapkan PDF ketemu via ENC_R_B di bawah plastik socket ESP32 (lolos
+  audit lama): via pindah, J1 baterai geser 2,5 mm ke kiri, 4 via lain digeser keluar dari tepi plastik header; sisa via
+  ML_P 0,55 mm di bawah plastik header TB6612 (lepas spacer header saat merakit). `audit.py` + cek 6/7, DRC 0 error.
+  **PDF cetak baru** di `hardware/pcb-utama/tanpa-pth/jadi/pdf-cetak/` dan `hardware/board-interface/pdf-cetak/`,
+  Gerber + render diekspor ulang.
 - **Semua file kerja user diunggah ke GitHub** (permintaan user, supaya Claude Code di app bisa membaca): folder
   `Gerber PCB X1/`, `GERBER PCB X2/`, `PDF CETAK/`, `PCB X1/` + zip-nya (versi 20–21/11), Gerber board interface
   04/12 dan Gerber LFM X2 di folder proyek, `pcb-utama.step`, `firmware/uji-oled/` (tes OLED 04/12), dan perubahan

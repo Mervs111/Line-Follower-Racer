@@ -13,6 +13,7 @@ Yang dicek (hal yang tidak terlihat dari DRC biasa karena aturan .kicad_dru seng
 """
 import collections
 import math
+import os
 import sys
 
 import pcbnew
@@ -104,6 +105,71 @@ for ref, p in pads:
         if ring < 0.4:
             tipis[f'{ref} {ring:.2f}'] += 1
 print('cincin pad < 0,4 mm (ref cincin: jumlah pad):', dict(tipis))
+
+# 6. via di bawah plastik header modul (socket ESP32, header TB6612/MP1584; plastik 2,54 mm, termasuk posisi kaki
+#    yang lubangnya dihapus, jadi dibaca dari footprint pustaka asli). Ditambahkan 05/12: via ENC_R_B lolos cek 2.
+LIB = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'ltm-lib', 'ltm.pretty')
+BARIS = {'U1': [range(1, 16), range(16, 31)], 'U2': [range(1, 9), range(9, 17)], 'U3': None}
+PLASTIK = 1.27                   # setengah lebar plastik; juga menjorok 1,27 dari kaki ujung
+for ref, baris in BARIS.items():
+    fp = B.FindFootprintByReference(ref)
+    L = pcbnew.FootprintLoad(LIB, str(fp.GetFPID().GetLibItemName()))
+    L.SetPosition(fp.GetPosition()); L.SetOrientation(fp.GetOrientation())
+    P = collections.defaultdict(list)
+    for p in L.Pads():
+        P[p.GetNumber()].append((mm(p.GetPosition().x), mm(p.GetPosition().y)))
+    grup = list(P.values()) if baris is None else [[P[str(i)][0] for i in r] for r in baris]
+    for pts in grup:
+        (ax, ay), (cx, cy) = pts[0], pts[-1]
+        panjang = math.hypot(cx - ax, cy - ay)
+        ux, uy = ((cx - ax) / panjang, (cy - ay) / panjang) if panjang else (1, 0)
+        for v in vias:
+            vx, vy = mm(v.GetPosition().x), mm(v.GetPosition().y)
+            dx = max(0.0, abs((vx - ax) * ux + (vy - ay) * uy - panjang / 2) - (panjang / 2 + PLASTIK))
+            dy = max(0.0, abs(-(vx - ax) * uy + (vy - ay) * ux) - PLASTIK)
+            tumpang = mm(v.GetWidth(F)) / 2 - math.hypot(dx, dy)
+            if tumpang > 0:
+                masalah.append(f'via {v.GetNetname()} ({vx:.2f}; {vy:.2f}) {tumpang:.2f} mm di bawah plastik header {ref}')
+
+# 7. ketentuan cetak ELMECH PCB (05/12): jalur >= 0,5, lubang >= 0,6, tembaga beda net >= 0,35 (tercakup cek 3),
+#    jarak pour ke tembaga beda net >= 0,8 (diukur dari isi zona, bukan dari pengaturan zona)
+for t in tracks:
+    if mm(t.GetWidth()) < 0.5 - 1e-6:
+        masalah.append(f'jalur {t.GetNetname()} lebar {mm(t.GetWidth()):.2f} < 0,5')
+bor = [mm(v.GetDrillValue()) for v in vias] + [mm(p.GetDrillSize().x) for _, p in pads if p.GetDrillSize().x]
+print(f'lubang terkecil: {min(bor):.2f} mm')
+if min(bor) < 0.6:
+    masalah.append(f'lubang {min(bor):.2f} < 0,6')
+
+
+def jarak_pour(bentuk, poly):
+    lo, hi = 0, pcbnew.FromMM(5)
+    if bentuk.Collide(poly, lo):
+        return 0.0
+    while hi - lo > 1000:        # 1 um
+        mid = (lo + hi) // 2
+        lo, hi = (lo, mid) if bentuk.Collide(poly, mid) else (mid, hi)
+    return mm(lo)
+
+
+pour_min = (9.0, '')
+for z in zones:
+    if z.GetIsRuleArea() or z.GetNetCode() <= 0:
+        continue
+    for L in z.GetLayerSet().CuStack():
+        poly = z.GetFilledPolysList(L)
+        if not poly.OutlineCount():
+            continue
+        lain = [(t.GetNetname(), t.GetEffectiveShape(L)) for t in tracks + vias
+                if t.GetNetCode() != z.GetNetCode() and t.IsOnLayer(L)]
+        lain += [(f'{r}.{p.GetNumber()}', p.GetEffectiveShape(L)) for r, p in pads
+                 if p.GetNetCode() != z.GetNetCode() and p.FlashLayer(L)]
+        for nama, bentuk in lain:
+            d = jarak_pour(bentuk, poly)
+            pour_min = min(pour_min, (d, f'{B.GetLayerName(L)} {nama}'))
+            if d < 0.8 - 0.002:
+                masalah.append(f'pour {z.GetNetname()} {B.GetLayerName(L)} - {nama} {d:.3f} mm < 0,8')
+print(f'jarak pour ke tembaga beda net terdekat: {pour_min[0]:.3f} mm ({pour_min[1]})')
 
 print('\nMASALAH:' if masalah else '\nTidak ada masalah.')
 for m in masalah:
