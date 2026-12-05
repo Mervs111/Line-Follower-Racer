@@ -9,6 +9,7 @@ Entri terbaru di atas.
   05/12: tabel status per bagian (PCB sensor dan board interface sudah dicetak, PCB utama menunggu ELMECH, komponen
   yang sudah ada, tes ESP32 + OLED), daftar pekerjaan berikutnya (sambil menunggu PCB, saat PCB datang, tes, lomba dan
   dokumen PjBL), rancangan singkat, dan struktur repo.
+  Info user: 1N5819, buzzer, holder 18650 sudah ada; sisa belanja tinggal resistor SMD 0805.
 - **Board interface tanpa PTH dibatalkan** (info user: board interface lama yang sudah dicetak masih bisa dipakai):
   `hardware/board-interface/` dikembalikan ke versi sebelum `ca999bc` (rev B 20/11, ber-PTH, tangga R3 10k), file revisi
   tanpa PTH (kicad, Gerber, PDF cetak) dipindah ke `arsip/hardware/board-interface-tanpa-pth/`. Dicek: 6 pin J1 lama
