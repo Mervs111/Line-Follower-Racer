@@ -5,6 +5,10 @@ logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi k
 Entri terbaru di atas.
 
 ## 05/12/2026
+- **PCB utama tanpa PTH sudah di-request cetak ke ELMECH PCB** (info user). README utama diperbarui ke status
+  05/12: tabel status per bagian (PCB sensor dan board interface sudah dicetak, PCB utama menunggu ELMECH, komponen
+  yang sudah ada, tes ESP32 + OLED), daftar pekerjaan berikutnya (sambil menunggu PCB, saat PCB datang, tes, lomba dan
+  dokumen PjBL), rancangan singkat, dan struktur repo.
 - **Board interface tanpa PTH dibatalkan** (info user: board interface lama yang sudah dicetak masih bisa dipakai):
   `hardware/board-interface/` dikembalikan ke versi sebelum `ca999bc` (rev B 20/11, ber-PTH, tangga R3 10k), file revisi
   tanpa PTH (kicad, Gerber, PDF cetak) dipindah ke `arsip/hardware/board-interface-tanpa-pth/`. Dicek: 6 pin J1 lama
