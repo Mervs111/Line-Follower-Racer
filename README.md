@@ -71,6 +71,8 @@ Urut dari yang paling mendesak. Lomba 9–10/01/2027.
 - [ ] Hitung ulang RAB dengan barang yang benar-benar dibeli.
 - [ ] **Analisis bahaya (FMEA) ≥ 8 mode kegagalan** untuk G3, belum ada di repo.
 - [ ] Logbook mingguan: isi `docs/logbook/logbook-utama.md` dengan kegiatan tim yang benar-benar terjadi.
+- [ ] Laporan akhir: draf `docs/laporan/Laporan-PjBL-P01-Kel5.docx` (dibuat ulang dengan `gen_laporan.py`); isi bagian
+      yang ditandai kuning dan hasil uji.
 - [ ] Bangun extension dengan builder resmi dan coba di Mind+ V2 (`mindplus-ext/README.md`).
 
 ## Rancangan singkat

@@ -13,6 +13,13 @@ Entri terbaru di atas.
 - **Pembagi baterai R2 33k → 10k** (0805 33k tidak ada, keputusan user): 8,4 V → 0,76 V di GPIO39, resolusi ±8 mV
   baterai. `VBAT_DIVIDER` = 110/10 di `RobotConfig.h`, sketch belajar-wifi, chip Wokwi, sketch wokwi-oled,
   perhitungan, README tanpa-pth. Nilai di KiCad tetap 33k (PCB sudah dikirim cetak). Ambang baterai tidak berubah.
+- **Draf laporan akhir PjBL** (permintaan user, template `6 Laporan Project PjBL.docx` dari Drive kelompok):
+  `docs/laporan/gen_laporan.py` mengisi `template-laporan-pjbl.docx` → `Laporan-PjBL-P01-Kel5.docx` (18 halaman):
+  sampul (Semester Gasal 2026/2027), pengesahan, ringkasan, BAB I (tabel reverse engineering Ichiduino Pro vs LFM X1,
+  diagram kendali, sasaran), BAB II (status 10 sasaran: semua BELUM TERBUKTI kecuali biaya LULUS (RAB); luaran;
+  perhitungan, PCB, mekanik, firmware, Mind+, simulasi, RAB, penyimpangan), BAB III, 12 pustaka IEEE, lampiran
+  (peran, foto, gambar, SOP). Isian yang belum ada datanya ditandai kuning. Temuan: firmware belum memenuhi sasaran
+  7 (berhenti 1.000/1.500 ms, target ≤ 500 ms) dan sasaran 8 (baru peringatan 3,4 V/sel, belum ada pemutusan).
 - **Board interface tanpa PTH dibatalkan** (info user: board interface lama yang sudah dicetak masih bisa dipakai):
   `hardware/board-interface/` dikembalikan ke versi sebelum `ca999bc` (rev B 20/11, ber-PTH, tangga R3 10k), file revisi
   tanpa PTH (kicad, Gerber, PDF cetak) dipindah ke `arsip/hardware/board-interface-tanpa-pth/`. Dicek: 6 pin J1 lama

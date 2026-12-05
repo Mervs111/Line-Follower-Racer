@@ -204,6 +204,9 @@ odejs` ke PATH.
 - Perhitungan rancangan (`docs/perhitungan-motor.md`, diperbarui 27/10): kecepatan 0,89 m/s, torsi desain 10,2 N·mm
   (0,10 kg·cm) per roda, massa ±0,29 kg (desain 0,30), daya 3,1–4,1 W, baterai 3,3–6,5 jam, rangkaian. Rekomendasi:
   MP1584 5,35 V (kompensasi dioda D1), 100 nF di GPIO39, PWM kompensasi 6,0/V_bat, encoder via PCNT; cek listing motor.
+- **Laporan akhir (05/12)**: `docs/laporan/gen_laporan.py` mengisi template kelompok (`template-laporan-pjbl.docx`,
+  .docx milik anggota di Drive, tidak bisa diedit lewat konektor) → `Laporan-PjBL-P01-Kel5.docx`. Ubah isi di skrip,
+  jalankan ulang; isian kuning `[[...]]` = data yang belum ada (jangan dikarang).
 - Belum ikut rancangan terkini: `docs/skematik-v1.md`, `docs/minsys-v1.md`, `docs/gen_rab_pemeliharaan.py`,
   generator `hardware/tools/`.
 
