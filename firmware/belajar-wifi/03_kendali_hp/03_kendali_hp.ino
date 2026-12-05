@@ -93,7 +93,7 @@ void motorStop() {
 }
 
 uint32_t readBatteryMv() {
-  uint32_t mv = analogReadMilliVolts(PIN_VBAT) * 133UL / 33UL;
+  uint32_t mv = analogReadMilliVolts(PIN_VBAT) * 110UL / 10UL;
   return mv < 4000 ? 0 : mv;
 }
 

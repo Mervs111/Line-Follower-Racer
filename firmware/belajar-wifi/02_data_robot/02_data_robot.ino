@@ -49,9 +49,9 @@ uint16_t readSensor(uint8_t n) {  // n = 0..11 untuk S1..S12
   return analogRead(PIN_MUX_SIG);  // 0..4095
 }
 
-// ---- baterai: pembagi 100k / 33k, jadi tegangan baterai = tegangan pin x 133 / 33
+// ---- baterai: pembagi 100k / 10k, jadi tegangan baterai = tegangan pin x 110 / 10
 uint32_t readBatteryMv() {
-  uint32_t mv = analogReadMilliVolts(PIN_VBAT) * 133UL / 33UL;
+  uint32_t mv = analogReadMilliVolts(PIN_VBAT) * 110UL / 10UL;
   return mv < 4000 ? 0 : mv;  // di bawah 4 V dianggap tidak ada baterai (hanya USB)
 }
 

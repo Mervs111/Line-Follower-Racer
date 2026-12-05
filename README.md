@@ -42,7 +42,7 @@ Urut dari yang paling mendesak. Lomba 9–10/01/2027.
 
 ### 1. Sambil menunggu PCB utama dari ELMECH
 
-- [ ] Beli **resistor SMD 0805**: PCB utama R1–R5 (100k, 33k, 1k, 10k ×2) dan PCB sensor (220 Ω ×12, 10k ×12).
+- [ ] Beli **resistor SMD 0805**: PCB utama R1–R5 (100k, 1k, 10k ×3; R2 pakai 10k karena 33k tidak ada) dan PCB sensor (220 Ω ×12, 10k ×12).
       Opsional: elco 10 µF EN–GND ESP32 (upload tanpa menahan BOOT).
 - [ ] Cetak sasis versi holder 18650 + potongan uji dulu (`mechanical/cetak-x1/`).
 - [ ] Rakit dan tes PCB sensor + board interface lebih dulu (tes per bagian di `docs/firmware-uji.md`).

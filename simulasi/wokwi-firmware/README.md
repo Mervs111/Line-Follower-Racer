@@ -10,7 +10,7 @@ diganti satu **custom chip `robot-lfm`** yang memakai pin ESP32 yang sama sepert
 | Bagian robot | Ditiru chip | Pin ESP32 |
 |---|---|---|
 | 5 tombol tangga resistor | 5 pushbutton masuk chip, chip mengeluarkan tegangan tangga (0,30 / 0,93 / 1,65 / 2,12 / 2,63 V) | 34 |
-| Baterai (pembagi 100k/33k) | slider **Baterai** | 39 (VN) |
+| Baterai (pembagi 100k/10k) | slider **Baterai** | 39 (VN) |
 | Mux + 12 sensor | 12 sensor di koordinat busur PCB sensor rev B, garis hitam 2 cm | S0–S3 = 26/25/33/32, SIG = 36 (VP) |
 | TB6612 + motor N20 | chip membaca STBY, arah, dan duty PWM, lalu menggerakkan robot di arena grid | STBY 16, kiri AIN1/AIN2/PWMA 4/2/15, kanan BIN1/BIN2/PWMB 17/5/18 |
 | Encoder (PCNT) | pulsa kuadratur sesuai putaran roda | 13/14 (kiri), 23/19 (kanan) |

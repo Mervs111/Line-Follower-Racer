@@ -75,7 +75,7 @@ constexpr uint16_t LOST_FAIL_MS = 1500;     // garis hilang selama ini saat ikut
 constexpr float HEADING_KP = 4.0f;          // forwardMm(): koreksi PWM per derajat beda arah
 
 // ---------------------------------------------------------------- baterai (Li-ion 2S)
-constexpr float VBAT_DIVIDER = 133.0f / 33.0f;  // 100k / 33k
+constexpr float VBAT_DIVIDER = 110.0f / 10.0f;  // R1 100k / R2 10k (desain 33k; 0805 33k tidak ada, 05/12)
 constexpr uint16_t VBAT_LOW_MV = 6800;          // 3,4 V per sel: peringatan
 constexpr uint16_t VBAT_FULL_MV = 8400;
 constexpr uint16_t VBAT_EMPTY_MV = 6400;

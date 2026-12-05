@@ -11,7 +11,7 @@
   Di layar utama: OK = mulai, LANJUT = menu, ATAS/BAWAH = ganti rute.
 
   Yang masih palsu di simulasi: data 12 sensor (garis bergerak sendiri), motor, dan robot berjalan per indeks.
-  Baterai dibaca dari potensiometer di GPIO39 (di robot asli: pembagi 100k/33k dari baterai).
+  Baterai dibaca dari potensiometer di GPIO39 (di robot asli: pembagi 100k/10k dari baterai).
 */
 #include <Arduino.h>
 #include <Wire.h>
@@ -156,7 +156,7 @@ void updateFakeSensors(uint32_t now) {
 
 void updateBattery() {
   uint32_t pinMv = (uint32_t)analogRead(PIN_VBAT) * 3300 / 4095;
-  uint32_t mv = pinMv * 133 / 33;  // pembagi 100k/33k
+  uint32_t mv = pinMv * 110 / 10;  // pembagi 100k/10k
   vbatMv = (vbatMv * 7 + mv) / 8;  // perataan sederhana
 }
 

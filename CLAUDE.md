@@ -32,7 +32,7 @@ Program onsite pakai **Ardublock** (wajib di Day 2), belum dibahas terhadap renc
   8 MUX_SIG. Konektor pasangannya di PCB utama **wajib urutan sama**.
 - Motor N20 6V 500 RPM + encoder, **roda Ø34**; driver TB6612FNG (modul).
 - Daya: 2S (2× 18650, holder 76×42×20 mm), BMS 2S, charger 2S USB-C (di dinding belakang rangka, OUT ke P+/P− BMS),
-  buck MP1584 5 V, pembagi baterai 100k/33k.
+  buck MP1584 5 V, pembagi baterai 100k/**10k** (05/12: 0805 33k tidak ada; `VBAT_DIVIDER` 110/10, KiCad tetap 33k).
 - UI: OLED 0,96" I2C (bacaan sensor tampil sebagai bar) + **5 tombol 6×6 di board interface** (tangga resistor ke
   GPIO34, rev B 03/11), buzzer aktif + S8050 di PCB utama. **Tanpa IMU** (arahan dosen
   09/10: belok 90° di persimpangan pakai selisih encoder lalu dikunci ke garis oleh sensor). **Tanpa MCP23017/LED

@@ -16,7 +16,7 @@ constexpr uint8_t MUX_S2 = 33;
 constexpr uint8_t MUX_S3 = 32;
 constexpr uint8_t MUX_FIRST_CHANNEL = 2;   // S1 = I2
 
-// ---- Baterai: pembagi 100k / 33k + C 100 nF
+// ---- Baterai: pembagi 100k / 10k + C 100 nF (8,4 V -> 0,76 V di pin)
 constexpr uint8_t VBAT_SENSE = 39;         // ADC1_CH3 (SENSOR_VN)
 
 // ---- TB6612FNG: kanal A = motor kiri (J2), kanal B = motor kanan (J3)

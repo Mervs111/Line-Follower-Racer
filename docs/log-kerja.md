@@ -10,6 +10,9 @@ Entri terbaru di atas.
   yang sudah ada, tes ESP32 + OLED), daftar pekerjaan berikutnya (sambil menunggu PCB, saat PCB datang, tes, lomba dan
   dokumen PjBL), rancangan singkat, dan struktur repo.
   Info user: 1N5819, buzzer, holder 18650 sudah ada; sisa belanja tinggal resistor SMD 0805.
+- **Pembagi baterai R2 33k → 10k** (0805 33k tidak ada, keputusan user): 8,4 V → 0,76 V di GPIO39, resolusi ±8 mV
+  baterai. `VBAT_DIVIDER` = 110/10 di `RobotConfig.h`, sketch belajar-wifi, chip Wokwi, sketch wokwi-oled,
+  perhitungan, README tanpa-pth. Nilai di KiCad tetap 33k (PCB sudah dikirim cetak). Ambang baterai tidak berubah.
 - **Board interface tanpa PTH dibatalkan** (info user: board interface lama yang sudah dicetak masih bisa dipakai):
   `hardware/board-interface/` dikembalikan ke versi sebelum `ca999bc` (rev B 20/11, ber-PTH, tangga R3 10k), file revisi
   tanpa PTH (kicad, Gerber, PDF cetak) dipindah ke `arsip/hardware/board-interface-tanpa-pth/`. Dicek: 6 pin J1 lama
