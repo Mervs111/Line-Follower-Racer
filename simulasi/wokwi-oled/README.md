@@ -34,7 +34,7 @@ compiler di laptop); kalau ada error compile, salin pesan errornya.
 | Potensiometer | SIG / VCC / GND | VN (GPIO39) / 3V3 / GND | tegangan baterai pura-pura |
 
 Tombol: kaki `1.l` ke GPIO, kaki `2.l` ke GND (kaki 1.l–1.r selalu tersambung, begitu juga 2.l–2.r). Potensiometer
-diputar = tegangan baterai berubah (pin × 110/10, pembagi 100k/10k robot asli); di bawah 6,8 V ikon baterai berkedip.
+diputar = tegangan baterai berubah (pin × 112/12, pembagi 100k/12k robot asli); di bawah 6,8 V ikon baterai berkedip.
 
 **Kenapa tombol tidak memakai tangga resistor?** Simulasi analog Wokwi sangat sederhana: resistor hanya bisa jadi
 pull-up/pull-down, jadi tegangan tangga resistor (0,30 / 0,93 / 1,49 / 2,12 / 2,63 V) tidak bisa disimulasikan. Di

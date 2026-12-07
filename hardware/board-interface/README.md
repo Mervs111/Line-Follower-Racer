@@ -16,19 +16,19 @@ untuk menu OLED. **PCB rev B (14/11/2026)**: 39 × 45 mm, simetris terhadap gari
 | `board-interface.kicad_pcb` | PCB rev B dari `hardware/tools/gen_pcb_interface.py` + `hardware/tools/autoroute/sisa.py` |
 | `render-atas.png`, `render-bawah.png` | render KiCad |
 
-**Tangga resistor**: tombol k menghubungkan BTN (GPIO34) ke GND lewat Rk; pull-up 10k (R5) ada di PCB utama.
+**Tangga resistor**: tombol k menghubungkan BTN (GPIO34) ke GND lewat Rk; pull-up R5 ada di PCB utama (desain 10k, **dipasang 12k** 07/12 karena 0805 10k tidak ada).
 
-| Tombol (kiri → kanan, dilihat dari belakang robot) | Rk | Tegangan BTN |
+| Tombol (kiri → kanan, dilihat dari belakang robot) | Rk | Tegangan BTN (pull-up 12k) |
 |---|---|---|
-| SW3 Kembali | **10k** (desain 8,2k, tidak ada di toko) | 1,65 V |
-| SW1 Atas | 1k | 0,30 V |
-| SW4 OK (tengah) | 18k | 2,12 V |
-| SW2 Bawah | 3,9k | 0,93 V |
-| SW5 Lanjut | 39k | 2,63 V |
+| SW3 Kembali | **10k** (desain 8,2k, tidak ada di toko) | 1,50 V |
+| SW1 Atas | 1k | 0,25 V |
+| SW4 OK (tengah) | 18k | 1,98 V |
+| SW2 Bawah | 3,9k | 0,81 V |
+| SW5 Lanjut | 39k | 2,52 V |
 | tidak ditekan | – | 3,3 V |
 
-Dirakit 04/12 dengan nilai asli kecuali R3 = 10k (8,2k tidak ada); batas firmware DOWN 1290, BACK 1885 mV. Pengganti darurat kalau 8,2k/18k/39k tidak ada: R3 10k,
-R4 33k // 33k, R5 33k, lalu batas `BTN_EDGE_*` di `RobotConfig.h` jadi 615 / 1290 / 1850 / 2295 / 2915 mV.
+Dirakit 04/12 dengan nilai asli kecuali R3 = 10k (8,2k tidak ada). Batas firmware (`BTN_EDGE_*` di `RobotConfig.h`, titik
+tengah antar tegangan, pull-up 12k): 532 / 1155 / 1740 / 2252 / 2912 mV. Kalau pull-up diganti, hitung ulang batasnya.
 
 Hanya satu tombol terbaca dalam satu waktu (cukup untuk menu). C1 100 nF di BTN meredam derau.
 

@@ -4,6 +4,15 @@ Catatan apa yang dikerjakan tiap hari di repo (oleh user dan Claude Code), diran
 logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi kegiatan tim yang benar-benar terjadi.
 Entri terbaru di atas.
 
+## 07/12/2026
+- **Resistor SMD 0805 sudah dibeli** (info user): 1k ×10, 100k ×10, 220 Ω ×20, **12k ×20**; 10k dan 33k tidak ada.
+  Semua posisi 10k dipasang 12k: pull-up 12 sensor, R4 (pull-down basis buzzer), R5 (pull-up tombol); R2 pembagi
+  baterai juga 12k (desain 33k). Skematik/KiCad tidak diubah (PCB sudah dicetak).
+- Firmware ikut: `VBAT_DIVIDER` 112/12 (8,4 V → 0,90 V di GPIO39), batas tombol `BTN_EDGE_*` 532 / 1155 / 1740 / 2252 /
+  2912 mV (tegangan tombol 0,25 / 0,81 / 1,50 / 1,98 / 2,52 V). Ikut juga: sketch belajar-wifi, chip Wokwi + sketch
+  wokwi-oled, README board interface dan PCB utama tanpa PTH, `perhitungan-motor.md` (arus basis buzzer 2,54 mA), CLAUDE.md,
+  README, dan draf laporan (dibuat ulang, validasi lolos). Belum dicek `pio run` (PlatformIO tidak ada di container).
+
 ## 05/12/2026
 - **PCB utama tanpa PTH sudah di-request cetak ke ELMECH PCB** (info user). README utama diperbarui ke status
   05/12: tabel status per bagian (PCB sensor dan board interface sudah dicetak, PCB utama menunggu ELMECH, komponen

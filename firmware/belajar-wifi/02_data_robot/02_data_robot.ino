@@ -49,19 +49,19 @@ uint16_t readSensor(uint8_t n) {  // n = 0..11 untuk S1..S12
   return analogRead(PIN_MUX_SIG);  // 0..4095
 }
 
-// ---- baterai: pembagi 100k / 10k, jadi tegangan baterai = tegangan pin x 110 / 10
+// ---- baterai: pembagi 100k / 12k, jadi tegangan baterai = tegangan pin x 112 / 12
 uint32_t readBatteryMv() {
-  uint32_t mv = analogReadMilliVolts(PIN_VBAT) * 110UL / 10UL;
+  uint32_t mv = analogReadMilliVolts(PIN_VBAT) * 112UL / 12UL;
   return mv < 4000 ? 0 : mv;  // di bawah 4 V dianggap tidak ada baterai (hanya USB)
 }
 
 // ---- tombol: tangga resistor, tiap tombol memberi tegangan berbeda di GPIO34 (batas dari RobotConfig.h)
 const char* buttonName(uint32_t mv) {
-  if (mv < 615) return "ATAS";
-  if (mv < 1290) return "BAWAH";
-  if (mv < 1850) return "KEMBALI";
-  if (mv < 2295) return "OK";
-  if (mv < 2915) return "LANJUT";
+  if (mv < 532) return "ATAS";
+  if (mv < 1155) return "BAWAH";
+  if (mv < 1740) return "KEMBALI";
+  if (mv < 2252) return "OK";
+  if (mv < 2912) return "LANJUT";
   return "-";
 }
 

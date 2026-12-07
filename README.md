@@ -19,7 +19,7 @@ Robot yang dikerjakan untuk PjBL = **LFM X1** (versi modul). Lomba IARC XII: **9
 | PCB sensor | **Sudah dicetak (ber-PTH)**, jangan diubah lagi | `hardware/sensor-garis/` |
 | Board interface | **Sudah dicetak** (versi lama ber-PTH, rev B 20/11). Tangga tombol: R1 1k, R2 3,9k, **R3 10k**, R4 18k, R5 39k. Revisi tanpa PTH 04/12 dibatalkan (arsip) | `hardware/board-interface/` |
 | PCB utama | **Versi tanpa PTH sudah di-request cetak ke ELMECH (05/12)**: trapesium 86,6/62 × 58 mm, DRC 0, 51 via (= kawat solder atas-bawah), R1–R5 SMD 0805 di sisi bawah, SW1 MSK-12D19 | `hardware/pcb-utama/tanpa-pth/` (PDF cetak di `jadi/pdf-cetak/`) |
-| Komponen | Sudah ada: ESP32, QRE ×12, CD74HC4067M, motor N20 ×2, OLED, TB6612, MP1584, 2× 18650, charger, BMS, resistor THT, kapasitor 100 nF, tombol 6×6, MSK-12D19, header, elco 100 µF (50 V), S8050, 1N5819, buzzer, holder 2× 18650. **Sisa: resistor SMD 0805** | `docs/log-kerja.md` 30/11–04/12 |
+| Komponen | Sudah ada: ESP32, QRE ×12, CD74HC4067M, motor N20 ×2, OLED, TB6612, MP1584, 2× 18650, charger, BMS, resistor THT, kapasitor 100 nF, tombol 6×6, MSK-12D19, header, elco 100 µF (50 V), S8050, 1N5819, buzzer, holder 2× 18650, resistor SMD 0805 (07/12: **12k menggantikan 10k dan 33k**, firmware sudah ikut) | `docs/log-kerja.md` 30/11–04/12 |
 | Mekanik | Sasis cetak X1 (skid plate 3D print) untuk **holder 2× 18650** + charger/BMS + kantong pemberat, velg Ø34 + ban TPU; printer Bambu Lab A1. Belum dicetak versi 18650 | `mechanical/cetak-x1/`, konsep `mechanical/konsep-v19/` |
 | Firmware | M0–M7 **ditulis 28/11**, lolos build core 2.0.17 dan 4.0.0. **Tes hardware pertama 04/12: ESP32 + OLED (0x3C) jalan.** Pin TB6612 sudah mengikuti PCB utama tanpa PTH | `firmware/`, urutan tes `docs/firmware-uji.md` |
 | Extension Mind+ | M6–M7 ditulis 28/11 (Mind+ V2, 29 blok). Belum dibangun dengan builder resmi dan belum dicoba di Mind+ | `mindplus-ext/`, `docs/panduan-blok.md` |
@@ -42,8 +42,9 @@ Urut dari yang paling mendesak. Lomba 9–10/01/2027.
 
 ### 1. Sambil menunggu PCB utama dari ELMECH
 
-- [ ] Beli **resistor SMD 0805**: PCB utama R1–R5 (100k, 1k, 10k ×3; R2 pakai 10k karena 33k tidak ada) dan PCB sensor (220 Ω ×12, 10k ×12).
-      Opsional: elco 10 µF EN–GND ESP32 (upload tanpa menahan BOOT).
+- [x] Beli **resistor SMD 0805** (07/12): 100k, 1k, 220 Ω, **12k** (10k dan 33k tidak ada). Pasang R1 100k, R2 12k, R3 1k,
+      R4 12k, R5 12k di PCB utama; 220 Ω ×12 dan **12k ×12** (pull-up) di PCB sensor.
+- [ ] Opsional: elco 10 µF EN–GND ESP32 (upload tanpa menahan BOOT).
 - [ ] Cetak sasis versi holder 18650 + potongan uji dulu (`mechanical/cetak-x1/`).
 - [ ] Rakit dan tes PCB sensor + board interface lebih dulu (tes per bagian di `docs/firmware-uji.md`).
 - [ ] Atur keluaran MP1584 ke **5,35 V** sebelum disambung (kompensasi dioda D1).

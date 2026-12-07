@@ -22,7 +22,7 @@ Program onsite pakai **Ardublock** (wajib di Day 2), belum dibahas terhadap renc
 ### Elektronik
 - **MCU: ESP32 biasa (DevKit 30 pin, CH340/CP2102)**, bukan S3 (harga). Hanya ADC1; ADC2 tidak dipakai (bentrok WiFi).
 - **Sensor: 12× QRE1113GR** (LED IR + fototransistor SMD; pin 1 A, 2 K, 3 C, 4 E) di sisi bawah PCB sensor.
-  A ← R 220 Ω ← +5V (±17 mA), K → GND, C ← R 10k ← +3V3, C → label `S1`…`S12`, E → GND. LED IR **selalu nyala**
+  A ← R 220 Ω ← +5V (±17 mA), K → GND, C ← R 10k (**dipasang 12k**, 07/12) ← +3V3, C → label `S1`…`S12`, E → GND. LED IR **selalu nyala**
   (tanpa MOSFET/IR_EN): andalkan kalibrasi + pelindung cahaya.
 - **Mux: IC CD74HC4067M SOIC-24W** (`Package_SO:SOIC-24W_7.5x15.4mm_P1.27mm`) disolder di PCB sensor: VCC +3V3 +
   C 100 nF, E̅ → GND, **S1–S12 = I2–I13**, I0/I1/I14/I15 tidak tersambung, COM → `MUX_SIG`, select → `MUX_S0`…`MUX_S3`.
@@ -32,7 +32,8 @@ Program onsite pakai **Ardublock** (wajib di Day 2), belum dibahas terhadap renc
   8 MUX_SIG. Konektor pasangannya di PCB utama **wajib urutan sama**.
 - Motor N20 6V 500 RPM + encoder, **roda Ø34**; driver TB6612FNG (modul).
 - Daya: 2S (2× 18650, holder 76×42×20 mm), BMS 2S, charger 2S USB-C (di dinding belakang rangka, OUT ke P+/P− BMS),
-  buck MP1584 5 V, pembagi baterai 100k/**10k** (05/12: 0805 33k tidak ada; `VBAT_DIVIDER` 110/10, KiCad tetap 33k).
+  buck MP1584 5 V, pembagi baterai 100k/**12k** (07/12: 0805 33k dan 10k tidak ada; `VBAT_DIVIDER` 112/12, KiCad tetap 33k).
+  **Semua posisi 10k dipasang 12k** (pull-up sensor, R4, R5; batas tombol `BTN_EDGE_*` ikut), KiCad tidak diubah.
 - UI: OLED 0,96" I2C (bacaan sensor tampil sebagai bar) + **5 tombol 6×6 di board interface** (tangga resistor ke
   GPIO34, rev B 03/11), buzzer aktif + S8050 di PCB utama. **Tanpa IMU** (arahan dosen
   09/10: belok 90° di persimpangan pakai selisih encoder lalu dikunci ke garis oleh sensor). **Tanpa MCP23017/LED
@@ -46,7 +47,7 @@ TB6612 sejak 05/12 mengikuti **PCB utama tanpa PTH** (keputusan user); PCB utama
 | MUX_SIG (ADC1) | 36 | | TB6612 PWMA / AIN1 / AIN2 | 15 / 4 / 2 |
 | VBAT_SENSE (ADC1) | 39 | | TB6612 PWMB / BIN1 / BIN2 | 18 / 17 / 5 |
 | MUX_S0 / S1 / S2 / S3 | 26 / 25 / 33 / 32 | | TB6612 STBY (pull-down TB6612, LOW saat boot) | 16 |
-| BTN tangga 5 tombol (R5 10k pull-up) / AUX | 34 / 35 | | ENC_L A / B | 13 / 14 |
+| BTN tangga 5 tombol (R5 pull-up, dipasang 12k) / AUX | 34 / 35 | | ENC_L A / B | 13 / 14 |
 | Buzzer (R4 pull-down, LOW saat boot) | 12 | | ENC_R A / B | 23 / 19 |
 | I2C SDA / SCL | 21 / 22 | | IR_EN (tidak dipakai lagi) | 27 |
 

@@ -75,22 +75,22 @@ constexpr uint16_t LOST_FAIL_MS = 1500;     // garis hilang selama ini saat ikut
 constexpr float HEADING_KP = 4.0f;          // forwardMm(): koreksi PWM per derajat beda arah
 
 // ---------------------------------------------------------------- baterai (Li-ion 2S)
-constexpr float VBAT_DIVIDER = 110.0f / 10.0f;  // R1 100k / R2 10k (desain 33k; 0805 33k tidak ada, 05/12)
+constexpr float VBAT_DIVIDER = 112.0f / 12.0f;  // R1 100k / R2 12k (desain 33k; 0805 33k dan 10k tidak ada, 07/12)
 constexpr uint16_t VBAT_LOW_MV = 6800;          // 3,4 V per sel: peringatan
 constexpr uint16_t VBAT_FULL_MV = 8400;
 constexpr uint16_t VBAT_EMPTY_MV = 6400;
 constexpr uint16_t VBAT_PRESENT_MV = 4000;      // di bawah ini dianggap baterai tidak terpasang
 constexpr float VBAT_TRIM = 1.0f;               // koreksi pembacaan ADC (UKUR: V multimeter / V terbaca)
 
-// ---------------------------------------------------------------- tombol (tegangan BTN, pull-up 10k)
-// ATAS R1 1k = 0,30 V, BAWAH R2 3k9 = 0,93 V, KEMBALI R3 10k = 1,65 V (desain 8k2 = 1,49 V; 8k2 tidak ada, 04/12),
-// OK R4 18k = 2,12 V, LANJUT R5 39k = 2,63 V, lepas 3,3 V. Batas = titik tengah antar tegangan.
-// (Kalau R3 8k2: DOWN 1210, BACK 1805.)
-constexpr uint16_t BTN_EDGE_UP_MV = 615;
-constexpr uint16_t BTN_EDGE_DOWN_MV = 1290;
-constexpr uint16_t BTN_EDGE_BACK_MV = 1885;
-constexpr uint16_t BTN_EDGE_OK_MV = 2375;
-constexpr uint16_t BTN_EDGE_NEXT_MV = 2965;
+// ---------------------------------------------------------------- tombol (tegangan BTN, pull-up R5 12k)
+// Pull-up R5 di PCB utama dipasang 12k (desain 10k; 0805 10k tidak ada, 07/12). Board interface:
+// ATAS R1 1k = 0,25 V, BAWAH R2 3k9 = 0,81 V, KEMBALI R3 10k = 1,50 V (desain 8k2; 8k2 tidak ada, 04/12),
+// OK R4 18k = 1,98 V, LANJUT R5 39k = 2,52 V, lepas 3,3 V. Batas = titik tengah antar tegangan.
+constexpr uint16_t BTN_EDGE_UP_MV = 532;
+constexpr uint16_t BTN_EDGE_DOWN_MV = 1155;
+constexpr uint16_t BTN_EDGE_BACK_MV = 1740;
+constexpr uint16_t BTN_EDGE_OK_MV = 2252;
+constexpr uint16_t BTN_EDGE_NEXT_MV = 2912;
 constexpr uint16_t BTN_DEBOUNCE_MS = 20;
 
 }  // namespace Config

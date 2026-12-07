@@ -453,7 +453,7 @@ def main():
         ["Daya total", "3,1–4,1 W", ""],
         ["Lama pakai (berjalan terus)", "3,3–6,5 jam", "Baterai 2S 3000 mAh"],
         ["Waktu cas", "±3–3,5 jam", "Adaptor 5 V 2 A"],
-        ["Pembagi tegangan baterai (100k/10k)", "8,4 V → 0,76 V di GPIO39", "Resolusi ±8 mV per langkah ADC"],
+        ["Pembagi tegangan baterai (100k/12k)", "8,4 V → 0,90 V di GPIO39", "Resolusi ±7 mV per langkah ADC"],
     ], [6.0, 4.0, 5.0])
     w.par("", after=0)
 
@@ -554,8 +554,9 @@ def main():
          "sasaran 7"],
         ["Motor mati < 3,2 V per sel", "Peringatan 3,4 V per sel, pemutusan oleh BMS", "Pemutusan oleh firmware "
          "ditambahkan sebelum uji sasaran 8"],
-        ["Pembagi baterai 100k/33k", "100k/10k", "Resistor 0805 33k tidak tersedia; konstanta firmware sudah "
-         "disesuaikan"],
+        ["Pembagi baterai 100k/33k; pull-up sensor, pull-down buzzer, pull-up tombol 10k",
+         "Pembagi 100k/12k; semua posisi 10k dipasang 12k", "Resistor 0805 33k dan 10k tidak tersedia; konstanta "
+         "firmware (pembagi baterai, batas tegangan tombol) sudah disesuaikan"],
     ], [4.2, 4.3, 6.5])
 
     # ================================================================ BAB III

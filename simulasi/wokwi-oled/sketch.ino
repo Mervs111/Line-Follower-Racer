@@ -11,7 +11,7 @@
   Di layar utama: OK = mulai, LANJUT = menu, ATAS/BAWAH = ganti rute.
 
   Yang masih palsu di simulasi: data 12 sensor (garis bergerak sendiri), motor, dan robot berjalan per indeks.
-  Baterai dibaca dari potensiometer di GPIO39 (di robot asli: pembagi 100k/10k dari baterai).
+  Baterai dibaca dari potensiometer di GPIO39 (di robot asli: pembagi 100k/12k dari baterai).
 */
 #include <Arduino.h>
 #include <Wire.h>
@@ -66,13 +66,13 @@ Button rawButton() {
   }
   return BTN_NONE;
 #else
-  // tegangan BTN: ATAS 0,30 V, BAWAH 0,93 V, KEMBALI 1,49 V, OK 2,12 V, LANJUT 2,63 V, lepas 3,3 V
+  // tegangan BTN (pull-up 12k): ATAS 0,25 V, BAWAH 0,81 V, KEMBALI 1,50 V, OK 1,98 V, LANJUT 2,52 V, lepas 3,3 V
   uint32_t mv = analogReadMilliVolts(PIN_BTN_LADDER);
-  if (mv < 615) return BTN_UP;
-  if (mv < 1210) return BTN_DOWN;
-  if (mv < 1805) return BTN_BACK;
-  if (mv < 2375) return BTN_OK;
-  if (mv < 2965) return BTN_NEXT;
+  if (mv < 532) return BTN_UP;
+  if (mv < 1155) return BTN_DOWN;
+  if (mv < 1740) return BTN_BACK;
+  if (mv < 2252) return BTN_OK;
+  if (mv < 2912) return BTN_NEXT;
   return BTN_NONE;
 #endif
 }
@@ -156,7 +156,7 @@ void updateFakeSensors(uint32_t now) {
 
 void updateBattery() {
   uint32_t pinMv = (uint32_t)analogRead(PIN_VBAT) * 3300 / 4095;
-  uint32_t mv = pinMv * 110 / 10;  // pembagi 100k/10k
+  uint32_t mv = pinMv * 112 / 12;  // pembagi 100k/12k
   vbatMv = (vbatMv * 7 + mv) / 8;  // perataan sederhana
 }
 

@@ -42,7 +42,7 @@ memanggil `server.handleClient()`: semua kerja terjadi di fungsi handler.
 **Langkah 2, data langsung.** Halaman dikirim sekali, lalu JavaScript di HP meminta `/data` tiap 200 ms dengan
 `fetch()`. ESP32 menjawab JSON, misalnya `{"bat_mv":7600,"btn":"OK","sensor":[260,270,...]}`, dan JavaScript
 mengubah angka dan tinggi bar tanpa memuat ulang halaman. Di sisi ESP32:
-- `analogReadMilliVolts(39) × 110 / 10` = tegangan baterai (pembagi 100k / 10k).
+- `analogReadMilliVolts(39) × 112 / 12` = tegangan baterai (pembagi 100k / 12k).
 - GPIO34 = tangga resistor 5 tombol: tiap tombol memberi tegangan berbeda (ATAS 0,30 V ... LANJUT 2,53 V).
 - Mux: angka kanal (2..13) ditulis sebagai 4 bit ke S0..S3, tunggu 4 µs, baca GPIO36.
 - Encoder: `attachInterrupt()` memanggil fungsi kecil tiap pulsa kaki A; kaki B menentukan arah.

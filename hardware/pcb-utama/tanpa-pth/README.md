@@ -6,8 +6,9 @@
 berhasilnya (sesudah >10 percobaan gagal, lihat bawah):
 1. **R1–R5 jadi SMD 0805 di B.Cu** (permintaan user 04/12; C1, C2, Q1, D1 tetap THT), ditaruh dekat pin tujuannya:
    R2 di bawah U1.3 (VBAT_SENSE), R1 di samping C2, R3/R4 di atas/bawah basis Q1, R5 di bawah J5.2 (+3V3).
-   Skrip `skrip/r_smd.py` (satu resistor per proses, lihat docstring). **R2 dipasang 10k, bukan 33k** (05/12: 0805
-   33k tidak ada di toko); firmware sudah ikut (`VBAT_DIVIDER` = 110/10), nilai di skematik/KiCad tetap 33k.
+   Skrip `skrip/r_smd.py` (satu resistor per proses, lihat docstring). **Nilai terpasang beda dari skematik** (07/12:
+   0805 10k dan 33k tidak ada di toko): **R2 12k** (desain 33k), **R4 12k, R5 12k** (desain 10k); R1 100k, R3 1k sesuai.
+   Firmware sudah ikut (`VBAT_DIVIDER` = 112/12, `BTN_EDGE_*` untuk pull-up 12k); nilai di skematik/KiCad tidak diubah.
 2. **Cincin F.Cu pad THT yang tertutup badan dibuang** (`npth_cincin.py`, padstack "remove unconnected layers"): di
    F.Cu tinggal lubangnya, jalur F.Cu boleh lewat di antara kaki header dengan jarak **0,45 mm ke tepi lubang**
    (`.kicad_dru`: `hole_clearance` + aturan "F.Cu dekat lubang tanpa cincin"). D*, Q*, C2 tetap bercincin di kedua sisi

@@ -3,7 +3,7 @@
 // Wokwi tidak punya mux CD74HC4067, sensor QRE1113, motor N20 + encoder, dan simulasi analognya tidak bisa
 // menghitung tangga resistor. Chip ini menggantikan semuanya, dengan pin yang sama seperti robot asli:
 //   - tombol: 5 pushbutton masuk ke chip, chip mengeluarkan tegangan tangga resistor ke GPIO34
-//   - baterai: tegangan pembagi 100k/10k ke GPIO39 (slider "Baterai")
+//   - baterai: tegangan pembagi 100k/12k ke GPIO39 (slider "Baterai")
 //   - motor: chip membaca STBY, AIN1/AIN2/BIN1/BIN2 dan memperkirakan duty PWMA/PWMB, lalu menggerakkan robot
 //     tiruan di arena grid (garis hitam 2 cm)
 //   - encoder: pulsa kuadratur ke GPIO13/14 (kiri) dan 23/19 (kanan), dibaca PCNT seperti di robot asli
@@ -33,7 +33,7 @@ static const float SENSOR_GAIN[N_SENSOR] = {0.92f, 1.05f, 0.97f, 1.08f, 0.95f, 1
 
 // tegangan tangga resistor (V), urutan pin KEMBALI, ATAS, OK, BAWAH, LANJUT (RobotConfig.h)
 static const char *const BTN_NAMES[N_BTN] = {"KEMBALI", "ATAS", "OK", "BAWAH", "LANJUT"};
-static const float BTN_V[N_BTN] = {1.65f, 0.30f, 2.12f, 0.93f, 2.63f};  // R3 Kembali 10k (8k2 tidak ada, 04/12)
+static const float BTN_V[N_BTN] = {1.50f, 0.25f, 1.98f, 0.81f, 2.52f};  // pull-up 12k, R3 Kembali 10k (07/12)
 #define BTN_RELEASED_V 3.30f
 
 #define TICK_US 103          // 103 us: fase sampel PWM 20 kHz (periode 50 us) bergeser 3 us tiap tick
@@ -53,7 +53,7 @@ static const float BTN_V[N_BTN] = {1.65f, 0.30f, 2.12f, 0.93f, 2.63f};  // R3 Ke
 #define LINE_HALF_MM 10.0f     // garis 2 cm
 #define SPOT_MM 3.0f           // jari-jari bidang baca sensor
 #define START_AHEAD_MM 20.0f   // poros 2 cm di depan simpul start (sama dengan simulasi CoppeliaSim)
-#define VBAT_DIVIDER (110.0f / 10.0f)
+#define VBAT_DIVIDER (112.0f / 12.0f)
 #define PI_F 3.14159265f
 
 typedef struct {

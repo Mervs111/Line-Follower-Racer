@@ -184,11 +184,11 @@ BMS ≥ 3 A (**cek listing**).
 | Bagian | Perhitungan | Hasil |
 |---|---|---|
 | Resistor LED QRE (220 Ω, 0805) | P = I² · R = 0,0157² · 220 | 54 mW < 125 mW |
-| Pembagi baterai R1 100k / R2 10k (desain 33k; 0805 33k tidak ada, 05/12) | k = 10 / 110 = 0,0909 | 8,4 V → 0,76 V; 7,4 V → 0,67 V; 6,4 V → 0,58 V di GPIO39 (rentang ADC 11 dB; dengan 33k: 2,08 / 1,84 / 1,59 V) |
-| Arus pembagi | 8,4 V / 110 kΩ | 76 µA, hanya saat saklar ON (pembagi di VBAT setelah SW1) |
-| Resolusi baca baterai | 3,1 V / 4095 / 0,0909 | ±8,3 mV per langkah ADC (cukup untuk peringatan baterai lemah) |
-| Basis buzzer (R3 1k, R4 10k, S8050) | I_B = (3,3 − 0,7)/1k − 0,7/10k = 2,53 mA; dengan h_FE ≥ 85 → mampu 215 mA | buzzer ±30 mA: transistor jenuh. R4 menjaga GPIO12 LOW saat boot |
-| Pull-up tombol (R5, R6 10k) | 3,3 V / 10 kΩ | 0,33 mA saat ditekan; GPIO34/35 tidak punya pull-up internal, jadi R5/R6 wajib |
+| Pembagi baterai R1 100k / R2 12k (desain 33k; 0805 33k dan 10k tidak ada, 07/12) | k = 12 / 112 = 0,107 | 8,4 V → 0,90 V; 7,4 V → 0,79 V; 6,4 V → 0,69 V di GPIO39 (rentang ADC 11 dB; dengan 33k: 2,08 / 1,84 / 1,59 V) |
+| Arus pembagi | 8,4 V / 112 kΩ | 75 µA, hanya saat saklar ON (pembagi di VBAT setelah SW1) |
+| Resolusi baca baterai | 3,1 V / 4095 / 0,107 | ±7,1 mV per langkah ADC (cukup untuk peringatan baterai lemah) |
+| Basis buzzer (R3 1k, R4 12k terpasang, S8050) | I_B = (3,3 − 0,7)/1k − 0,7/12k = 2,54 mA; dengan h_FE ≥ 85 → mampu 216 mA | buzzer ±30 mA: transistor jenuh. R4 menjaga GPIO12 LOW saat boot |
+| Pull-up tombol (R5 12k terpasang, desain 10k) | 3,3 V / 12 kΩ | 0,28 mA saat ditekan; GPIO34 tidak punya pull-up internal, jadi R5 wajib. Tegangan tombol 0,25 / 0,81 / 1,50 / 1,98 / 2,52 V |
 | C1 100 µF 16 V di VBAT | 16 V / 8,4 V | 1,9× tegangan maksimum |
 | MP1584 | masukan 6,4–8,4 V (batas 4,5–28 V), keluaran 0,37 A (batas 3 A) | longgar |
 
