@@ -2,6 +2,9 @@
 
     python docs/laporan/gen_laporan.py            # -> docs/laporan/Laporan-PjBL-P01-Kel5.docx
 
+Isi laporan ada di isi(T). T = adaptor template: TemplateDocx (di sini, menulis .docx) atau adaptor Google Docs di
+gdocs_laporan.py (menulis langsung ke Google Docs kelompok lewat konektor). Ubah isi hanya di isi().
+
 Isi diambil dari charter, perhitungan, hasil simulasi, dan status repo. Bagian yang belum ada datanya (hasil uji di
 robot, peran anggota, foto, NIP) ditandai kuning [[...]], jangan dihapus sebelum diisi data asli.
 Sesudah membuka di Word: klik kanan Daftar Isi -> Update Field (nomor halaman bergeser).
@@ -37,6 +40,24 @@ RE_ASING = re.compile(r"(?<![\w/.-])(" + "|".join(re.escape(a) for a in sorted(A
 RE_TOKEN = re.compile(r"(\*\*.+?\*\*|\[\[.+?\]\]|~~.+?~~)")
 
 
+def segmen(teks, bold=False, italic=False, asing=True):
+    """Pecah teks bertanda jadi potongan (teks, tebal, miring, kuning). Dipakai kedua adaptor."""
+    for tok in RE_TOKEN.split(teks):
+        if not tok:
+            continue
+        b, i, kuning = bold, italic, False
+        if tok.startswith("**"):
+            tok, b = tok[2:-2], True
+        elif tok.startswith("[["):
+            tok, kuning = "[" + tok[2:-2] + "]", True
+        elif tok.startswith("~~"):
+            tok, i = tok[2:-2], True
+        bagian = RE_ASING.split(tok) if (asing and not i) else [tok]
+        for k, s in enumerate(bagian):
+            if s:
+                yield s, b, (i or k % 2 == 1), kuning
+
+
 def dxa(cm):
     return str(int(round(cm * 567)))
 
@@ -60,27 +81,14 @@ class Penulis:
         return Paragraph(p, self.doc._body)
 
     def runs(self, par, teks, size=None, bold=False, italic=False, asing=True):
-        for tok in RE_TOKEN.split(teks):
-            if not tok:
-                continue
-            b, i, kuning = bold, italic, False
-            if tok.startswith("**"):
-                tok, b = tok[2:-2], True
-            elif tok.startswith("[["):
-                tok, kuning = "[" + tok[2:-2] + "]", True
-            elif tok.startswith("~~"):
-                tok, i = tok[2:-2], True
-            bagian = RE_ASING.split(tok) if (asing and not i) else [tok]
-            for k, s in enumerate(bagian):
-                if not s:
-                    continue
-                r = par.add_run(s)
-                r.bold = b or None
-                r.italic = (i or k % 2 == 1) or None
-                if size:
-                    r.font.size = Pt(size)
-                if kuning:
-                    r.font.highlight_color = WD_COLOR_INDEX.YELLOW
+        for s, b, i, kuning in segmen(teks, bold, italic, asing):
+            r = par.add_run(s)
+            r.bold = b or None
+            r.italic = i or None
+            if size:
+                r.font.size = Pt(size)
+            if kuning:
+                r.font.highlight_color = WD_COLOR_INDEX.YELLOW
         return par
 
     def par(self, teks="", align=None, size=None, bold=False, italic=False, after=None, before=None,
@@ -235,22 +243,68 @@ def ganti_teks(p, teks):
             r.text = ""
 
 
-def main():
-    d = docx.Document(str(TPL))
-    P = list(d.paragraphs)
-    assert P[5].text.strip() == "JUDUL PROJECT" and P[37].text == "KONSEP UMUM", "template berubah, cek indeks"
+class TemplateDocx:
+    """Adaptor template .docx: i = nomor paragraf template (d.paragraphs sebelum diubah)."""
 
+    def __init__(self, path):
+        self.d = docx.Document(str(path))
+        self.P = list(self.d.paragraphs)
+        assert self.P[5].text.strip() == "JUDUL PROJECT" and self.P[37].text == "KONSEP UMUM", \
+            "template berubah, cek indeks"
+
+    def ganti(self, i, teks):
+        ganti_teks(self.P[i], teks)
+
+    def hapus(self, i):
+        hapus(self.P[i])
+
+    def buang_pb(self, i):
+        buang_page_break(self.P[i])
+
+    def pb_depan(self, i):
+        """Page break di dalam paragraf i dipindah jadi 'page break before'."""
+        buang_page_break(self.P[i])
+        self.P[i].paragraph_format.page_break_before = True
+
+    def kata_kunci(self, i, label, teks):
+        kk = self.P[i].runs[0]
+        kk.text = label
+        r = self.d.add_paragraph().add_run(teks)
+        r.italic = True
+        r._r.getparent().remove(r._r)
+        kk._r.addnext(r._r)
+        hapus(self.d.paragraphs[-1])
+
+    def judul_lampiran(self, i, teks):
+        p = self.P[i]
+        pPr = p._p.pPr
+        for tag in ("w:numPr", "w:ind"):
+            for e in pPr.findall(qn(tag)):
+                pPr.remove(e)
+        ganti_teks(p, teks)
+        p.runs[0].bold = True
+        p.paragraph_format.keep_with_next = True
+        p.paragraph_format.space_before = Pt(6)
+
+    def penulis(self, i):
+        return Penulis(self.d, self.P[i]._p)
+
+    def simpan(self, out):
+        self.d.save(str(out))
+
+
+def isi(T):
+    """Seluruh isi laporan. T: adaptor template (TemplateDocx atau adaptor Google Docs)."""
     # ================================================================ sampul
-    ganti_teks(P[3], "Semester Gasal 2026/2027")
-    ganti_teks(P[5], JUDUL)
-    ganti_teks(P[26], "Desember 2026")
+    T.ganti(3, "Semester Gasal 2026/2027")
+    T.ganti(5, JUDUL)
+    T.ganti(26, "Desember 2026")
     for i in (8, 9, 17):  # judul jadi 3 baris: kurangi baris kosong supaya sampul tetap 1 halaman
-        hapus(P[i])
+        T.hapus(i)
 
     # ================================================================ lembar pengesahan
-    buang_page_break(P[29])  # di template page break ada SESUDAH judul, jadi isi pengesahan terlempar
-    P[29].paragraph_format.page_break_before = True
-    w = Penulis(d, P[29]._p)
+    T.pb_depan(29)  # di template page break ada SESUDAH judul, jadi isi pengesahan terlempar
+    w = T.penulis(29)
     C = WD_ALIGN_PARAGRAPH.CENTER
     w.par("", after=12)
     w.par("Laporan ~~Project Based Learning~~ dengan judul", align=C)
@@ -266,7 +320,7 @@ def main():
             [7.5, 7.5], kepala=False, size=11, garis=False, rata=[C, C])
 
     # ================================================================ ringkasan
-    ganti_teks(P[34], (
+    T.ganti(34, (
         "Robot line tracer edukasi di pasaran lokal, seperti kit Ichiduino Pro, dijual sekitar Rp2.000.000 per kit "
         "sehingga kurang terjangkau sebagai media belajar siswa sekolah. Proyek ini melakukan reverse engineering "
         "terhadap kit tersebut, lalu merancang ulang dari nol Robot Line Tracer Micro (LFM X1) dengan anggaran "
@@ -282,20 +336,14 @@ def main():
         "anggaran sebesar Rp937.390 berada di bawah batas. Hingga " + TANGGAL_STATUS + ", PCB sensor dan board "
         "interface sudah dicetak, PCB utama sedang dicetak, dan uji perangkat keras tahap awal (ESP32 dan OLED) "
         "berhasil; pengujian sasaran pada robot fisik dilakukan setelah perakitan."))
-    kk = P[36].runs[0]
-    kk.text = "Kata Kunci: "
-    r = d.add_paragraph().add_run("line tracer, ESP32, kendali PID, path planning, pemrograman blok")
-    r.italic = True
-    r._r.getparent().remove(r._r)
-    kk._r.addnext(r._r)
-    hapus(d.paragraphs[-1])
+    T.kata_kunci(36, "Kata Kunci: ", "line tracer, ESP32, kendali PID, path planning, pemrograman blok")
 
     # ================================================================ BAB I
     for i in (41, 42, 48, 49, 52, 53, 58, 59):
-        hapus(P[i])
+        T.hapus(i)
 
     # 1.1 Deskripsi Project
-    w = Penulis(d, P[40]._p)
+    w = T.penulis(40)
     w.par("Robot line tracer banyak dipakai sebagai media belajar robotika karena memadukan sensor, kendali, "
           "dan pemrograman dalam satu alat yang mudah diamati. Produk edukasi di pasaran lokal, seperti kit "
           "Ichiduino Pro, dijual sekitar Rp2.000.000 per kit dengan unit kontrol Ultimate 5 Max seharga Rp825.000 "
@@ -346,8 +394,8 @@ def main():
           "menjelajah lintasan sendiri.")
 
     # 1.2 Target dan Cakupan Project
-    buang_page_break(P[43])
-    w = Penulis(d, P[43]._p)
+    T.buang_pb(43)
+    w = T.penulis(43)
     w.par("Tujuan proyek sesuai Project Charter revisi 3.4 adalah:")
     w.daftar([
         "melakukan reverse engineering kit Ichiduino Pro dan merancang ulang robot line tracer edukasi berbasis "
@@ -390,9 +438,9 @@ def main():
     w.page_break()
 
     # ================================================================ BAB II
-    hapus(P[47])
-    hapus(P[51])
-    w = Penulis(d, P[46]._p)
+    T.hapus(47)
+    T.hapus(51)
+    w = T.penulis(46)
     w.par("Status tiap sasaran per " + TANGGAL_STATUS + " ditunjukkan pada Tabel 2.1 dengan istilah pedoman "
           "PjBL: LULUS, GAGAL, atau BELUM TERBUKTI [12]. PCB utama masih dalam proses cetak sehingga robot belum "
           "dapat dirakit utuh. Hasil perhitungan dan simulasi dicantumkan sebagai bukti pendukung, bukan pengganti "
@@ -439,7 +487,7 @@ def main():
     ], [5.5, 9.5])
 
     # 2.2 Project yang Terselesaikan
-    w = Penulis(d, P[50]._p)
+    w = T.penulis(50)
     w.sub("A. Perhitungan rancangan")
     w.par("Kecepatan maksimum teoritis dihitung dari kecepatan putar motor tanpa beban dan diameter roda: "
           "v = π · D · n / 60 = π · 0,034 · 500 / 60 = 0,89 m/s, sehingga sasaran 0,5 m/s memiliki cadangan. "
@@ -560,8 +608,8 @@ def main():
     ], [4.2, 4.3, 6.5])
 
     # ================================================================ BAB III
-    buang_page_break(P[60])
-    w = Penulis(d, P[57]._p)
+    T.buang_pb(60)
+    w = T.penulis(57)
     w.daftar([
         "Reverse engineering kit Ichiduino Pro menghasilkan rancangan LFM X1 berbasis ESP32 dengan 12 sensor, "
         "motor ber-encoder, dan baterai 2S, dengan rencana anggaran Rp937.390 (di bawah Rp1.000.000, ±47% harga "
@@ -573,7 +621,7 @@ def main():
         "Hingga " + TANGGAL_STATUS + " belum ada sasaran kinerja yang terbukti pada robot fisik; satu-satunya "
         "sasaran berstatus LULUS adalah biaya (berdasarkan RAB). [[perbarui setelah pengujian menyeluruh]]",
     ], angka=True)
-    w = Penulis(d, P[60]._p)
+    w = T.penulis(60)
     w.daftar([
         "Menyelesaikan perakitan, lalu menguji sasaran 1–8 mengikuti urutan panduan uji firmware, termasuk "
         "mengukur konstanta robot yang ditandai (UKUR).",
@@ -592,8 +640,8 @@ def main():
 
     # ================================================================ daftar pustaka
     for i in range(63, 68):
-        hapus(P[i])
-    w = Penulis(d, P[62]._p)
+        T.hapus(i)
+    w = T.penulis(62)
     pustaka = [
         "Ichibot, \"Ichiduino Pro,\" Ichibot Store. [Online]. Available: "
         "https://store.ichibot.id/product/new-product-2/",
@@ -627,17 +675,9 @@ def main():
     # ================================================================ lampiran
     lamp = {72: "A. Peran masing-masing anggota", 73: "B. Foto", 74: "C. Gambar", 75: "D. Dokumen SOP"}
     for i, t in lamp.items():
-        p = P[i]
-        pPr = p._p.pPr
-        for tag in ("w:numPr", "w:ind"):
-            for e in pPr.findall(qn(tag)):
-                pPr.remove(e)
-        ganti_teks(p, t)
-        p.runs[0].bold = True
-        p.paragraph_format.keep_with_next = True
-        p.paragraph_format.space_before = Pt(6)
+        T.judul_lampiran(i, t)
 
-    w = Penulis(d, P[72]._p)
+    w = T.penulis(72)
     w.tabel([
         ["No", "Nama", "NRP", "Peran", "Tugas utama"],
         ["1", "Mararevi Subagyo", "2040241036", "Project Manager, [[isi peran]]", "[[isi]]"],
@@ -648,11 +688,11 @@ def main():
     w.par("Pilihan peran pada Project Charter: Firmware, Kendali & Path Planning; Elektronik & PCB; Mekanik & "
           "Pengujian; Platform Web, RAB & Dokumentasi.", size=10)
 
-    w = Penulis(d, P[73]._p)
+    w = T.penulis(73)
     w.par("[[Tambahkan foto kegiatan dan hasil: uji ESP32 + OLED (04/12/2026), komponen yang sudah datang, PCB "
           "sensor dan board interface hasil cetak, cetak uji velg dan ban (24/11/2026), perakitan robot.]]")
 
-    w = Penulis(d, P[74]._p)
+    w = T.penulis(74)
     w.gambar("hardware/board-interface/render-atas.png", 7, "Gambar L.1",
              "Render board interface: OLED dan lima tombol")
     w.gambar("hardware/sensor-garis/revisi/rev-d/rev-d-atas.png", 9, "Gambar L.2",
@@ -662,7 +702,7 @@ def main():
     w.gambar("simulasi/hasil/uji2d_bfs_halangan.png", 9, "Gambar L.4",
              "Uji 2D rute terpendek dengan halangan (kotak oranye = simpul terhalang)")
 
-    w = Penulis(d, P[75]._p)
+    w = T.penulis(75)
     w.par("**SOP pengoperasian Robot LFM X1**", keep=True)
     w.daftar([
         "**Persiapan.** Pastikan saklar daya OFF, kedua sel 18650 terpasang dengan polaritas benar di holder "
@@ -683,7 +723,12 @@ def main():
     w.par("Panduan pengujian lengkap per bagian ada pada dokumen panduan uji firmware (docs/firmware-uji.md), dan "
           "panduan blok pada docs/panduan-blok.md di repositori proyek.", size=10)
 
-    d.save(str(OUT))
+
+
+def main():
+    T = TemplateDocx(TPL)
+    isi(T)
+    T.simpan(OUT)
     print("tersimpan:", OUT)
 
 

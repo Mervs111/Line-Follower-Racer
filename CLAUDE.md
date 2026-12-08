@@ -207,7 +207,10 @@ odejs` ke PATH.
   MP1584 5,35 V (kompensasi dioda D1), 100 nF di GPIO39, PWM kompensasi 6,0/V_bat, encoder via PCNT; cek listing motor.
 - **Laporan akhir (05/12)**: `docs/laporan/gen_laporan.py` mengisi template kelompok (`template-laporan-pjbl.docx`,
   .docx milik anggota di Drive, tidak bisa diedit lewat konektor) → `Laporan-PjBL-P01-Kel5.docx`. Ubah isi di skrip,
-  jalankan ulang; isian kuning `[[...]]` = data yang belum ada (jangan dikarang).
+  jalankan ulang; isian kuning `[[...]]` = data yang belum ada (jangan dikarang). **08/12: laporan sudah diisi
+  langsung ke Google Doc kelompok** (salinan Google Docs dari .docx itu, ID `1jJWna7Vc0ub0q4MTs9M4CJD_HfcoXtCYEEGHKtOeSAA`)
+  lewat `gdocs_laporan.py` (isi sama dengan `isi(T)`). Batch hanya berlaku untuk template asli; perubahan berikutnya
+  dilakukan langsung di Google Doc (edit kecil lewat konektor), bukan dengan mengisi ulang.
 - Belum ikut rancangan terkini: `docs/skematik-v1.md`, `docs/minsys-v1.md`, `docs/gen_rab_pemeliharaan.py`,
   generator `hardware/tools/`.
 

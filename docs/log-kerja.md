@@ -4,6 +4,16 @@ Catatan apa yang dikerjakan tiap hari di repo (oleh user dan Claude Code), diran
 logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi kegiatan tim yang benar-benar terjadi.
 Entri terbaru di atas.
 
+## 08/12/2026
+- **Laporan akhir diisi langsung ke Google Doc kelompok** (permintaan user; file .docx kelompok di-"Save as Google
+  Docs" oleh user karena konektor Docs tidak bisa mengedit file Office): isi `gen_laporan.py` masuk lewat konektor
+  Google Docs dalam 7 batch (lampiran, daftar pustaka, Bab III, Bab II, Bab I, ringkasan, pengesahan, sampul), 18
+  halaman, 9 tabel, 8 gambar (diambil dari raw.githubusercontent repo). Teks tiap batch dicek ada di dokumen, tata
+  letak dicek dari ekspor PDF. Daftar Isi belum diperbarui (harus diklik user di Google Docs).
+- `gen_laporan.py` dirombak: isi laporan dipindah ke `isi(T)` dengan adapter `TemplateDocx` (hasil .docx sama persis
+  dengan sebelumnya); `gdocs_laporan.py` (baru) membuat permintaan batchUpdate Google Docs dari isi yang sama
+  (`--rencana` untuk daftar batch, `--batch K --kini baca.json` untuk satu batch).
+
 ## 07/12/2026
 - **Resistor SMD 0805 sudah dibeli** (info user): 1k ×10, 100k ×10, 220 Ω ×20, **12k ×20**; 10k dan 33k tidak ada.
   Semua posisi 10k dipasang 12k: pull-up 12 sensor, R4 (pull-down basis buzzer), R5 (pull-up tombol); R2 pembagi
