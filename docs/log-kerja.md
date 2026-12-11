@@ -5,6 +5,11 @@ logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi k
 Entri terbaru di atas.
 
 ## 11/12/2026
+- **Uji OLED + tombol pertama (user)** pakai `firmware/uji-oled` lewat PCB utama: upload sempat gagal karena esptool
+  butuh modul `intelhex` (dipasang ke Python PlatformIO, catatan di `docs/firmware-uji.md` bagian 0). Tombol tidak
+  ditekan terbaca 3124 mV (normal, ADC mentok di atas). Sempat dilaporkan 4 tombol terbaca ATAS (penyebab tidak
+  dipastikan, tidak muncul lagi); BAWAH tidak terbaca (tetap 3124 mV) padahal R2 3,9k dan R5 39k terukur benar →
+  **solderan jelek**, sesudah disolder ulang terbaca. Kode uji tidak diubah.
 - **Dinding belakang sasis untuk modul asli** (pilihan user: charger rebah): charger 40 × 20 rebah dengan lubang USB-C
   ke kanan (ceruk 40,4 × 20,6 × 0,8 terbuka ke sisi kanan ekor), BMS 2S 8A strip 41 × 8 × 3 (dari listing, belum
   diukur) di muka dalam di atas lubang kabel 4,5 × 4. Dinding selebar ekor sampai z 34 (dulu menyempit sampai 43,5).

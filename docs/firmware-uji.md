@@ -13,6 +13,8 @@ pio device monitor         # 115200 baud, ketik perintah lalu Enter
 ```
 
 Tanpa VS Code: `pip install platformio`, lalu perintah yang sama dipanggil sebagai `python -m platformio ...`.
+Upload gagal `ModuleNotFoundError: No module named 'intelhex'` (esptool 4.11 bawaan PlatformIO, ditemui 11/12):
+jalankan sekali `%USERPROFILE%\.platformio\penv\Scripts\python.exe -m pip install intelhex` lalu upload ulang.
 Ketik `help` untuk daftar perintah. Untuk tes pertama **angkat robot** (roda tidak menyentuh lantai).
 
 ## 1. Dasar (M0)
