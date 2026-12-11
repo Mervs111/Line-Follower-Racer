@@ -198,6 +198,10 @@ memakai pin map yang sama.
   cadangan. Breadboard dipinjam lab; lintasan uji di luar RAB. Tautan toko di `docs/charter.md` bagian 8.
   **03/12 (info user): QRE ×12, CD74HC4067M, motor N20, OLED, TB6612, MP1584, 2× 18650, modul charger sudah
   ada (BMS kemungkinan sudah).** Resistor THT, kapasitor 100 nF, tombol 6×6, MSK-12D19, header dibeli offline 30/11.
+  **11/12 (foto user): BMS yang ada ternyata 3S 20A** (label 4,2/8,4/12,6 V, 3 IC pelindung) → tidak cocok untuk 2S,
+  perlu BMS 2S. Charger = modul boost USB-C (LED CR/OK), versi 2S/3S belum dicek (USB tanpa baterai, BAT–GND harus
+  ±8,4 V). Ukuran kedua modul asli beda dari perkiraan dinding belakang (`BMS`/`CHG` di `gen_cetak_x1.py`), tunggu
+  ukuran jangka sorong. MP1584 sudah terpasang, belum disetel (R6 terukur ±18 kΩ, kaki 2–3 tersambung).
 - Charter: `docs/charter.md`; docx dibuat ulang dengan `docs/charter-docx/gen_charter.js` (`npm i docx`, lalu
   `node gen_charter.js ../Project_Charter_PJBL.docx`; isinya harus sama dengan `charter.md`). Node.js 24 LTS sudah
   terpasang di laptop (22/10); di shell lama tambahkan `C:Program Files

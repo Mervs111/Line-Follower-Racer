@@ -5,6 +5,13 @@ logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi k
 Entri terbaru di atas.
 
 ## 11/12/2026
+- **Cek modul daya dari foto user**: BMS yang dibeli ternyata **3S 20A** (label 4,2 / 8,4 / 12,6 V, 3 IC pelindung),
+  tidak bisa dipakai untuk baterai 2S (sel ketiga terbaca 0 V → keluaran diputus) → perlu BMS 2S. Charger USB-C =
+  modul boost 5 V → tegangan baterai (LED CR/OK); versi 2S/3S tidak tertulis, harus dicek dengan USB tanpa baterai
+  (BAT–GND ±8,4 V). Ukuran kedua modul tidak sama dengan perkiraan dinding belakang sasis (BMS 45 × 16, charger
+  20 × 32 mm), menunggu ukuran asli.
+- MP1584 sudah terpasang tapi belum disetel: R6 terukur 1–2 18,1 kΩ, 1–3 18,22 kΩ, 2–3 0,2 Ω (kaki 2–3 tersambung);
+  perkiraan keluaran ±1–2 V kalau R6 berpasangan dengan R4/R5 10 kΩ, belum pasti → ukur tegangan sebelum ESP32 dipasang.
 - **Bagian perancangan dan perhitungan laporan diperluas** (permintaan user: "dibuat serupa dengan historis chat terkait
   arm robot ... ditambahkan perhitungan untuk kelompokku"), gaya mengikuti dokumen "2.2.1 Perancangan dan
   Implementasi Mekanik Robot" di Drive: tabel parameter dengan asal nilai, rumus langkah demi langkah, rekapitulasi, dan
