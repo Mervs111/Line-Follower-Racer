@@ -6,7 +6,8 @@ Entri terbaru di atas.
 
 ## 11/12/2026
 - **Cek modul daya dari foto user**: BMS yang dibeli ternyata **3S 20A** (label 4,2 / 8,4 / 12,6 V, 3 IC pelindung),
-  tidak bisa dipakai untuk baterai 2S (sel ketiga terbaca 0 V → keluaran diputus) → perlu BMS 2S. Charger USB-C =
+  tidak bisa dipakai untuk baterai 2S (sel ketiga terbaca 0 V → keluaran diputus) → perlu BMS 2S. User bilang
+  dibelinya BMS 2S 20A; belum pasti, menunggu cek listing atau uji keluaran P+/P− dengan 2 sel. Charger USB-C =
   modul boost 5 V → tegangan baterai (LED CR/OK); versi 2S/3S tidak tertulis, harus dicek dengan USB tanpa baterai
   (BAT–GND ±8,4 V). Ukuran kedua modul tidak sama dengan perkiraan dinding belakang sasis (BMS 45 × 16, charger
   20 × 32 mm), menunggu ukuran asli.
