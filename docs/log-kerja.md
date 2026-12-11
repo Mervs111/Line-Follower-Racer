@@ -5,6 +5,14 @@ logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi k
 Entri terbaru di atas.
 
 ## 11/12/2026
+- **Dinding belakang sasis untuk modul asli** (pilihan user: charger rebah): charger 40 × 20 rebah dengan lubang USB-C
+  ke kanan (ceruk 40,4 × 20,6 × 0,8 terbuka ke sisi kanan ekor), BMS 2S 8A strip 41 × 8 × 3 (dari listing, belum
+  diukur) di muka dalam di atas lubang kabel 4,5 × 4. Dinding selebar ekor sampai z 34 (dulu menyempit sampai 43,5).
+  Robot 206,6 × 115 × 51,4 mm, ±316 g (±337 g berpemberat), beban tumpuan depan 4,5 → 5,1% (hidung terangkat di atas
+  1,8 m/s², dulu 1,6). Sasis 43,1 g, 0 tabrakan, STL tertutup. STL dibuat di sesi cloud lewat
+  `kicad_tanpa_pcbnew.py` (pembaca `.kicad_pcb` pengganti pcbnew; dicek dulu: ukuran lama menghasilkan STL yang
+  sama dengan buatan laptop). README cetak X1 dan mekanik, viewer cetak X1, halaman v19 ikut. Angka laporan
+  (Tabel 2.8/2.9, III.C, Gambar 2.1–2.3) belum diubah.
 - **BMS diganti BMS 2S 8A** (pilihan user, foto listing): papan strip, B− dan B+ di satu ujung, BM, P−, P+ di ujung
   lain; B+ ke + sel atas, BM ke sambungan tengah, B− ke − sel bawah, charger dan robot di P+/P−. 8 A jauh di atas
   arus puncak robot (±1,5 A: 2 motor ±0,6 A asumsi + elektronik). Dari foto kemungkinan hanya proteksi tanpa

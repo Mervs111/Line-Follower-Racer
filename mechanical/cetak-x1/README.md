@@ -1,19 +1,24 @@
-# Badan cetak 3D LFM X1 (22/11/2026, revisi 04/12 untuk konsep v19)
+# Badan cetak 3D LFM X1 (22/11/2026, revisi 04/12 untuk konsep v19, 11/12 dinding belakang)
 
 Versi siap cetak dari konsep v18 (`mechanical/konsep-v18/`, susunan A "ransel" pilihan user 14/11) untuk **Bambu Lab
 A1** (printer user, nozzle 0,4; PLA, PETG, TPU sudah punya profil di Bambu Studio). Permintaan user: sasis + dudukan
 motor/baterai, rangka interface, velg Ø34 × 18. **04/12: sasis mengikuti konsep v19** (holder 2 × 18650, dinding
-belakang untuk BMS + charger USB-C, kantong pemberat hidung; lihat "Revisi 04/12").
+belakang untuk BMS + charger USB-C, kantong pemberat hidung; lihat "Revisi 04/12"). **11/12: dinding belakang untuk
+modul asli** (charger 40 × 20 rebah, USB-C ke kanan; BMS 2S 8A strip; lihat "Revisi 11/12").
 
 - Viewer 3D (Rakitan / Sorot cetak / Alas cetak A1) + petunjuk: https://claude.ai/artifact/PNojYiuq8fW5ogUY8qWuLw
 - Sumber: `py mechanical/konsep-v19/gen_konsep.py` lalu `py mechanical/cetak-x1/gen_cetak_x1.py` (±15 detik). Butuh
   KiCad 10 (python KiCad membaca ketiga PCB X1), numpy, shapely ≥ 2.1, trimesh. Ukuran holder, strap, dinding, BMS,
   charger, dan kantong pemberat ada di `gen_cetak_x1.py` dan dibaca juga oleh generator konsep v19 (satu sumber).
   Jalankan ulang sesudah PCB berubah, lalu publish ulang `index.html` bersama `cetak-x1-model.json`.
+- **Tanpa KiCad** (Linux, sesi cloud): `python3 mechanical/cetak-x1/kicad_tanpa_pcbnew.py` (sesudah gen_konsep.py).
+  Pembaca `.kicad_pcb` sendiri menggantikan pcbnew; dicek 11/12: hasilnya sama dengan STL buatan KiCad asli (volume dan
+  luas sama, beda hanya letak beberapa titik di tepi kepala benam H1/H2).
 
 | File | Isi |
 |---|---|
 | `gen_cetak_x1.py` | generator: baca KiCad, bangun bagian cetak, STL, cek tabrakan/baut/massa, data viewer |
+| `kicad_tanpa_pcbnew.py` | menjalankan `gen_cetak_x1.py` tanpa KiCad (pembaca `.kicad_pcb` pengganti pcbnew) |
 | `stl/*.stl` | bagian cetak di posisi cetak (alas z = 0, mm), tertutup rapat (dicek trimesh), tanpa support |
 | `index.html` + `cetak-x1-model.json` | viewer (sumber artifact); JSON = mesh konsep v19 + bagian cetak, base64 |
 
@@ -21,7 +26,7 @@ belakang untuk BMS + charger USB-C, kantong pemberat hidung; lihat "Revisi 04/12
 
 | File | Jml | Ukuran cetak (mm) | Padat | Isi |
 |---|---|---|---|---|
-| `x1_sasis` | 1 | 114,3 × 173,2 × 33,5 | 44,9 g | skid plate 2 mm (z 10–12), **bawah rata** (permintaan user 22/11) + bibir tepi 2,5 mm; alur kedua motor (rel 12,4 mm, ganjal gearbox di sudut bawah alur x 24,5–28,4); 4 boss baut tutup klem + kantong mur dari bawah; 4 boss PCB utama 3 mm + kepala benam; lubang H1/H2 PCB sensor; **satu kantong polos simetris** dari atas di bawah PCB utama untuk kaki THT (lantai 1,0 mm, 25/11) dan kantong piringan encoder (lantai 0,6 mm). **04/12:** ekor untuk holder 2 × 18650 (bibir sudut 4 mm, 2 lubang M3 kepala benam, 2 celah strap 17,5 × 2,2), dinding belakang 2,8 mm sampai z 43,5 (ceruk charger 20,8 × 0,8, lubang kabel 6 × 4), 2 kantong pemberat terbuka di hidung (dalam 14,5 × 16,1 × 13,5). Di muka bawah hanya ada lubang baut, kantong mur/kepala benam, dan celah strap |
+| `x1_sasis` | 1 | 114,3 × 172,2 × 24,0 | 43,1 g | skid plate 2 mm (z 10–12), **bawah rata** (permintaan user 22/11) + bibir tepi 2,5 mm; alur kedua motor (rel 12,4 mm, ganjal gearbox di sudut bawah alur x 24,5–28,4); 4 boss baut tutup klem + kantong mur dari bawah; 4 boss PCB utama 3 mm + kepala benam; lubang H1/H2 PCB sensor; **satu kantong polos simetris** dari atas di bawah PCB utama untuk kaki THT (lantai 1,0 mm, 25/11) dan kantong piringan encoder (lantai 0,6 mm). **04/12:** ekor untuk holder 2 × 18650 (bibir sudut 4 mm, 2 lubang M3 kepala benam, 2 celah strap 17,5 × 2,2), dinding belakang 2,8 mm selebar ekor sampai z 34 (**11/12:** ceruk charger rebah 40,4 × 20,6 × 0,8 terbuka ke sisi kanan, lubang kabel 4,5 × 4 di kiri ceruk), 2 kantong pemberat terbuka di hidung (dalam 14,5 × 16,1 × 13,5). Di muka bawah hanya ada lubang baut, kantong mur/kepala benam, dan celah strap |
 | `x1_tutup_klem_kanan`, `_kiri` | 1+1 | 21,2 × 32,1 × 3,0 | 1,9 g | pelat di atas motor (z 22–25), baut M3 × 16 di (±26; 12,6) dan (±33; −12). Boss 0,4 mm di bawah tutup: tutup melentur dan menekan motor |
 | `x1_rangka_interface` | 1 | 83,5 × 53,5 × 19,5 | 5,4 g | rangka konsep v18 (pelat 2,5 mm + 4 kaki Ø6,5 di baut PCB utama), lubang pilot M2 Ø1,7. Boss depan (y 62) dipapas sampai y 60,4 supaya tidak di atas tepi PCB ESP32 DevKit. Dicetak terbalik |
 | `x1_velg` | 2 | 29,6 × 29,6 × 18,0 | 5,3 g | **5 jari-jari Y** gaya velg forged (permintaan user 22/11, foto referensi): batang dari hub bercabang di r 6 ke bibir rim (±15°), lengan 1,6 → 1,25 mm, sudut cekung dibulatkan 0,45 mm, punggung menebal ke hub (3 → 6,5 mm), jendela tembus; 5 lubang baut hias + cekungan tutup tengah. Flens luar Ø29,6, flens dalam landai Ø28,2 → 28,5 → 28,8 (jalan masuk ban), dudukan ban Ø28, hub Ø9,2, **lubang D Ø3,4 (sisi rata 1,2 dari pusat, 24/11)** sedalam 8 mm, mulut diserong 0,8 mm: ditekan sampai mentok → celah velg–gearbox 2 mm. Dicetak muka luar di alas |
@@ -31,7 +36,7 @@ belakang untuk BMS + charger USB-C, kantong pemberat hidung; lihat "Revisi 04/12
 | `x1_uji_dudukan_motor` | 1 | 27,0 × 35,0 × 11,6 | 4,3 g | potongan sasis di sekitar motor kanan (alur, ganjal, 2 boss), dipakai dengan tutup klem kanan |
 | `x1_uji_lubang_as` | 1 | 30,0 × 10,0 × 10,0 | 3,5 g | 3 lubang D Ø3,3 / 3,4 / 3,5, sisi rata 1,15 / 1,2 / 1,25 (1 / 2 / 3 takik); velg memakai lubang 2 |
 
-Total badan tanpa uji 76 g padat. Setelan: PETG atau PLA, lapisan 0,2 mm, 4 dinding, infill 40 % gyroid (velg 60 %);
+Total badan tanpa uji 74 g padat. Setelan: PETG atau PLA, lapisan 0,2 mm, 4 dinding, infill 40 % gyroid (velg 60 %);
 TPU 95A 3 dinding, infill 30 %. Semua STL sudah menghadap alas yang benar.
 
 Baut: 4 × M3 × 30 kepala benam + mur (PCB utama + rangka, dari bawah sasis, butuh 28,5 mm), 4 × M3 × 16 + mur (tutup
@@ -54,6 +59,20 @@ interface), strap velcro 16 mm ±15 cm, selotip busa 2 sisi (BMS, charger). Opsi
   ±4,5 % (hidung terangkat di atas ±1,6 m/s²) dengan kantong kosong; 4 mur M8 (±21 g) → ±12 %, ±4,3 m/s², massa ±339 g
   (batas 350). Hitungan di `mechanical/konsep-v19/gen_konsep.py`. Firmware: `Config::ACCEL_MAX_MM_S2` 800 mm/s²,
   perintah serial `acc`.
+
+## Revisi 11/12: dinding belakang untuk modul asli
+
+- **Charger** asli 40 × 20 mm (diukur user; tebal 5,2 masih perkiraan), dipasang **rebah dengan lubang USB-C ke kanan**
+  (pilihan user, menggantikan "USB-C ke atas" 03/12 yang membuat dinding setinggi 51,5 mm). Ceruk 40,4 × 20,6 × 0,8 di
+  muka luar, terbuka ke sisi kanan: ujung USB-C rata dengan sisi kanan ekor (x 40,8), steker dicolok dari samping.
+  Pad BAT/GND di ujung kiri charger, kabelnya lewat lubang 4,5 × 4 (x −6,0…−1,5, z 13,5–17,5) ke P+/P− BMS.
+- **BMS** 3S 20A yang terbeli tidak cocok untuk 2 sel → **BMS 2S 8A papan strip** (pilihan user). Ukurannya belum
+  diukur; dipakai 41 × 8 × 3 mm (listing 38–41 × 8 × 2,2–2,6). Ditempel di muka dalam di atas lubang kabel (z 20,5),
+  pad B−/B+ di ujung kiri (dekat kabel holder), BM/P−/P+ di ujung kanan. Muka dalam rata, BMS strip sampai
+  70 × 12 × 3 mm muat.
+- **Dinding** selebar ekor (±40,8) sampai z 34 tanpa penyempitan (bibir 1,2 mm di atas ceruk). Ekor sasis y −71,2
+  (BMS lebih tipis), robot **206,6 × 115 × 51,4 mm**, perkiraan **±316 g** (±337 g dengan 4 mur M8). Beban tumpuan depan
+  5,1 % (hidung terangkat di atas ±1,8 m/s², dulu 1,6) atau 12,7 % / ±4,6 m/s² dengan pemberat. Sasis 43,1 g (dulu 44,9).
 
 ## Keputusan 25/11
 
@@ -82,14 +101,14 @@ interface), strap velcro 16 mm ±15 cm, selotip busa 2 sisi (BMS, charger). Opsi
   dekat sensor, tinggi muka QRE1113GR tetap ±3,1 mm). Kalau user tetap memilih ball caster, dudukan ditambah setelah
   link barangnya ada.
 - **Ekor sasis** −43 → −47,5 supaya celah strap belakang muat di belakang pack; panjang robot 178,5 mm (sampai 03/12;
-  sejak 04/12 ekor −72,2 untuk holder + dinding belakang, panjang 207,6 mm).
+  sejak 04/12 ekor −72,2 untuk holder + dinding belakang, panjang 207,6 mm; sejak 11/12 −71,2, 206,6 mm).
 - **Kantong THT** (sejak 25/11 satu kantong polos, lihat di atas): celah PCB utama–sasis hanya 3 mm, ekor pin socket female ±3 mm, jadi tiap pad PTH (dari KiCad)
   diberi kantong dari atas sedalam 1 mm (lantai 1 mm); pulau pelat yang terkurung kantong ikut diturunkan. Sampai
   22/11 siang masih jendela tembus; diganti kantong buntu supaya bawah sasis rata (permintaan user). Piringan encoder
   sama: kantong dengan lantai 0,6 mm.
 - Mesh sensor konsep v18 (rev B) digeser untuk rev C di viewer: J1, U13, C1 mundur 2,5 mm.
 
-## Hasil cek (04/12)
+## Hasil cek (04/12, diulang 11/12 dengan hasil sama)
 
 - 0 tabrakan terhadap mesh konsep v19 (kotak pembatas; holder, sel, strap, BMS, charger dari konsep v19) + komponen
   KiCad (kaki THT PCB utama, sisi bawah PCB sensor, J1 sensor + steker).
@@ -103,6 +122,7 @@ interface), strap velcro 16 mm ±15 cm, selotip busa 2 sisi (BMS, charger). Opsi
 - Ukuran motor N20 diambil dari model v16 (12 × 10 mm, gearbox 9 mm, encoder ≤ Ø14): cetak uji dulu.
 - Bawah rata membuat celah PCB encoder (model r 6,2) ke lantai kantong tinggal 0,2 mm. Kalau PCB encoder motor asli
   lebih besar, `ENC_FLOOR` diturunkan atau kantong encoder dibuat tembus lagi. Potongan uji dudukan motor menjawab ini.
-- Holder 76 × 42 × 20 dari listing (belum diukur); BMS dan charger dari perkiraan modul umum.
+- Holder 76 × 42 × 20 dari listing (belum diukur); charger 40 × 20 diukur user tapi tebalnya perkiraan; BMS 2S 8A
+  dari listing (belum datang).
 - Rangka interface mengikuti socket J6 8,5 mm + header susun (board interface di z 36,1).
 - Massa dan keseimbangan dari perkiraan berat tiap bagian, belum ditimbang.

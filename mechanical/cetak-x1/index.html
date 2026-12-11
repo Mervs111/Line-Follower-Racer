@@ -72,7 +72,8 @@ section { min-width: 0; }
     <p class="lead">Sasis, tutup klem motor, rangka interface, velg + ban TPU, skid sensor, dan dua potongan uji. Semua STL
       sudah di posisi cetak (alas di bawah), tertutup rapat, dan bisa dicetak tanpa support. Lubang dan kaki THT dibaca
       langsung dari file KiCad yang sama dengan Gerber X1. <b>Revisi 04/12:</b> ekor sasis untuk holder 2 × 18650, dinding
-      belakang tempat BMS dan charger USB-C, dan kantong pemberat di hidung.</p>
+      belakang tempat BMS dan charger USB-C, dan kantong pemberat di hidung. <b>Revisi 11/12:</b> dinding belakang untuk
+      modul asli: charger 40 × 20 mm rebah dengan lubang USB-C ke kanan, BMS 2S 8A strip di muka dalam.</p>
   </header>
 
   <section aria-label="Model 3D">
@@ -111,7 +112,7 @@ section { min-width: 0; }
       <table>
         <thead><tr><th>Bagian</th><th>Jml</th><th>Ukuran cetak (mm)</th><th>Massa</th></tr></thead>
         <tbody>
-          <tr><td><span class="tag t1">1</span> Sasis<br><code>x1_sasis.stl</code></td><td class="n">1</td><td class="n">114,3 × 173,2 × 33,5</td><td class="n">44,9 g</td></tr>
+          <tr><td><span class="tag t1">1</span> Sasis<br><code>x1_sasis.stl</code></td><td class="n">1</td><td class="n">114,3 × 172,2 × 24,0</td><td class="n">43,1 g</td></tr>
           <tr><td><span class="tag t1">1</span> Tutup klem motor<br><code>x1_tutup_klem_kanan.stl</code>, <code>…_kiri.stl</code></td><td class="n">1 + 1</td><td class="n">21,2 × 32,1 × 3,0</td><td class="n">1,9 g</td></tr>
           <tr><td><span class="tag t2">1</span> Rangka interface<br><code>x1_rangka_interface.stl</code></td><td class="n">1</td><td class="n">83,5 × 53,5 × 19,5</td><td class="n">5,4 g</td></tr>
           <tr><td><span class="tag t2">1</span> Velg Ø34 × 18, 5 jari-jari Y<br><code>x1_velg.stl</code></td><td class="n">2</td><td class="n">29,6 × 29,6 × 18,0</td><td class="n">5,3 g</td></tr>
@@ -120,7 +121,7 @@ section { min-width: 0; }
           <tr><td><span class="tag t3">2</span> Ban TPU<br><code>x1_ban_tpu.stl</code></td><td class="n">2</td><td class="n">34,0 × 34,0 × 15,4</td><td class="n">5,3 g</td></tr>
           <tr class="sub"><td><span class="tag t1">3</span> Uji dudukan motor<br><code>x1_uji_dudukan_motor.stl</code></td><td class="n">1</td><td class="n">27,0 × 35,0 × 11,6</td><td class="n">4,3 g</td></tr>
           <tr class="sub"><td><span class="tag t1">3</span> Uji lubang as<br><code>x1_uji_lubang_as.stl</code></td><td class="n">1</td><td class="n">30,0 × 10,0 × 10,0</td><td class="n">3,5 g</td></tr>
-          <tr><td colspan="3"><b>Total badan</b> (tanpa uji, padat)</td><td class="n"><b>76 g</b></td></tr>
+          <tr><td colspan="3"><b>Total badan</b> (tanpa uji, padat)</td><td class="n"><b>74 g</b></td></tr>
         </tbody>
       </table>
       </div>
@@ -175,9 +176,10 @@ section { min-width: 0; }
       <li>Holder 2 × 18650 (tipe <b>seri</b>, tanpa sel) diletakkan di antara bibir di ekor sasis. Bor lantai holder Ø3,2
         dari bawah lewat 2 lubang sasis (jangan kena pelat kontak di dalam), lalu baut M3 × 6 kepala benam dari bawah,
         mur di lantai holder.</li>
-      <li>BMS ditempel di muka dalam dinding belakang (komponen menghadap holder), charger di ceruk muka luar dengan
-        lubang USB-C di atas. Kabel OUT charger lewat lubang di kiri bawah dinding ke P+/P− BMS; B+, B−, dan BM BMS ke
-        holder; P+/P− BMS ke J1 PCB utama (steker XH 2 pin, ukur polaritas dulu).</li>
+      <li>BMS 2S ditempel di muka dalam dinding belakang di atas lubang kabel (komponen menghadap holder, pad B−/B+ di
+        kiri). Charger ditempel rebah di ceruk muka luar, lubang USB-C rata dengan sisi kanan ekor (steker dicolok dari
+        samping). Kabel BAT/GND charger lewat lubang di kiri ceruk ke P+/P− BMS; B+, B−, dan BM BMS ke holder; P+/P−
+        BMS ke J1 PCB utama (steker XH 2 pin, ukur polaritas dulu).</li>
       <li>Sel 18650 masuk holder. Strap dilewatkan celah sasis di depan dan belakang holder, lalu diikat di atas sel.</li>
       <li>Kantong pemberat di hidung dibiarkan kosong dulu. Kalau saat dites hidung masih terangkat waktu start, isi
         2 mur M8 per kantong lalu kunci dengan lem tembak.</li>
@@ -198,10 +200,10 @@ section { min-width: 0; }
           utama 0,5 mm.</li>
         <li>Holder ke bibir 0,5 mm; tepi depan holder ke lingkaran ban 3,0 mm; BMS ke dinding 0,5 mm (tempat selotip);
           strap ke muka BMS 1,0 mm.</li>
-        <li>Robot 207,6 × 115 × 51,4 mm (batas lomba 250 × 200 × 100). Massa perkiraan ±318 g, atau ±339 g dengan 4 mur
+        <li>Robot 206,6 × 115 × 51,4 mm (batas lomba 250 × 200 × 100). Massa perkiraan ±316 g, atau ±337 g dengan 4 mur
           M8 di kantong pemberat (batas 350 g).</li>
-        <li>Keseimbangan (perkiraan): beban di tumpuan depan ±4,5 % kalau kantong kosong (hidung terangkat di atas
-          ±1,6 m/s²), ±12 % dengan 4 mur M8 (±4,3 m/s²). Firmware membatasi percepatan maju 0,8 m/s²; ubah lewat
+        <li>Keseimbangan (perkiraan): beban di tumpuan depan ±5,1 % kalau kantong kosong (hidung terangkat di atas
+          ±1,8 m/s²), ±12,7 % dengan 4 mur M8 (±4,6 m/s²). Firmware membatasi percepatan maju 0,8 m/s²; ubah lewat
           perintah serial <code>acc</code>.</li>
       </ul>
     </section>
@@ -210,8 +212,9 @@ section { min-width: 0; }
       <ul class="plain">
         <li>Ukuran motor dari model v16 (12 × 10 mm, gearbox 9 mm, piringan encoder ≤ Ø14). Cetak uji yang menjawab.</li>
         <li>Holder 76 × 42 × 20 mm dari listing, belum diukur. Lubang baut di lantai holder dibor sendiri.</li>
-        <li><b>Ukuran modul charger (20 × 32 × 5,2 mm) dan BMS (45 × 16 × 4 mm) masih perkiraan.</b> Kirim ukuran modul
-          asli (panjang, lebar, tebal, letak lubang USB-C), nanti ceruk dan dinding saya sesuaikan.</li>
+        <li><b>Tebal charger (5,2 mm) masih perkiraan</b>; panjang × lebar 40 × 20 sudah diukur. <b>BMS 2S 8A belum
+          datang</b>: dipakai 41 × 8 × 3 mm dari listing. Muka dalam dinding rata, BMS strip sampai 70 × 12 × 3 mm muat.
+          Kalau charger lebih tebal atau BMS lebih tebal dari 3 mm, kirim ukurannya.</li>
         <li><b>Ball caster</b> di RAB belum punya ukuran, jadi tumpuan depan sementara skid cetak di bawah PCB sensor.
           Kalau tetap mau ball caster, kirim link barangnya dan saya tambahkan dudukannya.</li>
         <li>Tinggi rangka interface mengikuti socket J6 8,5 mm + header susun (board di z 36,1 mm).</li>

@@ -93,12 +93,16 @@ HOLD_BOLT = [(-22.0, -41.0), (22.0, -41.0)]
 LIP_Z = CH_Z1 + 4.0
 STRAP_HW, STRAP_T = 8.75, 1.2               # strap velcro 16 mm
 SLOTS = [(-64.4, -62.2), (-19.4, -17.2)]    # celah strap di belakang dan di depan holder
-# dinding belakang (03/12, pilihan user): BMS 2S di muka dalam, charger USB-C 2S di ceruk muka luar, lubang USB-C ke
-# atas. Ukuran modul = PERKIRAAN modul umum (lebar x, tinggi z, tebal y termasuk komponen), modul asli belum diukur
-BMS = (45.0, 16.0, 4.0)
-CHG = (20.0, 32.0, 5.2)
+# dinding belakang (03/12, pilihan user): BMS 2S di muka dalam, charger USB-C 2S di ceruk muka luar.
+# 11/12: charger asli 40 x 20 mm (diukur user) dipasang REBAH dengan lubang USB-C ke kanan (pilihan user), ujung USB-C
+# rata dengan sisi kanan ekor. BMS diganti BMS 2S 8A papan strip (pilihan user); ukurannya belum diukur, dipakai
+# 41 x 8 x 3 (listing 38-41 x 8 x 2,2-2,6). Dinding selebar ekor tanpa penyempitan, muka dalam rata: BMS strip sampai
+# 70 x 12 x 3 mm muat di atas lubang kabel. Tebal charger 5,2 = perkiraan (belum diukur).
+BMS = (41.0, 8.0, 3.0)                      # lebar x, tinggi z, tebal y termasuk komponen (perkiraan dari listing)
+CHG = (40.0, 20.0, 5.2)                     # panjang x (USB-C di ujung kanan), lebar z, tebal y (tebal perkiraan)
 TAPE = 0.5                                  # selotip busa 2 sisi di punggung BMS
 BMS_Y0 = SLOTS[0][0] - 0.5                  # muka depan BMS (sisi komponen), di belakang strap
+BMS_Z0 = CH_Z1 + 8.5                        # dasar BMS, di atas lubang kabel
 WALL_T = 2.8
 WALL_Y1 = BMS_Y0 - BMS[2] - TAPE            # muka dalam dinding
 TAIL_Y = WALL_Y1 - WALL_T                   # muka luar dinding = ekor sasis (v19 -64, v18 cetak -47,5)
@@ -106,9 +110,9 @@ TAIL_HW = 40.8                              # setengah lebar ekor: holder 38 + k
 CHG_RECESS = 0.8                            # ceruk charger di muka luar dinding
 CHG_Y1 = TAIL_Y + CHG_RECESS                # punggung PCB charger
 CHG_Z0 = CH_Z1 + 0.5
-WALL_Z1 = CHG_Z0 + CHG[1] - 1.0             # puncak dinding 1 mm di bawah ujung charger: steker USB-C masuk dari atas
-WALL_TAPER = (CH_Z1 + 18.0, 13.5)           # dinding selebar ekor sampai z 30, lalu menyempit ke ±13,5 di puncak
-WIRE_HOLE = (-33.0, -27.0, CH_Z1 + 1.5, CH_Z1 + 5.5)   # lubang kabel charger -> BMS (x0, x1, z0, z1)
+CHG_X0 = TAIL_HW - CHG[0]                   # ujung kiri charger (pad BAT/GND); ujung USB-C rata dengan sisi kanan ekor
+WALL_Z1 = CHG_Z0 + CHG[1] + 1.5             # puncak dinding: bibir 1,2 mm di atas ceruk charger
+WIRE_HOLE = (CHG_X0 - 6.8, CHG_X0 - 2.3, CH_Z1 + 1.5, CH_Z1 + 5.5)   # lubang kabel charger -> BMS (x0, x1, z0, z1)
 # kantong pemberat hidung (04/12, pilihan user: batas percepatan di firmware + kantong pemberat): 2 kantong terbuka di
 # kiri-kanan hidung, di luar jalur kabel sensor (x -9,2..13,5) dan di depan tepi PCB utama (y 82). Dicetak kosong;
 # kalau hidung masih terangkat, isi mur/ring baja (2 mur M8 bertumpuk per kantong = ±21 g total) + lem tembak.
@@ -397,17 +401,11 @@ def tht_windows(utama, outline):
 
 
 def add_wall(p, out):
-    """dinding belakang (dipakai juga konsep v19): selebar ekor sampai WALL_TAPER, lalu menyempit bertangga 0,5 mm (tanpa
-    overhang); ceruk charger di muka luar (terbuka ke atas) dan lubang kabel charger -> BMS"""
+    """dinding belakang (dipakai juga konsep v19): selebar ekor sampai WALL_Z1; ceruk charger rebah di muka luar,
+    terbuka ke sisi kanan (lubang USB-C), dan lubang kabel charger -> BMS di kiri ceruk"""
     band = out.intersection(sbox(-WO, TAIL_Y - 1.0, WO, WALL_Y1))
-    zt, hw_top = WALL_TAPER
-    p.add(CH_Z1, zt, band)
-    n = int(round((WALL_Z1 - zt) / 0.5))
-    for k in range(n):
-        hw = TAIL_HW + (hw_top - TAIL_HW) * (k + 1) / n
-        p.add(zt + (WALL_Z1 - zt) * k / n, zt + (WALL_Z1 - zt) * (k + 1) / n,
-              band.intersection(sbox(-hw, TAIL_Y - 1.0, hw, WALL_Y1)))
-    p.cut(CHG_Z0 - 0.3, WALL_Z1, sbox(-CHG[0] / 2 - 0.4, TAIL_Y - 1.0, CHG[0] / 2 + 0.4, CHG_Y1))
+    p.add(CH_Z1, WALL_Z1, band)
+    p.cut(CHG_Z0 - 0.3, CHG_Z0 + CHG[1] + 0.3, sbox(CHG_X0 - 0.4, TAIL_Y - 1.0, WO, CHG_Y1))
     wx0, wx1, wz0, wz1 = WIRE_HOLE
     p.cut(wz0, wz1, sbox(wx0, TAIL_Y - 1.0, wx1, WALL_Y1 + 1.0))
     return p

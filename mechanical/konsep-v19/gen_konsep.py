@@ -7,8 +7,9 @@ di dalam lingkaran ban r 17), jadi holder dimundurkan sampai lepas dari lingkara
 Komponen lain (PCB utama/sensor rev B, rangka, board interface rev B) sama dengan v18.
 
 03/12/2026 (pilihan user lewat AskUserQuestion): modul charger USB-C 2S + BMS 2S di DINDING BELAKANG yang dicetak
-menyatu dengan ekor skid plate: BMS di muka dalam (di belakang strap), charger di ceruk muka luar dengan lubang USB-C
-menghadap ke atas, kabel charger lewat lubang dinding. Ukuran modul masih PERKIRAAN (modul asli belum diukur).
+menyatu dengan ekor skid plate: BMS di muka dalam (di belakang strap), charger di ceruk muka luar, kabel charger lewat
+lubang dinding. 11/12: charger asli 40 x 20 mm REBAH dengan lubang USB-C ke kanan (pilihan user), BMS diganti BMS 2S 8A
+papan strip (ukuran dari listing, belum diukur); tebal kedua modul masih perkiraan.
 Skid plate (outline + dinding) dan semua ukuran holder/strap/dinding/modul dibaca dari ../cetak-x1/gen_cetak_x1.py
 supaya model konsep dan STL cetak tidak bisa beda. Massa + beban caster dihitung dengan cara konsep v18 (mass_model).
 
@@ -191,49 +192,60 @@ for k in range(n - 1):
 add('Strap velcro 16 mm', 'strap', S, Pst, Ist)
 box('Gesper strap', 'buckle', S, -9.5, 9.5, YC - 2.2, YC + 2.2, TOP + 0.9, TOP + 2.7)
 
-# --- BMS 2S di muka dalam dinding belakang (ukuran perkiraan, grup 'bms'): punggung PCB ke selotip, komponen ke depan
+# --- BMS 2S 8A papan strip di muka dalam dinding belakang (grup 'bms'): punggung PCB ke selotip, komponen ke depan.
+# Ujung kiri = pad B-/B+ (dekat kabel holder), ujung kanan = pad BM/P-/P+ (ukuran dari listing, belum diukur)
 BW, BH, BT = C.BMS
-by0, bz0 = C.BMS_Y0 - BT, C.CH_Z1 + 0.5          # punggung BMS, dasar BMS
+by0, bz0 = C.BMS_Y0 - BT, C.BMS_Z0               # punggung BMS, dasar BMS
 B = 'bms'
 box('BMS 2S PCB', 'pcb_blue', B, -BW / 2, BW / 2, by0, by0 + 1.0, bz0, bz0 + BH)
-for x in (-13.0, -5.0, 3.0, 11.0):
-    box('BMS 2S MOSFET', 'black_plastic', B, x - 2.5, x + 2.5, by0 + 1.0, by0 + 2.6, bz0 + 4.0, bz0 + 10.0)
-box('BMS 2S IC proteksi', 'black_plastic', B, 14.5, 19.5, by0 + 1.0, by0 + BT, bz0 + 3.0, bz0 + 9.0)
-for z in (2.0, 6.0, 10.0, 14.0):                  # pad B-, B+, P-, P+ di ujung kiri (BM di ujung kanan)
-    box('BMS 2S pad', 'gold', B, -BW / 2 + 0.6, -BW / 2 + 3.6, by0 + 1.0, by0 + 1.1, bz0 + z - 1.0, bz0 + z + 1.0)
-box('BMS 2S pad', 'gold', B, BW / 2 - 3.6, BW / 2 - 0.6, by0 + 1.0, by0 + 1.1, bz0 + 7.0, bz0 + 9.0)
+for x in (-13.0, -6.0):                           # 2 MOSFET ganda SOP-8
+    box('BMS 2S MOSFET', 'black_plastic', B, x - 2.5, x + 2.5, by0 + 1.0, by0 + BT, bz0 + 2.0, bz0 + 6.0)
+box('BMS 2S IC proteksi', 'black_plastic', B, 3.0, 6.0, by0 + 1.0, by0 + 2.2, bz0 + 2.5, bz0 + 5.5)
+for z in (2.0, 6.0):                              # pad B-, B+ di ujung kiri
+    box('BMS 2S pad', 'gold', B, -BW / 2 + 0.6, -BW / 2 + 3.6, by0 + 1.0, by0 + 1.1, bz0 + z - 1.2, bz0 + z + 1.2)
+for z in (1.6, 4.0, 6.4):                         # pad BM, P-, P+ di ujung kanan
+    box('BMS 2S pad', 'gold', B, BW / 2 - 3.6, BW / 2 - 0.6, by0 + 1.0, by0 + 1.1, bz0 + z - 1.0, bz0 + z + 1.0)
 
-# --- charger USB-C 2S di ceruk muka luar dinding, lubang USB-C ke atas (ukuran perkiraan, grup 'chg')
+# --- charger USB-C 2S 40 x 20 rebah di ceruk muka luar dinding, komponen menghadap ke belakang, USB-C di ujung kanan
+# rata dengan sisi kanan ekor (grup 'chg'; letak komponen dari foto modul user, tebal perkiraan)
 CW, CHH, CT = C.CHG
-cy1, cz0 = C.CHG_Y1, C.CHG_Z0
-cz1 = cz0 + CHH
+cy1, cz0, cx0 = C.CHG_Y1, C.CHG_Z0, C.CHG_X0
+cz1, cx1 = cz0 + CHH, cx0 + CW
 K = 'chg'
-box('Charger USB-C PCB', 'pcb_blue', K, -CW / 2, CW / 2, cy1 - 1.2, cy1, cz0, cz1)
-box('Charger USB-C port', 'shield', K, -4.5, 4.5, cy1 - 1.2 - 3.2, cy1 - 1.2, cz1 - 7.0, cz1 + 0.3)
-box('Charger USB-C induktor', 'black_plastic', K, -8.0, -1.0, cy1 - CT, cy1 - 1.2, cz0 + 9.0, cz0 + 16.0)
-box('Charger USB-C IC', 'black_plastic', K, 1.5, 7.5, cy1 - 2.2, cy1 - 1.2, cz0 + 10.0, cz0 + 16.0)
-box('Charger USB-C pad OUT', 'gold', K, -6.0, 6.0, cy1 - 1.3, cy1 - 1.2, cz0 + 0.6, cz0 + 2.6)
+box('Charger USB-C PCB', 'pcb_blue', K, cx0, cx1, cy1 - 1.2, cy1, cz0, cz1)
+box('Charger USB-C port', 'shield', K, cx1 - 7.5, cx1 + 0.3, cy1 - 1.2 - 3.2, cy1 - 1.2, cz0 + 5.5, cz0 + 14.5)
+box('Charger USB-C induktor', 'black_plastic', K, cx1 - 20.0, cx1 - 12.5, cy1 - CT, cy1 - 1.2, cz1 - 7.0, cz1 - 0.6)
+for x in (cx1 - 22.8, cx1 - 28.8):                # 2 IC SOP-8
+    box('Charger USB-C IC', 'black_plastic', K, x, x + 5.0, cy1 - 2.9, cy1 - 1.2, cz1 - 14.3, cz1 - 8.3)
+box('Charger USB-C dioda', 'black_plastic', K, cx1 - 26.8, cx1 - 21.0, cy1 - 3.5, cy1 - 1.2, cz1 - 6.0, cz1 - 2.8)
+for z in (cz1 - 3.0, cz0 + 2.5):                  # pad BAT (atas) dan GND (bawah) di ujung kiri
+    box('Charger USB-C pad OUT', 'gold', K, cx0 + 0.8, cx0 + 3.3, cy1 - 1.3, cy1 - 1.2, z - 1.2, z + 1.2)
 
-# --- kabel: holder -> BMS (B+, B- dari ujung kiri holder; BM dari sambungan seri di ujung kanan), charger -> BMS
-# (lewat lubang dinding), BMS P+/P- -> J1 PCB utama (lewat atas ujung kiri holder dan motor kiri)
+# --- kabel: holder -> BMS (B+, B- dari ujung kiri holder ke ujung kiri BMS; BM dari sambungan seri di ujung kanan
+# holder), charger -> P+/P- BMS (lewat lubang dinding, di bawah BMS), BMS P+/P- -> J1 PCB utama (lewat atas holder,
+# ujung kiri holder, dan motor kiri)
 bf = C.BMS_Y0 + 0.4                                # tepat di depan muka komponen BMS
 for nm, mat, dx in (('Kabel holder +', 'wire_red', 0.0), ('Kabel holder -', 'wire_blk', 1.8)):
     tube(nm, mat, 'kabel', [[HX0 + 1.0, HY0 + 6 + dx, HZ0 + 19], [HX0 + 2.5, HY0 + 0.4, HZ0 + 22],
-                            [-31 + dx, HY0 - 1.4, HZ0 + 18], [-24.5 + dx, bf - 0.6, bz0 + 6.0 + dx * 2.2],
-                            [-BW / 2 + 2.1, bf - 0.2, bz0 + 2.0 + dx * 2.2]])
+                            [-31 + dx, HY0 - 1.4, HZ0 + 18], [-BW / 2 - 1.5 + dx, bf - 0.6, bz0 + 4.0],
+                            [-BW / 2 + 2.1, bf - 0.2, bz0 + 6.0 - dx * 2.2]])
 tube('Kabel holder BM', 'wire_blu', 'kabel', [[HX1 - 1.0, HY0 + 6, HZ0 + 19], [HX1 - 2.5, HY0 + 0.4, HZ0 + 22],
-                                            [31, HY0 - 1.4, HZ0 + 18], [BW / 2 - 2.1, bf - 0.2, bz0 + 8.0]])
+                                            [31, HY0 - 1.4, HZ0 + 18], [BW / 2 + 1.5, bf - 0.6, bz0 + 1.6],
+                                            [BW / 2 - 2.1, bf - 0.2, bz0 + 1.6]])
 wx = (C.WIRE_HOLE[0] + C.WIRE_HOLE[1]) / 2
 wz = (C.WIRE_HOLE[2] + C.WIRE_HOLE[3]) / 2
-for nm, mat, dx in (('Kabel charger +', 'wire_red', 0.0), ('Kabel charger -', 'wire_blk', 1.6)):
-    tube(nm, mat, 'kabel', [[-2.0 + dx * 2, cy1 - 1.9, cz0 + 1.6], [-8.0, C.TAIL_Y - 1.0, wz - 0.8 + dx * 0.5],
-                            [-22.0, C.TAIL_Y - 1.0, wz - 0.8 + dx * 0.5], [wx - 0.8 + dx, C.TAIL_Y + 0.4, wz],
-                            [wx - 0.8 + dx, C.WALL_Y1 + 0.9, wz], [-BW / 2 + 2.1, bf - 0.2, bz0 + 10.0 + dx * 2.5]])
+yi = C.WALL_Y1 + 1.2                               # jalur kabel di belakang muka dalam dinding, di bawah BMS
+for nm, mat, dx, pz, bz in (('Kabel charger +', 'wire_red', 0.0, cz1 - 3.0, 6.4),
+                            ('Kabel charger -', 'wire_blk', 1.6, cz0 + 2.5, 4.0)):
+    tube(nm, mat, 'kabel', [[cx0 + 2.0, cy1 - 1.9, pz], [cx0 - 1.0, C.TAIL_Y - 1.0, (pz + wz) / 2],
+                            [wx - 0.8 + dx, C.TAIL_Y - 0.6, wz], [wx - 0.8 + dx, yi, wz],
+                            [BW / 2 + 2.5 + dx, yi, wz - 0.8 + dx * 0.5], [BW / 2 + 2.5 + dx, yi + 0.6, bz0 + bz],
+                            [BW / 2 - 2.1, bf - 0.2, bz0 + bz]])
 for nm, mat, dx in (('Kabel BMS P+', 'wire_red', 0.0), ('Kabel BMS P-', 'wire_blk', 1.8)):
-    pts = [[-BW / 2 + 1.5, bf - 0.2, bz0 + 14.0 + dx], [-BW / 2 - 1.0, bf + 0.8, bz0 + 19.0 + dx],
-           [-33 + dx, HY0 + 1.0, HZ0 + 23.5 + dx], [-36 + dx, -44, HZ0 + 23.0], [-35 + dx, -24, HZ0 + 23.5],
-           [-26, -14 + dx, 31.5], [-12 + dx, -2, 31.5], [-2 + dx, 14, 31], [-1.2 + dx * 1.3, 24.5, 29.5],
-           [-1.2 + dx * 1.3, 28.1, 26.4]]
+    pts = [[BW / 2 - 1.5, bf - 0.2, bz0 + 6.4 - dx * 1.3], [BW / 2 - 3.0, bf + 0.6, HZ0 + 22.5 + dx],
+           [0.0, HY0 + 1.0, HZ0 + 23.5 + dx], [-33 + dx, HY0 + 1.0, HZ0 + 23.5 + dx], [-36 + dx, -44, HZ0 + 23.0],
+           [-35 + dx, -24, HZ0 + 23.5], [-26, -14 + dx, 31.5], [-12 + dx, -2, 31.5], [-2 + dx, 14, 31],
+           [-1.2 + dx * 1.3, 24.5, 29.5], [-1.2 + dx * 1.3, 28.1, 26.4]]
     tube(nm, mat, 'kabel', pts)
 
 d['meshes'] = meshes
@@ -251,15 +263,15 @@ BAL_Y = (C.BAL_IN[2] + C.BAL_IN[3]) / 2
 ITEMS = [
     (92, YC, ZC, '2 sel 18650 (2 x 46 g)'), (12, YC, HZ0 + 7, 'holder 2x18650'), (3, YC, TOP, 'strap + gesper'),
     (2, YC, HZ0 + 2, '2 baut + mur holder'),
-    (6, cy1 - CT / 2, (cz0 + cz1) / 2, 'modul charger USB-C 2S (perkiraan)'),
-    (3, by0 + BT / 2, bz0 + BH / 2, 'modul BMS 2S (perkiraan)'), (4, -45.0, 28.0, 'kabel baterai/BMS/charger'),
+    (6, cy1 - CT / 2, (cz0 + cz1) / 2, 'modul charger USB-C 2S 40 x 20 (massa perkiraan)'),
+    (3, by0 + BT / 2, bz0 + BH / 2, 'BMS 2S 8A strip (massa perkiraan)'), (4, -45.0, 28.0, 'kabel baterai/BMS/charger'),
     (6, 52, 30, 'rangka interface'), (24, 0, R_W, '2 motor + encoder'), (12, 0, R_W, '2 roda'),
     (14, EY, DK_Z0, 'ESP32 DevKit + socket'), (5, 46.0, MBT + 3, 'TB6612'), (4, 70.5, MBT + 4, 'MP1584'),
     (15.5, 51.4, C.MB_Z0 + 0.8, 'PCB utama FR4 (43 cm2)'), (10, 50, MBT + 4, 'konektor, saklar, buzzer, elko, dioda'),
     (14, 58, IBT + 3, 'board interface + OLED + tombol'), (10, 110, 5.6, 'PCB sensor + komponen'),
     (8, CASTER_Y, 5, 'ball caster'), (10, 55, 14, 'baut, mur, spacer'), (8, 45, 20, 'kabel'),
     (plate_v * 1.24 + 12, plate_poly.centroid.y, 11.5, 'skid plate PLA 2 mm + dudukan motor'),
-    (wall_v * 1.24, C.TAIL_Y + C.WALL_T / 2, 26.0, 'dinding belakang PLA'),
+    (wall_v * 1.24, C.TAIL_Y + C.WALL_T / 2, (C.CH_Z1 + C.WALL_Z1) / 2, 'dinding belakang PLA'),
     (bal_v * 1.24, BAL_Y, (C.CH_Z1 + C.BAL_Z1) / 2, 'kantong pemberat hidung PLA (kosong)'),
 ]
 BALLAST = (20.8, BAL_Y, C.CH_Z1 + 6.5, '4 mur M8 (2 per kantong pemberat)')
@@ -288,8 +300,16 @@ if C.BMS_Y0 > sum(C.SLOTS[0]) / 2 - C.STRAP_T / 2:
     prob.append('BMS menabrak strap')
 if BW / 2 > C.TAIL_HW - C.RIM_W:
     prob.append('BMS lebih lebar dari ekor')
-if cz1 - C.WALL_Z1 < 0.5:
-    prob.append('ujung charger tidak menonjol di atas dinding (steker USB-C terhalang)')
+if cx1 < C.TAIL_HW - 1e-6:
+    prob.append('ujung USB-C charger tidak sampai sisi kanan ekor (steker terhalang)')
+if cz1 + 0.3 > C.WALL_Z1 - 0.8:
+    prob.append('bibir di atas ceruk charger < 0,8 mm')
+if cx0 - 0.4 - C.WIRE_HOLE[1] < 1.5:
+    prob.append('dinding antara lubang kabel dan ceruk charger < 1,5 mm')
+if bz0 < C.WIRE_HOLE[3] + 1.0:
+    prob.append('BMS menutup lubang kabel')
+if bz0 + BH > C.WALL_Z1:
+    prob.append('BMS lebih tinggi dari dinding')
 for k, (v, lim) in enumerate(zip(dims, (250.0, 200.0, 100.0))):
     if v > lim:
         prob.append(f'ukuran {["panjang", "lebar", "tinggi"][k]} {v:.0f} > {lim:.0f} mm')

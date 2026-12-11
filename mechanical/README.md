@@ -15,11 +15,16 @@ lokal sama dengan v18). Urutan jalan: konsep v19 dulu, lalu cetak X1.
 - **04/12: charger + BMS di dinding belakang** (pilihan user 03/12): dinding 2,8 mm dicetak menyatu dengan ekor sasis
   (y −72,2…−69,4, sampai z 43,5); BMS 2S di muka dalam (di belakang strap), charger USB-C 2S di ceruk muka luar,
   lubang USB-C ke atas. Ukuran modul masih perkiraan (charger 20 × 32 × 5,2, BMS 45 × 16 × 4).
+- **11/12: dinding untuk modul asli**: charger 40 × 20 (diukur user) **rebah, lubang USB-C ke kanan** (pilihan user),
+  ceruk terbuka ke sisi kanan ekor; BMS 3S yang terbeli diganti **BMS 2S 8A strip** (41 × 8 × 3 dari listing, belum
+  diukur). Dinding selebar ekor sampai z 34 (dulu menyempit sampai 43,5), ekor y −71,2, robot 206,6 × 115 × 51,4 mm,
+  ±316 g (±337 g berpemberat), beban tumpuan depan 5,1% → hidung terangkat di atas ±1,8 m/s² (12,7%, ±4,6 m/s²
+  berpemberat).
 - 207,6 × 115 × 51,4 mm, perkiraan ±318 g (batas 250 × 200 × 100 mm, 350 g), puncak sel 32 mm. Beban di tumpuan
   depan ±4,5% → hidung terangkat di atas ±1,6 m/s². Pilihan user 04/12 "keduanya": **batas percepatan di firmware**
   (`Config::ACCEL_MAX_MM_S2` 800 mm/s², perintah serial `acc`) + **2 kantong pemberat terbuka di hidung sasis**
   (kosong dulu; 4 mur M8 ±21 g → ±12%, ±4,3 m/s², ±339 g).
-- Belum: holder, charger, BMS belum diukur; massa belum ditimbang.
+- Belum: holder dan tebal charger belum diukur, BMS 2S belum datang; massa belum ditimbang.
 
 ## Badan cetak X1 (22/11/2026, sasis direvisi 04/12 untuk konsep v19): STL siap cetak
 
