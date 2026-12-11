@@ -210,7 +210,9 @@ odejs` ke PATH.
   jalankan ulang; isian kuning `[[...]]` = data yang belum ada (jangan dikarang). **08/12: laporan sudah diisi
   langsung ke Google Doc kelompok** (salinan Google Docs dari .docx itu, ID `1jJWna7Vc0ub0q4MTs9M4CJD_HfcoXtCYEEGHKtOeSAA`)
   lewat `gdocs_laporan.py` (isi sama dengan `isi(T)`). Batch hanya berlaku untuk template asli; perubahan berikutnya
-  dilakukan langsung di Google Doc (edit kecil lewat konektor), bukan dengan mengisi ulang.
+  dilakukan langsung di Google Doc (edit kecil lewat konektor), bukan dengan mengisi ulang. **11/12**: II.2 A diganti
+  perhitungan lengkap gaya bab robot arm (fungsi `perhitungan(w)`, Tabel 2.3–2.14, Gambar 2.1–2.3 render v19), masuk
+  Google Doc lewat `gdocs_perhitungan.py`; massa 0,34 kg, torsi 0,118 kgf·cm/roda, lama pakai 3,1–6,0 jam.
 - Belum ikut rancangan terkini: `docs/skematik-v1.md`, `docs/minsys-v1.md`, `docs/gen_rab_pemeliharaan.py`,
   generator `hardware/tools/`.
 

@@ -416,12 +416,12 @@ def perhitungan(w):
     # ---------------------------------------------------------------- 5. keseimbangan
     w.sub("5. Keseimbangan dan batas percepatan")
     w.par("Baterai diletakkan di belakang poros roda, sedangkan PCB dan sensor berada di depan poros (Gambar 2.3). "
-          "Akibatnya titik berat robot hanya sedikit di depan poros roda. Saat robot berakselerasi, gaya inersia "
-          "pada titik berat cenderung mengangkat hidung robot. Hidung mulai terangkat bila momen gaya inersia "
-          "terhadap titik kontak roda melebihi momen berat robot, sehingga percepatan terbesar sebelum hidung "
-          "terangkat (amaks) adalah:")
+          "Akibatnya titik berat robot hanya sedikit di depan poros roda.")
     w.gambar("docs/laporan/gambar/v19-samping.png", 14, "Gambar 2.3",
              "Model LFM X1 tampak samping: baterai di belakang poros roda, PCB dan sensor di depan")
+    w.par("Saat robot berakselerasi, gaya inersia pada titik berat cenderung mengangkat hidung robot. Hidung mulai "
+          "terangkat bila momen gaya inersia terhadap titik kontak roda melebihi momen berat robot, sehingga "
+          "percepatan terbesar sebelum hidung terangkat (amaks) adalah:")
     w.par("~~m · a · zG > m · g · yG   →   amaks = g · yG / zG~~", align=C)
     w.par("yG adalah jarak titik berat di depan poros roda dan zG adalah tinggi titik berat dari lantai. Keduanya "
           "dihitung dari massa dan letak setiap kelompok komponen, yaitu yG = Σ(m · y) / Σm dan zG = Σ(m · z) / Σm, "

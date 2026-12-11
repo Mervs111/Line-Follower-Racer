@@ -4,6 +4,24 @@ Catatan apa yang dikerjakan tiap hari di repo (oleh user dan Claude Code), diran
 logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi kegiatan tim yang benar-benar terjadi.
 Entri terbaru di atas.
 
+## 11/12/2026
+- **Bagian perancangan dan perhitungan laporan diperluas** (permintaan user: "dibuat serupa dengan historis chat terkait
+  arm robot ... ditambahkan perhitungan untuk kelompokku"), gaya mengikuti dokumen "2.2.1 Perancangan dan
+  Implementasi Mekanik Robot" di Drive: tabel parameter dengan asal nilai, rumus langkah demi langkah, rekapitulasi, dan
+  catatan pendekatan statis. II.2 "A. Perhitungan rancangan" (1 tabel) diganti "A. Perancangan dan perhitungan" dengan 9
+  subbagian (konfigurasi, dimensi dan massa, kecepatan dan PWM, torsi, keseimbangan dan batas percepatan, encoder,
+  sensor, rangkaian dan daya, rekapitulasi), **12 tabel (2.3–2.14)** dan **3 gambar render konsep v19** (belakang,
+  urai, samping; `docs/laporan/gambar/v19-*.png`, dirender Playwright dari viewer v19). Tabel/gambar sesudahnya
+  dinomori ulang (Tabel 2.15–2.17, Gambar 2.4–2.6).
+- Angka dihitung ulang dengan rancangan terkini: massa 0,34 kg (dengan pemberat), jarak ban 97 mm, resistor 12k, titik
+  berat dari model massa konsep v19 (yG 3,2 → 8,7 mm dengan pemberat, amaks 1,6 → 4,3 m/s²). Berubah dari tabel lama:
+  torsi rancangan 0,10 → 0,118 kgf·cm per roda, daya 3,1–4,1 → 3,3–4,3 W, lama pakai 3,3–6,5 → 3,1–6,0 jam.
+  Asumsi yang tetap ditulis di laporan: massa belum ditimbang, PPR encoder 7 belum dikonfirmasi penjual.
+- Google Doc kelompok diisi lewat `docs/laporan/gdocs_perhitungan.py` (baru: `--hapus` membuang bagian A lama +
+  menomori ulang, `--sisip K` menyisipkan potongan K dari belakang ke depan), 5 potongan, tiap potongan dicek teksnya;
+  tata letak dicek dari ekspor PDF (bagian baru di halaman 9–17 dari 26). .docx dibuat ulang. Daftar Isi Google Doc
+  perlu diperbarui user.
+
 ## 08/12/2026
 - **Laporan akhir diisi langsung ke Google Doc kelompok** (permintaan user; file .docx kelompok di-"Save as Google
   Docs" oleh user karena konektor Docs tidak bisa mengedit file Office): isi `gen_laporan.py` masuk lewat konektor
