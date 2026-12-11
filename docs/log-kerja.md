@@ -5,6 +5,10 @@ logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi k
 Entri terbaru di atas.
 
 ## 11/12/2026
+- **BMS dipastikan 3S** dari foto sisi belakang: sablon "12.6V 锂电池保护板 REV 2.0" (papan proteksi baterai lithium
+  12,6 V), pad 0 / 4,2 / 8,4 / 12,6 V (4 titik = 3 sel) dan ⊕/⊖ "充电/放电" (P+/P−, cas/buang). Tidak bisa dipakai
+  untuk 2 sel → beli BMS 2S (cek: pad 0 / 4,2 / 8,4 V saja, 2 IC pelindung). Ukuran asli modul dari user: BMS
+  60 × 20 mm, charger 40 × 20 mm. Dinding belakang sasis belum diubah: ditunggu ukuran BMS 2S pengganti.
 - **Cek modul daya dari foto user**: BMS yang dibeli ternyata **3S 20A** (label 4,2 / 8,4 / 12,6 V, 3 IC pelindung),
   tidak bisa dipakai untuk baterai 2S (sel ketiga terbaca 0 V → keluaran diputus) → perlu BMS 2S. User bilang
   dibelinya BMS 2S 20A; belum pasti, menunggu cek listing atau uji keluaran P+/P− dengan 2 sel. Charger USB-C =
