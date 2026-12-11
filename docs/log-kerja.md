@@ -5,6 +5,9 @@ logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi k
 Entri terbaru di atas.
 
 ## 11/12/2026
+- Charger USB-C dicek user: keluaran BAT–GND tanpa baterai **±9 V** → bukan versi 3S (12,6 V), kemungkinan 2S
+  (8,4 V). Angka tanpa beban belum tentu tegangan cas: cek ulang dengan beban 1 kΩ, dan saat cas pertama ukur
+  tiap sel (berhenti kalau > 4,2 V) sampai BMS 2S terpasang.
 - **BMS dipastikan 3S** dari foto sisi belakang: sablon "12.6V 锂电池保护板 REV 2.0" (papan proteksi baterai lithium
   12,6 V), pad 0 / 4,2 / 8,4 / 12,6 V (4 titik = 3 sel) dan ⊕/⊖ "充电/放电" (P+/P−, cas/buang). Tidak bisa dipakai
   untuk 2 sel → beli BMS 2S (cek: pad 0 / 4,2 / 8,4 V saja, 2 IC pelindung). Ukuran asli modul dari user: BMS

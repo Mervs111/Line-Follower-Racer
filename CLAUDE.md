@@ -200,8 +200,8 @@ memakai pin map yang sama.
   ada (BMS kemungkinan sudah).** Resistor THT, kapasitor 100 nF, tombol 6×6, MSK-12D19, header dibeli offline 30/11.
   **11/12 (foto depan + belakang): BMS yang ada pasti 3S** (sablon belakang "12.6V 锂电池保护板 REV 2.0", pad
   0/4,2/8,4/12,6 V + ⊕/⊖ 充电/放电, 3 IC pelindung, 60 × 20 mm) walau dibeli sebagai 2S 20A → **perlu BMS 2S**.
-  Charger = modul boost USB-C 40 × 20 mm (LED CR/OK, USB-C di ujung pendek), versi 2S/3S belum dicek (USB tanpa
-  baterai, BAT–GND harus ±8,4 V). Penyesuaian dinding belakang (`BMS`/`CHG` di `gen_cetak_x1.py`) ditahan sampai
+  Charger = modul boost USB-C 40 × 20 mm (LED CR/OK, USB-C di ujung pendek), USB tanpa baterai BAT–GND ±9 V (user
+  11/12) → bukan 3S, kemungkinan 2S; tegangan akhir cas belum dicek (ukur dengan beban 1 kΩ / per sel saat OK). Penyesuaian dinding belakang (`BMS`/`CHG` di `gen_cetak_x1.py`) ditahan sampai
   BMS 2S pengganti ada dan diukur. MP1584 sudah terpasang, belum disetel (R6 terukur ±18 kΩ, kaki 2–3 tersambung).
 - Charter: `docs/charter.md`; docx dibuat ulang dengan `docs/charter-docx/gen_charter.js` (`npm i docx`, lalu
   `node gen_charter.js ../Project_Charter_PJBL.docx`; isinya harus sama dengan `charter.md`). Node.js 24 LTS sudah
