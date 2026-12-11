@@ -293,6 +293,297 @@ class TemplateDocx:
         self.d.save(str(out))
 
 
+def perhitungan(w):
+    """II.2 A: perancangan dan perhitungan (gaya bab perancangan mekanik robot arm kelompok lain, 11/12/2026).
+
+    Angka dari docs/perhitungan-motor.md (dihitung ulang dengan massa konsep v19, jarak ban 97 mm, pull-up 12k),
+    mechanical/konsep-v19/gen_konsep.py (massa, titik berat), dan RobotConfig.h (konstanta firmware)."""
+    C, R = WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.RIGHT
+    w.sub("A. Perancangan dan perhitungan")
+    w.par("Perancangan LFM X1 bertujuan menghasilkan robot yang mampu mengikuti garis hitam selebar 2 cm, mengenali "
+          "persimpangan, dan menjalankan rute per indeks dengan kecepatan rata-rata minimal 0,5 m/s, dengan biaya "
+          "dan cara perakitan yang tetap terjangkau. Perancangan meliputi penentuan konfigurasi robot, pemeriksaan "
+          "dimensi dan massa terhadap batas lomba, pemilihan motor beserta kebutuhan torsinya, keseimbangan robot, "
+          "resolusi encoder dan sensor, serta kebutuhan daya.")
+    w.par("Nilai rancangan tidak ditentukan sembarang, melainkan mempertimbangkan batas robot pada guidebook IARC "
+          "tingkat SD [2], sasaran terukur pada Project Charter, batas anggaran Rp1.000.000, serta keterbatasan "
+          "proses manufaktur (PCB tanpa plated through hole dan cetak 3D). Hasil perhitungan dipakai langsung sebagai "
+          "konstanta firmware. Nilai yang masih berupa asumsi disebutkan pada tiap tabel dan akan diganti dengan hasil "
+          "ukur setelah robot dirakit.")
+
+    # ---------------------------------------------------------------- 1. konfigurasi
+    w.sub("1. Konfigurasi robot")
+    w.par("LFM X1 memakai penggerak diferensial: dua roda di kiri dan kanan digerakkan motor masing-masing, "
+          "sedangkan bagian depan bertumpu pada satu titik tumpu. Robot membelok dengan membedakan kecepatan roda "
+          "kiri dan kanan, sehingga tidak memerlukan mekanisme kemudi. Seluruh PCB dan baterai dipasang pada satu "
+          "sasis skid plate cetak 3D yang dekat dengan lantai. Susunan subsistem robot dirangkum pada Tabel 2.3, "
+          "sedangkan bentuk keseluruhan dan susunan pemasangannya ditunjukkan pada Gambar 2.1 dan Gambar 2.2.")
+    w.caption("Tabel 2.3", "Konfigurasi dan fungsi subsistem robot", keep=True)
+    w.tabel([
+        ["Subsistem", "Komponen", "Fungsi"],
+        ["Penggerak", "2 motor N20 6 V 500 RPM dengan encoder; roda Ø34 × 18 mm (velg cetak 3D dan ban TPU)",
+         "Menggerakkan robot, membelok dengan selisih kecepatan kiri–kanan, mengukur jarak dan sudut"],
+        ["Tumpuan depan", "Ball caster (pada cetakan uji diganti skid cetak 3D di bawah PCB sensor)",
+         "Titik tumpu ketiga dan penjaga jarak sensor ke lantai"],
+        ["Sensor garis", "12 QRE1113GR pada PCB sensor berbentuk jangkar, multiplexer CD74HC4067M",
+         "Membaca posisi garis dan pola persimpangan"],
+        ["Pengendali", "ESP32 DevKit", "Kendali PID 1 kHz, pembacaan encoder, rute, dan menu"],
+        ["Driver motor", "TB6612FNG", "Mengatur arah dan kecepatan dua motor dengan PWM 20 kHz"],
+        ["Catu daya", "2 sel Li-ion 18650 seri (2S), BMS 2S, charger USB-C, buck converter MP1584",
+         "6,4–8,4 V untuk motor, 5 V untuk sensor dan logika"],
+        ["Antarmuka", "OLED 0,96 inci, 5 tombol, buzzer", "Menu, kalibrasi, dan informasi baterai"],
+        ["Badan", "Sasis skid plate dan rangka board interface cetak 3D (PLA/PETG)",
+         "Dudukan PCB, motor, dan baterai"],
+    ], [2.6, 6.6, 5.8])
+    w.gambar("docs/laporan/gambar/v19-belakang.png", 13, "Gambar 2.1",
+             "Model 3D LFM X1 (konsep v19) tampak perspektif dari belakang")
+    w.gambar("docs/laporan/gambar/v19-urai.png", 14, "Gambar 2.2", "Gambar urai susunan pemasangan LFM X1")
+
+    # ---------------------------------------------------------------- 2. dimensi dan massa
+    w.sub("2. Dimensi dan massa")
+    w.par("Ukuran dan massa robot diperiksa terhadap batas pada guidebook [2]. Dimensi diambil dari model 3D konsep "
+          "v19, sedangkan massa diperoleh dari penjumlahan perkiraan massa setiap komponen (rinciannya pada Tabel "
+          "2.8). Hasil pemeriksaan ditunjukkan pada Tabel 2.4.")
+    w.caption("Tabel 2.4", "Pemeriksaan dimensi dan massa terhadap batas lomba", keep=True)
+    w.tabel([
+        ["Parameter", "Rancangan", "Batas guidebook", "Sisa"],
+        ["Panjang", "207,6 mm", "250 mm", "42,4 mm"],
+        ["Lebar (sisi luar ban)", "115,0 mm", "200 mm", "85,0 mm"],
+        ["Tinggi (puncak OLED)", "51,4 mm", "100 mm", "48,6 mm"],
+        ["Massa, kantong pemberat kosong", "±318 g", "350 g", "±32 g"],
+        ["Massa, kantong pemberat berisi 4 mur M8", "±339 g", "350 g", "±11 g"],
+    ], [6.2, 3.0, 3.0, 2.8], rata=[None, C, C, C])
+    w.par("", after=0)
+    w.par("Seluruh dimensi masih di bawah batas. Sisa massa dengan pemberat hanya ±11 g, sehingga robot perlu "
+          "ditimbang setelah dirakit sebelum pemberat dipasang.")
+
+    # ---------------------------------------------------------------- 3. kecepatan
+    w.sub("3. Kecepatan dan tegangan motor")
+    w.par("Motor yang tersedia di pasaran dengan encoder adalah N20 6 V 500 RPM dengan rasio gearbox 30 : 1. "
+          "Kecepatan maksimum teoritis robot dihitung dari kecepatan putar motor tanpa beban (n) dan diameter "
+          "roda (D):")
+    w.par("~~v = π · D · n / 60 = π · 0,034 · 500 / 60 ≈ 0,89 m/s~~", align=C)
+    w.par("Untuk sasaran 0,5 m/s, roda cukup berputar n = 0,5 · 60 / (π · 0,034) ≈ 281 RPM, yaitu 56% dari "
+          "putaran tanpa beban. Pada beban rated (300 RPM menurut listing) kecepatan masih 0,53 m/s, sehingga "
+          "sasaran tetap tercapai walaupun motor dibebani penuh.")
+    w.par("Motor 6 V dipasok baterai 2S yang tegangannya 6,4–8,4 V. Supaya tegangan rata-rata motor tidak "
+          "melebihi 6 V dan kecepatan robot tidak berubah mengikuti kondisi baterai, duty PWM maksimum dibatasi "
+          "sebesar PWMmaks = 6,0 / Vbat berdasarkan tegangan baterai yang dibaca ADC, seperti pada Tabel 2.5.")
+    w.caption("Tabel 2.5", "Batas duty PWM motor terhadap tegangan baterai", keep=True)
+    w.tabel([
+        ["Kondisi baterai", "Vbat", "PWMmaks = 6,0 / Vbat", "Nilai PWM 8 bit"],
+        ["Penuh (4,2 V per sel)", "8,4 V", "71,4%", "182 / 255"],
+        ["Nominal (3,7 V per sel)", "7,4 V", "81,1%", "207 / 255"],
+        ["Batas bawah (3,2 V per sel)", "6,4 V", "93,8%", "239 / 255"],
+    ], [5.2, 2.4, 4.2, 3.2], rata=[None, C, C, C])
+    w.par("", after=0)
+
+    # ---------------------------------------------------------------- 4. torsi
+    w.sub("4. Kebutuhan torsi motor")
+    w.par("Perhitungan torsi dilakukan untuk memastikan motor mampu mempercepat robot dari diam sampai mendekati "
+          "kecepatan maksimum. Gaya yang harus diatasi adalah gaya untuk percepatan dan hambatan gulir roda. "
+          "Massa yang dipakai adalah massa terbesar, yaitu dengan pemberat, dibulatkan ke atas. Parameter "
+          "perhitungan ditunjukkan pada Tabel 2.6.")
+    w.caption("Tabel 2.6", "Parameter perhitungan torsi motor", keep=True)
+    w.tabel([
+        ["Parameter", "Simbol", "Nilai"],
+        ["Massa robot dengan pemberat (339 g, dibulatkan)", "m", "0,34 kg"],
+        ["Jari-jari roda (34 / 2)", "r", "17 mm"],
+        ["Percepatan rancangan: 0 → 0,9 m/s dalam 0,5 s (0,9 / 0,5)", "a", "1,8 m/s²"],
+        ["Koefisien hambatan gulir ban di banner (asumsi)", "Crr", "0,02"],
+        ["Percepatan gravitasi", "g", "9,81 m/s²"],
+        ["Faktor keamanan", "SF", "2"],
+        ["Torsi rated N20 500 RPM (listing)", "τrated", "0,20 kgf·cm"],
+        ["Torsi stall N20 500 RPM (listing)", "τstall", "0,45 kgf·cm"],
+    ], [9.0, 2.2, 3.8], rata=[None, C, C])
+    w.par("", after=0)
+    w.caption("Tabel 2.7", "Perhitungan torsi kebutuhan per roda", keep=True)
+    w.tabel([
+        ["Besaran", "Rumus", "Hasil"],
+        ["Gaya percepatan", "Fa = m · a = 0,34 · 1,8", "0,612 N"],
+        ["Hambatan gulir", "Frr = Crr · m · g = 0,02 · 0,34 · 9,81", "0,067 N"],
+        ["Gaya dorong total", "F = Fa + Frr", "0,679 N"],
+        ["Torsi total di kedua roda", "τ = F · r = 0,679 · 17", "11,54 N·mm"],
+        ["Torsi per roda", "τ / 2", "5,77 N·mm"],
+        ["**Torsi rancangan per roda**", "**SF · τ / 2 = 2 · 5,77**", "**11,54 N·mm ≈ 0,118 kgf·cm**"],
+    ], [4.6, 6.2, 4.2], rata=[None, None, C])
+    w.par("", after=0)
+    w.par("Dengan 1 kgf·cm = 98,07 N·mm, torsi rancangan setara 0,118 kgf·cm per roda. Torsi rated motor "
+          "0,20 kgf·cm adalah 1,7 kali torsi rancangan yang sudah memuat faktor keamanan 2, dan torsi stall "
+          "0,45 kgf·cm adalah 3,8 kalinya. Dengan demikian motor N20 500 RPM memenuhi kebutuhan torsi. Saat robot "
+          "melaju rata, motor hanya melawan hambatan gulir, sehingga bekerja dekat putaran tanpa bebannya.")
+
+    # ---------------------------------------------------------------- 5. keseimbangan
+    w.sub("5. Keseimbangan dan batas percepatan")
+    w.par("Baterai diletakkan di belakang poros roda, sedangkan PCB dan sensor berada di depan poros (Gambar 2.3). "
+          "Akibatnya titik berat robot hanya sedikit di depan poros roda. Saat robot berakselerasi, gaya inersia "
+          "pada titik berat cenderung mengangkat hidung robot. Hidung mulai terangkat bila momen gaya inersia "
+          "terhadap titik kontak roda melebihi momen berat robot, sehingga percepatan terbesar sebelum hidung "
+          "terangkat (amaks) adalah:")
+    w.gambar("docs/laporan/gambar/v19-samping.png", 14, "Gambar 2.3",
+             "Model LFM X1 tampak samping: baterai di belakang poros roda, PCB dan sensor di depan")
+    w.par("~~m · a · zG > m · g · yG   →   amaks = g · yG / zG~~", align=C)
+    w.par("yG adalah jarak titik berat di depan poros roda dan zG adalah tinggi titik berat dari lantai. Keduanya "
+          "dihitung dari massa dan letak setiap kelompok komponen, yaitu yG = Σ(m · y) / Σm dan zG = Σ(m · z) / Σm, "
+          "dengan rincian pada Tabel 2.8. Massa setiap komponen masih perkiraan dan belum ditimbang.")
+    w.caption("Tabel 2.8", "Massa dan letak titik berat kelompok komponen", keep=True)
+    w.tabel([
+        ["Kelompok komponen", "m (g)", "y (mm)", "z (mm)", "m · y (g·mm)", "m · z (g·mm)"],
+        ["Baterai 2 × 18650, holder, strap, baut holder", "109,0", "−41,0", "22,5", "−4.469,0", "2.449,6"],
+        ["Charger USB-C, BMS 2S, kabel baterai", "13,0", "−63,4", "26,5", "−824,7", "344,5"],
+        ["2 motor N20 dengan encoder dan 2 roda", "36,0", "0,0", "17,0", "0,0", "612,0"],
+        ["Sasis cetak 3D (skid plate, dudukan motor, dinding belakang, kantong pemberat)", "55,5", "2,8", "13,6",
+         "153,7", "755,8"],
+        ["PCB utama, ESP32, TB6612FNG, MP1584, konektor", "48,5", "50,6", "21,0", "2.454,1", "1.017,7"],
+        ["Board interface, OLED, tombol, rangka interface", "20,0", "56,2", "37,5", "1.124,0", "749,8"],
+        ["PCB sensor dan komponennya", "10,0", "110,0", "5,6", "1.100,0", "56,0"],
+        ["Ball caster", "8,0", "72,0", "5,0", "576,0", "40,0"],
+        ["Baut, mur, spacer, kabel", "18,0", "50,6", "16,7", "910,0", "300,0"],
+        ["**Jumlah tanpa pemberat**", "**318,0**", "**yG = 3,2**", "**zG = 19,9**", "**1.024,1**", "**6.325,4**"],
+        ["Pemberat 4 mur M8", "20,8", "91,8", "18,5", "1.908,4", "384,8"],
+        ["**Jumlah dengan pemberat**", "**338,8**", "**yG = 8,7**", "**zG = 19,8**", "**2.932,5**", "**6.710,2**"],
+    ], [5.4, 1.5, 1.9, 1.9, 2.2, 2.1], rata=[None, R, R, R, R, R], size=9)
+    w.par("", after=0)
+    w.par("Keterangan: y diukur dari poros roda, positif ke depan; z diukur dari lantai. Letak tiap kelompok adalah "
+          "rata-rata berbobot letak komponen penyusunnya pada model 3D.", size=10)
+    w.par("Tanpa pemberat diperoleh amaks = 9,81 · 3,2 / 19,9 ≈ 1,6 m/s². Nilai ini lebih kecil daripada "
+          "percepatan rancangan 1,8 m/s² pada Tabel 2.6, artinya hidung robot dapat terangkat saat start dan sensor "
+          "kehilangan garis. Karena itu ditempuh dua langkah: firmware membatasi percepatan sebesar 0,8 m/s² "
+          "(konstanta ACCEL_MAX_MM_S2), dan hidung sasis diberi dua kantong pemberat yang dapat diisi 4 mur M8. "
+          "Hasilnya ditunjukkan pada Tabel 2.9, dengan beban tumpuan depan = yG / 72 mm (letak ball caster).")
+    w.caption("Tabel 2.9", "Hasil perhitungan keseimbangan robot", keep=True)
+    w.tabel([
+        ["Kondisi", "Massa", "yG", "zG", "Beban tumpuan depan", "amaks", "Faktor keamanan (amaks / 0,8)"],
+        ["Kantong pemberat kosong", "±318 g", "3,2 mm", "19,9 mm", "4,5%", "1,6 m/s²", "2,0"],
+        ["Berisi 4 mur M8", "±339 g", "8,7 mm", "19,8 mm", "12,0%", "4,3 m/s²", "5,4"],
+    ], [3.6, 1.7, 1.6, 1.7, 2.2, 1.9, 2.3], rata=[None, C, C, C, C, C, C])
+    w.par("", after=0)
+    w.par("Dengan batas percepatan 0,8 m/s², torsi yang dibutuhkan saat start juga turun menjadi ±2,9 N·mm per "
+          "roda (tanpa faktor keamanan). Batas percepatan akan dinaikkan bertahap saat uji sampai hidung mulai "
+          "terangkat, lalu diturunkan 20%.")
+
+    # ---------------------------------------------------------------- 6. encoder
+    w.sub("6. Encoder dan belok 90°")
+    w.par("Sesuai arahan dosen, robot tidak memakai IMU. Belok 90° di persimpangan diukur dari putaran roda oleh "
+          "encoder, lalu dikunci kembali ke garis oleh sensor. Resolusi pengukuran jarak dan sudut ditunjukkan "
+          "pada Tabel 2.10.")
+    w.caption("Tabel 2.10", "Perhitungan resolusi encoder", keep=True)
+    w.tabel([
+        ["Parameter", "Simbol", "Nilai"],
+        ["Pulsa encoder per putaran poros motor (asumsi, menunggu konfirmasi penjual)", "PPR", "7"],
+        ["Rasio gearbox (listing)", "i", "30 : 1"],
+        ["Hitungan per putaran roda, dibaca kuadratur ×4 (7 · 30 · 4)", "CPR", "840"],
+        ["Jarak per hitungan (π · 34 / 840)", "Δs", "0,127 mm"],
+        ["Jarak antar tengah ban (model 3D)", "b", "97 mm"],
+        ["Busur tiap roda saat putar di tempat 90° ((π / 2) · (97 / 2))", "s90", "76,2 mm"],
+        ["Hitungan encoder per belok 90° (76,2 / 0,127)", "N90", "599"],
+        ["Resolusi sudut belok (90 / 599)", "–", "0,15° per hitungan"],
+        ["Laju hitungan pada 500 RPM (500 / 60 · 840)", "–", "7.000 per detik per roda"],
+    ], [9.4, 1.8, 3.8], rata=[None, C, C])
+    w.par("", after=0)
+    w.par("Resolusi 0,15° jauh lebih halus daripada kebutuhan belok pada simpang T 90°. Laju 7.000 hitungan per "
+          "detik dibaca oleh penghitung pulsa perangkat keras ESP32 (PCNT), sehingga tidak membebani prosesor.")
+
+    # ---------------------------------------------------------------- 7. sensor
+    w.sub("7. Sensor garis dan posisi garis")
+    w.par("Dua belas sensor disusun di sepanjang busur PCB sensor dengan jarak 8 mm. Setiap nilai sensor "
+          "dinormalisasi menjadi vi = 0–1000 berdasarkan hasil kalibrasi, lalu posisi garis dihitung sebagai "
+          "rata-rata berbobot koordinat x sensor (xi) dan diskalakan terhadap koordinat sensor terluar (x12):")
+    w.par("~~p = 1000 · (Σ vi · xi / Σ vi) / x12~~", align=C)
+    w.par("Nilai p berada pada rentang −1000 sampai +1000 (positif berarti garis di kanan robot). Parameter "
+          "geometri sensor ditunjukkan pada Tabel 2.11.")
+    w.caption("Tabel 2.11", "Parameter geometri dan pembacaan sensor garis", keep=True)
+    w.tabel([
+        ["Parameter", "Simbol", "Nilai"],
+        ["Jumlah sensor", "N", "12"],
+        ["Jarak antar sensor di sepanjang busur", "–", "8 mm"],
+        ["Koordinat x sensor 1–6 (sensor 7–12 simetris, bertanda positif)", "xi",
+         "−41,39; −35,26; −28,01; −20,19; −12,22; −4,25 mm"],
+        ["Lebar jangkauan baca (2 · 41,39)", "–", "82,8 mm"],
+        ["Jarak sensor di depan poros roda", "–", "114,7–126,3 mm"],
+        ["Lebar garis (guidebook)", "–", "20 mm"],
+        ["Sensor yang melihat garis sekaligus (20 / 8)", "–", "2–3 sensor"],
+        ["Satuan posisi (41,39 / 1000)", "–", "0,041 mm"],
+        ["Sasaran akurasi 2 mm dalam satuan posisi (2 / 0,041)", "–", "±48"],
+        ["Waktu baca 12 sensor lewat multiplexer (12 · ±30 µs)", "–", "±0,36 ms"],
+        ["Jarak tempuh per siklus kendali 1 ms pada 0,5 m/s", "–", "0,5 mm"],
+    ], [8.2, 1.6, 5.2], rata=[None, C, C])
+    w.par("", after=0)
+    w.par("Karena garis 20 mm selalu menutupi 2–3 sensor, rata-rata berbobot dapat menentukan posisi di antara "
+          "dua sensor, bukan hanya melompat per 8 mm. Pembacaan 12 sensor (±0,36 ms) juga muat dalam satu siklus "
+          "kendali 1 ms.")
+
+    # ---------------------------------------------------------------- 8. rangkaian dan daya
+    w.sub("8. Rangkaian dan daya")
+    w.par("Nilai komponen pasif dihitung dari tegangan kerja masing-masing bagian. Keluaran buck converter MP1584 "
+          "diatur 5,35 V supaya rel +5 V setelah dioda pelindung D1 (turun ±0,35 V) bernilai ±5,0 V. Beberapa "
+          "resistor dipasang 12 kΩ karena nilai rancangan (10 kΩ dan 33 kΩ) ukuran 0805 tidak tersedia; "
+          "perhitungan pada Tabel 2.12 memakai nilai yang dipasang.")
+    w.caption("Tabel 2.12", "Perhitungan komponen rangkaian", keep=True)
+    w.tabel([
+        ["Bagian", "Perhitungan", "Hasil"],
+        ["Arus LED IR sensor (R 220 Ω, VF ±1,2 V [4])", "I = (5,0 − 1,2) / 220",
+         "17,3 mA per sensor (maks. 50 mA); 207 mA untuk 12 sensor"],
+        ["Daya resistor LED (0805, 125 mW)", "P = I² · R = 0,0173² · 220", "66 mW"],
+        ["Pull-up fototransistor (12 kΩ)", "I = 3,3 / 12.000", "0,28 mA per sensor"],
+        ["Pembagi tegangan baterai (100 kΩ / 12 kΩ)", "VADC = Vbat · 12 / 112",
+         "8,4 V → 0,90 V; 7,4 V → 0,79 V; 6,4 V → 0,69 V"],
+        ["Resolusi baca tegangan baterai", "3,1 V / 4095 / 0,107", "±7 mV per langkah ADC"],
+        ["Tangga resistor 5 tombol (pull-up 12 kΩ; Rk = 1k, 3k9, 10k, 18k, 39k)", "V = 3,3 · Rk / (12k + Rk)",
+         "0,25 / 0,81 / 1,50 / 1,98 / 2,52 V"],
+        ["Arus basis buzzer (R 1 kΩ, pull-down 12 kΩ, S8050)", "IB = (3,3 − 0,7) / 1k − 0,7 / 12k",
+         "2,54 mA, cukup untuk arus kolektor ±216 mA (hFE ≥ 85)"],
+    ], [5.4, 4.8, 4.8])
+    w.par("", after=0)
+    w.par("Kebutuhan arus rel +5 V ditunjukkan pada Tabel 2.13. ESP32, OLED, dan encoder mengambil 3,3 V dari "
+          "regulator ESP32 yang dipasok rel +5 V, sehingga arusnya dihitung di rel +5 V.")
+    w.caption("Tabel 2.13", "Anggaran arus rel +5 V", keep=True)
+    w.tabel([
+        ["Beban", "Arus", "Keterangan"],
+        ["12 LED IR QRE1113GR", "207 mA", "Tabel 2.12"],
+        ["ESP32 dengan Wi-Fi aktif", "150 mA", "Rata-rata (asumsi), puncak ±300 mA"],
+        ["OLED 0,96 inci", "15 mA", "Asumsi"],
+        ["2 encoder motor", "10 mA", "Asumsi"],
+        ["12 pull-up fototransistor", "3,3 mA", "Tabel 2.12"],
+        ["**Total**", "**±386 mA**", "Buzzer (±30 mA) hanya sesekali"],
+    ], [5.4, 2.6, 7.0], rata=[None, C, None])
+    w.par("", after=0)
+    w.par("Daya keluaran buck 5,35 V · 0,386 A ≈ 2,06 W; dengan efisiensi 88% (asumsi) diambil ±2,3 W dari "
+          "baterai. Motor saat berjalan memakai 1–2 W (asumsi), sehingga daya total ±3,3–4,3 W. Energi baterai "
+          "2 × 3000 mAh pada 7,4 V yang dipakai sampai 3,2 V per sel (±90%) adalah ±20,0 Wh; untuk sel yang "
+          "kapasitas sebenarnya hanya 2000 mAh menjadi ±13,3 Wh. Lama pakai dihitung dengan t = E / P:")
+    w.par("~~t = 13,3 / 4,3 ≈ 3,1 jam (kemungkinan terburuk) sampai t = 20,0 / 3,3 ≈ 6,0 jam (nominal)~~", align=C)
+    w.par("Pengisian dengan adaptor 5 V 2 A (10 W, efisiensi charger 85%, asumsi) memberi arus ±1,0 A ke baterai "
+          "8,4 V, sehingga baterai penuh dalam ±3–3,5 jam.")
+
+    # ---------------------------------------------------------------- 9. rekap
+    w.sub("9. Rekapitulasi hasil perhitungan")
+    w.par("Hasil perhitungan rancangan dirangkum pada Tabel 2.14.")
+    w.caption("Tabel 2.14", "Rekapitulasi hasil perhitungan rancangan", keep=True)
+    w.tabel([
+        ["Besaran", "Hasil", "Sasaran / batas", "Keterangan"],
+        ["Kecepatan maksimum teoritis", "0,89 m/s", "≥ 0,5 m/s", "Memenuhi"],
+        ["Torsi rancangan per roda (SF 2)", "0,118 kgf·cm", "Rated 0,20 kgf·cm", "Memenuhi (1,7×)"],
+        ["Dimensi p × l × t", "207,6 × 115 × 51,4 mm", "250 × 200 × 100 mm", "Memenuhi"],
+        ["Massa", "±318 g (±339 g berpemberat)", "350 g", "Memenuhi (perkiraan)"],
+        ["Percepatan hidung terangkat", "1,6 m/s² (4,3 m/s² berpemberat)", "Batas firmware 0,8 m/s²",
+         "Memenuhi"],
+        ["Resolusi sudut belok", "0,15° per hitungan", "Belok 90°", "Memenuhi (PPR asumsi)"],
+        ["Satuan posisi garis", "0,041 mm", "Akurasi ≤ 2 mm", "Memenuhi"],
+        ["Waktu baca 12 sensor", "±0,36 ms", "Siklus kendali 1 ms", "Memenuhi"],
+        ["Arus LED sensor", "17,3 mA", "Maks. 50 mA", "Memenuhi"],
+        ["Daya total", "±3,3–4,3 W", "–", "–"],
+        ["Lama pakai berjalan terus", "±3,1–6,0 jam", "±3 jam (Project Charter)", "Memenuhi"],
+    ], [4.4, 4.0, 3.6, 3.0], rata=[None, C, C, C])
+    w.par("", after=0)
+    w.par("Perhitungan di atas merupakan pendekatan statis dan kuasi-statis dengan beberapa asumsi: massa komponen "
+          "belum ditimbang, PPR encoder belum dikonfirmasi penjual, koefisien hambatan gulir, efisiensi buck, dan "
+          "arus beban diperkirakan, serta gesekan gearbox, slip ban, dan perubahan arah belum diperhitungkan. "
+          "Karena itu hasilnya belum sepenuhnya menggambarkan kondisi kerja robot. Diameter roda, jarak antar ban, "
+          "PPR encoder, koreksi pembacaan ADC, dan batas percepatan akan diukur ulang setelah robot dirakit, dan "
+          "nilainya diperbarui pada konstanta firmware.")
+
+
 def isi(T):
     """Seluruh isi laporan. T: adaptor template (TemplateDocx atau adaptor Google Docs)."""
     # ================================================================ sampul
@@ -488,39 +779,24 @@ def isi(T):
 
     # 2.2 Project yang Terselesaikan
     w = T.penulis(50)
-    w.sub("A. Perhitungan rancangan")
-    w.par("Kecepatan maksimum teoritis dihitung dari kecepatan putar motor tanpa beban dan diameter roda: "
-          "v = π · D · n / 60 = π · 0,034 · 500 / 60 = 0,89 m/s, sehingga sasaran 0,5 m/s memiliki cadangan. "
-          "Ringkasan perhitungan ditunjukkan pada Tabel 2.3.")
-    w.caption("Tabel 2.3", "Ringkasan perhitungan rancangan", keep=True)
-    w.tabel([
-        ["Besaran", "Hasil", "Pembanding"],
-        ["Kecepatan maksimum teoritis", "0,89 m/s", "Sasaran ≥ 0,5 m/s: memenuhi"],
-        ["Torsi desain per roda (massa 0,30 kg, safety factor 2)", "10,2 N·mm ≈ 0,10 kg·cm",
-         "Torsi rated N20 0,2 kg·cm (1,9×); stall 0,45 kg·cm (4,3×)"],
-        ["Daya total", "3,1–4,1 W", ""],
-        ["Lama pakai (berjalan terus)", "3,3–6,5 jam", "Baterai 2S 3000 mAh"],
-        ["Waktu cas", "±3–3,5 jam", "Adaptor 5 V 2 A"],
-        ["Pembagi tegangan baterai (100k/12k)", "8,4 V → 0,90 V di GPIO39", "Resolusi ±7 mV per langkah ADC"],
-    ], [6.0, 4.0, 5.0])
-    w.par("", after=0)
+    perhitungan(w)
 
     w.sub("B. Elektronik dan PCB")
     w.par("Elektronik dibagi menjadi tiga PCB. **PCB sensor** berbentuk jangkar selebar 95 mm memuat 12 QRE1113GR "
           "dengan jarak 8 mm di sepanjang busur, multiplexer CD74HC4067M, dan konektor JST XH 8 pin ke PCB utama "
-          "(Gambar 2.1). Desainnya melewati empat revisi (A sampai D); revisi D mengurangi via dari 72 menjadi 34. "
+          "(Gambar 2.4). Desainnya melewati empat revisi (A sampai D); revisi D mengurangi via dari 72 menjadi 34. "
           "PCB sensor sudah dicetak. **Board interface** berukuran 39 × 45 mm memuat soket OLED dan lima tombol "
           "(KEMBALI, ATAS, OK, BAWAH, LANJUT) yang dibaca lewat tangga resistor pada satu pin ADC (GPIO34), "
           "sudah dicetak.")
-    w.gambar("hardware/sensor-garis/revisi/rev-d/rev-d-bawah.png", 12, "Gambar 2.1",
+    w.gambar("hardware/sensor-garis/revisi/rev-d/rev-d-bawah.png", 12, "Gambar 2.4",
              "Render PCB sensor tampak bawah: 12 QRE1113GR di busur berbentuk jangkar")
     w.par("**PCB utama** berbentuk trapesium 86,6/62 × 58 mm memuat soket ESP32 DevKit, modul TB6612FNG, modul "
-          "buck MP1584, konektor motor, sensor, baterai, dan board interface (Gambar 2.2). Karena tempat cetak di "
+          "buck MP1584, konektor motor, sensor, baterai, dan board interface (Gambar 2.5). Karena tempat cetak di "
           "Surabaya (ELMECH PCB) tidak menyediakan plated through hole (PTH), PCB utama dirancang ulang: kaki "
           "komponen yang tertutup badan disolder di sisi bawah, 51 via dibuat dari kawat yang disolder di kedua "
           "sisi, dan R1–R5 diganti SMD 0805 di sisi bawah. Hasil cek desain: DRC 0 error dan 0 sambungan terbuka. "
           "PCB utama diajukan cetak pada 05/12/2026.")
-    w.gambar("hardware/pcb-utama/tanpa-pth/jadi/render-atas.png", 11, "Gambar 2.2",
+    w.gambar("hardware/pcb-utama/tanpa-pth/jadi/render-atas.png", 11, "Gambar 2.5",
              "Render PCB utama versi tanpa PTH tampak atas")
 
     w.sub("C. Mekanik")
@@ -559,21 +835,21 @@ def isi(T):
     w.par("Simulasi memenuhi syarat pitching dosen. Logika kendali (PID, deteksi persimpangan dari sensor lengan, "
           "path planning per indeks, belok encoder lalu kunci sensor, rute terpendek) ditulis sekali dalam Python "
           "dan dipakai bersama oleh uji 2D dan CoppeliaSim Edu 4.10 [9], [10] dengan fisika roda Bullet. Arena "
-          "berupa grid 4 × 4 berjarak 30 cm. Hasilnya ditunjukkan pada Tabel 2.4 dan Gambar 2.3.")
-    w.caption("Tabel 2.4", "Hasil simulasi path planning", keep=True)
+          "berupa grid 4 × 4 berjarak 30 cm. Hasilnya ditunjukkan pada Tabel 2.15 dan Gambar 2.6.")
+    w.caption("Tabel 2.15", "Hasil simulasi path planning", keep=True)
     w.tabel([
         ["Skenario", "Simulator", "Waktu tempuh", "Jarak berhenti ke tujuan", "Hasil"],
         ["Rute contoh per indeks", "Uji 2D", "8,2 s", "9 mm", "LULUS"],
         ["Rute contoh per indeks", "CoppeliaSim", "8,30 s", "12,6 mm", "LULUS"],
         ["Rute terpendek (BFS) dengan halangan", "CoppeliaSim", "5,69 s", "11,2 mm", "LULUS"],
     ], [5.0, 2.6, 2.4, 3.0, 2.0], rata=[None, C, C, C, C])
-    w.gambar("simulasi/hasil/coppeliasim_jendela.png", 14, "Gambar 2.3",
+    w.gambar("simulasi/hasil/coppeliasim_jendela.png", 14, "Gambar 2.6",
              "Simulasi robot pada arena grid 4 × 4 di CoppeliaSim")
     w.par("Selain itu, firmware asli dijalankan di simulator Wokwi dengan chip tiruan robot, dan menu OLED "
           "dijalankan di peramban (WebAssembly) untuk pratinjau tampilan sebelum perangkat keras tersedia.")
 
     w.sub("G. Anggaran")
-    w.caption("Tabel 2.5", "Ringkasan RAB (harga hasil validasi marketplace, 27/10/2026)", keep=True)
+    w.caption("Tabel 2.16", "Ringkasan RAB (harga hasil validasi marketplace, 27/10/2026)", keep=True)
     w.tabel([
         ["Kelompok", "Jumlah"],
         ["Electrical (ESP32, sensor, mux, driver, motor, baterai, BMS, charger, buck, konektor, fabrikasi PCB, "
@@ -588,7 +864,7 @@ def isi(T):
           "Realisasi belanja [[direkap ulang dari nota]].")
 
     w.sub("H. Penyimpangan dari rencana")
-    w.caption("Tabel 2.6", "Penyimpangan dari Project Charter", keep=True)
+    w.caption("Tabel 2.17", "Penyimpangan dari Project Charter", keep=True)
     w.tabel([
         ["Rencana", "Realisasi", "Alasan dan tindak lanjut"],
         ["Platform block coding berbasis web (Blockly)", "Extension Mind+ V2 (aplikasi desktop)",
