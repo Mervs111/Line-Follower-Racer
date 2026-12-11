@@ -5,6 +5,10 @@ logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi k
 Entri terbaru di atas.
 
 ## 11/12/2026
+- **BMS diganti BMS 2S 8A** (pilihan user, foto listing): papan strip, B− dan B+ di satu ujung, BM, P−, P+ di ujung
+  lain; B+ ke + sel atas, BM ke sambungan tengah, B− ke − sel bawah, charger dan robot di P+/P−. 8 A jauh di atas
+  arus puncak robot (±1,5 A: 2 motor ±0,6 A asumsi + elektronik). Dari foto kemungkinan hanya proteksi tanpa
+  balancing → cek tegangan tiap sel sesekali. Ukuran belum ada; dinding belakang masih ditahan.
 - Charger USB-C dicek user: keluaran BAT–GND tanpa baterai **±9 V** → bukan versi 3S (12,6 V), kemungkinan 2S
   (8,4 V). Angka tanpa beban belum tentu tegangan cas: cek ulang dengan beban 1 kΩ, dan saat cas pertama ukur
   tiap sel (berhenti kalau > 4,2 V) sampai BMS 2S terpasang.

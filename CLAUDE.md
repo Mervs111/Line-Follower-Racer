@@ -199,7 +199,8 @@ memakai pin map yang sama.
   **03/12 (info user): QRE ×12, CD74HC4067M, motor N20, OLED, TB6612, MP1584, 2× 18650, modul charger sudah
   ada (BMS kemungkinan sudah).** Resistor THT, kapasitor 100 nF, tombol 6×6, MSK-12D19, header dibeli offline 30/11.
   **11/12 (foto depan + belakang): BMS yang ada pasti 3S** (sablon belakang "12.6V 锂电池保护板 REV 2.0", pad
-  0/4,2/8,4/12,6 V + ⊕/⊖ 充电/放电, 3 IC pelindung, 60 × 20 mm) walau dibeli sebagai 2S 20A → **perlu BMS 2S**.
+  0/4,2/8,4/12,6 V + ⊕/⊖ 充电/放电, 3 IC pelindung, 60 × 20 mm) walau dibeli sebagai 2S 20A → **diganti BMS 2S 8A** (pilihan user 11/12: papan
+  strip, B−/B+ di satu ujung, BM/P−/P+ di ujung lain, 2 MOSFET SOP-8; kemungkinan tanpa balancing; ukuran belum).
   Charger = modul boost USB-C 40 × 20 mm (LED CR/OK, USB-C di ujung pendek), USB tanpa baterai BAT–GND ±9 V (user
   11/12) → bukan 3S, kemungkinan 2S; tegangan akhir cas belum dicek (ukur dengan beban 1 kΩ / per sel saat OK). Penyesuaian dinding belakang (`BMS`/`CHG` di `gen_cetak_x1.py`) ditahan sampai
   BMS 2S pengganti ada dan diukur. MP1584 sudah terpasang, belum disetel (R6 terukur ±18 kΩ, kaki 2–3 tersambung).
