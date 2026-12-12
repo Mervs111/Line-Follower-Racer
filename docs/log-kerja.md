@@ -5,6 +5,11 @@ logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi k
 Entri terbaru di atas.
 
 ## 12/12/2026
+- **OLED gelap kalau robot dinyalakan dari baterai** (laporan user; dari USB menyala). Dugaan: ESP32 dan OLED dapat
+  daya bersamaan, perintah init `oled.begin()` di `setup()` terkirim sebelum OLED siap; lewat USB tertutup karena
+  serial monitor me-reset ESP32 sesudah daya stabil. `Ui.cpp`: OLED di-init ulang sekali 1 s sesudah nyala (tanpa
+  menahan loop). Dicek `clang++ -fsyntax-only -Wall -Wextra` dengan shim pratinjau OLED + U8g2 dari GitHub (bersih);
+  build PlatformIO belum (tidak ada di sesi cloud). Menunggu tes user.
 - **ESP32 tidak nyala tanpa USB (laporan user, baterai terpasang, MP1584 terukur 5,8 V)**: dicek dari PCB utama tanpa PTH,
   +5V dari D1 ke VIN ESP32 lewat **kaki 1 D1 di F.Cu saja** → via (x −21,7; y 61,1) → B.Cu ke pin 15 U1 (README
   tanpa-pth sudah mencatat: D1 kaki 1 dan Q1 kaki 3 wajib disolder dari atas). Wiring diagram belum menyebutnya:

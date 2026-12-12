@@ -635,9 +635,21 @@ void uiRouteFinished() {
   needDraw = true;
 }
 
+// Dari baterai, ESP32 dan OLED mendapat daya bersamaan: perintah init di setup() bisa datang sebelum OLED siap, lalu
+// layar tetap gelap. Lewat USB tidak kelihatan karena serial monitor me-reset ESP32 sesudah daya stabil. Jadi OLED
+// di-init ulang sekali OLED_REINIT_MS sesudah nyala (±25 ms, robot masih diam), tanpa menahan loop.
+static const uint32_t OLED_REINIT_MS = 1000;
+
 void uiUpdate() {
   uint32_t now = millis();
   static uint32_t lastPoll = 0, lastDraw = 0;
+  static bool oledReinitDone = false;
+  if (!oledReinitDone && now >= OLED_REINIT_MS) {
+    oledReinitDone = true;
+    oled.begin();
+    oled.setFontMode(1);
+    needDraw = true;
+  }
   bool moving = (mode == MODE_ROUTE || mode == MODE_FOLLOW);
 
   // tombol tiap 5 ms (saat berjalan tiap 20 ms: cukup untuk STOP, hemat ADC)
