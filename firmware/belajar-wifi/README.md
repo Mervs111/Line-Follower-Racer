@@ -8,7 +8,7 @@ Dicek kompilasi di core ESP32 2.0.17 dan 4.0.0 tanpa warning (01/12/2026), **bel
 |---|---|---|
 | `01_halo_wifi` | hotspot + halaman pertama | ESP32 + USB saja |
 | `02_data_robot` | HP menampilkan baterai, tombol, encoder, 12 sensor (diperbarui 5× per detik) | + board interface / motor dengan encoder |
-| `03_kendali_hp` | tombol MAJU / KIRI / KANAN / MUNDUR / BUNYI dari HP + pengaman deadman | + TB6612 + motor + baterai (roda diangkat) |
+| `03_kendali_hp` | tombol MAJU / KIRI / KANAN / MUNDUR / BUNYI dari HP, atau keyboard laptop (panah / WASD) + pengaman deadman | + TB6612 + motor + baterai (roda diangkat) |
 
 ## Cara cepat: VS Code / PlatformIO (12/12)
 
@@ -42,6 +42,10 @@ Tidak perlu library tambahan: `WiFi.h` dan `WebServer.h` sudah ikut paket esp32.
 2. Tools > Serial Monitor, 115200 baud: muncul `Hotspot siap` dan alamatnya.
 3. HP: Wi-Fi > **LFM-X1**, kata sandi **lfmx1234**. Kalau HP bilang "tidak ada internet", pilih tetap tersambung.
 4. Browser HP: `192.168.4.1`.
+
+**Dari laptop** sama saja: Wi-Fi laptop ke **LFM-X1** (internet laptop putus selama tersambung), browser ke
+`192.168.4.1`. Di `03_kendali_hp` robot bisa dikendalikan keyboard: tahan panah / WASD = jalan, lepas = berhenti,
+spasi = stop, B = bunyi, `-` / `+` = kecepatan. Pindah jendela saat menahan tombol juga menghentikan motor.
 
 Upload sketch ini **menimpa program robot** di ESP32. Untuk kembali ke program robot: `pio run -t upload` di folder
 `firmware`. Kalibrasi sensor dan pengaturan PID di NVS tidak ikut terhapus.

@@ -1,4 +1,5 @@
-// Langkah 3: HP mengirim perintah ke robot (tes motor dan buzzer), robot mengirim balik baterai + encoder.
+// Langkah 3: HP atau laptop mengirim perintah ke robot (tes motor dan buzzer), robot mengirim balik baterai +
+// encoder. Laptop: sambung ke Wi-Fi LFM-X1, buka 192.168.4.1, kendalikan dengan keyboard (panah / WASD ditahan).
 //
 // Yang dipelajari:
 //   - Parameter di alamat: /motor?l=120&r=-120 lalu dibaca dengan server.arg("l").
@@ -107,7 +108,8 @@ const char PAGE[] = R"rawliteral(<!doctype html>
   body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; background: #101412; color: #e3eae5;
          -webkit-user-select: none; user-select: none; }
   h1 { font-size: 20px; margin: 0 0 4px; color: #e3924d; }
-  .warn { font-size: 13px; color: #f2c08f; margin: 0 0 12px; }
+  .warn { font-size: 13px; color: #f2c08f; margin: 0 0 4px; }
+  .keys { font-size: 13px; color: #9fb0a6; margin: 0 0 12px; }
   .card { background: #182019; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
   .row { display: flex; justify-content: space-between; padding: 4px 0; }
   .num { font-family: ui-monospace, monospace; font-size: 17px; }
@@ -122,6 +124,7 @@ const char PAGE[] = R"rawliteral(<!doctype html>
 <body>
   <h1>LFM X1 kendali</h1>
   <p class="warn">Angkat robot dulu. Tahan tombol arah, lepas = berhenti.</p>
+  <p class="keys">Laptop: tahan panah / WASD, spasi = stop, B = bunyi, - / + = kecepatan.</p>
   <div class="card">
     <div class="row"><span>Baterai</span><span class="num" id="bat">-</span></div>
     <div class="row"><span>Encoder kiri / kanan</span><span class="num" id="enc">-</span></div>
@@ -159,8 +162,38 @@ const char PAGE[] = R"rawliteral(<!doctype html>
     b.addEventListener("pointercancel", stop);
   }
   document.getElementById("stop").onclick = stop;
-  document.getElementById("beep").onclick = () => fetch("/beep?ms=300").catch(() => {});
+  const beep = () => fetch("/beep?ms=300").catch(() => {});
+  document.getElementById("beep").onclick = beep;
   document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
+
+  // Keyboard laptop: tahan tombol arah = jalan, lepas = berhenti (pengaman deadman sama dengan tombol layar).
+  // Tombol yang ditahan mengirim keydown berulang (e.repeat): diabaikan, karena start() sudah mengirim tiap 150 ms.
+  const KEYS = { ArrowUp: [1, 1], w: [1, 1], ArrowDown: [-1, -1], s: [-1, -1],
+                 ArrowLeft: [-1, 1], a: [-1, 1], ArrowRight: [1, -1], d: [1, -1] };
+  let held = null;
+  const keyName = (e) => (e.key.length === 1 ? e.key.toLowerCase() : e.key);
+  function mark(dir) {
+    for (const b of document.querySelectorAll("button[data-l]"))
+      b.classList.toggle("on", !!dir && +b.dataset.l === dir[0] && +b.dataset.r === dir[1]);
+  }
+  function release() { held = null; mark(null); stop(); }
+  function setSpeed(v) { spd.value = Math.min(255, Math.max(40, v)); spd.oninput(); }
+  document.addEventListener("keydown", (e) => {
+    const k = keyName(e);
+    if (k === " ") { e.preventDefault(); release(); return; }
+    if (k === "b") { if (!e.repeat) beep(); return; }
+    if (k === "-") { setSpeed(+spd.value - 10); return; }
+    if (k === "+" || k === "=") { setSpeed(+spd.value + 10); return; }
+    const dir = KEYS[k];
+    if (!dir) return;
+    e.preventDefault();  // panah tidak menggeser slider / halaman
+    if (e.repeat || held === k) return;
+    held = k;
+    mark(dir);
+    start(dir[0], dir[1]);
+  });
+  document.addEventListener("keyup", (e) => { if (keyName(e) === held) release(); });
+  window.addEventListener("blur", release);  // pindah jendela saat menahan tombol = berhenti
 
   async function update() {
     try {
