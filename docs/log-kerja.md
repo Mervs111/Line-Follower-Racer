@@ -5,6 +5,13 @@ logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi k
 Entri terbaru di atas.
 
 ## 12/12/2026
+- **Wiring diagram diperbarui jadi panduan rakit** (permintaan user "untuk wiring diagram tolong buatin"): versi 22/10
+  masih panduan gambar skematik KiCad dengan pin TB6612 lama, tombol A/B, R2 33k. Sekarang dibuat generator
+  `docs/wiring-diagram-src/gen_wiring.py` (+ `gaya.css`) dari netlist PCB utama tanpa PTH dan board interface rev B,
+  dengan nilai terpasang (12k, R2 pembagi 12k, R3 tombol 10k). Isi: gambaran besar + 7 blok (baterai/BMS/charger,
+  daya PCB utama, driver + motor, board interface 5 tombol + OLED, buzzer, kabel J5–J1, PCB sensor), tiap blok
+  dengan catatan dan cek multimeter/serial, tabel tegangan tombol, tabel kanal mux, tabel pin ESP32. Artifact
+  wiring versi 8 (link sama).
 - **Ø dalam ban silikon = 25 mm** (diukur user): `T_ID` 24 → 25, dudukan velg Ø25,6 × 30 (ban meregang ±2 %), velg
   7,6 g, siap dicetak (alas 2). Massa **±354 g** (±375 g berpemberat, ban ±17,3 g/buah), masih di atas 350 g; beban
   depan 4,6 % / 11,4 %. Konsep v19, viewer cetak X1, README, CLAUDE.md ikut.

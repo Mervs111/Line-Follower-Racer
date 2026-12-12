@@ -234,8 +234,9 @@ odejs` ke PATH.
   generator `hardware/tools/`.
 
 ### Visual (artifact claude.ai)
-- Wiring diagram per blok: https://claude.ai/artifact/Enb11oGXVb5YkwQmU6DhJY (sumber `docs/wiring-diagram.html`;
-  22/10: kabel JST XH 8 pin, mux I2–I13)
+- Wiring diagram per blok: https://claude.ai/artifact/Enb11oGXVb5YkwQmU6DhJY (`docs/wiring-diagram.html`, dibuat
+  `docs/wiring-diagram-src/gen_wiring.py`; **12/12: panduan rakit sesuai PCB tercetak** (tanpa PTH, nilai resistor
+  terpasang), 7 blok + cek multimeter + tabel pin ESP32; jalankan ulang + publish ulang tiap rangkaian berubah)
 - Diagram blok (21/10; kendali 03/11: 2 jalur PWM, encoder kiri/kanan): https://claude.ai/artifact/VgPaH3FbRFSDaHB658YTcT (`docs/diagram-blok.png`,
   `docs/diagram-blok-kendali.png`, sumber `docs/diagram-blok-src/`)
 - Pratinjau menu OLED (firmware asli di WebAssembly, 01/12): https://claude.ai/artifact/5214jvQaMXbjTbSZEzdqfG
