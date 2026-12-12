@@ -12,10 +12,11 @@ posisi lubang dan kaki THT dibaca langsung dari KiCad (PCB utama rev B, PCB sens
   tutup klem        menekan motor dari atas, 2 baut M3 x 16 per motor (kiri = cermin kanan)
   rangka interface  pelat 2,5 mm + 4 kaki di baut M3 PCB utama, memikul board interface (dari konsep v18; boss depan
                     dipapas supaya tidak di atas tepi ESP32 DevKit)
-  velg + ban TPU    O34 x 18, lubang D O3,4 untuk as N20 (masuk + lem), ban TPU di antara 2 flens (flens dalam landai)
+  velg              untuk ban silikon O36 x 30 (beli jadi, 12/12): dudukan polos selebar ban, 5 jari-jari Y di muka
+                    luar, lubang D O3,4 untuk as N20 (masuk + lem). Ban TPU O34 x 18 (22/11) tidak dipakai lagi
   skid sensor       tumpuan depan di bawah lubang H1/H2 PCB sensor, mur M3 tertanam (dipakai selama ball caster belum
                     ada; ball caster di RAB belum punya ukuran)
-  spacer sensor     cincin 3,6 mm di antara PCB sensor dan sasis
+  spacer sensor     cincin 4,6 mm di antara PCB sensor dan sasis (12/12: 3,6 -> 4,6, sasis naik 1 mm karena roda O36)
   uji               potongan dudukan motor kanan + blok 3 ukuran lubang D, dicetak dulu sebelum sasis penuh
 Semua benda = tumpukan ekstrusi 2D (shapely; cara yang sama dengan gen_rakitan_x2.py), jadi STL tertutup rapat dan
 semua bagian bisa dicetak tanpa support pada posisi cetaknya.
@@ -44,16 +45,22 @@ REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
 KICAD_PY = r"C:\Program Files\KiCad\10.0\bin\python.exe"
 
 # ------------------------------ ukuran (konsep v18 + KiCad) ------------------------------
-R_W, W_T, WX = 17.0, 18.0, 39.5             # ban O34 x 18, sisi dalam ban
+# 12/12 (pilihan user): ban silikon beli jadi O36 x 30 (listing "Silicone Wheel Size 36 x 30mm"), dipakai selebar penuh,
+# menggantikan velg cetak + ban TPU O34 x 18. Sisi dalam ban tetap (WX), jadi ban melebar ke luar: robot 115 -> 139 mm,
+# jarak tengah ban 97 -> 109. Poros naik 1 mm (LIFT): sasis, motor, PCB utama, dan semua di atasnya ikut naik 1 mm,
+# sedangkan PCB sensor + skid tetap di tinggi lama dari lantai (QRE tetap +-3,1 mm), spacer sensor 1 mm lebih panjang.
+R_W, W_T, WX = 18.0, 30.0, 39.5             # ban O36 x 30, sisi dalam ban
+LIFT = R_W - 17.0                           # naiknya semua bagian di atas poros terhadap konsep v18 (roda O34)
 WO, WI = WX + W_T, WX - 1.5                 # sisi luar ban, tepi coakan roda
+SIDE_X = 57.5                               # setengah lebar sasis maksimum (= sisi luar ban O34 x 18 lama, tidak diubah)
 AX_Z = R_W                                  # tinggi poros
-CH_Z0, CH_Z1 = 10.0, 12.0                   # pelat sasis
-RIM_W, RIM_Z = 1.6, 14.5                    # bibir tepi (pengaku), puncaknya 0,5 mm di bawah PCB utama
+CH_Z0, CH_Z1 = 10.0 + LIFT, 12.0 + LIFT     # pelat sasis
+RIM_W, RIM_Z = 1.6, 14.5 + LIFT             # bibir tepi (pengaku), puncaknya 0,5 mm di bawah PCB utama
 WELL = 20.5                                 # coakan roda: setengah panjang
 NOSE_HW, NOSE_Y = 31.0, 93.0                # hidung sasis
 K_SIDE = (57.5 - NOSE_HW) / 125.0           # kemiringan sisi = sisi PCB utama trapesium
 
-MB_Z0 = 15.0                                # PCB utama rev B
+MB_Z0 = 15.0 + LIFT                         # PCB utama rev B
 MBT = MB_Z0 + 1.6
 MB_HOLE = [(-38.5, 29.0), (38.5, 29.0), (-32.5, 56.0), (32.5, 56.0)]
 SENS_H = [(-4.75, 85.55), (4.75, 85.55)]    # H1/H2 PCB sensor
@@ -74,8 +81,8 @@ ESP_EDGE_Y = 46.15 + 14.15                  # tepi depan PCB ESP32 DevKit (lebar
 GB_X0, MOT_Z1 = 28.5, AX_Z + 5.0
 SLOT_HW = 6.2                               # setengah lebar alur motor (motor 12 mm + 0,2 tiap sisi)
 RAIL_X = (14.5, 37.5)
-RAIL_FY, RAIL_RY, RAIL_Z = 8.4, 11.3, 18.0  # rel depan y 6,2..8,4; rel belakang y -11,3..-6,2 = penahan depan pack
-LEDGE = (24.5, GB_X0 - 0.1, 4.8, 13.2)      # ganjal di sudut bawah alur: menahan gearbox masuk ke tengah
+RAIL_FY, RAIL_RY, RAIL_Z = 8.4, 11.3, 18.0 + LIFT  # rel depan y 6,2..8,4; rel belakang y -11,3..-6,2 = penahan depan pack
+LEDGE = (24.5, GB_X0 - 0.1, 4.8, 13.2 + LIFT)  # ganjal di sudut bawah alur: menahan gearbox masuk ke tengah
 ENC_WIN = (3.5, 14.0, 7.2)                  # kantong pelat di bawah piringan encoder (r 6,2 > setengah tinggi motor)
 ENC_R = 6.2                                 # jari-jari PCB encoder (model v16): dasarnya di z 10,8
 ENC_FLOOR = 0.6                             # lantai kantong encoder (3 lapis 0,2): bawah sasis tetap rata
@@ -121,7 +128,7 @@ BAL_IN = (15.0, 29.5, 83.7, 99.8)           # bagian dalam kantong kanan (x0, x1
 BAL_WALL, BAL_Z1 = 1.2, CH_Z1 + 13.5
 
 M3, M3_TAP, M2_TAP, NUT_AF, NUT_H = 3.4, 2.5, 1.7, 5.7, 2.6
-CSK = [(10.0, 3.2), (10.4, 2.8), (10.8, 2.4), (11.2, 2.0), (11.5, M3 / 2)]   # kepala benam M3 90 derajat (z, r)
+CSK = [(CH_Z0 + dz, r) for dz, r in ((0.0, 3.2), (0.4, 2.8), (0.8, 2.4), (1.2, 2.0), (1.5, M3 / 2))]   # kepala benam M3 (z, r)
 
 PETG, PLA, TPU = 1.27, 1.24, 1.21           # g/cm3
 BED = 256.0                                 # Bambu Lab A1
@@ -365,9 +372,9 @@ def holes(fps, prefix="H"):
 # ------------------------------ bagian cetak ------------------------------
 def plate_outline():
     def sx(y):
-        return min(NOSE_HW + (NOSE_Y - y) * K_SIDE, WO)
+        return min(NOSE_HW + (NOSE_Y - y) * K_SIDE, SIDE_X)
     front = [(WI, WELL, 1.5), (sx(WELL), WELL, 1.5), (NOSE_HW, NOSE_Y, 5)]
-    wing = [(WO, -32.0, 3), (sx(-WELL), -WELL, 1.5), (WI, -WELL, 1.5)]
+    wing = [(SIDE_X, -32.0, 3), (sx(-WELL), -WELL, 1.5), (WI, -WELL, 1.5)]
     tail = [(TAIL_HW, TAIL_Y, 3), (TAIL_HW, -44.0, 3)]       # ekor lurus selebar holder sampai dinding belakang
     x0, x1, y0, y1 = BAL_IN
     w = BAL_WALL
@@ -493,17 +500,22 @@ def make_frame():
     return p
 
 
-# velg + ban, dibangun langsung di posisi cetak: sumbu = z, muka luar di alas (z 0), muka dalam (sisi motor) di z 18
-V_RF, V_RS, V_RI, V_RH = 14.8, 14.0, 12.4, 4.6   # flens luar (sisi alas), dudukan ban, rim, hub
-# flens dalam = jalan masuk ban, landai 3 tingkat (z dari muka dalam, jari-jari). 24/11: cetakan pertama ban tidak bisa
-# melewati flens 14,8 (meregang 7 %) -> 14,4 (2,9 % dari Ø dalam nominal)
-V_LIP = [(1.2, 0.8, 14.4), (0.8, 0.4, 14.25), (0.4, 0.0, 14.1)]
+# velg, dibangun langsung di posisi cetak: sumbu = z, muka luar di alas (z 0), muka dalam (sisi motor) di z W_T.
+# 12/12: untuk ban silikon O36 x 30 (beli jadi). Ban silikon dipasang dengan diregangkan di dudukan polos selebar ban
+# (tanpa flens, seperti velg aluminium bawaan penjualnya), tepi dudukan diserong 0,6 mm supaya ban mudah masuk.
+# Diameter dalam ban BELUM DIKETAHUI (listing hanya menulis 36 x 30): T_ID = perkiraan dari foto listing (lubang
+# +-0,66 x diameter luar). UKUR begitu ban datang, ubah T_ID, jalankan ulang, baru cetak velg.
+T_OD, T_ID, T_W = 2 * R_W, 24.0, W_T             # ban silikon: diameter luar, diameter dalam (PERKIRAAN), lebar
+T_RHO = 1.15                                     # massa jenis karet silikon (perkiraan, g/cm3)
+V_FIT = 0.6                                      # ban diregangkan 0,6 mm di diameter (+-2,5 %)
+V_RS = (T_ID + V_FIT) / 2                        # dudukan ban
+V_RI, V_RH = V_RS - 1.6, 4.6                     # sisi dalam rim (dinding 1,6), hub
+V_CH = 0.6                                       # serongan tepi dudukan (2 tingkat 0,3)
 # lubang D: diameter, jarak sisi rata dari pusat, dalam (as 10 mm ditekan sampai mentok -> celah velg-gearbox 2 mm).
 # As N20 O3, tebal di sisi rata 2,5 -> kelonggaran nominal 0,2 di jari-jari dan di sisi rata. 24/11: O3,1 / 1,05
 # (kelonggaran 0,05) terlalu sesak di cetakan pertama; lubang kecil FDM jadi ±0,1-0,2 lebih kecil dari STL
 V_BORE = (3.4, 1.2, 8.0)
 BORE_TEST = [(3.3, 1.15), V_BORE[:2], (3.5, 1.25)]   # blok uji: 1 / 2 / 3 takik, velg = lubang 2
-T_RI, T_W = 14.0, 15.4                            # ban: jari-jari dalam (= dudukan; 24/11 dari 13,8), lebar
 
 
 def bore_cut(p, x, y, d, flat, z1, depth):
@@ -526,7 +538,9 @@ def strip(p0, p1, w0, w1):
                     (p1[0] - nx * w1 / 2, p1[1] - ny * w1 / 2), (p0[0] - nx * w0 / 2, p0[1] - ny * w0 / 2)])
 
 
-Y_SPLIT, Y_SPREAD = 6.0, math.radians(15.0)    # jari-jari Y: titik cabang, sudut tiap lengan di bibir rim
+# jari-jari Y: titik cabang (proporsi sama dengan velg O34: r 6 di antara hub 4,6 dan rim 12,4), sudut tiap lengan
+Y_SPLIT, Y_SPREAD = V_RH + 0.18 * (V_RI - V_RH), math.radians(15.0)
+Y_KNEE = V_RI - 0.8                              # lengan menebal masuk dinding rim mulai di sini
 
 
 def yspokes():
@@ -539,23 +553,27 @@ def yspokes():
         g.append(strip(polar(V_RH - 0.2, a), polar(Y_SPLIT + 0.4, a), 3.0, 2.0))
         for s in (-1, 1):
             b = a + s * Y_SPREAD
-            g.append(strip(polar(Y_SPLIT, a), polar(11.6, b), 1.6, 1.25))
-            g.append(strip(polar(11.6, b), polar(V_RI + 1.2, b), 1.25, 2.0))
+            g.append(strip(polar(Y_SPLIT, a), polar(Y_KNEE, b), 1.6, 1.25))
+            g.append(strip(polar(Y_KNEE, b), polar(V_RI + 1.2, b), 1.25, 2.0))
     return unary_union(g).buffer(0.45, quad_segs=6).buffer(-0.45, quad_segs=6)
 
 
 def make_velg():
-    """posisi cetak: muka luar (jari-jari) di alas z 0, muka dalam (sisi motor) di z 18; jendela antar jari-jari tembus"""
+    """posisi cetak: muka luar (jari-jari) di alas z 0, muka dalam (sisi motor) di z W_T; jendela antar jari-jari tembus.
+    Dudukan ban polos dari muka ke muka (selebar ban), tepinya diserong V_CH"""
     p = Layered("Velg")
     spokes, hub = yspokes(), circ(0, 0, 4.9, 48)
     windows = circ(0, 0, V_RI, 128).difference(spokes).difference(hub)
-    p.add(0.0, 1.2, circ(0, 0, V_RF, 128).difference(windows))
-    p.add(1.2, 3.0, circ(0, 0, V_RS, 128).difference(windows))
-    p.add(3.0, 4.5, unary_union([spokes.intersection(circ(0, 0, 10.0, 64)), hub]))   # punggung jari-jari
-    p.add(4.5, 6.5, unary_union([spokes.intersection(circ(0, 0, 7.6, 64)), hub]))    # menebal ke hub
-    p.add(1.2, W_T, ring(0, 0, V_RS, V_RI, 128))
-    for za, zb, r in V_LIP:                                                            # flens dalam landai
-        p.add(W_T - za, W_T - zb, ring(0, 0, r, V_RI, 128))
+    sc = V_RI / 12.4                                                                   # skala terhadap velg O34
+    h = V_CH / 2
+    p.add(0.0, h, circ(0, 0, V_RS - V_CH, 128).difference(windows))                   # muka luar + serongan
+    p.add(h, V_CH, circ(0, 0, V_RS - h, 128).difference(windows))
+    p.add(V_CH, 3.0, circ(0, 0, V_RS, 128).difference(windows))
+    p.add(3.0, 4.5, unary_union([spokes.intersection(circ(0, 0, 10.0 * sc, 64)), hub]))   # punggung jari-jari
+    p.add(4.5, 6.5, unary_union([spokes.intersection(circ(0, 0, 7.6 * sc, 64)), hub]))    # menebal ke hub
+    p.add(V_CH, W_T - V_CH, ring(0, 0, V_RS, V_RI, 128))                               # dudukan ban
+    p.add(W_T - V_CH, W_T - h, ring(0, 0, V_RS - h, V_RI, 128))                        # serongan muka dalam
+    p.add(W_T - h, W_T, ring(0, 0, V_RS - V_CH, V_RI, 128))
     p.add(0.0, W_T, circ(0, 0, V_RH, 48))
     lugs = unary_union([circ(*polar(3.5, math.pi / 2 + 2 * math.pi / 5 * (k + 0.5)), 0.55, 20) for k in range(5)])
     p.cut(0.0, 0.8, lugs)                                                              # 5 lubang baut hias
@@ -566,11 +584,14 @@ def make_velg():
 
 
 def make_ban():
-    p = Layered("Ban TPU")
-    steps = [(0.0, 0.5, R_W - 0.6), (0.5, 1.0, R_W - 0.2), (1.0, T_W - 1.0, R_W), (T_W - 1.0, T_W - 0.5, R_W - 0.2),
-             (T_W - 0.5, T_W, R_W - 0.6)]
-    for z0, z1, r in steps:
-        p.add(z0, z1, ring(0, 0, r, T_RI, 160))
+    """ban silikon beli jadi (hanya untuk gambar dan massa, tidak dicetak): posisi sama dengan velg, sudut dibulatkan
+    0,8 mm, terpasang meregang di dudukan (Ø dalam = dudukan)"""
+    p = Layered("Ban silikon")
+    r = R_W
+    steps = [(0.0, 0.3, r - 0.8), (0.3, 0.8, r - 0.3), (0.8, T_W - 0.8, r), (T_W - 0.8, T_W - 0.3, r - 0.3),
+             (T_W - 0.3, T_W, r - 0.8)]
+    for z0, z1, ro in steps:
+        p.add(z0, z1, ring(0, 0, ro, V_RS, 160))
     return p
 
 
@@ -644,10 +665,17 @@ def watertight(tri):
 # ------------------------------ viewer ------------------------------
 # mesh konsep v19 yang diganti bagian cetak (awalan nama); "Mur M3" = mur sensor saja (nama persis)
 V19_DROP = ("Skid plate 3D print", "Klem motor", "Boss M3 skid plate", "Rangka interface", "Ban merah",
-            "Velg", "Ball caster", "Spacer nilon", "Baut M3 x 10 sensor")
+            "Velg", "Ban silikon", "Ball caster", "Spacer nilon", "Baut M3 x 10 sensor")
 V19_DROP_EXACT = ("Mur M3",)
 # rev C: U13/C1/J1 PCB sensor mundur 2,5 mm (nama persis/awalan; "... utama" = konektor PCB utama, tidak ikut)
 REV_C_SHIFT = ("Header JST XH J1", "Steker JST XH J1", "IC mux", "C 100 nF mux")
+
+
+def wheel_pose(t):
+    """velg/ban dari posisi cetak (sumbu z, muka luar di z 0) ke roda kanan dan kiri rakitan (muka luar di x +-WO)"""
+    R = np.array([[0, 0, -1], [0, 1, 0], [1, 0, 0]], float)
+    right = t @ R.T + np.array([WO, 0.0, AX_Z])
+    return right, right * np.array([-1.0, -1.0, 1.0])
 
 
 def b64(a, dt):
@@ -703,7 +731,6 @@ if __name__ == "__main__":
     parts["x1_tutup_klem_kiri"] = (make_cap(-1), 1, "PETG/PLA", "up")
     parts["x1_rangka_interface"] = (make_frame(), 1, "PETG/PLA", "flip")
     parts["x1_velg"] = (make_velg(), 2, "PETG/PLA", "up")
-    parts["x1_ban_tpu"] = (make_ban(), 2, "TPU 95A", "up")
     parts["x1_skid_sensor"] = (make_skid(), 1, "PETG/PLA", "flip")
     parts["x1_spacer_sensor"] = (make_spacer(*SENS_H[1]), 2, "PETG/PLA", "up")
     parts["x1_uji_dudukan_motor"] = (make_sasis(kd["utama"], clip=sbox(11.0, -17.0, 40.0, 18.0)), 1, "PETG/PLA", "up")
@@ -724,13 +751,18 @@ if __name__ == "__main__":
                           vol=round(volume(t) / 1000, 2), massa=round(volume(t) / 1000 * rho, 1),
                           tertutup=watertight(tb), segitiga=len(tb))
 
-    print("Bagian cetak (posisi cetak, massa = padat 100 %, PETG / TPU):")
+    print("Bagian cetak (posisi cetak, massa = padat 100 %, PETG):")
     for name, d in info.items():
         u = d["ukuran"]
         print(f"  {name:24s} x{d['n']}  {u[0]:6.1f} x {u[1]:6.1f} x {u[2]:5.1f} mm  {d['vol']:6.2f} cm3  {d['massa']:5.1f} g"
               f"  {'tertutup' if d['tertutup'] else 'TIDAK TERTUTUP'}  {d['bahan']}")
         assert d["tertutup"], name
         assert max(d["ukuran"][:2]) <= BED - 10, name
+
+    ban = make_ban()
+    ban_g = volume(ban.triangles()) / 1000 * T_RHO
+    print(f"Ban silikon (beli jadi, tidak dicetak): O{T_OD:.0f} x {T_W:.0f}, O dalam {T_ID:.1f} (PERKIRAAN), dudukan velg "
+          f"O{2 * V_RS:.1f}; massa +-{ban_g:.1f} g per ban (silikon {T_RHO} g/cm3, perkiraan)")
 
     # ---- cek tabrakan terhadap mesh konsep v19 (kotak pembatas) + komponen KiCad ----
     V19 = json.load(open(os.path.join(REPO, "mechanical", "konsep-v19", "konsep-v19-model.json"), encoding="utf-8"))
@@ -823,15 +855,14 @@ if __name__ == "__main__":
     meshes = [mesh_obj(o["n"], o["m"], o["g"], dbl=bool(o.get("d")), p=o["p"], i=o["i"]) for o in keep]
     col = {"x1_sasis": "print", "x1_tutup_klem_kanan": "print", "x1_tutup_klem_kiri": "print",
            "x1_rangka_interface": "print2", "x1_skid_sensor": "print", "x1_spacer_sensor": "print", "x1_velg": "print2",
-           "x1_ban_tpu": "tpu"}
+           "ban": "silikon"}
+    tri_robot["ban"] = ban.triangles()
     for name in col:
         t = tri_robot[name]
-        if name in ("x1_velg", "x1_ban_tpu"):         # posisi cetak -> poros roda kanan, lalu putar 180 untuk kiri
-            off = 0.0 if name == "x1_velg" else 1.3
-            R = np.array([[0, 0, -1], [0, 1, 0], [1, 0, 0]], float)
-            right = t @ R.T + np.array([WO - off, 0.0, AX_Z])
-            for s, tt in ((1, right), (-1, right * np.array([-1.0, -1.0, 1.0]))):
-                meshes.append(mesh_obj(info[name]["nama"], col[name], "cetak", tt))
+        if name in ("x1_velg", "ban"):                # posisi cetak -> poros roda kanan, lalu putar 180 untuk kiri
+            nama, grp = (info[name]["nama"], "cetak") if name == "x1_velg" else ("Ban silikon 36 x 30 (beli)", "base")
+            for tt in wheel_pose(t):
+                meshes.append(mesh_obj(nama, col[name], grp, tt))
         elif name == "x1_spacer_sensor":
             for x, y in SENS_H:
                 meshes.append(mesh_obj("Spacer sensor", col[name], "cetak", make_spacer(x, y).triangles()))
@@ -845,9 +876,9 @@ if __name__ == "__main__":
         hw += [bolt_tri(x, y, CH_Z1, -1, 10), nut_tri(x, y, SB_Z - NUT_H, SB_Z - 0.2)]
     meshes.append(mesh_obj("Baut + mur", "chrome", "base", np.concatenate(hw)))
 
-    # alas cetak A1: alas 1 PETG/PLA, alas 2 TPU, alas 3 potongan uji
-    plates = [["x1_sasis", "x1_rangka_interface", "x1_tutup_klem_kanan", "x1_tutup_klem_kiri", "x1_velg", "x1_velg",
-               "x1_skid_sensor", "x1_spacer_sensor", "x1_spacer_sensor"], ["x1_ban_tpu", "x1_ban_tpu"],
+    # alas cetak A1: alas 1 PETG/PLA, alas 2 velg (dicetak sesudah Ø dalam ban diukur), alas 3 potongan uji
+    plates = [["x1_sasis", "x1_rangka_interface", "x1_tutup_klem_kanan", "x1_tutup_klem_kiri",
+               "x1_skid_sensor", "x1_spacer_sensor", "x1_spacer_sensor"], ["x1_velg", "x1_velg"],
               ["x1_uji_dudukan_motor", "x1_uji_lubang_as"]]
     plate_meta = []
     for k, names in enumerate(plates):
@@ -857,11 +888,12 @@ if __name__ == "__main__":
         ox = k * (BED + 40.0)
         for i, (x, y) in zip(order, pos):
             n = names[i]
-            m = {"x1_ban_tpu": "tpu", "x1_rangka_interface": "print2", "x1_velg": "print2"}.get(n, "print")
+            m = {"x1_rangka_interface": "print2", "x1_velg": "print2"}.get(n, "print")
             meshes.append(mesh_obj(info[n]["nama"], m, "alas", tri_bed[n] + np.array([ox + x, y, 0.0])))
-        plate_meta.append(dict(x=ox, judul=["Alas 1: PETG atau PLA", "Alas 2: TPU 95A", "Alas 3: cetak uji dulu"][k]))
+        plate_meta.append(dict(x=ox, judul=["Alas 1: PETG atau PLA", "Alas 2: velg (sesudah ban diukur)",
+                                            "Alas 3: cetak uji dulu"][k]))
     mats = dict(V19["mats"])
-    mats.update({"print": ["#e4572e", 0.62, 0.0], "print2": ["#3a7bd5", 0.62, 0.0], "tpu": ["#2b2d31", 0.85, 0.0],
+    mats.update({"print": ["#e4572e", 0.62, 0.0], "print2": ["#3a7bd5", 0.62, 0.0], "silikon": ["#eef0ee", 0.55, 0.0],
                  "strap": ["#f08a1c", 0.92, 0.0]})
     out = {"mats": mats, "meshes": meshes, "plates": plate_meta, "bed": BED,
            "parts": info, "bolts": [[nm, n, guna, round(abs(za - zb), 1)] for nm, n, guna, za, zb in bolts],

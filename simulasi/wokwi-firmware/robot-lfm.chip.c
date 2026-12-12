@@ -40,9 +40,9 @@ static const float BTN_V[N_BTN] = {1.50f, 0.25f, 1.98f, 0.81f, 2.52f};  // pull-
 #define PHYS_EVERY 10        // fisika + sensor tiap 10 tick (+-1 ms)
 #define DRAW_EVERY 970       // layar chip tiap +-100 ms
 #define PWM_ALPHA 0.02f      // perata perkiraan duty PWM
-#define MM_PER_COUNT (3.14159265f * 34.0f / 840.0f)  // roda O34, 840 hitungan per putaran roda
-#define TRACK_MM 97.0f
-#define MOTOR_MAX_MM_S 890.0f  // 500 RPM, roda O34, 6 V tanpa beban
+#define MM_PER_COUNT (3.14159265f * 36.0f / 840.0f)  // roda O36 (ban silikon 12/12), 840 hitungan per putaran roda
+#define TRACK_MM 109.0f
+#define MOTOR_MAX_MM_S 942.0f  // 500 RPM, roda O36, 6 V tanpa beban
 #define MOTOR_NOMINAL_V 6.0f
 #define LOAD_FACTOR 0.8f       // beban robot: kecepatan 80 % kecepatan tanpa beban
 #define MOTOR_MIN_VBAT 4.0f    // di bawah ini (hanya USB) motor tidak bertenaga

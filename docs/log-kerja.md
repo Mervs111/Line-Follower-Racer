@@ -4,6 +4,17 @@ Catatan apa yang dikerjakan tiap hari di repo (oleh user dan Claude Code), diran
 logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi kegiatan tim yang benar-benar terjadi.
 Entri terbaru di atas.
 
+## 12/12/2026
+- **Roda diganti ban silikon beli jadi Ø36 × 30** (listing iSeerobot dari user, pilihan user: dipakai selebar penuh,
+  bukan dipotong 2 × 15). Velg cetak baru (`gen_cetak_x1.py`): dudukan polos Ø24,6 × 30 tanpa flens, jari-jari Y di
+  muka luar (diskalakan), lubang D sama; ban TPU dihapus. **Ø dalam ban tidak tertulis di listing**: dipakai ±24 mm
+  dari foto, harus diukur sebelum velg dicetak. Sisi dalam ban tetap → robot 115 → **139 mm** lebar, jarak tengah ban
+  97 → 109; poros naik 1 mm (sasis, motor, PCB utama ikut naik, STL sama), sensor tetap ±3,1 mm dari lantai (spacer
+  sensor 3,6 → 4,6). Konsep v19 dan viewer cetak X1 ikut (wheel baru, mesh v18 dinaikkan 1 mm kecuali grup sensor).
+  Firmware `WHEEL_DIAMETER_MM` 36, `WHEEL_TRACK_MM` 109, `MOTOR_MAX_MM_S` 942 (juga chip Wokwi). **Massa ±356 g
+  (±377 g berpemberat), di atas batas 350 g** guidebook butir C (ban silikon ±18,6 g/buah, perkiraan). 0 tabrakan,
+  STL tertutup. Baut sensor M3 × 10 kini masuk mur 1,8 dari 2,6 mm.
+
 ## 11/12/2026
 - **Uji OLED + tombol pertama (user)** pakai `firmware/uji-oled` lewat PCB utama: upload sempat gagal karena esptool
   butuh modul `intelhex` (dipasang ke Python PlatformIO, catatan di `docs/firmware-uji.md` bagian 0). Tombol tidak

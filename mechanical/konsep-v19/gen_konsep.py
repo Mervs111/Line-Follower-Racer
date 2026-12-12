@@ -10,6 +10,9 @@ Komponen lain (PCB utama/sensor rev B, rangka, board interface rev B) sama denga
 menyatu dengan ekor skid plate: BMS di muka dalam (di belakang strap), charger di ceruk muka luar, kabel charger lewat
 lubang dinding. 11/12: charger asli 40 x 20 mm REBAH dengan lubang USB-C ke kanan (pilihan user), BMS diganti BMS 2S 8A
 papan strip (ukuran dari listing, belum diukur); tebal kedua modul masih perkiraan.
+12/12 (pilihan user): roda = ban silikon beli jadi O36 x 30 di velg cetak selebar ban (C.make_velg/C.make_ban), sisi
+dalam ban tetap x +-39,5 -> robot 139 mm lebar. Poros naik 1 mm (C.LIFT): semua mesh v18 ikut naik 1 mm kecuali PCB
+sensor + komponennya (tetap di tinggi lama dari lantai, spacer/baut sensor dan rumah ball caster diregangkan).
 Skid plate (outline + dinding) dan semua ukuran holder/strap/dinding/modul dibaca dari ../cetak-x1/gen_cetak_x1.py
 supaya model konsep dan STL cetak tidak bisa beda. Massa + beban caster dihitung dengan cara konsep v18 (mass_model).
 
@@ -30,12 +33,30 @@ _spec.loader.exec_module(C)          # hanya konstanta + fungsi (bagian utama sk
 d = json.load(open(os.path.join(HERE, '..', 'konsep-v18', 'konsep-v18-model.json'), encoding='utf-8'))
 
 DROP = {'Pack Li-ion 14500 2S', 'Pack ujung', 'Strap velcro 16 mm', 'Gesper strap', 'Bibir penahan pack',
-        'Steker balancer XH 3 pin', 'Kabel balancer', 'Kabel pack', 'Skid plate 3D print'}
+        'Steker balancer XH 3 pin', 'Kabel balancer', 'Kabel pack', 'Skid plate 3D print', 'Ban merah', 'Velg'}
 skid_v18 = [o for o in d['meshes'] if o['n'] == 'Skid plate 3D print'][0]
+velg_v18 = [o for o in d['meshes'] if o['n'] == 'Velg'][0]
 meshes = [o for o in d['meshes'] if o['n'] not in DROP]
+
+# 12/12: roda O36 -> semua mesh v18 naik C.LIFT, kecuali yang menempel ke lantai lewat PCB sensor/skid. Mesh yang
+# menjembatani keduanya diregangkan: titik di atas batas z ikut naik (spacer, baut sensor, rumah ball caster), kabel
+# sensor naik bertahap dari steker sensor (y 100,5) ke steker J5 PCB utama (y 77,3)
+STRETCH = {'Spacer nilon 4 mm': 8.0, 'Baut M3 x 10 sensor': 8.0, 'Ball caster rumah': 7.0}
+for o in meshes:
+    pt = np.array(o['p'], float).reshape(-1, 3)
+    if o['n'] in STRETCH:
+        pt[pt[:, 2] > STRETCH[o['n']], 2] += C.LIFT
+    elif o['n'].startswith('Kabel sensor'):
+        pt[:, 2] += C.LIFT * np.clip((100.5 - pt[:, 1]) / (100.5 - 77.3), 0.0, 1.0)
+    elif (o['g'] == 'sensor' and o['n'] != 'Mur M3') or o['n'] == 'Ball caster bola':
+        continue
+    else:
+        pt[:, 2] += C.LIFT
+    o['p'] = np.round(pt, 3).ravel().tolist()
 
 d['mats']['cell18650'] = ['#2f7f5a', 0.35, 0.15]
 d['mats']['cell_neg'] = ['#b9bec5', 0.3, 0.9]
+d['mats']['silikon'] = ['#eef0ee', 0.55, 0.0]
 
 
 def add(n, m, g, p, i):
@@ -131,6 +152,13 @@ C.add_ballast(skid)
 skid_tri = skid.triangles()
 add_tri('Skid plate 3D print', skid_v18['m'], skid_v18['g'], skid_tri)
 
+# --- roda: velg cetak + ban silikon O36 x 30 (beli), dari skrip cetak
+velg_obj, ban_obj = C.make_velg(), C.make_ban()
+for t in C.wheel_pose(velg_obj.triangles()):
+    add_tri('Velg cetak', velg_v18['m'], velg_v18['g'], t)
+for t in C.wheel_pose(ban_obj.triangles()):
+    add_tri('Ban silikon 36 x 30', 'silikon', 'base', t)
+
 # --- holder 2x18650 (76 x 42 x 20 mm), rebah melintang di belakang motor
 HX0, HX1, HY0, HY1 = C.HOLDER
 HZ0 = C.CH_Z1
@@ -180,9 +208,10 @@ yF, yB = sum(C.SLOTS[1]) / 2, sum(C.SLOTS[0]) / 2
 # profil strap (y, z): bawah skid plate depan, naik, melengkung di atas kedua sel, turun, kembali di bawah plate
 A0 = 0.35
 zA = ZC + (R + 0.9) * math.sin(A0)
-prof = [(yF, 8.6), (yF, zA)] + [(CY[0] + (R + 0.9) * math.cos(A0 + k / 12 * (math.pi / 2 - A0)), ZC + (R + 0.9) * math.sin(A0 + k / 12 * (math.pi / 2 - A0))) for k in range(13)] \
+zU = C.CH_Z0 - 1.4                               # strap di bawah skid plate
+prof = [(yF, zU), (yF, zA)] + [(CY[0] + (R + 0.9) * math.cos(A0 + k / 12 * (math.pi / 2 - A0)), ZC + (R + 0.9) * math.sin(A0 + k / 12 * (math.pi / 2 - A0))) for k in range(13)] \
      + [(CY[1] - (R + 0.9) * math.cos(math.pi / 2 - k / 12 * (math.pi / 2 - A0)), ZC + (R + 0.9) * math.sin(math.pi / 2 - k / 12 * (math.pi / 2 - A0))) for k in range(13)] \
-     + [(yB, zA), (yB, 8.6), (yF, 8.6)]
+     + [(yB, zA), (yB, zU), (yF, zU)]
 for x in (-8.0, 8.0):
     for (y, z) in prof:
         Pst += [x, y, z]
@@ -244,8 +273,8 @@ for nm, mat, dx, pz, bz in (('Kabel charger +', 'wire_red', 0.0, cz1 - 3.0, 6.4)
 for nm, mat, dx in (('Kabel BMS P+', 'wire_red', 0.0), ('Kabel BMS P-', 'wire_blk', 1.8)):
     pts = [[BW / 2 - 1.5, bf - 0.2, bz0 + 6.4 - dx * 1.3], [BW / 2 - 3.0, bf + 0.6, HZ0 + 22.5 + dx],
            [0.0, HY0 + 1.0, HZ0 + 23.5 + dx], [-33 + dx, HY0 + 1.0, HZ0 + 23.5 + dx], [-36 + dx, -44, HZ0 + 23.0],
-           [-35 + dx, -24, HZ0 + 23.5], [-26, -14 + dx, 31.5], [-12 + dx, -2, 31.5], [-2 + dx, 14, 31],
-           [-1.2 + dx * 1.3, 24.5, 29.5], [-1.2 + dx * 1.3, 28.1, 26.4]]
+           [-35 + dx, -24, HZ0 + 23.5], [-26, -14 + dx, 31.5 + C.LIFT], [-12 + dx, -2, 31.5 + C.LIFT],
+           [-2 + dx, 14, 31 + C.LIFT], [-1.2 + dx * 1.3, 24.5, 29.5 + C.LIFT], [-1.2 + dx * 1.3, 28.1, 26.4 + C.LIFT]]
     tube(nm, mat, 'kabel', pts)
 
 d['meshes'] = meshes
@@ -253,7 +282,10 @@ d['meshes'] = meshes
 
 # ------------------------------ massa, beban caster, ukuran ------------------------------
 # cara dan angka sama dengan konsep v18 mass_model (docs/perhitungan-motor.md bagian 4; asumsi, belum ditimbang)
-G, R_W, CASTER_Y = 9.81, 17.0, 72.0
+G, R_W, CASTER_Y, L = 9.81, C.AX_Z, 72.0, C.LIFT
+# 2 roda = 2 velg PETG padat + 2 ban silikon (massa jenis perkiraan; Ø dalam ban perkiraan)
+VELG_G = C.volume(velg_obj.triangles()) / 1000.0 * C.PETG
+BAN_G = C.volume(ban_obj.triangles()) / 1000.0 * C.T_RHO
 MBT, SOCK, HDR = C.MBT, C.SOCK, C.HDR
 DK_Z0, EY, IBT = MBT + SOCK + HDR, 46.15, C.IB_Z0 + 1.6
 plate_v = plate_poly.area * (C.CH_Z1 - C.CH_Z0) / 1000.0           # cm3
@@ -264,13 +296,14 @@ ITEMS = [
     (92, YC, ZC, '2 sel 18650 (2 x 46 g)'), (12, YC, HZ0 + 7, 'holder 2x18650'), (3, YC, TOP, 'strap + gesper'),
     (2, YC, HZ0 + 2, '2 baut + mur holder'),
     (6, cy1 - CT / 2, (cz0 + cz1) / 2, 'modul charger USB-C 2S 40 x 20 (massa perkiraan)'),
-    (3, by0 + BT / 2, bz0 + BH / 2, 'BMS 2S 8A strip (massa perkiraan)'), (4, -45.0, 28.0, 'kabel baterai/BMS/charger'),
-    (6, 52, 30, 'rangka interface'), (24, 0, R_W, '2 motor + encoder'), (12, 0, R_W, '2 roda'),
+    (3, by0 + BT / 2, bz0 + BH / 2, 'BMS 2S 8A strip (massa perkiraan)'), (4, -45.0, 28.0 + L, 'kabel baterai/BMS/charger'),
+    (6, 52, 30 + L, 'rangka interface'), (24, 0, R_W, '2 motor + encoder'),
+    (2 * (VELG_G + BAN_G), 0, R_W, f'2 roda: velg PETG {VELG_G:.1f} g + ban silikon 36 x 30 {BAN_G:.1f} g (perkiraan)'),
     (14, EY, DK_Z0, 'ESP32 DevKit + socket'), (5, 46.0, MBT + 3, 'TB6612'), (4, 70.5, MBT + 4, 'MP1584'),
     (15.5, 51.4, C.MB_Z0 + 0.8, 'PCB utama FR4 (43 cm2)'), (10, 50, MBT + 4, 'konektor, saklar, buzzer, elko, dioda'),
     (14, 58, IBT + 3, 'board interface + OLED + tombol'), (10, 110, 5.6, 'PCB sensor + komponen'),
-    (8, CASTER_Y, 5, 'ball caster'), (10, 55, 14, 'baut, mur, spacer'), (8, 45, 20, 'kabel'),
-    (plate_v * 1.24 + 12, plate_poly.centroid.y, 11.5, 'skid plate PLA 2 mm + dudukan motor'),
+    (8, CASTER_Y, 5, 'ball caster'), (10, 55, 14 + L, 'baut, mur, spacer'), (8, 45, 20 + L, 'kabel'),
+    (plate_v * 1.24 + 12, plate_poly.centroid.y, 11.5 + L, 'skid plate PLA 2 mm + dudukan motor'),
     (wall_v * 1.24, C.TAIL_Y + C.WALL_T / 2, (C.CH_Z1 + C.WALL_Z1) / 2, 'dinding belakang PLA'),
     (bal_v * 1.24, BAL_Y, (C.CH_Z1 + C.BAL_Z1) / 2, 'kantong pemberat hidung PLA (kosong)'),
 ]
@@ -286,9 +319,8 @@ def mass(items):
 
 R0, R1 = mass(ITEMS), mass(ITEMS + [BALLAST])
 M, share = R0['M'], R0['share']
-# ukuran tanpa kabel dan mesh velg/as konsep lama (menonjol 1,3 mm dari ban; velg cetak rata dengan ban)
-allp = np.concatenate([np.array(o['p'], float).reshape(-1, 3) for o in meshes
-                       if o['g'] != 'kabel' and o['n'] not in ('Velg', 'As roda')])
+# ukuran tanpa kabel (velg cetak rata dengan ban)
+allp = np.concatenate([np.array(o['p'], float).reshape(-1, 3) for o in meshes if o['g'] != 'kabel'])
 lo, hi = allp.min(0), allp.max(0)
 dims = (hi[1] - lo[1], hi[0] - lo[0], hi[2])
 
