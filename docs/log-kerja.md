@@ -5,6 +5,7 @@ logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi k
 Entri terbaru di atas.
 
 ## 12/12/2026
+- **Serial monitor**: `monitor_echo = yes` + filter `send_on_enter` di `platformio.ini` firmware dan uji-oled (ketikan perintah tidak kelihatan sebelumnya); dicek `pio project config`. Log user: ESP32 restart `POWERON_RESET` tepat sesudah "siap" (= saat bunyi awal `beep(80)`), lewat USB, sesudah Q1 kaki 3 disolder dari atas. Dugaan: buzzer menarik arus besar (buzzer pasif/magnetik ±16 Ω ≈ 300 mA, bukan aktif ±30 mA), tegangan USB jatuh. Diminta ukur ohm kaki buzzer. Pesan `Core dump ... check failed` dan `nvs_open failed: NOT_FOUND` wajar (belum ada pengaturan).
 - **Trimpot MP1584 rusak** (laporan user: keluaran 5,8 V lalu 1,7 V sesudah disetel, trimpot sekarang berputar bebas 360°). Kode di badan "2 … 4" dibaca 204 = 200 kΩ; cocok dengan ukuran 11/12 (kaki 1–3 18,22 kΩ di papan = 200k paralel jalur ±20k lewat R4 + R5 10k). Dugaan rangkaian: R_atas = R5 10k + R6, R_bawah R4 10k → keluaran 1,6 V (R6 = 0) sampai 17,6 V (dibatasi baterai, ±5,8 V). Saran: R6 dicabut, **resistor tetap 47k di pad 1–3** (±5,36 V; 43–51k masih boleh), pad 2–3 dicek tersambung dulu, uji OUT+ dengan ESP32 dilepas. Belum dicoba user.
 - **OLED gelap kalau robot dinyalakan dari baterai** (laporan user; dari USB menyala). Dugaan: ESP32 dan OLED dapat
   daya bersamaan, perintah init `oled.begin()` di `setup()` terkirim sebelum OLED siap; lewat USB tertutup karena
