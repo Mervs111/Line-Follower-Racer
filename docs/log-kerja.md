@@ -5,6 +5,10 @@ logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi k
 Entri terbaru di atas.
 
 ## 12/12/2026
+- **ESP32 tidak nyala tanpa USB (laporan user, baterai terpasang, MP1584 terukur 5,8 V)**: dicek dari PCB utama tanpa PTH,
+  +5V dari D1 ke VIN ESP32 lewat **kaki 1 D1 di F.Cu saja** → via (x −21,7; y 61,1) → B.Cu ke pin 15 U1 (README
+  tanpa-pth sudah mencatat: D1 kaki 1 dan Q1 kaki 3 wajib disolder dari atas). Wiring diagram belum menyebutnya:
+  catatan + cek "cabut USB, VIN ±5 V" ditambahkan di blok daya, Q1 kaki 3 di blok buzzer. Artifact wiring versi 9.
 - **Velg dilebarkan 30 → 33 mm** (user: velg cetakan pertama kurang lebar dari ban; lebar ban diukur **33 mm**, listing
   menulis 30). `W_T` 33, serongan tepi dudukan 0,6 → 0,4 mm (dudukan penuh Ø25,6 sepanjang 32,2). Velg 25,6 × 25,6 ×
   33,0, 8,3 g padat. Sisi dalam ban tetap → robot **145 mm** lebar, jarak tengah ban **112** (`WHEEL_TRACK_MM`, chip

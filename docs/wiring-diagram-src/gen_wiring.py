@@ -506,12 +506,17 @@ STEPS = [
      'R1/R2 supaya ESP32 bisa membaca tegangan baterai di GPIO39. Regulator di ESP32 membuat +3V3 untuk sensor, mux, '
      'encoder, OLED, dan tombol.',
      ['D1: garis di badan (katoda) ke arah +5V / ESP32. C1 elko: kaki bergaris (−) ke GND.',
+      '<b>PCB tanpa PTH:</b> jalur kaki 1 D1 (katoda, +5V) hanya ada di sisi atas, jadi kaki itu <b>wajib disolder '
+      'dari atas</b> (kaki 2 dari bawah). Via di dekat pin VIN ESP32 dan semua via lain diisi kawat, disolder atas '
+      'dan bawah. Kalau tidak, ESP32 hanya nyala dari USB.',
       'R2 terpasang 12k (di KiCad 33k): 8,4 V jadi 0,90 V di GPIO39, firmware sudah memakai 112/12.',
       'Semua posisi 10k (R4, R5, pull-up sensor) dipasang 12k.'],
      ['<b>Sebelum ESP32, TB6612, dan OLED dipasang</b>: colok baterai, SW1 ON, ukur VBAT di C1 (7,4–8,4 V).',
       'Setel trimpot MP1584 sampai OUT+ ±5,3 V. Sesudah D1, VIN ESP32 jadi ±5,0 V.',
       'Ukur titik R1/R2: kira-kira VBAT × 12 / 112 (±0,8 V).',
-      'Pasang ESP32, colok USB tanpa baterai: perintah serial <code>bat</code> harus mendekati 0.']),
+      'Pasang ESP32, colok USB tanpa baterai: perintah serial <code>bat</code> harus mendekati 0.',
+      'Cabut USB, baterai + SW1 ON: VIN ESP32 ke GND ±5 V. Kalau 0: cek solder atas D1 kaki 1 dan kawat via '
+      'dekat VIN.']),
     ('motor', 'Driver motor + motor', 'PCB utama · kabel motor', d_motor,
      'Tujuh jalur PCB dari ESP32 ke modul TB6612 (PWM + arah + STBY). Keluaran kanal A ke J2 (motor kiri), kanal B ke '
      'J3 (motor kanan). Kabel motor 6 jalur membawa daya motor sekaligus encoder (+3V3, GND, A, B).',
@@ -539,6 +544,7 @@ STEPS = [
      'Pin ESP32 tidak kuat menyalakan buzzer langsung, jadi lewat transistor S8050. R4 menahan GPIO12 tetap LOW saat '
      'ESP32 baru nyala (syarat boot).',
      ['Q1 dilihat dari sisi rata, kaki kiri ke kanan: <b>E, B, C</b> (= pad 1, 2, 3).',
+      'Q1 kaki 3 (C, ke buzzer −) jalurnya hanya di sisi atas: <b>solder dari atas</b>. Kaki 1 dan 2 dari bawah.',
       'Buzzer aktif: kaki panjang / tanda + ke +5V.'],
      ['Serial <code>beep</code>: buzzer bunyi sebentar.']),
     ('kabel', 'Kabel sensor J5 ke J1', 'kabel JST XH 8 pin', d_kabel,
