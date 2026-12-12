@@ -5,7 +5,7 @@ A1** (printer user, nozzle 0,4; PLA, PETG, TPU sudah punya profil di Bambu Studi
 motor/baterai, rangka interface, velg Ø34 × 18. **04/12: sasis mengikuti konsep v19** (holder 2 × 18650, dinding
 belakang untuk BMS + charger USB-C, kantong pemberat hidung; lihat "Revisi 04/12"). **11/12: dinding belakang untuk
 modul asli** (charger 40 × 20 rebah, USB-C ke kanan; BMS 2S 8A strip; lihat "Revisi 11/12"). **12/12: roda = ban silikon
-beli jadi Ø36 × 30** dengan velg cetak baru; ban TPU tidak dicetak lagi (lihat "Revisi 12/12").
+beli jadi Ø36 × 33** (lebar diukur; listing menulis 30) dengan velg cetak baru; ban TPU tidak dicetak lagi (lihat "Revisi 12/12").
 
 - Viewer 3D (Rakitan / Sorot cetak / Alas cetak A1) + petunjuk: https://claude.ai/artifact/PNojYiuq8fW5ogUY8qWuLw
 - Sumber: `py mechanical/konsep-v19/gen_konsep.py` lalu `py mechanical/cetak-x1/gen_cetak_x1.py` (±15 detik). Butuh
@@ -30,13 +30,13 @@ beli jadi Ø36 × 30** dengan velg cetak baru; ban TPU tidak dicetak lagi (lihat
 | `x1_sasis` | 1 | 114,3 × 172,2 × 24,0 | 43,1 g | skid plate 2 mm (z 10–12), **bawah rata** (permintaan user 22/11) + bibir tepi 2,5 mm; alur kedua motor (rel 12,4 mm, ganjal gearbox di sudut bawah alur x 24,5–28,4); 4 boss baut tutup klem + kantong mur dari bawah; 4 boss PCB utama 3 mm + kepala benam; lubang H1/H2 PCB sensor; **satu kantong polos simetris** dari atas di bawah PCB utama untuk kaki THT (lantai 1,0 mm, 25/11) dan kantong piringan encoder (lantai 0,6 mm). **04/12:** ekor untuk holder 2 × 18650 (bibir sudut 4 mm, 2 lubang M3 kepala benam, 2 celah strap 17,5 × 2,2), dinding belakang 2,8 mm selebar ekor sampai z 34 (**11/12:** ceruk charger rebah 40,4 × 20,6 × 0,8 terbuka ke sisi kanan, lubang kabel 4,5 × 4 di kiri ceruk), 2 kantong pemberat terbuka di hidung (dalam 14,5 × 16,1 × 13,5). Di muka bawah hanya ada lubang baut, kantong mur/kepala benam, dan celah strap |
 | `x1_tutup_klem_kanan`, `_kiri` | 1+1 | 21,2 × 32,1 × 3,0 | 1,9 g | pelat di atas motor (z 22–25), baut M3 × 16 di (±26; 12,6) dan (±33; −12). Boss 0,4 mm di bawah tutup: tutup melentur dan menekan motor |
 | `x1_rangka_interface` | 1 | 83,5 × 53,5 × 19,5 | 5,4 g | rangka konsep v18 (pelat 2,5 mm + 4 kaki Ø6,5 di baut PCB utama), lubang pilot M2 Ø1,7. Boss depan (y 62) dipapas sampai y 60,4 supaya tidak di atas tepi PCB ESP32 DevKit. Dicetak terbalik |
-| `x1_velg` | 2 | 25,6 × 25,6 × 30,0 | 7,6 g | **untuk ban silikon Ø36 × 30 (12/12)**: dudukan ban polos Ø25,6 sepanjang 30 mm (= lebar ban, tanpa flens; tepi diserong 0,6 mm), dinding rim 1,6. **5 jari-jari Y** gaya velg forged di muka luar (permintaan user 22/11; ukurannya diskalakan ke rim yang lebih kecil): lengan bercabang di r 5,7, sudut cekung dibulatkan 0,45 mm, punggung menebal ke hub (3 → 6,5 mm), jendela tembus; 5 lubang baut hias + cekungan tutup tengah. Hub Ø9,2 sepanjang velg, **lubang D Ø3,4 (sisi rata 1,2 dari pusat, 24/11)** sedalam 8 mm di muka dalam, mulut diserong 0,8 mm: ditekan sampai mentok → celah velg–gearbox 2 mm. Dicetak muka luar di alas. Dudukan = Ø dalam ban 25 mm (diukur user 12/12) + 0,6 |
+| `x1_velg` | 2 | 25,6 × 25,6 × 33,0 | 8,3 g | **untuk ban silikon Ø36 × 33 (12/12)**: dudukan ban polos Ø25,6 sepanjang 33 mm (= lebar ban terukur, tanpa flens; tepi diserong 0,4 mm), dinding rim 1,6. **5 jari-jari Y** gaya velg forged di muka luar (permintaan user 22/11; ukurannya diskalakan ke rim yang lebih kecil): lengan bercabang di r 5,7, sudut cekung dibulatkan 0,45 mm, punggung menebal ke hub (3 → 6,5 mm), jendela tembus; 5 lubang baut hias + cekungan tutup tengah. Hub Ø9,2 sepanjang velg, **lubang D Ø3,4 (sisi rata 1,2 dari pusat, 24/11)** sedalam 8 mm di muka dalam, mulut diserong 0,8 mm: ditekan sampai mentok → celah velg–gearbox 2 mm. Dicetak muka luar di alas. Dudukan = Ø dalam ban 25 mm (diukur user 12/12) + 0,6 |
 | `x1_skid_sensor` | 1 | 17,0 × 9,0 × 4,8 | 0,5 g | tumpuan depan di bawah H1/H2 PCB sensor, dasar tudung bola R 20, 2 kantong mur M3. Dicetak terbalik |
 | `x1_spacer_sensor` | 2 | 6,4 × 6,4 × 4,6 | 0,1 g | antara PCB sensor (z 6,4) dan sasis (z 11; 12/12 dari 3,6 mm karena sasis naik 1 mm) |
 | `x1_uji_dudukan_motor` | 1 | 27,0 × 35,0 × 11,6 | 4,3 g | potongan sasis di sekitar motor kanan (alur, ganjal, 2 boss), dipakai dengan tutup klem kanan |
 | `x1_uji_lubang_as` | 1 | 30,0 × 10,0 × 10,0 | 3,5 g | 3 lubang D Ø3,3 / 3,4 / 3,5, sisi rata 1,15 / 1,2 / 1,25 (1 / 2 / 3 takik); velg memakai lubang 2 |
 
-Total badan tanpa uji 68 g padat (+ 2 ban silikon beli ±17,3 g/buah, perkiraan). Setelan: PETG atau PLA, lapisan 0,2 mm,
+Total badan tanpa uji 70 g padat (+ 2 ban silikon beli ±19,0 g/buah, perkiraan). Setelan: PETG atau PLA, lapisan 0,2 mm,
 4 dinding, infill 40 % gyroid (velg 60 %). Semua STL sudah menghadap alas yang benar.
 
 Baut: 4 × M3 × 30 kepala benam + mur (PCB utama + rangka, dari bawah sasis, butuh 28,5 mm), 4 × M3 × 16 + mur (tutup
@@ -75,28 +75,29 @@ interface), strap velcro 16 mm ±15 cm, selotip busa 2 sisi (BMS, charger). Opsi
   (BMS lebih tipis), robot **206,6 × 115 × 51,4 mm**, perkiraan **±316 g** (±337 g dengan 4 mur M8). Beban tumpuan depan
   5,1 % (hidung terangkat di atas ±1,8 m/s², dulu 1,6) atau 12,7 % / ±4,6 m/s² dengan pemberat. Sasis 43,1 g (dulu 44,9).
 
-## Revisi 12/12: ban silikon Ø36 × 30
+## Revisi 12/12: ban silikon Ø36 × 33
 
 - **Roda** = ban silikon beli jadi "Silicone Wheel Size 36 x 30mm" (listing Shopee iSeerobot, foto dari user), **dipakai
   selebar penuh 30 mm** (pilihan user, opsi lain: dipotong jadi 2 × 15 mm). Ban TPU cetak (`x1_ban_tpu`, Ø34 × 18)
-  dihapus.
-- **Velg** baru selebar ban: dudukan polos Ø25,6 × 30 (ban silikon cukup diregangkan, seperti velg aluminium bawaan
+  dihapus. **Lebar ban terukur 33 mm** (user, sesudah velg 30 mm cetakan pertama ternyata kurang lebar): `W_T` 30 → 33,
+  serongan tepi dudukan 0,6 → 0,4 mm.
+- **Velg** baru selebar ban: dudukan polos Ø25,6 × 33 (ban silikon cukup diregangkan, seperti velg aluminium bawaan
   penjual), jari-jari Y di muka luar, lubang D sama (Ø3,4 / 1,2 / 8 mm). Ø dalam ban **25 mm** (diukur user,
   listing tidak menulis; sebelumnya diperkirakan ±24 dari foto), dudukan = Ø dalam + 0,6 → ban meregang ±2 %.
   Konstanta `T_ID` di `gen_cetak_x1.py`. Velg siap dicetak (alas 2).
-- **Sisi dalam ban tetap x ±39,5** (celah velg–gearbox 2 mm), ban melebar ke luar: robot **139 mm** lebar (dulu 115),
-  jarak tengah ban **109 mm** (dulu 97; `WHEEL_TRACK_MM` dan `WHEEL_DIAMETER_MM` 36 di `RobotConfig.h` ikut). Outline
+- **Sisi dalam ban tetap x ±39,5** (celah velg–gearbox 2 mm), ban melebar ke luar: robot **145 mm** lebar (dulu 115),
+  jarak tengah ban **112 mm** (dulu 97; `WHEEL_TRACK_MM` dan `WHEEL_DIAMETER_MM` 36 di `RobotConfig.h` ikut). Outline
   sasis tidak berubah (`SIDE_X` 57,5 = sisi luar ban lama), coakan roda ke ban 2,5 mm di depan/belakang.
 - **Poros naik 1 mm** (jari-jari 17 → 18): sasis, motor, PCB utama, holder, dinding, dan semua di atasnya naik 1 mm
   (`LIFT`), STL-nya tidak berubah. PCB sensor + skid tetap di tinggi lama (muka QRE ±3,1 mm dari lantai), spacer sensor
-  3,6 → 4,6 mm. Robot 206,6 × 139 × 52,4 mm.
+  3,6 → 4,6 mm. Robot 206,6 × 145 × 52,4 mm.
 - **Keputusan user (12/12): badan lama tetap, cukup cetak velg baru.** Sasis, tutup klem, rangka interface, dan skid
   tidak berubah karena ban baru. Spacer sensor lama 3,6 mm boleh tetap dipakai: robot miring 0,7° ke depan (poros
   naik 1 mm, skid tetap menapak), muka QRE ±2,6–2,8 mm dari lantai (dulu 3,1), ekor naik ±1,8 mm. Spacer 4,6 mm
   hanya perlu kalau ingin robot rata.
-- **Massa** perkiraan **±354 g** (±375 g dengan 4 mur M8): 2 velg 7,6 g + 2 ban silikon ±17,3 g (karet silikon
+- **Massa** perkiraan **±359 g** (±380 g dengan 4 mur M8): 2 velg 8,3 g + 2 ban silikon ±19,0 g (karet silikon
   1,15 g/cm³, perkiraan) menggantikan 2 roda ±12 g. **Di atas 350 g** (guidebook butir C; butir A 500 g).
-  Beban tumpuan depan 4,6 % (hidung terangkat di atas ±1,6 m/s²), 11,4 % / ±4,0 m/s² berpemberat.
+  Beban tumpuan depan 4,5 % (hidung terangkat di atas ±1,6 m/s²), 11,2 % / ±3,9 m/s² berpemberat.
 
 ## Keputusan 25/11
 

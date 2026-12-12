@@ -12,7 +12,7 @@ posisi lubang dan kaki THT dibaca langsung dari KiCad (PCB utama rev B, PCB sens
   tutup klem        menekan motor dari atas, 2 baut M3 x 16 per motor (kiri = cermin kanan)
   rangka interface  pelat 2,5 mm + 4 kaki di baut M3 PCB utama, memikul board interface (dari konsep v18; boss depan
                     dipapas supaya tidak di atas tepi ESP32 DevKit)
-  velg              untuk ban silikon O36 x 30 (beli jadi, 12/12): dudukan polos selebar ban, 5 jari-jari Y di muka
+  velg              untuk ban silikon O36 x 33 (beli jadi, 12/12): dudukan polos selebar ban, 5 jari-jari Y di muka
                     luar, lubang D O3,4 untuk as N20 (masuk + lem). Ban TPU O34 x 18 (22/11) tidak dipakai lagi
   skid sensor       tumpuan depan di bawah lubang H1/H2 PCB sensor, mur M3 tertanam (dipakai selama ball caster belum
                     ada; ball caster di RAB belum punya ukuran)
@@ -49,7 +49,9 @@ KICAD_PY = r"C:\Program Files\KiCad\10.0\bin\python.exe"
 # menggantikan velg cetak + ban TPU O34 x 18. Sisi dalam ban tetap (WX), jadi ban melebar ke luar: robot 115 -> 139 mm,
 # jarak tengah ban 97 -> 109. Poros naik 1 mm (LIFT): sasis, motor, PCB utama, dan semua di atasnya ikut naik 1 mm,
 # sedangkan PCB sensor + skid tetap di tinggi lama dari lantai (QRE tetap +-3,1 mm), spacer sensor 1 mm lebih panjang.
-R_W, W_T, WX = 18.0, 30.0, 39.5             # ban O36 x 30, sisi dalam ban
+# Lebar ban diukur user 33 mm (listing menulis 30; velg 30 mm cetakan pertama kurang lebar): robot 145 mm, jarak tengah
+# ban 112.
+R_W, W_T, WX = 18.0, 33.0, 39.5             # ban O36 x 33 (lebar diukur), sisi dalam ban
 LIFT = R_W - 17.0                           # naiknya semua bagian di atas poros terhadap konsep v18 (roda O34)
 WO, WI = WX + W_T, WX - 1.5                 # sisi luar ban, tepi coakan roda
 SIDE_X = 57.5                               # setengah lebar sasis maksimum (= sisi luar ban O34 x 18 lama, tidak diubah)
@@ -501,7 +503,7 @@ def make_frame():
 
 
 # velg, dibangun langsung di posisi cetak: sumbu = z, muka luar di alas (z 0), muka dalam (sisi motor) di z W_T.
-# 12/12: untuk ban silikon O36 x 30 (beli jadi). Ban silikon dipasang dengan diregangkan di dudukan polos selebar ban
+# 12/12: untuk ban silikon O36 x 33 (beli jadi; listing menulis 30, diukur 33). Ban silikon dipasang dengan diregangkan di dudukan polos selebar ban
 # (tanpa flens, seperti velg aluminium bawaan penjualnya), tepi dudukan diserong 0,6 mm supaya ban mudah masuk.
 # Diameter dalam ban 25 mm (info user 12/12; listing hanya menulis 36 x 30, perkiraan dari foto sebelumnya 24).
 T_OD, T_ID, T_W = 2 * R_W, 25.0, W_T             # ban silikon: diameter luar, diameter dalam, lebar
@@ -509,7 +511,8 @@ T_RHO = 1.15                                     # massa jenis karet silikon (pe
 V_FIT = 0.6                                      # ban diregangkan 0,6 mm di diameter (+-2,5 %)
 V_RS = (T_ID + V_FIT) / 2                        # dudukan ban
 V_RI, V_RH = V_RS - 1.6, 4.6                     # sisi dalam rim (dinding 1,6), hub
-V_CH = 0.6                                       # serongan tepi dudukan (2 tingkat 0,3)
+V_CH = 0.4                                       # serongan tepi dudukan (2 tingkat 0,2; 0,6 -> 0,4 supaya dudukan penuh
+                                                 # Ø25,6 sepanjang 32,2 dari 33)
 # lubang D: diameter, jarak sisi rata dari pusat, dalam (as 10 mm ditekan sampai mentok -> celah velg-gearbox 2 mm).
 # As N20 O3, tebal di sisi rata 2,5 -> kelonggaran nominal 0,2 di jari-jari dan di sisi rata. 24/11: O3,1 / 1,05
 # (kelonggaran 0,05) terlalu sesak di cetakan pertama; lubang kecil FDM jadi ±0,1-0,2 lebih kecil dari STL
@@ -859,7 +862,7 @@ if __name__ == "__main__":
     for name in col:
         t = tri_robot[name]
         if name in ("x1_velg", "ban"):                # posisi cetak -> poros roda kanan, lalu putar 180 untuk kiri
-            nama, grp = (info[name]["nama"], "cetak") if name == "x1_velg" else ("Ban silikon 36 x 30 (beli)", "base")
+            nama, grp = (info[name]["nama"], "cetak") if name == "x1_velg" else ("Ban silikon 36 x 33 (beli)", "base")
             for tt in wheel_pose(t):
                 meshes.append(mesh_obj(nama, col[name], grp, tt))
         elif name == "x1_spacer_sensor":

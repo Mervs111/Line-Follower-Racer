@@ -7,8 +7,8 @@
 namespace Config {
 
 // ---------------------------------------------------------------- mekanik
-constexpr float WHEEL_DIAMETER_MM = 36.0f;  // ban silikon 36 x 30 di velg cetak, 12/12 (UKUR sesudah ban dipasang)
-constexpr float WHEEL_TRACK_MM = 109.0f;    // jarak tengah ban kiri-kanan, ban 30 mm di sisi dalam x 39,5 (UKUR)
+constexpr float WHEEL_DIAMETER_MM = 36.0f;  // ban silikon 36 x 33 (lebar diukur) di velg cetak, 12/12 (UKUR sesudah ban dipasang)
+constexpr float WHEEL_TRACK_MM = 112.0f;    // jarak tengah ban kiri-kanan, ban 33 mm di sisi dalam x 39,5 (UKUR)
 constexpr uint16_t ENCODER_PPR = 7;         // pulsa per putaran poros motor (asumsi, tanya penjual / UKUR)
 constexpr uint16_t GEAR_RATIO = 30;         // N20 500 RPM, listing MTR-0239
 constexpr uint32_t ENCODER_CPR = (uint32_t)ENCODER_PPR * GEAR_RATIO * 4;  // hitungan per putaran roda (x4) = 840

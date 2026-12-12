@@ -24,16 +24,16 @@ lokal sama dengan v18). Urutan jalan: konsep v19 dulu, lalu cetak X1.
   depan ±4,5% → hidung terangkat di atas ±1,6 m/s². Pilihan user 04/12 "keduanya": **batas percepatan di firmware**
   (`Config::ACCEL_MAX_MM_S2` 800 mm/s², perintah serial `acc`) + **2 kantong pemberat terbuka di hidung sasis**
   (kosong dulu; 4 mur M8 ±21 g → ±12%, ±4,3 m/s², ±339 g).
-- **12/12: roda = ban silikon beli jadi Ø36 × 30** (pilihan user, dipakai selebar penuh) dengan velg cetak selebar ban:
-  robot **206,6 × 139 × 52,4 mm** (jarak tengah ban 109), badan di atas poros naik 1 mm (sensor tetap ±3,1 mm dari
-  lantai, spacer sensor 4,6), perkiraan **±354 g** (±375 g berpemberat), **di atas 350 g** guidebook butir C. Beban
-  tumpuan depan 4,6% (±1,6 m/s²), 11,4% / ±4,0 m/s² berpemberat. Ø dalam ban 25 mm (diukur), dudukan velg Ø25,6.
+- **12/12: roda = ban silikon beli jadi Ø36 × 33** (lebar diukur, listing 30; pilihan user, dipakai selebar penuh) dengan
+  velg cetak selebar ban: robot **206,6 × 145 × 52,4 mm** (jarak tengah ban 112), badan di atas poros naik 1 mm (sensor tetap ±3,1 mm dari
+  lantai, spacer sensor 4,6), perkiraan **±359 g** (±380 g berpemberat), **di atas 350 g** guidebook butir C. Beban
+  tumpuan depan 4,5% (±1,6 m/s²), 11,2% / ±3,9 m/s² berpemberat. Ø dalam ban 25 mm (diukur), dudukan velg Ø25,6.
 - Belum: holder dan tebal charger belum diukur, BMS 2S belum datang; massa belum
   ditimbang.
 
 ## Badan cetak X1 (22/11/2026, sasis direvisi 04/12 untuk konsep v19): STL siap cetak
 
-Sasis, tutup klem motor, rangka interface, velg (12/12: untuk ban silikon Ø36 × 30, ban TPU tidak dicetak lagi), skid
+Sasis, tutup klem motor, rangka interface, velg (12/12: untuk ban silikon Ø36 × 33, ban TPU tidak dicetak lagi), skid
 sensor, dan potongan uji untuk Bambu Lab A1, semua di
 `cetak-x1/stl/` (posisi cetak, tanpa support). Viewer + petunjuk: https://claude.ai/artifact/PNojYiuq8fW5ogUY8qWuLw.
 Penjelasan, setelan, baut, dan hasil cek di `cetak-x1/README.md`.

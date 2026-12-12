@@ -10,8 +10,8 @@ Komponen lain (PCB utama/sensor rev B, rangka, board interface rev B) sama denga
 menyatu dengan ekor skid plate: BMS di muka dalam (di belakang strap), charger di ceruk muka luar, kabel charger lewat
 lubang dinding. 11/12: charger asli 40 x 20 mm REBAH dengan lubang USB-C ke kanan (pilihan user), BMS diganti BMS 2S 8A
 papan strip (ukuran dari listing, belum diukur); tebal kedua modul masih perkiraan.
-12/12 (pilihan user): roda = ban silikon beli jadi O36 x 30 di velg cetak selebar ban (C.make_velg/C.make_ban), sisi
-dalam ban tetap x +-39,5 -> robot 139 mm lebar. Poros naik 1 mm (C.LIFT): semua mesh v18 ikut naik 1 mm kecuali PCB
+12/12 (pilihan user): roda = ban silikon beli jadi O36 x 33 (lebar diukur; listing 30) di velg cetak selebar ban (C.make_velg/C.make_ban), sisi
+dalam ban tetap x +-39,5 -> robot 145 mm lebar. Poros naik 1 mm (C.LIFT): semua mesh v18 ikut naik 1 mm kecuali PCB
 sensor + komponennya (tetap di tinggi lama dari lantai, spacer/baut sensor dan rumah ball caster diregangkan).
 Skid plate (outline + dinding) dan semua ukuran holder/strap/dinding/modul dibaca dari ../cetak-x1/gen_cetak_x1.py
 supaya model konsep dan STL cetak tidak bisa beda. Massa + beban caster dihitung dengan cara konsep v18 (mass_model).
@@ -152,12 +152,12 @@ C.add_ballast(skid)
 skid_tri = skid.triangles()
 add_tri('Skid plate 3D print', skid_v18['m'], skid_v18['g'], skid_tri)
 
-# --- roda: velg cetak + ban silikon O36 x 30 (beli), dari skrip cetak
+# --- roda: velg cetak + ban silikon O36 x 33 (beli), dari skrip cetak
 velg_obj, ban_obj = C.make_velg(), C.make_ban()
 for t in C.wheel_pose(velg_obj.triangles()):
     add_tri('Velg cetak', velg_v18['m'], velg_v18['g'], t)
 for t in C.wheel_pose(ban_obj.triangles()):
-    add_tri('Ban silikon 36 x 30', 'silikon', 'base', t)
+    add_tri('Ban silikon 36 x 33', 'silikon', 'base', t)
 
 # --- holder 2x18650 (76 x 42 x 20 mm), rebah melintang di belakang motor
 HX0, HX1, HY0, HY1 = C.HOLDER
@@ -298,7 +298,7 @@ ITEMS = [
     (6, cy1 - CT / 2, (cz0 + cz1) / 2, 'modul charger USB-C 2S 40 x 20 (massa perkiraan)'),
     (3, by0 + BT / 2, bz0 + BH / 2, 'BMS 2S 8A strip (massa perkiraan)'), (4, -45.0, 28.0 + L, 'kabel baterai/BMS/charger'),
     (6, 52, 30 + L, 'rangka interface'), (24, 0, R_W, '2 motor + encoder'),
-    (2 * (VELG_G + BAN_G), 0, R_W, f'2 roda: velg PETG {VELG_G:.1f} g + ban silikon 36 x 30 {BAN_G:.1f} g (perkiraan)'),
+    (2 * (VELG_G + BAN_G), 0, R_W, f'2 roda: velg PETG {VELG_G:.1f} g + ban silikon 36 x 33 {BAN_G:.1f} g (perkiraan)'),
     (14, EY, DK_Z0, 'ESP32 DevKit + socket'), (5, 46.0, MBT + 3, 'TB6612'), (4, 70.5, MBT + 4, 'MP1584'),
     (15.5, 51.4, C.MB_Z0 + 0.8, 'PCB utama FR4 (43 cm2)'), (10, 50, MBT + 4, 'konektor, saklar, buzzer, elko, dioda'),
     (14, 58, IBT + 3, 'board interface + OLED + tombol'), (10, 110, 5.6, 'PCB sensor + komponen'),

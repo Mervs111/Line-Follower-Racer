@@ -5,6 +5,12 @@ logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi k
 Entri terbaru di atas.
 
 ## 12/12/2026
+- **Velg dilebarkan 30 → 33 mm** (user: velg cetakan pertama kurang lebar dari ban; lebar ban diukur **33 mm**, listing
+  menulis 30). `W_T` 33, serongan tepi dudukan 0,6 → 0,4 mm (dudukan penuh Ø25,6 sepanjang 32,2). Velg 25,6 × 25,6 ×
+  33,0, 8,3 g padat. Sisi dalam ban tetap → robot **145 mm** lebar, jarak tengah ban **112** (`WHEEL_TRACK_MM`, chip
+  Wokwi `TRACK_MM`, `firmware-uji.md` ikut). Massa ±359 g (±380 berpemberat), beban depan 4,5 % / 11,2 %. STL lain
+  tidak berubah (dicek geometri), 0 tabrakan. Konsep v19, viewer cetak X1, README, CLAUDE.md ikut. Firmware belum
+  di-build ulang (PlatformIO tidak ada di sesi cloud; hanya angka konstanta).
 - **Badan lama tetap dipakai, yang dicetak baru hanya velg** (keputusan user "badannya yang lama aja ... aku print velg
   baru aja"). Dicek: perubahan ban silikon tidak mengubah STL sasis, tutup klem, rangka interface, maupun skid (posisi
   poros terhadap sasis sama, coakan roda tetap); yang berubah hanya velg dan spacer sensor (3,6 → 4,6). Dengan spacer

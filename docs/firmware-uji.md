@@ -111,8 +111,8 @@ diketahui.
 |---|---|---|
 | `MOTOR_L/R_INVERT`, `ENC_L/R_INVERT`, `SENSOR_REVERSED` | perkiraan | bagian 2, 3, 5 |
 | `ENCODER_PPR` | 7 (asumsi) | bagian 5 / tanya penjual |
-| `WHEEL_DIAMETER_MM` | 36 | bagian 5 (ban silikon 36 × 30 terpasang) |
-| `WHEEL_TRACK_MM` | 109 | bagian 5 |
+| `WHEEL_DIAMETER_MM` | 36 | bagian 5 (ban silikon 36 × 33 terpasang) |
+| `WHEEL_TRACK_MM` | 112 | bagian 5 |
 | `VBAT_TRIM` | 1,0 | bagian 5 |
 | `CAL_SWING_MS` | 150 | bagian 3 |
 | `APPROACH_OFFSET_MM`, `TURN_PWM`, `APPROACH_PWM` | 0 / 90 / 90 | bagian 6 |
