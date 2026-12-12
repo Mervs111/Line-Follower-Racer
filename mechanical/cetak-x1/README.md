@@ -90,6 +90,10 @@ interface), strap velcro 16 mm ±15 cm, selotip busa 2 sisi (BMS, charger). Opsi
 - **Poros naik 1 mm** (jari-jari 17 → 18): sasis, motor, PCB utama, holder, dinding, dan semua di atasnya naik 1 mm
   (`LIFT`), STL-nya tidak berubah. PCB sensor + skid tetap di tinggi lama (muka QRE ±3,1 mm dari lantai), spacer sensor
   3,6 → 4,6 mm. Robot 206,6 × 139 × 52,4 mm.
+- **Keputusan user (12/12): badan lama tetap, cukup cetak velg baru.** Sasis, tutup klem, rangka interface, dan skid
+  tidak berubah karena ban baru. Spacer sensor lama 3,6 mm boleh tetap dipakai: robot miring 0,7° ke depan (poros
+  naik 1 mm, skid tetap menapak), muka QRE ±2,6–2,8 mm dari lantai (dulu 3,1), ekor naik ±1,8 mm. Spacer 4,6 mm
+  hanya perlu kalau ingin robot rata.
 - **Massa** perkiraan **±354 g** (±375 g dengan 4 mur M8): 2 velg 7,6 g + 2 ban silikon ±17,3 g (karet silikon
   1,15 g/cm³, perkiraan) menggantikan 2 roda ±12 g. **Di atas 350 g** (guidebook butir C; butir A 500 g).
   Beban tumpuan depan 4,6 % (hidung terangkat di atas ±1,6 m/s²), 11,4 % / ±4,0 m/s² berpemberat.

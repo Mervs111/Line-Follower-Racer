@@ -186,7 +186,8 @@ memakai pin map yang sama.
   listing iSeerobot; opsi potong 2 × 15 ditolak): velg cetak baru selebar ban (dudukan polos, **Ø dalam ban 25 mm**
   diukur user, dudukan Ø25,6, konstanta `T_ID`), sisi dalam ban tetap ±39,5 →
   **robot 139 mm lebar, jarak tengah ban 109** (`RobotConfig.h` 36 / 109); poros naik 1 mm (`LIFT`), semua di atas
-  poros ikut naik, sensor tetap ±3,1 mm (spacer 4,6). 206,6 × 139 × 52,4 mm, **±354 g (±375 berpemberat) → di atas
+  poros ikut naik, sensor tetap ±3,1 mm (spacer 4,6; **user tetap pakai badan + spacer 3,6 lama, hanya cetak velg baru**:
+  miring 0,7°, QRE ±2,6–2,8 mm). 206,6 × 139 × 52,4 mm, **±354 g (±375 berpemberat) → di atas
   350 g** (butir C), beban depan 4,6% (11,4%).
 - **Badan cetak X1** (`mechanical/cetak-x1/`, 22/11, permintaan user "siapkan file 3d ... untuk badannya"): STL siap
   cetak dari konsep v18 untuk **Bambu Lab A1** milik user (PLA/PETG/TPU): sasis (bawah rata, kantong THT/encoder buntu dari atas, 22/11; **25/11 kantong THT jadi satu kantong polos simetris**, permintaan user; **04/12 ekor untuk holder 18650 + dinding belakang charger/BMS + kantong pemberat hidung**, lihat Konsep v19) + dudukan motor, 2 tutup klem

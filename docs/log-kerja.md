@@ -5,6 +5,11 @@ logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi k
 Entri terbaru di atas.
 
 ## 12/12/2026
+- **Badan lama tetap dipakai, yang dicetak baru hanya velg** (keputusan user "badannya yang lama aja ... aku print velg
+  baru aja"). Dicek: perubahan ban silikon tidak mengubah STL sasis, tutup klem, rangka interface, maupun skid (posisi
+  poros terhadap sasis sama, coakan roda tetap); yang berubah hanya velg dan spacer sensor (3,6 → 4,6). Dengan spacer
+  lama 3,6 robot miring 0,7° ke depan (poros naik 1 mm, skid tetap di lantai): muka QRE turun 0,3–0,5 mm jadi
+  ±2,6–2,8 mm dari lantai, ekor naik ±1,8 mm; tidak masalah, kalibrasi menutup bedanya. Spacer 4,6 opsional.
 - **Wiring diagram diperbarui jadi panduan rakit** (permintaan user "untuk wiring diagram tolong buatin"): versi 22/10
   masih panduan gambar skematik KiCad dengan pin TB6612 lama, tombol A/B, R2 33k. Sekarang dibuat generator
   `docs/wiring-diagram-src/gen_wiring.py` (+ `gaya.css`) dari netlist PCB utama tanpa PTH dan board interface rev B,
