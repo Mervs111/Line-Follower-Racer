@@ -10,14 +10,28 @@ Dicek kompilasi di core ESP32 2.0.17 dan 4.0.0 tanpa warning (01/12/2026), **bel
 | `02_data_robot` | HP menampilkan baterai, tombol, encoder, 12 sensor (diperbarui 5× per detik) | + board interface / motor dengan encoder |
 | `03_kendali_hp` | tombol MAJU / KIRI / KANAN / MUNDUR / BUNYI dari HP + pengaman deadman | + TB6612 + motor + baterai (roda diangkat) |
 
+## Cara cepat: VS Code / PlatformIO (12/12)
+
+Tiap folder sketch punya `platformio.ini` sendiri, jadi bisa di-upload seperti firmware robot tanpa Arduino IDE.
+Tutup dulu serial monitor yang masih terbuka, lalu di terminal:
+
+```
+cd firmware/belajar-wifi/01_halo_wifi
+pio run -t upload
+pio device monitor
+```
+
+Ganti `01_halo_wifi` dengan `02_data_robot` atau `03_kendali_hp` untuk langkah berikutnya. Build pertama tiap folder
+agak lama (menyiapkan build baru). Lanjut ke bagian **Mencoba** langkah 3.
+
 ## Menyiapkan Arduino IDE (sekali)
 
 1. Pasang Arduino IDE 2 dari arduino.cc.
 2. File > Preferences > *Additional boards manager URLs*, isi:
    `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
 3. Tools > Board > Boards Manager, cari **esp32** (Espressif Systems), Install. Versi 2.x atau 3.x sama-sama jalan.
-4. Tools > Board > esp32 > **ESP32 Dev Module**. Tools > Port > **COM6** (USB-SERIAL CH340).
-5. Tutup serial monitor PlatformIO kalau sedang terbuka (port COM6 hanya bisa dipakai satu program).
+4. Tools > Board > esp32 > **ESP32 Dev Module**. Tools > Port > port **USB-SERIAL CH340** (COM6/COM7, lihat Device Manager).
+5. Tutup serial monitor PlatformIO kalau sedang terbuka (port COM hanya bisa dipakai satu program).
 
 Tidak perlu library tambahan: `WiFi.h` dan `WebServer.h` sudah ikut paket esp32.
 
@@ -71,7 +85,7 @@ tes dan latihan. Kalau nanti dipasang di firmware robot: Wi-Fi mati bawaan, hany
 
 | Gejala | Coba |
 |---|---|
-| Port COM6 tidak ada / sibuk | tutup serial monitor PlatformIO, cabut-colok USB |
+| Port COM tidak ada / sibuk | tutup serial monitor PlatformIO, cabut-colok USB |
 | `Connecting....` lalu gagal | tahan BOOT saat upload |
 | Hotspot tidak muncul | lihat Serial Monitor; kata sandi minimal 8 huruf |
 | Halaman tidak terbuka | pastikan HP tersambung ke LFM-X1 (bukan data seluler), alamat `192.168.4.1` tanpa `https` |
