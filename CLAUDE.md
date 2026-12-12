@@ -183,11 +183,11 @@ memakai pin map yang sama.
   (41 × 8 × 3 dari listing) di muka dalam di atas lubang kabel; dinding selebar ekor sampai z 34, ekor y −71,2,
   206,6 × 115 × 51,4 mm, ±316 g (±337 g berpemberat), beban depan 5,1% (12,7%). Angka laporan (Tabel 2.8/2.9,
   III.C, Gambar 2.1–2.3) masih versi 04/12. **12/12: ban silikon beli Ø36 × 30 dipakai selebar penuh** (pilihan user,
-  listing iSeerobot; opsi potong 2 × 15 ditolak): velg cetak baru selebar ban (dudukan polos, **Ø dalam ban belum
-  diketahui, dipakai ±24 dari foto: ukur sebelum velg dicetak**, konstanta `T_ID`), sisi dalam ban tetap ±39,5 →
+  listing iSeerobot; opsi potong 2 × 15 ditolak): velg cetak baru selebar ban (dudukan polos, **Ø dalam ban 25 mm**
+  diukur user, dudukan Ø25,6, konstanta `T_ID`), sisi dalam ban tetap ±39,5 →
   **robot 139 mm lebar, jarak tengah ban 109** (`RobotConfig.h` 36 / 109); poros naik 1 mm (`LIFT`), semua di atas
-  poros ikut naik, sensor tetap ±3,1 mm (spacer 4,6). 206,6 × 139 × 52,4 mm, **±356 g (±377 berpemberat) → di atas
-  350 g** (butir C), beban depan 4,5% (11,3%).
+  poros ikut naik, sensor tetap ±3,1 mm (spacer 4,6). 206,6 × 139 × 52,4 mm, **±354 g (±375 berpemberat) → di atas
+  350 g** (butir C), beban depan 4,6% (11,4%).
 - **Badan cetak X1** (`mechanical/cetak-x1/`, 22/11, permintaan user "siapkan file 3d ... untuk badannya"): STL siap
   cetak dari konsep v18 untuk **Bambu Lab A1** milik user (PLA/PETG/TPU): sasis (bawah rata, kantong THT/encoder buntu dari atas, 22/11; **25/11 kantong THT jadi satu kantong polos simetris**, permintaan user; **04/12 ekor untuk holder 18650 + dinding belakang charger/BMS + kantong pemberat hidung**, lihat Konsep v19) + dudukan motor, 2 tutup klem
   motor (M3 × 16), rangka interface, velg **5 jari-jari Y** (gaya velg forged, permintaan user; **12/12 untuk ban silikon

@@ -503,9 +503,8 @@ def make_frame():
 # velg, dibangun langsung di posisi cetak: sumbu = z, muka luar di alas (z 0), muka dalam (sisi motor) di z W_T.
 # 12/12: untuk ban silikon O36 x 30 (beli jadi). Ban silikon dipasang dengan diregangkan di dudukan polos selebar ban
 # (tanpa flens, seperti velg aluminium bawaan penjualnya), tepi dudukan diserong 0,6 mm supaya ban mudah masuk.
-# Diameter dalam ban BELUM DIKETAHUI (listing hanya menulis 36 x 30): T_ID = perkiraan dari foto listing (lubang
-# +-0,66 x diameter luar). UKUR begitu ban datang, ubah T_ID, jalankan ulang, baru cetak velg.
-T_OD, T_ID, T_W = 2 * R_W, 24.0, W_T             # ban silikon: diameter luar, diameter dalam (PERKIRAAN), lebar
+# Diameter dalam ban 25 mm (info user 12/12; listing hanya menulis 36 x 30, perkiraan dari foto sebelumnya 24).
+T_OD, T_ID, T_W = 2 * R_W, 25.0, W_T             # ban silikon: diameter luar, diameter dalam, lebar
 T_RHO = 1.15                                     # massa jenis karet silikon (perkiraan, g/cm3)
 V_FIT = 0.6                                      # ban diregangkan 0,6 mm di diameter (+-2,5 %)
 V_RS = (T_ID + V_FIT) / 2                        # dudukan ban
@@ -761,7 +760,7 @@ if __name__ == "__main__":
 
     ban = make_ban()
     ban_g = volume(ban.triangles()) / 1000 * T_RHO
-    print(f"Ban silikon (beli jadi, tidak dicetak): O{T_OD:.0f} x {T_W:.0f}, O dalam {T_ID:.1f} (PERKIRAAN), dudukan velg "
+    print(f"Ban silikon (beli jadi, tidak dicetak): O{T_OD:.0f} x {T_W:.0f}, O dalam {T_ID:.1f}, dudukan velg "
           f"O{2 * V_RS:.1f}; massa +-{ban_g:.1f} g per ban (silikon {T_RHO} g/cm3, perkiraan)")
 
     # ---- cek tabrakan terhadap mesh konsep v19 (kotak pembatas) + komponen KiCad ----
@@ -876,7 +875,7 @@ if __name__ == "__main__":
         hw += [bolt_tri(x, y, CH_Z1, -1, 10), nut_tri(x, y, SB_Z - NUT_H, SB_Z - 0.2)]
     meshes.append(mesh_obj("Baut + mur", "chrome", "base", np.concatenate(hw)))
 
-    # alas cetak A1: alas 1 PETG/PLA, alas 2 velg (dicetak sesudah Ø dalam ban diukur), alas 3 potongan uji
+    # alas cetak A1: alas 1 PETG/PLA, alas 2 velg, alas 3 potongan uji
     plates = [["x1_sasis", "x1_rangka_interface", "x1_tutup_klem_kanan", "x1_tutup_klem_kiri",
                "x1_skid_sensor", "x1_spacer_sensor", "x1_spacer_sensor"], ["x1_velg", "x1_velg"],
               ["x1_uji_dudukan_motor", "x1_uji_lubang_as"]]
@@ -890,7 +889,7 @@ if __name__ == "__main__":
             n = names[i]
             m = {"x1_rangka_interface": "print2", "x1_velg": "print2"}.get(n, "print")
             meshes.append(mesh_obj(info[n]["nama"], m, "alas", tri_bed[n] + np.array([ox + x, y, 0.0])))
-        plate_meta.append(dict(x=ox, judul=["Alas 1: PETG atau PLA", "Alas 2: velg (sesudah ban diukur)",
+        plate_meta.append(dict(x=ox, judul=["Alas 1: PETG atau PLA", "Alas 2: velg",
                                             "Alas 3: cetak uji dulu"][k]))
     mats = dict(V19["mats"])
     mats.update({"print": ["#e4572e", 0.62, 0.0], "print2": ["#3a7bd5", 0.62, 0.0], "silikon": ["#eef0ee", 0.55, 0.0],

@@ -118,13 +118,13 @@ section { min-width: 0; }
           <tr><td><span class="tag t1">1</span> Sasis<br><code>x1_sasis.stl</code></td><td class="n">1</td><td class="n">114,3 × 172,2 × 24,0</td><td class="n">43,1 g</td></tr>
           <tr><td><span class="tag t1">1</span> Tutup klem motor<br><code>x1_tutup_klem_kanan.stl</code>, <code>…_kiri.stl</code></td><td class="n">1 + 1</td><td class="n">21,2 × 32,1 × 3,0</td><td class="n">1,9 g</td></tr>
           <tr><td><span class="tag t2">1</span> Rangka interface<br><code>x1_rangka_interface.stl</code></td><td class="n">1</td><td class="n">83,5 × 53,5 × 19,5</td><td class="n">5,4 g</td></tr>
-          <tr><td><span class="tag t2">2</span> Velg ban silikon Ø36 × 30, 5 jari-jari Y<br><code>x1_velg.stl</code></td><td class="n">2</td><td class="n">24,6 × 24,6 × 30,0</td><td class="n">7,3 g</td></tr>
+          <tr><td><span class="tag t2">2</span> Velg ban silikon Ø36 × 30, 5 jari-jari Y<br><code>x1_velg.stl</code></td><td class="n">2</td><td class="n">25,6 × 25,6 × 30,0</td><td class="n">7,6 g</td></tr>
           <tr><td><span class="tag t1">1</span> Skid sensor<br><code>x1_skid_sensor.stl</code></td><td class="n">1</td><td class="n">17,0 × 9,0 × 4,8</td><td class="n">0,5 g</td></tr>
           <tr><td><span class="tag t1">1</span> Spacer sensor 4,6 mm<br><code>x1_spacer_sensor.stl</code></td><td class="n">2</td><td class="n">6,4 × 6,4 × 4,6</td><td class="n">0,1 g</td></tr>
           <tr class="sub"><td><span class="tag t1">3</span> Uji dudukan motor<br><code>x1_uji_dudukan_motor.stl</code></td><td class="n">1</td><td class="n">27,0 × 35,0 × 11,6</td><td class="n">4,3 g</td></tr>
           <tr class="sub"><td><span class="tag t1">3</span> Uji lubang as<br><code>x1_uji_lubang_as.stl</code></td><td class="n">1</td><td class="n">30,0 × 10,0 × 10,0</td><td class="n">3,5 g</td></tr>
           <tr><td colspan="3"><b>Total badan</b> (tanpa uji, padat)</td><td class="n"><b>68 g</b></td></tr>
-          <tr class="sub"><td>Ban silikon Ø36 × 30 (beli, tidak dicetak)</td><td class="n">2</td><td class="n">Ø dalam ±24 (perkiraan)</td><td class="n">±18,6 g</td></tr>
+          <tr class="sub"><td>Ban silikon Ø36 × 30 (beli, tidak dicetak)</td><td class="n">2</td><td class="n">Ø dalam 25</td><td class="n">±17,3 g</td></tr>
         </tbody>
       </table>
       </div>
@@ -136,8 +136,8 @@ section { min-width: 0; }
       <dl class="kv">
         <dt>Alas 1 + 3</dt><dd>PETG (lebih tahan benturan) atau PLA, lapisan 0,2 mm, 4 dinding, atas/bawah 5 lapis,
           infill 40 % gyroid, tanpa support. Velg: infill 60 % supaya lubang D kuat.</dd>
-        <dt>Alas 2</dt><dd>2 velg, setelan sama dengan alas 1 (infill 60 %). <b>Cetak sesudah Ø dalam ban silikon
-          diukur</b>: dudukan velg sekarang Ø24,6 dari perkiraan Ø dalam ±24 mm.</dd>
+        <dt>Alas 2</dt><dd>2 velg, setelan sama dengan alas 1 (infill 60 %). Dudukan velg Ø25,6 = Ø dalam ban
+          25 mm (diukur) + 0,6, ban dipasang meregang.</dd>
         <dt>Orientasi</dt><dd>Jangan diputar: STL sudah menghadap alas yang benar. Rangka interface dan skid sengaja
           terbalik (muka atasnya di alas).</dd>
       </dl>
@@ -166,7 +166,7 @@ section { min-width: 0; }
         gearbox menempel ganjal kecil di sudut alur, lalu tutup klem + 2 baut M3 × 16 menjepitnya. Tekan as motor ke
         blok uji: 1, 2, 3 takik = lubang Ø3,3 / 3,4 / 3,5 (revisi 24/11, dulu 3,0–3,2 terlalu sesak). Velg memakai lubang 2. Kalau yang pas lubang lain, atau
         motor seret/longgar, kabari saya ukurannya dan STL saya buat ulang.</li>
-      <li>Cetak alas 1. Alas 2 (velg) menunggu Ø dalam ban silikon diukur.</li>
+      <li>Cetak alas 1 dan alas 2 (velg).</li>
       <li>Masukkan 4 mur M3 ke kantong heksagon di bawah sasis (boss tutup klem). Selotip sementara kalau mudah jatuh.</li>
       <li>Motor: rebahkan di alur, encoder menghadap ke tengah, gearbox menempel ganjal. Pasang tutup klem kanan dan
         kiri, baut M3 × 16 dari atas. Tutup sengaja 0,4 mm di atas boss supaya melentur dan menekan motor.</li>
@@ -204,11 +204,11 @@ section { min-width: 0; }
           utama 0,5 mm.</li>
         <li>Holder ke bibir 0,5 mm; tepi depan holder ke lingkaran ban 2,0 mm; BMS ke dinding 0,5 mm (tempat selotip);
           strap ke muka BMS 1,0 mm.</li>
-        <li>Robot 206,6 × 139 × 52,4 mm (batas lomba 250 × 200 × 100). Massa perkiraan <b>±356 g</b>, atau ±377 g dengan
+        <li>Robot 206,6 × 139 × 52,4 mm (batas lomba 250 × 200 × 100). Massa perkiraan <b>±354 g</b>, atau ±375 g dengan
           4 mur M8 di kantong pemberat: <b>di atas 350 g</b> (guidebook butir C; butir A menulis 500 g). Kedua ban silikon
-          ±37 g dari total itu.</li>
-        <li>Keseimbangan (perkiraan): beban di tumpuan depan ±4,5 % kalau kantong kosong (hidung terangkat di atas
-          ±1,6 m/s²), ±11,3 % dengan 4 mur M8 (±3,9 m/s²). Firmware membatasi percepatan maju 0,8 m/s²; ubah lewat
+          ±35 g dari total itu.</li>
+        <li>Keseimbangan (perkiraan): beban di tumpuan depan ±4,6 % kalau kantong kosong (hidung terangkat di atas
+          ±1,6 m/s²), ±11,4 % dengan 4 mur M8 (±4,0 m/s²). Firmware membatasi percepatan maju 0,8 m/s²; ubah lewat
           perintah serial <code>acc</code>.</li>
       </ul>
     </section>
@@ -223,8 +223,6 @@ section { min-width: 0; }
         <li><b>Ball caster</b> di RAB belum punya ukuran, jadi tumpuan depan sementara skid cetak di bawah PCB sensor.
           Kalau tetap mau ball caster, kirim link barangnya dan saya tambahkan dudukannya.</li>
         <li>Tinggi rangka interface mengikuti socket J6 8,5 mm + header susun (board di z 36,1 mm).</li>
-        <li><b>Ø dalam ban silikon belum diketahui</b> (listing hanya menulis 36 × 30): dipakai ±24 mm dari foto. Ukur
-          begitu ban datang; dudukan velg dibuat 0,6 mm lebih besar dari Ø dalam itu.</li>
         <li>Massa dan keseimbangan dihitung dari perkiraan berat tiap bagian, belum ditimbang.</li>
       </ul>
     </section>

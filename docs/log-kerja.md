@@ -5,6 +5,9 @@ logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi k
 Entri terbaru di atas.
 
 ## 12/12/2026
+- **Ø dalam ban silikon = 25 mm** (diukur user): `T_ID` 24 → 25, dudukan velg Ø25,6 × 30 (ban meregang ±2 %), velg
+  7,6 g, siap dicetak (alas 2). Massa **±354 g** (±375 g berpemberat, ban ±17,3 g/buah), masih di atas 350 g; beban
+  depan 4,6 % / 11,4 %. Konsep v19, viewer cetak X1, README, CLAUDE.md ikut.
 - **Roda diganti ban silikon beli jadi Ø36 × 30** (listing iSeerobot dari user, pilihan user: dipakai selebar penuh,
   bukan dipotong 2 × 15). Velg cetak baru (`gen_cetak_x1.py`): dudukan polos Ø24,6 × 30 tanpa flens, jari-jari Y di
   muka luar (diskalakan), lubang D sama; ban TPU dihapus. **Ø dalam ban tidak tertulis di listing**: dipakai ±24 mm

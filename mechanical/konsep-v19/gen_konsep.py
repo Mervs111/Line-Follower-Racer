@@ -283,7 +283,7 @@ d['meshes'] = meshes
 # ------------------------------ massa, beban caster, ukuran ------------------------------
 # cara dan angka sama dengan konsep v18 mass_model (docs/perhitungan-motor.md bagian 4; asumsi, belum ditimbang)
 G, R_W, CASTER_Y, L = 9.81, C.AX_Z, 72.0, C.LIFT
-# 2 roda = 2 velg PETG padat + 2 ban silikon (massa jenis perkiraan; Ø dalam ban perkiraan)
+# 2 roda = 2 velg PETG padat + 2 ban silikon (massa jenis silikon perkiraan)
 VELG_G = C.volume(velg_obj.triangles()) / 1000.0 * C.PETG
 BAN_G = C.volume(ban_obj.triangles()) / 1000.0 * C.T_RHO
 MBT, SOCK, HDR = C.MBT, C.SOCK, C.HDR
