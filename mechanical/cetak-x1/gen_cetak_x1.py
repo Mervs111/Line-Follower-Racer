@@ -13,7 +13,7 @@ posisi lubang dan kaki THT dibaca langsung dari KiCad (PCB utama rev B, PCB sens
   rangka interface  pelat 2,5 mm + 4 kaki di baut M3 PCB utama, memikul board interface (dari konsep v18; boss depan
                     dipapas supaya tidak di atas tepi ESP32 DevKit)
   velg              untuk ban silikon O36 x 33 (beli jadi, 12/12): dudukan polos selebar ban, 5 jari-jari Y di muka
-                    luar, lubang D O3,4 untuk as N20 (masuk + lem). Ban TPU O34 x 18 (22/11) tidak dipakai lagi
+                    luar, lubang D O3,25 untuk as N20 (masuk + lem). Ban TPU O34 x 18 (22/11) tidak dipakai lagi
   skid sensor       tumpuan depan di bawah lubang H1/H2 PCB sensor, mur M3 tertanam (dipakai selama ball caster belum
                     ada; ball caster di RAB belum punya ukuran)
   spacer sensor     cincin 4,6 mm di antara PCB sensor dan sasis (12/12: 3,6 -> 4,6, sasis naik 1 mm karena roda O36)
@@ -515,9 +515,10 @@ V_CH = 0.4                                       # serongan tepi dudukan (2 ting
                                                  # Ø25,6 sepanjang 32,2 dari 33)
 # lubang D: diameter, jarak sisi rata dari pusat, dalam (as 10 mm ditekan sampai mentok -> celah velg-gearbox 2 mm).
 # As N20 O3, tebal di sisi rata 2,5 -> kelonggaran nominal 0,2 di jari-jari dan di sisi rata. 24/11: O3,1 / 1,05
-# (kelonggaran 0,05) terlalu sesak di cetakan pertama; lubang kecil FDM jadi ±0,1-0,2 lebih kecil dari STL
-V_BORE = (3.4, 1.2, 8.0)
-BORE_TEST = [(3.3, 1.15), V_BORE[:2], (3.5, 1.25)]   # blok uji: 1 / 2 / 3 takik, velg = lubang 2
+# (kelonggaran 0,05) terlalu sesak di cetakan pertama; lubang kecil FDM jadi ±0,1-0,2 lebih kecil dari STL.
+# 13/12: O3,4 / 1,2 (velg ban silikon) longgar sekali -> O3,25 / 1,1 (di antara keduanya, sisi rata 0,1 dari as)
+V_BORE = (3.25, 1.1, 8.0)
+BORE_TEST = [(3.2, 1.05), V_BORE[:2], (3.3, 1.15)]   # blok uji: 1 / 2 / 3 takik, velg = lubang 2
 
 
 def bore_cut(p, x, y, d, flat, z1, depth):
@@ -624,7 +625,7 @@ def make_spacer(x, y):
 
 
 def make_bore_test():
-    """blok uji lubang D (BORE_TEST): kiri ke kanan O3,3 / 3,4 / 3,5, ditandai 1 / 2 / 3 takik di sisi depan"""
+    """blok uji lubang D (BORE_TEST): kiri ke kanan O3,2 / 3,25 / 3,3, ditandai 1 / 2 / 3 takik di sisi depan"""
     p = Layered("Uji lubang as").add(0.0, 10.0, rrect(-15.0, 15.0, -5.0, 5.0, 1.0))
     for k, (d, flat) in enumerate(BORE_TEST):
         x = -9.0 + 9.0 * k

@@ -5,6 +5,7 @@ logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi k
 Entri terbaru di atas.
 
 ## 13/12/2026
+- **Lubang as velg kebesaran** (laporan user: lubang D velg ban silikon "ngeloss banget"): Ø3,4 / sisi rata 1,2 → **Ø3,25 / sisi rata 1,1** (di antara Ø3,1 yang tidak bisa masuk 24/11 dan Ø3,4 yang longgar). Blok uji lubang as → Ø3,2 / 3,25 / 3,3. STL velg + blok uji dibuat ulang (`kicad_tanpa_pcbnew.py`), lubang dicek dari STL (3,25 × 2,725), tertutup, 0 tabrakan; STL lain tidak berubah (dikembalikan, beda hanya angka pecahan). README, viewer, CLAUDE.md ikut. Belum dicetak ulang.
 - **Tombol lulus tes** (info user sesudah upload firmware 110/10 + batas pull-up 10k): kelima tombol board interface terbaca benar, termasuk BAWAH yang sebelumnya tidak terdeteksi. Pembacaan baterai belum dilaporkan.
 - **Baterai terbaca 6,7 V padahal 8 V** (laporan user): R2 pembagi di PCB utama ternyata kode **103 = 10k**, bukan 12k; info user: 0805 12k habis untuk pull-up PCB sensor, jadi R4 dan R5 PCB utama juga 10k (sesuai KiCad). Firmware: `VBAT_DIVIDER` 112/12 → **110/10**; batas tombol untuk pull-up 10k (ATAS 0,30 / BAWAH 0,93 / KEMBALI 1,65 / OK 2,12 / LANJUT 2,63 V, lepas ±3,12 V terbaca ADC) → `BTN_EDGE_*` **613 / 1288 / 1886 / 2374 / 2875**. Ikut: sketch belajar-wifi 02/03, chip Wokwi + sketch wokwi-oled, README board interface / PCB utama tanpa PTH / repo, perhitungan-motor, wiring diagram (dibuat ulang), CLAUDE.md. Laporan Google Doc masih menulis 100k/12k (belum diubah). Belum dicoba di robot.
 
