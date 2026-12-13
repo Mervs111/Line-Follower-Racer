@@ -34,7 +34,7 @@ Program onsite pakai **Ardublock** (wajib di Day 2), belum dibahas terhadap renc
 - Daya: 2S (2× 18650, holder 76×42×20 mm), BMS 2S, charger 2S USB-C (di dinding belakang rangka, OUT ke P+/P− BMS),
   buck MP1584 5 V, pembagi baterai 100k/**10k** (13/12: R2 ternyata terpasang 103 = 10k, bukan 12k; `VBAT_DIVIDER` 110/10, KiCad tetap 33k).
   **12k hanya di pull-up 12 sensor** (PCB sensor); R4, R5 di PCB utama **10k** sesuai KiCad (13/12, info user: 12k habis
-  untuk PCB sensor; batas tombol `BTN_EDGE_*` 613/1288/1886/2374/2875), KiCad tidak diubah.
+  untuk PCB sensor; batas tombol `BTN_EDGE_*` 613/1288/1886/2374/2875, **kelima tombol lulus tes 13/12**), KiCad tidak diubah.
 - UI: OLED 0,96" I2C (bacaan sensor tampil sebagai bar) + **5 tombol 6×6 di board interface** (tangga resistor ke
   GPIO34, rev B 03/11), buzzer aktif + S8050 di PCB utama. **Tanpa IMU** (arahan dosen
   09/10: belok 90° di persimpangan pakai selisih encoder lalu dikunci ke garis oleh sensor). **Tanpa MCP23017/LED
