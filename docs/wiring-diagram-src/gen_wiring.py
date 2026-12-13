@@ -3,7 +3,7 @@
 Sumber data (12/12/2026):
 - PCB utama tanpa PTH: hardware/pcb-utama/tanpa-pth/jadi/pcb-utama.kicad_pcb (pin TB6612 05/12, AUX diputus)
 - Board interface rev B: hardware/board-interface/board-interface.kicad_pcb
-- Nilai terpasang (beda dari KiCad): semua 10k -> 12k, R2 pembagi 33k -> 12k, R3 tombol 8k2 -> 10k
+- Nilai terpasang (beda dari KiCad): pull-up 12 sensor 10k -> 12k, R2 pembagi 33k -> 10k, R3 tombol 8k2 -> 10k (13/12)
   (lihat firmware/lib/LineFollower/src/RobotConfig.h)
 - Pin ESP32: firmware/lib/LineFollower/src/Pins.h
 
@@ -185,7 +185,7 @@ def d_baterai():
 
 # ---------------------------------------------------------------- 2. daya di PCB utama
 def d_daya():
-    d = D(960, 400, 'J1 ke SW1 menjadi VBAT. VBAT ke C1, MP1584, TB6612 VM, dan pembagi R1 100k / R2 12k + C2 ke GPIO39. '
+    d = D(960, 400, 'J1 ke SW1 menjadi VBAT. VBAT ke C1, MP1584, TB6612 VM, dan pembagi R1 100k / R2 10k + C2 ke GPIO39. '
                     'Keluaran MP1584 lewat D1 menjadi +5V ke VIN ESP32; pin 3V3 ESP32 menjadi +3V3.')
     d.zone(10, 10, 940, 380, 'PCB UTAMA')
     d.box(30, 45, 80, 95, 'J1', 'XH 2 pin', ty=112)
@@ -226,7 +226,7 @@ def d_daya():
     d.t(250, 206, 'ke TB6612 pin 9 (VM)', 'ts', 'end')
     d.res(345, 266, vertical=True); d.t(359, 262, 'R1 100k', 'ts', 'start')
     d.wire([(345, 282), (345, 306)], 'sig'); d.dot(345, 300, 'sig')
-    d.res(345, 322, vertical=True); d.t(359, 318, 'R2 12k', 'ts', 'start'); d.t(359, 333, '(KiCad 33k)', 'ts', 'start')
+    d.res(345, 322, vertical=True); d.t(359, 318, 'R2 10k', 'ts', 'start'); d.t(359, 333, '(KiCad 33k)', 'ts', 'start')
     d.wire([(345, 338), (345, 352)], 'gnd'); d.gnd(345, 352)
     d.wire([(345, 300), (470, 300), (470, 318)], 'sig'); d.cap(470, 318)
     d.wire([(470, 326), (470, 352)], 'gnd'); d.gnd(470, 352)
@@ -293,14 +293,14 @@ def d_motor():
 
 
 # ---------------------------------------------------------------- 4. board interface
-BTN = [  # urutan dari kiri di papan: nama, ref, R terpasang, tegangan (pull-up 12k)
-    ('KEMBALI', 'SW3', 'R3 10k', '1,50 V'), ('ATAS', 'SW1', 'R1 1k', '0,25 V'), ('OK', 'SW4', 'R4 18k', '1,98 V'),
-    ('BAWAH', 'SW2', 'R2 3,9k', '0,81 V'), ('LANJUT', 'SW5', 'R5 39k', '2,52 V')]
+BTN = [  # urutan dari kiri di papan: nama, ref, R terpasang, tegangan (pull-up 10k)
+    ('KEMBALI', 'SW3', 'R3 10k', '1,65 V'), ('ATAS', 'SW1', 'R1 1k', '0,30 V'), ('OK', 'SW4', 'R4 18k', '2,12 V'),
+    ('BAWAH', 'SW2', 'R2 3,9k', '0,93 V'), ('LANJUT', 'SW5', 'R5 39k', '2,63 V')]
 
 
 def d_interface():
     d = D(960, 430, 'J6 PCB utama ditumpuk ke J1 board interface: +3V3, GND, SDA, SCL, BTN, pin 6 kosong. OLED di socket '
-                    'J2. Lima tombol menghubungkan BTN ke GND lewat resistor berbeda; R5 12k di PCB utama menarik BTN ke +3V3.')
+                    'J2. Lima tombol menghubungkan BTN ke GND lewat resistor berbeda; R5 10k di PCB utama menarik BTN ke +3V3.')
     d.zone(10, 10, 300, 410, 'PCB UTAMA')
     d.zone(325, 10, 625, 410, 'BOARD INTERFACE')
     d.box(190, 50, 90, 180, 'J6', 'socket 1×6', ty=212)
@@ -323,7 +323,7 @@ def d_interface():
     d.wire([(190, 145), (150, 145)], 'i2c'); d.flag(150, 145, 'GPIO22', 'i2c', 'end')
     d.wire([(190, 170), (100, 170)], 'sig'); d.flag(100, 170, 'GPIO34', 'sig', 'end')
     d.wire([(140, 170), (140, 268)], 'sig'); d.dot(140, 170, 'sig')
-    d.res(140, 284, vertical=True); d.t(154, 280, 'R5 12k', 'ts', 'start'); d.t(154, 295, 'pull-up', 'ts', 'start')
+    d.res(140, 284, vertical=True); d.t(154, 280, 'R5 10k', 'ts', 'start'); d.t(154, 295, 'pull-up', 'ts', 'start')
     d.wire([(140, 300), (140, 322)], 'v33'); d.flag(140, 332, '+3V3', 'v33')
     # OLED
     d.box(600, 40, 110, 125, 'J2', 'socket OLED', ty=148)
@@ -362,13 +362,13 @@ def d_interface():
 
 # ---------------------------------------------------------------- 5. buzzer
 def d_buzzer():
-    d = D(960, 250, 'GPIO12 lewat R3 1k ke basis S8050; R4 12k dari basis ke GND. Kolektor ke kaki minus buzzer, kaki plus '
+    d = D(960, 250, 'GPIO12 lewat R3 1k ke basis S8050; R4 10k dari basis ke GND. Kolektor ke kaki minus buzzer, kaki plus '
                     'buzzer ke +5V, emitor ke GND.')
     d.zone(10, 10, 940, 230, 'PCB UTAMA')
     d.flag(160, 130, 'GPIO12 · pin 12', 'sig', 'end')
     d.wire([(160, 130), (234, 130)], 'sig'); d.res(250, 130); d.t(250, 116, 'R3 1k', 'ts')
     d.wire([(266, 130), (400, 130)], 'sig'); d.dot(320, 130, 'sig')
-    d.wire([(320, 130), (320, 160)], 'sig'); d.res(320, 176, vertical=True); d.t(334, 180, 'R4 12k', 'ts', 'start')
+    d.wire([(320, 130), (320, 160)], 'sig'); d.res(320, 176, vertical=True); d.t(334, 180, 'R4 10k', 'ts', 'start')
     d.wire([(320, 192), (320, 206)], 'gnd'); d.gnd(320, 206)
     cx, cy = 425, 130
     d.add(f'<circle cx="{cx}" cy="{cy}" r="28" class="sym"/>'
@@ -446,7 +446,7 @@ MUX = [(i + 1, i + 2, 7 - i if i < 6 else 23 - (i - 6)) for i in range(12)]
 
 PINS = [  # kaki DevKit, GPIO, nama, ke mana, warna
     (2, 'GPIO36', 'MUX_SIG', 'J5 pin 8 → mux COM', 'sig'), (3, 'GPIO39', 'VBAT_SENSE', 'R1/R2 + C2 (baca baterai)', 'sig'),
-    (4, 'GPIO34', 'BTN', 'J6 pin 5 → 5 tombol, R5 12k', 'sig'), (5, 'GPIO35', 'AUX', 'tidak tersambung', None),
+    (4, 'GPIO34', 'BTN', 'J6 pin 5 → 5 tombol, R5 10k', 'sig'), (5, 'GPIO35', 'AUX', 'tidak tersambung', None),
     (6, 'GPIO32', 'MUX_S3', 'J5 pin 4', 'sig'), (7, 'GPIO33', 'MUX_S2', 'J5 pin 5', 'sig'),
     (8, 'GPIO25', 'MUX_S1', 'J5 pin 6', 'sig'), (9, 'GPIO26', 'MUX_S0', 'J5 pin 7', 'sig'),
     (10, 'GPIO27', 'IR_EN', 'tidak dipakai', None), (11, 'GPIO14', 'ENC_L_B', 'J2 pin 4', 'sig'),
@@ -509,8 +509,8 @@ STEPS = [
       '<b>PCB tanpa PTH:</b> jalur kaki 1 D1 (katoda, +5V) hanya ada di sisi atas, jadi kaki itu <b>wajib disolder '
       'dari atas</b> (kaki 2 dari bawah). Via di dekat pin VIN ESP32 dan semua via lain diisi kawat, disolder atas '
       'dan bawah. Kalau tidak, ESP32 hanya nyala dari USB.',
-      'R2 terpasang 12k (di KiCad 33k): 8,4 V jadi 0,90 V di GPIO39, firmware sudah memakai 112/12.',
-      'Semua posisi 10k (R4, R5, pull-up sensor) dipasang 12k.'],
+      'R2 terpasang 10k (kode 103, di KiCad 33k): 8,4 V jadi 0,76 V di GPIO39, firmware memakai 110/10.',
+      'R4 dan R5 di PCB utama 10k (sesuai KiCad); 12k hanya untuk pull-up 12 sensor di PCB sensor.'],
      ['<b>Sebelum ESP32, TB6612, dan OLED dipasang</b>: colok baterai, SW1 ON, ukur VBAT di C1 (7,4–8,4 V).',
       'Setel trimpot MP1584 sampai OUT+ ±5,3 V. Sesudah D1, VIN ESP32 jadi ±5,0 V.',
       'Ukur titik R1/R2: kira-kira VBAT × 12 / 112 (±0,8 V).',
@@ -571,7 +571,7 @@ def page():
     for i, (sid, title, board, fn, cap, notes, cek) in enumerate(STEPS):
         extra = ''
         if sid == 'ui':
-            extra = '<p class="cek-h">Tegangan BTN tiap tombol, kiri ke kanan (pull-up 12k)</p>' + t_btn()
+            extra = '<p class="cek-h">Tegangan BTN tiap tombol, kiri ke kanan (pull-up 10k)</p>' + t_btn()
         if sid == 'sensor':
             extra = '<p class="cek-h">Sensor ke kanal mux</p>' + t_mux()
         steps.append(f'''<section class="step" id="{sid}">

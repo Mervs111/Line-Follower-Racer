@@ -32,8 +32,9 @@ Program onsite pakai **Ardublock** (wajib di Day 2), belum dibahas terhadap renc
   8 MUX_SIG. Konektor pasangannya di PCB utama **wajib urutan sama**.
 - Motor N20 6V 500 RPM + encoder, **roda ban silikon beli Ø36 × 33** (12/12, lebar diukur, listing 30; dulu velg cetak + ban TPU Ø34 × 18); driver TB6612FNG (modul).
 - Daya: 2S (2× 18650, holder 76×42×20 mm), BMS 2S, charger 2S USB-C (di dinding belakang rangka, OUT ke P+/P− BMS),
-  buck MP1584 5 V, pembagi baterai 100k/**12k** (07/12: 0805 33k dan 10k tidak ada; `VBAT_DIVIDER` 112/12, KiCad tetap 33k).
-  **Semua posisi 10k dipasang 12k** (pull-up sensor, R4, R5; batas tombol `BTN_EDGE_*` ikut), KiCad tidak diubah.
+  buck MP1584 5 V, pembagi baterai 100k/**10k** (13/12: R2 ternyata terpasang 103 = 10k, bukan 12k; `VBAT_DIVIDER` 110/10, KiCad tetap 33k).
+  **12k hanya di pull-up 12 sensor** (PCB sensor); R4, R5 di PCB utama **10k** sesuai KiCad (13/12, info user: 12k habis
+  untuk PCB sensor; batas tombol `BTN_EDGE_*` 613/1288/1886/2374/2875), KiCad tidak diubah.
 - UI: OLED 0,96" I2C (bacaan sensor tampil sebagai bar) + **5 tombol 6×6 di board interface** (tangga resistor ke
   GPIO34, rev B 03/11), buzzer aktif + S8050 di PCB utama. **Tanpa IMU** (arahan dosen
   09/10: belok 90° di persimpangan pakai selisih encoder lalu dikunci ke garis oleh sensor). **Tanpa MCP23017/LED
@@ -47,7 +48,7 @@ TB6612 sejak 05/12 mengikuti **PCB utama tanpa PTH** (keputusan user); PCB utama
 | MUX_SIG (ADC1) | 36 | | TB6612 PWMA / AIN1 / AIN2 | 15 / 4 / 2 |
 | VBAT_SENSE (ADC1) | 39 | | TB6612 PWMB / BIN1 / BIN2 | 18 / 17 / 5 |
 | MUX_S0 / S1 / S2 / S3 | 26 / 25 / 33 / 32 | | TB6612 STBY (pull-down TB6612, LOW saat boot) | 16 |
-| BTN tangga 5 tombol (R5 pull-up, dipasang 12k) / AUX | 34 / 35 | | ENC_L A / B | 13 / 14 |
+| BTN tangga 5 tombol (R5 pull-up 10k) / AUX | 34 / 35 | | ENC_L A / B | 13 / 14 |
 | Buzzer (R4 pull-down, LOW saat boot) | 12 | | ENC_R A / B | 23 / 19 |
 | I2C SDA / SCL | 21 / 22 | | IR_EN (tidak dipakai lagi) | 27 |
 

@@ -4,6 +4,9 @@ Catatan apa yang dikerjakan tiap hari di repo (oleh user dan Claude Code), diran
 logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi kegiatan tim yang benar-benar terjadi.
 Entri terbaru di atas.
 
+## 13/12/2026
+- **Baterai terbaca 6,7 V padahal 8 V** (laporan user): R2 pembagi di PCB utama ternyata kode **103 = 10k**, bukan 12k; info user: 0805 12k habis untuk pull-up PCB sensor, jadi R4 dan R5 PCB utama juga 10k (sesuai KiCad). Firmware: `VBAT_DIVIDER` 112/12 → **110/10**; batas tombol untuk pull-up 10k (ATAS 0,30 / BAWAH 0,93 / KEMBALI 1,65 / OK 2,12 / LANJUT 2,63 V, lepas ±3,12 V terbaca ADC) → `BTN_EDGE_*` **613 / 1288 / 1886 / 2374 / 2875**. Ikut: sketch belajar-wifi 02/03, chip Wokwi + sketch wokwi-oled, README board interface / PCB utama tanpa PTH / repo, perhitungan-motor, wiring diagram (dibuat ulang), CLAUDE.md. Laporan Google Doc masih menulis 100k/12k (belum diubah). Belum dicoba di robot.
+
 ## 12/12/2026
 - **Kendali Wi-Fi dari laptop** (user: "gausah lewat hp dulu, coba lewat laptop"): halaman `03_kendali_hp` diberi kendali keyboard (tahan panah/WASD = jalan, lepas/spasi = stop, B = bunyi, -/+ kecepatan, pindah jendela = stop; tombol layar ikut menyala). Dicek di Chromium headless dengan server tiruan: kirim `/motor` tiap 150 ms selama ditahan, `/stop` saat dilepas, tanpa error. README ikut. Sketch belum dicoba di ESP32 asli.
 - **Wi-Fi (permintaan user "gimana nyalain wifinya")**: firmware robot belum ber-Wi-Fi; yang ada 3 sketch `firmware/belajar-wifi/`. Tiap folder sketch diberi `platformio.ini` (`src_dir = .`, saring `.pio/`, echo serial) supaya bisa di-upload dari VS Code seperti firmware robot; README ditambah cara PlatformIO, port COM tidak lagi ditulis COM6. Config dicek `pio project config`; build belum (registry PlatformIO diblok di sesi cloud). Buzzer terukur 5 MΩ = aktif, bukan penyebab restart (dugaan sebelumnya gugur); restart di log kemungkinan reset saat serial monitor dibuka.
