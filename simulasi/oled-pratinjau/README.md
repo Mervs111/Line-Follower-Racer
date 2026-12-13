@@ -6,14 +6,14 @@ yang sama dengan PlatformIO) dikompilasi ke WebAssembly dan dijalankan di browse
 
 - Halaman: https://claude.ai/artifact/5214jvQaMXbjTbSZEzdqfG (atau buka `oled-pratinjau.html` langsung di
   Chrome/Edge). 5 tombol bisa diklik / pakai keyboard, panel robot tiruan (baterai, kalibrasi, posisi garis, layar
-  gagal), pilihan warna modul OLED, dan galeri 22 layar.
-- `gambar/*.png`: 22 layar yang sama (128 × 64 diperbesar 4×), untuk dokumen.
+  gagal), pilihan warna modul OLED, dan galeri 27 layar (5 layar Wi-Fi / OTA ditambahkan 13/12).
+- `gambar/*.png`: 27 layar yang sama (128 × 64 diperbesar 4×), untuk dokumen.
 
 ## Isi
 
 | Berkas | Isi |
 |---|---|
-| `pratinjau.cpp` | robot tiruan (sensor, baterai, tombol, encoder, buzzer, jalannya rute 1,4 s per indeks) + logika mode yang **disalin** dari `firmware/src/main.cpp`; samakan kalau `main.cpp` berubah |
+| `pratinjau.cpp` | robot tiruan (sensor, baterai, tombol, encoder, buzzer, jalannya rute 1,4 s per indeks, Wi-Fi pengganti `WifiOta.cpp`: menyambung 1,5 s lalu terhubung) + logika mode yang **disalin** dari `firmware/src/main.cpp`; samakan kalau `main.cpp` berubah |
 | `shim/` | `Arduino.h`, `Print.h`, `Wire.h` tiruan (cukup untuk Ui.cpp dan U8g2) |
 | `skenario.json` | urutan tombol untuk galeri; tiap `gambar` = satu layar dengan judul dan keterangan |
 | `gambar.mjs` | menjalankan skenario di Node.js, menulis `gambar/*.png` dan `build/galeri.json` |

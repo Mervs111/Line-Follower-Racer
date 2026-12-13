@@ -49,3 +49,22 @@ void consolePoll();
 void uiBegin();
 void uiUpdate();         // tombol + gambar layar (tidak menggambar saat robot berjalan)
 void uiRouteFinished();  // dipanggil saat rute selesai / gagal / dihentikan
+void uiOta(int pct, const char* msg);  // layar upload OTA (langsung dikirim); pct < 0 = pesan singkat (gagal)
+
+// Wi-Fi STA + upload OTA (WifiOta.cpp). Mati bawaan; nyala/mati dari menu OLED atau serial "wifi".
+void wifiBegin();  // setup(): muat SSID/sandi dari NVS, nyalakan kalau terakhir nyala
+void wifiPoll();   // loop(): sambung ulang + OTA saat robot diam, tidak pernah menunggu
+bool wifiSetEnabled(bool on);  // false kalau SSID belum diisi
+bool wifiEnabled();
+bool wifiConnected();
+const char* wifiStatusText();  // "MATI", "Menyambung", "Terhubung", "Terputus"
+const char* wifiSsid();        // "" kalau belum diisi
+const char* wifiHostname();
+int wifiRssi();                          // dBm, 0 kalau belum terhubung
+void wifiIpText(char* buf, size_t n);    // "-" kalau belum terhubung
+void wifiPrintStatus();
+void wifiScan();                         // hasil dicetak ke Serial beberapa detik kemudian
+bool wifiSetSsid(const char* s);
+bool wifiSetPass(const char* s);
+bool wifiSetOtaPass(const char* s);
+void wifiForget();

@@ -1,5 +1,6 @@
 // main.cpp — program robot LFM X1: menu OLED + 5 tombol (Ui.cpp), perintah serial untuk tes (Console.cpp),
-// rute path planning per indeks (Routes.cpp). Logika robot ada di library LineFollower.
+// rute path planning per indeks (Routes.cpp), Wi-Fi + upload OTA (WifiOta.cpp, mati bawaan). Logika robot ada di
+// library LineFollower.
 //
 // loop() tidak pernah menunggu: tiap putaran mengerjakan satu langkah mode aktif (rute, ikut garis, kalibrasi,
 // tes motor), lalu serial dan menu. Layar OLED (±25 ms per kirim lewat I2C) tidak digambar saat robot berjalan
@@ -206,6 +207,7 @@ void setup() {
   applySettings();
   uiBegin();
   consoleBegin();
+  wifiBegin();  // sesudah uiBegin(): layar OTA memakai OLED
   robot.beep(80);
   Serial.printf("\nLFM X1 firmware %s siap. Kalibrasi: %s. Ketik help.\n", LF_VERSION,
                 robot.isCalibrated() ? "ada" : "BELUM");
@@ -221,6 +223,7 @@ void loop() {
     default: break;
   }
   uiUpdate();
+  wifiPoll();
 
   // Peringatan baterai lemah saat diam: bunyi tiap 10 s
   static uint32_t lastBatWarn = 0;

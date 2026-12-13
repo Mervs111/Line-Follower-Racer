@@ -5,6 +5,7 @@
 //   KEMBALI      : kembali / batal; tahan 0,8 s = langsung ke layar utama
 //   Robot berjalan: tombol apa pun = STOP
 // Layar utama: OK = mulai rute, LANJUT = menu, ATAS/BAWAH = ganti rute.
+// Menu > Wi-Fi: status, SSID, IP; OK = nyala / mati. Ikon Wi-Fi di judul: tetap = terhubung, kedip = menyambung.
 #include <U8g2lib.h>
 #include <Wire.h>
 
@@ -15,7 +16,7 @@ static U8G2_SSD1306_128X64_NONAME_F_HW_I2C oled(U8G2_R0, U8X8_PIN_NONE);
 
 enum Screen : uint8_t {
   SCR_HOME, SCR_MENU, SCR_ROUTE, SCR_CALIB, SCR_SENSOR, SCR_PID, SCR_MOTOR, SCR_INFO, SCR_COUNTDOWN, SCR_RUN,
-  SCR_DONE
+  SCR_DONE, SCR_WIFI
 };
 enum CalibView : uint8_t { CAL_IDLE, CAL_RUNNING, CAL_DONE };
 
@@ -82,9 +83,9 @@ static void goTo(Screen s, uint32_t now) {
   needDraw = true;
 }
 
-static const char* const MENU_ITEMS[] = {"Mulai", "Pilih rute", "Kalibrasi", "Lihat sensor",
-                                         "Atur PID", "Warna garis", "Tes motor", "Info robot"};
-static const uint8_t MENU_COUNT = 8;
+static const char* const MENU_ITEMS[] = {"Mulai",       "Pilih rute", "Kalibrasi",  "Lihat sensor", "Atur PID",
+                                         "Warna garis", "Tes motor",  "Info robot", "Wi-Fi"};
+static const uint8_t MENU_COUNT = 9;
 static uint8_t menuSel = 0, menuTop = 0;
 static uint8_t routeSel = 0, routeTop = 0;
 static uint8_t routeLens[16];
@@ -159,6 +160,7 @@ static void openMenuItem(uint32_t now) {
       break;
     case 6: goTo(SCR_MOTOR, now); break;
     case 7: goTo(SCR_INFO, now); break;
+    case 8: goTo(SCR_WIFI, now); break;
   }
 }
 
@@ -265,6 +267,11 @@ static void handleInput(uint8_t b, uint32_t now) {
       if (b == BTN_BACK || b == BTN_OK) goTo(SCR_MENU, now);
       break;
 
+    case SCR_WIFI:
+      if (enter && !wifiSetEnabled(!wifiEnabled())) toast("SSID belum diisi", now);
+      if (b == BTN_BACK) goTo(SCR_MENU, now);
+      break;
+
     case SCR_COUNTDOWN:
       toast("Batal", now);
       goTo(SCR_HOME, now);
@@ -323,9 +330,16 @@ static void drawBattery(int16_t x, int16_t y, uint32_t now) {
   if (level > 0) oled.drawBox(x + 1, y + 1, level, 5);
 }
 
+// Ikon Wi-Fi 9 x 7 piksel (titik + 2 busur 90 derajat), format XBM (bit 0 = piksel paling kiri).
+static void drawWifiIcon(int16_t x, int16_t y) {
+  static const uint8_t BITS[] = {0x7C, 0x00, 0x82, 0x00, 0x01, 0x01, 0x38, 0x00, 0x44, 0x00, 0x00, 0x00, 0x10, 0x00};
+  oled.drawXBM(x, y, 9, 7, BITS);
+}
+
 static void drawHeader(const char* title, uint32_t now) {
   font(u8g2_font_helvB08_tr);
   oled.drawStr(0, 0, title);
+  if (wifiConnected() || (wifiEnabled() && ((now / 400) & 1))) drawWifiIcon(75, 1);
   char buf[8];
   uint16_t mv = robot.batteryMillivolts();
   if (mv) fmtVolt(buf, sizeof(buf), mv);
@@ -400,6 +414,7 @@ static void drawMenu(uint32_t now) {
     }
     if (i == 2) v = robot.isCalibrated() ? "OK" : "!";
     if (i == 5) v = cfg.blackLine ? "Hitam" : "Putih";
+    if (i == 8) v = wifiEnabled() ? "ON" : "OFF";
     drawRow(12 + r * 13, MENU_ITEMS[i], v, i == menuSel);
   }
   drawScrollbar(menuTop, MENU_COUNT, 4);
@@ -539,6 +554,32 @@ static void drawInfo(uint32_t now) {
   drawFooter("<:KEMBALI");
 }
 
+static void drawWifi(uint32_t now) {
+  drawHeader("WI-FI", now);
+  char buf[24], ip[16];
+  font(u8g2_font_6x10_tr);
+  snprintf(buf, sizeof(buf), "Status %s", wifiStatusText());
+  oled.drawStr(0, 13, buf);
+  if (!wifiSsid()[0]) {
+    oled.drawStr(0, 25, "SSID belum diisi.");
+    font(u8g2_font_5x7_tr);
+    oled.drawStr(0, 37, "Serial: wifi ssid <nama>");
+    oled.drawStr(0, 45, "        wifi pass <sandi>");
+    drawFooter("<:KEMBALI");
+    return;
+  }
+  snprintf(buf, sizeof(buf), "SSID %.16s", wifiSsid());  // 21 huruf per baris
+  oled.drawStr(0, 23, buf);
+  wifiIpText(ip, sizeof(ip));
+  snprintf(buf, sizeof(buf), "IP   %s", ip);
+  oled.drawStr(0, 33, buf);
+  if (wifiConnected()) {
+    snprintf(buf, sizeof(buf), "Sinyal %d dBm", wifiRssi());
+    oled.drawStr(0, 43, buf);
+  }
+  drawFooter(wifiEnabled() ? "OK:MATIKAN  <:KEMBALI" : "OK:NYALAKAN  <:KEMBALI");
+}
+
 static void drawCountdown(uint32_t now) {
   uint32_t t = now - screenSince;
   char buf[4];
@@ -612,6 +653,7 @@ static void draw(uint32_t now) {
     case SCR_COUNTDOWN: drawCountdown(now); break;
     case SCR_RUN: drawRun(now); break;
     case SCR_DONE: drawDone(now); break;
+    case SCR_WIFI: drawWifi(now); break;
   }
   drawToast(now);
   oled.sendBuffer();
@@ -627,6 +669,25 @@ void uiBegin() {
   for (uint8_t i = 0; i < ROUTE_COUNT && i < sizeof(routeLens); i++)
     routeLens[i] = buildRoute(i, 100, tmp, MAX_STEPS);
   goTo(SCR_HOME, millis());
+}
+
+// Dipanggil dari callback OTA: selama upload loop() tertahan di ArduinoOTA.handle(), jadi gambar langsung dikirim.
+void uiOta(int pct, const char* msg) {
+  uint32_t now = millis();
+  if (pct < 0) {  // gagal: pesan singkat, layar biasa digambar lagi oleh uiUpdate()
+    toast(msg, now);
+    return;
+  }
+  oled.clearBuffer();
+  drawHeader("UPDATE OTA", now);
+  font(u8g2_font_6x10_tr);
+  textCenter(15, msg);
+  drawProgress(29, (uint32_t)pct, 100);
+  char buf[12];
+  snprintf(buf, sizeof(buf), "%d%%", pct);
+  textCenter(41, buf);
+  drawFooter("JANGAN MATIKAN ROBOT");
+  oled.sendBuffer();
 }
 
 void uiRouteFinished() {

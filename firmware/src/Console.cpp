@@ -84,6 +84,14 @@ static void printHelp() {
   Serial.println(F("  indeks <pemicu> <aksi> [mm]   satu indeks: pemicu simpang|kiri|kanan|dua|ujung|langsung,"));
   Serial.println(F("                     aksi lurus|kiri|kanan|balik|berhenti"));
   Serial.println(F("  rute [n]           daftar rute / jalankan rute n"));
+  Serial.println(F("--- Wi-Fi (mati bawaan, matikan sebelum lomba)"));
+  Serial.println(F("  wifi [status]      status, SSID, IP, sinyal"));
+  Serial.println(F("  wifi ssid <nama>   nama jaringan 2,4 GHz (boleh berspasi)"));
+  Serial.println(F("  wifi pass [sandi]  sandi jaringan (tanpa sandi = jaringan terbuka)"));
+  Serial.println(F("  wifi on | off      nyalakan / matikan, diingat sesudah restart (juga dari Menu > Wi-Fi)"));
+  Serial.println(F("  wifi scan          cari jaringan di sekitar"));
+  Serial.println(F("  wifi ota <sandi>   ganti sandi upload OTA (bawaan lfmx1234), berlaku sesudah restart"));
+  Serial.println(F("  wifi hapus         hapus SSID dan sandi"));
   Serial.println(F("Stream (raw/pos/enc/btn): perintah yang sama sekali lagi = berhenti."));
 }
 
@@ -96,6 +104,29 @@ static int8_t findWord(const char* w, const char* const* list, uint8_t n) {
 static void reportBlocking(bool ok) {
   Serial.println(ok ? F("selesai") : F("gagal / dibatalkan"));
   robot.routeReset();
+}
+
+static void handleWifi(int argc, char** argv) {
+  const char* sub = argc > 1 ? argv[1] : "status";
+  if (!strcmp(sub, "status")) {
+    wifiPrintStatus();
+  } else if (!strcmp(sub, "on")) {
+    wifiSetEnabled(true);
+  } else if (!strcmp(sub, "off")) {
+    wifiSetEnabled(false);
+  } else if (!strcmp(sub, "scan")) {
+    wifiScan();
+  } else if (!strcmp(sub, "hapus")) {
+    wifiForget();
+  } else if (!strcmp(sub, "ssid") && argc > 2) {
+    wifiSetSsid(cmd.rest(2));  // sisa baris apa adanya: SSID boleh berspasi
+  } else if (!strcmp(sub, "pass")) {
+    wifiSetPass(cmd.rest(2));  // kosong = jaringan terbuka
+  } else if (!strcmp(sub, "ota") && argc > 2) {
+    wifiSetOtaPass(cmd.rest(2));
+  } else {
+    Serial.println(F("wifi [status] | on | off | scan | ssid <nama> | pass [sandi] | ota <sandi> | hapus"));
+  }
 }
 
 static void handle(int argc, char** argv) {
@@ -199,6 +230,8 @@ static void handle(int argc, char** argv) {
     robot.stop();
     if (!ok) Serial.println(robot.routeMessage());
     reportBlocking(ok);
+  } else if (!strcmp(c, "wifi")) {
+    handleWifi(argc, argv);
   } else if (!strcmp(c, "rute")) {
     if (argc < 2) {
       for (uint8_t i = 0; i < ROUTE_COUNT; i++) Serial.printf("  %u: %s\n", i + 1, ROUTES[i].name);

@@ -1,6 +1,7 @@
 // pratinjau.cpp — robot tiruan supaya menu OLED asli (firmware/src/Ui.cpp + Routes.cpp + LfRoute.cpp, tanpa
 // diubah) jalan di browser sebagai WebAssembly. Yang tiruan: sensor (garis 2 cm di bawah busur 12 QRE rev B),
-// baterai, tombol, encoder, buzzer, dan jalannya rute (tiap indeks dianggap selesai dalam 1,4 s).
+// baterai, tombol, encoder, buzzer, jalannya rute (tiap indeks dianggap selesai dalam 1,4 s), dan Wi-Fi
+// (WifiOta.cpp diganti tiruan: nyala -> "Menyambung" 1,5 s -> "Terhubung").
 // Logika mode di bawah disalin dari firmware/src/main.cpp; kalau main.cpp berubah, samakan di sini.
 #include <Arduino.h>
 #include <U8g2lib.h>
@@ -28,6 +29,9 @@ static uint8_t simButton = BTN_NONE;
 static bool simCalFail = false;    // kalibrasi berikutnya gagal di S4 dan S9
 static bool simRouteFail = false;  // rute berikutnya gagal "garis hilang" di indeks 2
 static uint32_t beepUntil = 0;
+static bool simWifiOn = false;
+static uint32_t simWifiOnAt = 0;
+static const char* simSsid = "Lab Robotika";
 static float encL = 0, encR = 0;
 static uint32_t rng = 12345;
 
@@ -262,6 +266,21 @@ void stopAll(const char*) {
   robot.stop();
 }
 
+// ---------------------------------------------------------------- Wi-Fi tiruan (pengganti WifiOta.cpp)
+bool wifiSetEnabled(bool on) {
+  if (on && !simSsid[0]) return false;
+  simWifiOn = on;
+  simWifiOnAt = g_now;
+  return true;
+}
+bool wifiEnabled() { return simWifiOn; }
+bool wifiConnected() { return simWifiOn && g_now - simWifiOnAt >= 1500; }
+const char* wifiStatusText() { return !simWifiOn ? "MATI" : wifiConnected() ? "Terhubung" : "Menyambung"; }
+const char* wifiSsid() { return simSsid; }
+const char* wifiHostname() { return "lfm-x1"; }
+int wifiRssi() { return wifiConnected() ? -58 : 0; }
+void wifiIpText(char* buf, size_t n) { snprintf(buf, n, "%s", wifiConnected() ? "192.168.1.23" : "-"); }
+
 // Tiruan routeUpdate(): tiap indeks selesai sesudah SIM_STEP_MS, garis di bawah robot bergoyang sedikit.
 static void stepRoute() {
   uint32_t t = millis() - stepStartMs;
@@ -327,6 +346,8 @@ enum : int {
   K_MODE = 8,         // get
   K_MOTOR_L = 9,      // get
   K_MOTOR_R = 10,     // get
+  K_WIFI_SSID = 11,   // set: 0 = SSID belum diisi (Wi-Fi ikut mati), 1 = "Lab Robotika"
+  K_OTA = 12,         // set: gambar layar upload OTA pada persen ini (sekali, layar biasa kembali di langkah berikut)
 };
 
 static uint32_t lastStepMs = 0;
@@ -387,6 +408,11 @@ __attribute__((export_name("sim_set"))) void sim_set(int key, int value) {
       break;
     case K_CAL_FAIL: simCalFail = value != 0; break;
     case K_ROUTE_FAIL: simRouteFail = value != 0; break;
+    case K_WIFI_SSID:
+      simSsid = value ? "Lab Robotika" : "";
+      if (!value) simWifiOn = false;
+      break;
+    case K_OTA: uiOta(value, "Menerima firmware"); break;
   }
 }
 

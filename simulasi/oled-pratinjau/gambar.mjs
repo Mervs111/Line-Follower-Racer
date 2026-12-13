@@ -20,7 +20,7 @@ const x = instance.exports;
 x._initialize();
 x.sim_init();
 
-const KEY = { BAT: 0, GARIS: 1, ADA_GARIS: 2, KAL: 4, KAL_GAGAL: 5, RUTE_GAGAL: 6 };
+const KEY = { BAT: 0, GARIS: 1, ADA_GARIS: 2, KAL: 4, KAL_GAGAL: 5, RUTE_GAGAL: 6, WIFI_SSID: 11, OTA: 12 };
 const BTN = { KEMBALI: 1, ATAS: 2, OK: 3, BAWAH: 4, LANJUT: 5 };
 let now = 0;
 const step = (ms) => {

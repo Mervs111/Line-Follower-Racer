@@ -98,12 +98,38 @@ Tombol kiri → kanan: **KEMBALI, ATAS, OK, BAWAH, LANJUT**.
 
 - Layar utama: OK = mulai rute terpilih (hitung mundur 3 s), ATAS/BAWAH = ganti rute, LANJUT = menu.
 - Menu: Mulai, Pilih rute, Kalibrasi (OK = robot berayun, LANJUT = geser dengan tangan), Lihat sensor, Atur PID
-  (Kp, Kd, kecepatan; disimpan otomatis), Warna garis, Tes motor, Info robot.
+  (Kp, Kd, kecepatan; disimpan otomatis), Warna garis, Tes motor, Info robot, Wi-Fi (bagian 8).
 - Saat robot berjalan layar tidak diperbarui (supaya PID tetap 1 kHz); tombol apa pun = STOP. Sesudah selesai
   tampil waktu tempuh dan indeks yang tercapai.
 
 Rute ada di `firmware/src/Routes.cpp` (satu baris = satu indeks). Rute arena IARC dibuat setelah ukuran arena asli
 diketahui.
+
+## 8. Wi-Fi dan upload lewat Wi-Fi (OTA)
+
+Ditambahkan 13/12 dari program teman (`ltm_wifi.ino`) ke `firmware/src/WifiOta.cpp`. Dicek build tanpa warning di
+core 2.0.17 dan 4.0.0 (flash 65% / 85% dari partisi app 1,25 MB), **belum dicoba di ESP32 asli**. Wi-Fi **mati
+bawaan**; robot ikut jaringan yang sudah ada (router / hotspot HP, harus 2,4 GHz), bukan membuat hotspot sendiri.
+
+```
+wifi ssid Nama Jaringan      (boleh berspasi)
+wifi pass katasandinya       (tanpa sandi = jaringan terbuka)
+wifi on                      (atau Menu > Wi-Fi > OK)
+wifi                         -> Wi-Fi Terhubung, SSID ..., IP 192.168.x.y, sinyal -55 dBm, OTA lfm-x1.local
+```
+
+1. Upload firmware ini sekali lewat USB, isi SSID + sandi, `wifi on`. Cek `wifi`: IP dan sinyal muncul, ikon Wi-Fi
+   tampil tetap di judul OLED (berkedip = masih menyambung). `wifi scan` menampilkan jaringan sekitar.
+2. Matikan router / hotspot sebentar: serial menulis "putus, menyambung ulang", lalu terhubung lagi sendiri.
+3. Upload lewat Wi-Fi (robot diam di menu, laptop di jaringan yang sama):
+   `pio run -e x1_ota -t upload`. OLED menampilkan "UPDATE OTA" + persen, robot restart sendiri. Kalau
+   `lfm-x1.local` tidak ketemu, pakai IP dari Menu > Wi-Fi: `pio run -e x1_ota -t upload --upload-port 192.168.x.y`.
+4. Coba upload saat robot menjalankan rute: harus **ditolak** (OTA dan sambung ulang hanya dilayani saat robot diam).
+5. Sambil Wi-Fi nyala, jalankan rute / `jalan` beberapa kali: bandingkan dengan Wi-Fi mati (seharusnya sama).
+6. `wifi off` / Menu > Wi-Fi > OK: ikon hilang. Pilihan nyala/mati **diingat sesudah restart**: matikan sebelum lomba.
+
+Sandi OTA bawaan `lfmx1234`, ganti dengan `wifi ota <sandi>` (berlaku sesudah restart) lalu samakan `--auth` di
+`platformio.ini`. Ganti juga bila repo ini publik. SSID/sandi Wi-Fi tidak ada di kode (NVS namespace `lfm_wifi`).
 
 ## Konstanta yang harus diukur (`firmware/lib/LineFollower/src/RobotConfig.h`)
 

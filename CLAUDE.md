@@ -359,7 +359,8 @@ motor + kompensasi tegangan, encoder PCNT, `follow()`, rute per indeks `routeBeg
 tombol, baterai). Konstanta di `RobotConfig.h`; yang bertanda (UKUR) wajib diukur di robot. Batas percepatan
 (`setAccelLimit`, serial `acc`, 04/12) hanya di `follow()`, maju lurus rute, dan `forwardMm()` lewat `driveBase()`;
 `motor()` langsung (dipakai blok Mind+ motor + `delay`) sengaja tidak dibatasi. Program bawaan
-(`firmware/src/`): menu OLED (`Ui.cpp`), perintah serial (`Console.cpp`), rute contoh (`Routes.cpp`). Tidak ada
+(`firmware/src/`): menu OLED (`Ui.cpp`), perintah serial (`Console.cpp`), rute contoh (`Routes.cpp`), Wi-Fi STA +
+upload OTA (`WifiOta.cpp`, 13/12, dari program teman; mati bawaan, env `x1_ota`, tes di `docs/firmware-uji.md` bag. 8). Tidak ada
 `led()` (WS2812 tidak di rancangan).
 
 ### Milestone (kerjakan berurutan, 1 milestone = 1 commit)
@@ -394,7 +395,8 @@ deadline ±2 minggu), **belum ada yang dites di hardware**. Urutan tes + konstan
 Line-Follower-Racer/
 ├── CLAUDE.md
 ├── firmware/        proyek PlatformIO (lib/LineFollower/src/{LineFollower.h,.cpp, Pins.h}, src/main.cpp);
-│                    belajar-wifi/ = 3 sketch Arduino IDE untuk belajar Wi-Fi (bukan program robot, robot belum ber-Wi-Fi)
+│                    belajar-wifi/ = 3 sketch Arduino IDE untuk belajar Wi-Fi (bukan program robot; firmware robot
+│                    punya Wi-Fi STA + OTA sendiri sejak 13/12, src/WifiOta.cpp)
 ├── mindplus-ext/    extension Mind+ V2 (lfm-x1/, contoh/, build.js; lihat README di sana)
 ├── hardware/        KiCad: sensor-garis/ (PCB sensor), pcb-utama/ (PCB utama baru), board-interface/, lfm-x2/ (side
 │                    project all-in-one), ltm-main/ (v2 lama), tools/
