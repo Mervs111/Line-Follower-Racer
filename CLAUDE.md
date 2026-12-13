@@ -30,7 +30,7 @@ Program onsite pakai **Ardublock** (wajib di Day 2), belum dibahas terhadap renc
   tanpa cadangan** (26/10; **sudah datang**, info user 03/12). Cadangan toko: 74HC4067D (SO-24) Rp35.000 di marconijawa. Hindari akhiran DB/SM (SSOP).
 - **J1 PCB sensor = JST XH 8 pin** (B8B-XH-A): 1 +5V, 2 +3V3, 3 GND, 4 MUX_S3, 5 MUX_S2, 6 MUX_S1, 7 MUX_S0,
   8 MUX_SIG. Konektor pasangannya di PCB utama **wajib urutan sama**.
-- Motor N20 6V 500 RPM + encoder, **roda ban silikon beli Ø36, dipotong user jadi lebar 30** (13/12; lebar asli diukur 33, listing 30; dulu velg cetak + ban TPU Ø34 × 18); driver TB6612FNG (modul).
+- Motor N20 6V 500 RPM + encoder, **roda ban silikon beli Ø36, dipotong user jadi lebar 19** (13/12; lebar asli diukur 33, listing 30; dulu velg cetak + ban TPU Ø34 × 18); driver TB6612FNG (modul).
 - Daya: 2S (2× 18650, holder 76×42×20 mm), BMS 2S, charger 2S USB-C (di dinding belakang rangka, OUT ke P+/P− BMS),
   buck MP1584 5 V, pembagi baterai 100k/**10k** (13/12: R2 ternyata terpasang 103 = 10k, bukan 12k; `VBAT_DIVIDER` 110/10, KiCad tetap 33k).
   **12k hanya di pull-up 12 sensor** (PCB sensor); R4, R5 di PCB utama **10k** sesuai KiCad (13/12, info user: 12k habis
@@ -186,15 +186,15 @@ memakai pin map yang sama.
   III.C, Gambar 2.1–2.3) masih versi 04/12. **12/12: ban silikon beli Ø36 × 33 dipakai selebar penuh** (pilihan user; lebar diukur 33, listing 30,
   listing iSeerobot; opsi potong 2 × 15 ditolak): velg cetak baru selebar ban (dudukan polos, **Ø dalam ban 25 mm**
   diukur user, dudukan Ø25,6, konstanta `T_ID`), sisi dalam ban tetap ±39,5 →
-  robot 145 mm lebar (velg 33). **13/12: ban dipotong user selebar velg 30 mm cetakan pertama → velg kembali 30 mm,
-  robot 139 mm lebar, jarak tengah ban 109** (`RobotConfig.h` 36 / 109; serongan tepi 0,4); poros naik 1 mm (`LIFT`), semua di atas
+  robot 145 mm lebar (velg 33). **13/12: ban dipotong user jadi lebar 19 mm → velg 19 mm,
+  robot 117 mm lebar, jarak tengah ban 98** (`RobotConfig.h` 36 / 98; serongan tepi 0,4); poros naik 1 mm (`LIFT`), semua di atas
   poros ikut naik, sensor tetap ±3,1 mm (spacer 4,6; **user tetap pakai badan + spacer 3,6 lama, hanya cetak velg baru**:
-  miring 0,7°, QRE ±2,6–2,8 mm). 206,6 × 139 × 52,4 mm, **±354 g (±375 berpemberat) → di atas
-  350 g** (butir C), beban depan 4,6% (11,4%).
+  miring 0,7°, QRE ±2,6–2,8 mm). 206,6 × 117 × 52,4 mm, **±336 g (di bawah 350 g butir C), ±357 g berpemberat (di atas)**,
+  beban depan 4,8% (12,0%).
 - **Badan cetak X1** (`mechanical/cetak-x1/`, 22/11, permintaan user "siapkan file 3d ... untuk badannya"): STL siap
   cetak dari konsep v18 untuk **Bambu Lab A1** milik user (PLA/PETG/TPU): sasis (bawah rata, kantong THT/encoder buntu dari atas, 22/11; **25/11 kantong THT jadi satu kantong polos simetris**, permintaan user; **04/12 ekor untuk holder 18650 + dinding belakang charger/BMS + kantong pemberat hidung**, lihat Konsep v19) + dudukan motor, 2 tutup klem
   motor (M3 × 16), rangka interface, velg **5 jari-jari Y** (gaya velg forged, permintaan user; **12/12 untuk ban silikon
-  Ø36 (13/12 lebar 30, ban dipotong), ban TPU Ø34 × 18 tidak dicetak lagi**; **24/11 cetakan pertama: lubang D as terlalu sesak → lubang Ø3,4 /
+  Ø36 (13/12 lebar 19, ban dipotong), ban TPU Ø34 × 18 tidak dicetak lagi**; **24/11 cetakan pertama: lubang D as terlalu sesak → lubang Ø3,4 /
   sisi rata 1,2**; **13/12 Ø3,4 longgar sekali di velg ban silikon → Ø3,25 / sisi rata 1,1**), skid
   sensor + 2 spacer, 2 potongan uji (dudukan motor,
   lubang D as). Lubang/kaki THT dibaca dari KiCad (`gen_cetak_x1.py`), 0 tabrakan, STL tertutup. **Tanpa KiCad (sesi cloud)**:
