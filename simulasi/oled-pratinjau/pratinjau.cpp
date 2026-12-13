@@ -1,7 +1,7 @@
 // pratinjau.cpp — robot tiruan supaya menu OLED asli (firmware/src/Ui.cpp + Routes.cpp + LfRoute.cpp, tanpa
 // diubah) jalan di browser sebagai WebAssembly. Yang tiruan: sensor (garis 2 cm di bawah busur 12 QRE rev B),
 // baterai, tombol, encoder, buzzer, jalannya rute (tiap indeks dianggap selesai dalam 1,4 s), dan Wi-Fi
-// (WifiOta.cpp diganti tiruan: nyala -> "Menyambung" 1,5 s -> "Terhubung").
+// (WifiOta.cpp diganti tiruan: nyala = hotspot LFM-X1; dengan SSID router "Menyambung" 1,5 s -> "Terhubung").
 // Logika mode di bawah disalin dari firmware/src/main.cpp; kalau main.cpp berubah, samakan di sini.
 #include <Arduino.h>
 #include <U8g2lib.h>
@@ -268,16 +268,22 @@ void stopAll(const char*) {
 
 // ---------------------------------------------------------------- Wi-Fi tiruan (pengganti WifiOta.cpp)
 bool wifiSetEnabled(bool on) {
-  if (on && !simSsid[0]) return false;
   simWifiOn = on;
   simWifiOnAt = g_now;
   return true;
 }
 bool wifiEnabled() { return simWifiOn; }
-bool wifiConnected() { return simWifiOn && g_now - simWifiOnAt >= 1500; }
-const char* wifiStatusText() { return !simWifiOn ? "MATI" : wifiConnected() ? "Terhubung" : "Menyambung"; }
+bool wifiConnected() { return simWifiOn && simSsid[0] && g_now - simWifiOnAt >= 1500; }
+const char* wifiStatusText() {
+  if (!simWifiOn) return "MATI";
+  if (wifiConnected()) return "Terhubung";
+  return simSsid[0] ? "Menyambung" : "Hotspot";
+}
 const char* wifiSsid() { return simSsid; }
 const char* wifiHostname() { return "lfm-x1"; }
+const char* wifiApName() { return "LFM-X1"; }
+uint8_t wifiApClients() { return simWifiOn ? 1 : 0; }
+void wifiApIpText(char* buf, size_t n) { snprintf(buf, n, "%s", simWifiOn ? "192.168.4.1" : "-"); }
 int wifiRssi() { return wifiConnected() ? -58 : 0; }
 void wifiIpText(char* buf, size_t n) { snprintf(buf, n, "%s", wifiConnected() ? "192.168.1.23" : "-"); }
 
@@ -410,7 +416,6 @@ __attribute__((export_name("sim_set"))) void sim_set(int key, int value) {
     case K_ROUTE_FAIL: simRouteFail = value != 0; break;
     case K_WIFI_SSID:
       simSsid = value ? "Lab Robotika" : "";
-      if (!value) simWifiOn = false;
       break;
     case K_OTA: uiOta(value, "Menerima firmware"); break;
   }

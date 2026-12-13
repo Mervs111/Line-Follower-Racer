@@ -1,11 +1,13 @@
 // Ui.cpp — menu OLED SSD1306 128x64 + 5 tombol board interface (sama dengan simulasi/wokwi-oled, sekarang
-// memakai robot asli). Tombol kiri -> kanan: KEMBALI  ATAS  OK  BAWAH  LANJUT.
+// memakai robot asli). Sejak 13/12 robot dikontrol dari laptop (WebUi.cpp): OLED hanya digambar kalau terdeteksi di
+// I2C saat nyala, dan tombol mati bawaan (serial / web "tombol on").
+// Tombol kiri -> kanan: KEMBALI  ATAS  OK  BAWAH  LANJUT.
 //   ATAS / BAWAH : pindah pilihan; saat mengedit angka tambah / kurang (tahan = berulang, > 1,5 s = langkah x10)
 //   OK / LANJUT  : masuk / pilih / simpan
 //   KEMBALI      : kembali / batal; tahan 0,8 s = langsung ke layar utama
 //   Robot berjalan: tombol apa pun = STOP
 // Layar utama: OK = mulai rute, LANJUT = menu, ATAS/BAWAH = ganti rute.
-// Menu > Wi-Fi: status, SSID, IP; OK = nyala / mati. Ikon Wi-Fi di judul: tetap = terhubung, kedip = menyambung.
+// Menu > Wi-Fi: hotspot, router, IP; OK = nyala / mati. Ikon Wi-Fi di judul: tetap = nyala, kedip = menyambung.
 #include <U8g2lib.h>
 #include <Wire.h>
 
@@ -13,6 +15,8 @@
 #include "Routes.h"
 
 static U8G2_SSD1306_128X64_NONAME_F_HW_I2C oled(U8G2_R0, U8X8_PIN_NONE);
+static const uint8_t OLED_I2C_ADDR = 0x3C;  // alamat 7-bit bawaan U8g2 (0x78 >> 1)
+static bool oledPresent = false;
 
 enum Screen : uint8_t {
   SCR_HOME, SCR_MENU, SCR_ROUTE, SCR_CALIB, SCR_SENSOR, SCR_PID, SCR_MOTOR, SCR_INFO, SCR_COUNTDOWN, SCR_RUN,
@@ -268,7 +272,7 @@ static void handleInput(uint8_t b, uint32_t now) {
       break;
 
     case SCR_WIFI:
-      if (enter && !wifiSetEnabled(!wifiEnabled())) toast("SSID belum diisi", now);
+      if (enter) wifiSetEnabled(!wifiEnabled());
       if (b == BTN_BACK) goTo(SCR_MENU, now);
       break;
 
@@ -339,7 +343,8 @@ static void drawWifiIcon(int16_t x, int16_t y) {
 static void drawHeader(const char* title, uint32_t now) {
   font(u8g2_font_helvB08_tr);
   oled.drawStr(0, 0, title);
-  if (wifiConnected() || (wifiEnabled() && ((now / 400) & 1))) drawWifiIcon(75, 1);
+  bool wifiBlink = !strcmp(wifiStatusText(), "Menyambung");
+  if (wifiEnabled() && (!wifiBlink || ((now / 400) & 1))) drawWifiIcon(75, 1);
   char buf[8];
   uint16_t mv = robot.batteryMillivolts();
   if (mv) fmtVolt(buf, sizeof(buf), mv);
@@ -560,21 +565,18 @@ static void drawWifi(uint32_t now) {
   font(u8g2_font_6x10_tr);
   snprintf(buf, sizeof(buf), "Status %s", wifiStatusText());
   oled.drawStr(0, 13, buf);
-  if (!wifiSsid()[0]) {
-    oled.drawStr(0, 25, "SSID belum diisi.");
-    font(u8g2_font_5x7_tr);
-    oled.drawStr(0, 37, "Serial: wifi ssid <nama>");
-    oled.drawStr(0, 45, "        wifi pass <sandi>");
-    drawFooter("<:KEMBALI");
-    return;
-  }
-  snprintf(buf, sizeof(buf), "SSID %.16s", wifiSsid());  // 21 huruf per baris
-  oled.drawStr(0, 23, buf);
-  wifiIpText(ip, sizeof(ip));
-  snprintf(buf, sizeof(buf), "IP   %s", ip);
-  oled.drawStr(0, 33, buf);
-  if (wifiConnected()) {
-    snprintf(buf, sizeof(buf), "Sinyal %d dBm", wifiRssi());
+  if (wifiEnabled()) {
+    snprintf(buf, sizeof(buf), "AP %s (%u)", wifiApName(), (unsigned)wifiApClients());  // 21 huruf per baris
+    oled.drawStr(0, 23, buf);
+    wifiApIpText(ip, sizeof(ip));
+    snprintf(buf, sizeof(buf), "   %s", ip);
+    oled.drawStr(0, 33, buf);
+    if (wifiConnected()) {
+      wifiIpText(ip, sizeof(ip));
+      snprintf(buf, sizeof(buf), "IP %s", ip);
+    } else {
+      snprintf(buf, sizeof(buf), "Router %.14s", wifiSsid()[0] ? wifiSsid() : "-");
+    }
     oled.drawStr(0, 43, buf);
   }
   drawFooter(wifiEnabled() ? "OK:MATIKAN  <:KEMBALI" : "OK:NYALAKAN  <:KEMBALI");
@@ -660,11 +662,24 @@ static void draw(uint32_t now) {
 }
 
 // ------------------------------------------------------------------ antarmuka modul
+static bool probeOled() {
+  Wire.beginTransmission(OLED_I2C_ADDR);
+  return Wire.endTransmission() == 0;
+}
+
+static void oledInit() {
+  oledPresent = probeOled();
+  if (!oledPresent) return;
+  oled.begin();
+  oled.setFontMode(1);
+}
+
+bool uiOledPresent() { return oledPresent; }
+
 void uiBegin() {
   Wire.begin(Pins::I2C_SDA, Pins::I2C_SCL);
   oled.setBusClock(400000);
-  oled.begin();
-  oled.setFontMode(1);
+  oledInit();
   static LfStep tmp[MAX_STEPS];
   for (uint8_t i = 0; i < ROUTE_COUNT && i < sizeof(routeLens); i++)
     routeLens[i] = buildRoute(i, 100, tmp, MAX_STEPS);
@@ -673,6 +688,7 @@ void uiBegin() {
 
 // Dipanggil dari callback OTA: selama upload loop() tertahan di ArduinoOTA.handle(), jadi gambar langsung dikirim.
 void uiOta(int pct, const char* msg) {
+  if (!oledPresent) return;
   uint32_t now = millis();
   if (pct < 0) {  // gagal: pesan singkat, layar biasa digambar lagi oleh uiUpdate()
     toast(msg, now);
@@ -698,7 +714,8 @@ void uiRouteFinished() {
 
 // Dari baterai, ESP32 dan OLED mendapat daya bersamaan: perintah init di setup() bisa datang sebelum OLED siap, lalu
 // layar tetap gelap. Lewat USB tidak kelihatan karena serial monitor me-reset ESP32 sesudah daya stabil. Jadi OLED
-// di-init ulang sekali OLED_REINIT_MS sesudah nyala (±25 ms, robot masih diam), tanpa menahan loop.
+// di-init ulang sekali OLED_REINIT_MS sesudah nyala (±25 ms, robot masih diam), tanpa menahan loop. Saat itu juga
+// diputuskan OLED ada atau tidak (board interface dilepas = tidak digambar sama sekali).
 static const uint32_t OLED_REINIT_MS = 1000;
 
 void uiUpdate() {
@@ -707,8 +724,7 @@ void uiUpdate() {
   static bool oledReinitDone = false;
   if (!oledReinitDone && now >= OLED_REINIT_MS) {
     oledReinitDone = true;
-    oled.begin();
-    oled.setFontMode(1);
+    oledInit();
     needDraw = true;
   }
   bool moving = (mode == MODE_ROUTE || mode == MODE_FOLLOW);
@@ -731,6 +747,7 @@ void uiUpdate() {
     if (!moving && backHeldLong(now) && screen != SCR_HOME) goTo(SCR_HOME, now);
   }
   updateLogic(now);
+  if (!oledPresent) return;
   if (moving) {
     if (needDraw && screen == SCR_RUN) {  // satu gambar statis sebelum PID berjalan penuh
       needDraw = false;

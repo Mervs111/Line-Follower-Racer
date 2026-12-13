@@ -1,8 +1,10 @@
-// App.h — keadaan bersama program robot (menu OLED + perintah serial).
+// App.h — keadaan bersama program robot (halaman web lewat Wi-Fi, perintah serial, menu OLED kalau terpasang).
 #pragma once
 
 #include <Arduino.h>
 #include <LineFollower.h>
+
+#include "LogOut.h"
 
 extern LineFollower robot;
 
@@ -33,7 +35,14 @@ bool startFollow();
 void startCalibration(bool spin);
 void finishCalibration();
 void startMotorTest(int left, int right, uint32_t ms);
+// Kemudi manual dari halaman web: motor jalan sampai MANUAL_DEADMAN_MS sesudah perintah terakhir (koneksi putus =
+// berhenti sendiri). Diabaikan kalau robot sedang menjalankan hal lain. left = right = 0 -> berhenti.
+bool manualDrive(int left, int right);
 void stopAll(const char* why);
+// true selama perintah yang menunggu (maju, putar, belok, indeks) berjalan di dalam consoleRun / perintah serial.
+extern bool appBusy;
+// Tombol board interface (disimpan di NVS "lfm_app" kunci "btn", bawaan MATI sejak kontrol pindah ke laptop).
+void setButtons(bool on);
 
 // Info rute terakhir untuk layar hasil
 extern uint32_t runStartMs, runTimeMs;
@@ -46,25 +55,37 @@ extern uint16_t calDurationMs;
 // Modul
 void consoleBegin();
 void consolePoll();
+void consoleRun(const char* line);  // jalankan satu baris perintah (sama dengan serial), dipakai halaman web
 void uiBegin();
 void uiUpdate();         // tombol + gambar layar (tidak menggambar saat robot berjalan)
 void uiRouteFinished();  // dipanggil saat rute selesai / gagal / dihentikan
 void uiOta(int pct, const char* msg);  // layar upload OTA (langsung dikirim); pct < 0 = pesan singkat (gagal)
+bool uiOledPresent();                  // OLED terdeteksi di I2C (dicek saat nyala)
 
-// Wi-Fi STA + upload OTA (WifiOta.cpp). Mati bawaan; nyala/mati dari menu OLED atau serial "wifi".
-void wifiBegin();  // setup(): muat SSID/sandi dari NVS, nyalakan kalau terakhir nyala
+// Wi-Fi (WifiOta.cpp): hotspot sendiri (AP) "LFM-X1" selalu ada saat Wi-Fi nyala, ditambah ikut jaringan router
+// (STA) kalau SSID diisi. Upload OTA lewat keduanya. NYALA bawaan; nyala/mati dari serial / web "wifi on|off".
+void wifiBegin();  // setup(): muat pengaturan dari NVS, nyalakan kalau terakhir nyala
 void wifiPoll();   // loop(): sambung ulang + OTA saat robot diam, tidak pernah menunggu
-bool wifiSetEnabled(bool on);  // false kalau SSID belum diisi
+bool wifiSetEnabled(bool on);
 bool wifiEnabled();
-bool wifiConnected();
-const char* wifiStatusText();  // "MATI", "Menyambung", "Terhubung", "Terputus"
-const char* wifiSsid();        // "" kalau belum diisi
+bool wifiConnected();          // STA terhubung ke router
+const char* wifiStatusText();  // "MATI", "Hotspot", "Menyambung", "Terhubung", "Terputus"
+const char* wifiSsid();        // SSID router, "" kalau belum diisi
 const char* wifiHostname();
+const char* wifiApName();      // nama hotspot robot
+uint8_t wifiApClients();       // jumlah laptop/HP yang tersambung ke hotspot
 int wifiRssi();                          // dBm, 0 kalau belum terhubung
-void wifiIpText(char* buf, size_t n);    // "-" kalau belum terhubung
+void wifiIpText(char* buf, size_t n);    // IP di jaringan router, "-" kalau belum terhubung
+void wifiApIpText(char* buf, size_t n);  // IP robot di hotspotnya (192.168.4.1), "-" kalau Wi-Fi mati
 void wifiPrintStatus();
-void wifiScan();                         // hasil dicetak ke Serial beberapa detik kemudian
+void wifiScan();                         // hasil dicetak beberapa detik kemudian
 bool wifiSetSsid(const char* s);
 bool wifiSetPass(const char* s);
-bool wifiSetOtaPass(const char* s);
+bool wifiSetOtaPass(const char* s);      // sandi hotspot + upload OTA
 void wifiForget();
+
+// Halaman kontrol di http://192.168.4.1 (WebUi.cpp), jalan selama Wi-Fi nyala.
+void webStart();  // dipanggil WifiOta saat radio nyala
+void webStop();   // dipanggil WifiOta saat radio mati
+void webPoll();   // loop(): layani browser (juga saat robot berjalan, supaya STOP selalu bisa)
+bool webAbortCheck();  // untuk robot.setAbortCheck(): melayani browser selama perintah menunggu, true = STOP ditekan

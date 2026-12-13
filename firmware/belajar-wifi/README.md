@@ -83,9 +83,10 @@ sendiri. Semua pewaktu memakai `millis()`, bukan `delay()`, supaya server tetap 
 
 Guidebook IARC (butir B): robot harus bergerak *autonomous* tanpa kendali langsung dari peserta, dan pelanggaran
 mencakup memakai bantuan kendali atau komunikasi yang tidak diperbolehkan selama pertandingan. Wi-Fi hanya untuk
-tes dan latihan. Sejak 13/12 firmware robot sendiri punya Wi-Fi (mode STA ke router + upload OTA,
-`firmware/src/WifiOta.cpp`, cara pakai di `docs/firmware-uji.md` bagian 8): mati bawaan, dinyalakan dari menu OLED
-atau serial. Sketch belajar di folder ini tetap berdiri sendiri (hotspot + halaman web).
+tes dan latihan. Sejak 13/12 firmware robot sendiri punya Wi-Fi (hotspot "LFM-X1" + halaman kontrol
+http://192.168.4.1 + router opsional + upload OTA, `firmware/src/WifiOta.cpp` dan `WebUi.cpp`, cara pakai di
+`docs/firmware-uji.md` bagian 8): **nyala bawaan**, jadi wajib `wifi off` sebelum lomba (diingat sesudah restart).
+Sketch belajar di folder ini tetap berdiri sendiri.
 
 ## Kalau bermasalah
 

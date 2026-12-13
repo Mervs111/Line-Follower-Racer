@@ -45,12 +45,12 @@
   {"jalan": 1500}, {"atur": "BAT", "nilai": 6600}, {"fase": [600, 100]},
   {"gambar": "baterai-lemah", "judul": "Baterai lemah", "ket": "Di bawah 6,8 V ikon baterai berkedip dan buzzer bunyi tiap 10 detik saat robot diam."},
   {"atur": "BAT", "nilai": 7600}, {"tekan": "LANJUT"}, {"tekan": "BAWAH"}, {"tekan": "OK"}, {"jalan": 100},
-  {"gambar": "wifi-mati", "judul": "Wi-Fi mati", "ket": "Menu paling bawah. Wi-Fi mati bawaan; SSID dan sandi diisi lewat serial (wifi ssid / wifi pass), disimpan di NVS. OK menyalakan."},
+  {"gambar": "wifi-mati", "judul": "Wi-Fi mati", "ket": "Menu paling bawah. Wi-Fi NYALA bawaan (hotspot LFM-X1 untuk kontrol dari laptop); layar ini muncul kalau dimatikan (wifi off). OK menyalakan."},
   {"tekan": "OK"}, {"jalan": 2000},
-  {"gambar": "wifi-terhubung", "judul": "Wi-Fi terhubung", "ket": "Nama jaringan, alamat IP, kekuatan sinyal. Ikon di judul: tetap = terhubung, berkedip = sedang menyambung. Upload lewat Wi-Fi (OTA) ke lfm-x1.local hanya diterima saat robot diam."},
+  {"gambar": "wifi-terhubung", "judul": "Wi-Fi nyala + router", "ket": "Baris AP: hotspot robot LFM-X1 (jumlah laptop/HP tersambung) dan alamatnya 192.168.4.1. Baris bawah: IP di jaringan router kalau SSID router diisi (wifi ssid). Ikon di judul: tetap = nyala, berkedip = menyambung ke router. Upload OTA hanya diterima saat robot diam."},
   {"tekan": "KEMBALI"}, {"tekan": "KEMBALI"}, {"jalan": 100},
-  {"gambar": "utama-wifi", "judul": "Layar utama, Wi-Fi nyala", "ket": "Ikon Wi-Fi tetap tampil di semua layar. Matikan Wi-Fi sebelum lomba (robot wajib otonom); pilihan nyala/mati diingat sesudah restart."},
+  {"gambar": "utama-wifi", "judul": "Layar utama, Wi-Fi nyala", "ket": "Ikon Wi-Fi tampil di semua layar selama Wi-Fi nyala. Matikan Wi-Fi sebelum lomba (robot wajib otonom); pilihan nyala/mati diingat sesudah restart."},
   {"atur": "OTA", "nilai": 57, "gambar": "ota", "judul": "Upload lewat Wi-Fi (OTA)", "ket": "Muncul saat laptop mengirim firmware lewat Wi-Fi: robot berhenti dulu, layar menunjukkan kemajuan, lalu robot restart sendiri dengan firmware baru."},
-  {"jalan": 100}, {"tekan": "LANJUT"}, {"tekan": "OK"}, {"tekan": "OK"}, {"atur": "WIFI_SSID", "nilai": 0}, {"jalan": 100},
-  {"gambar": "wifi-ssid-kosong", "judul": "Wi-Fi belum diatur", "ket": "Kalau SSID belum diisi, layar menunjukkan perintah serial untuk mengisinya. OK di sini memunculkan pesan \"SSID belum diisi\"."}
+  {"jalan": 100}, {"tekan": "LANJUT"}, {"tekan": "OK"}, {"tekan": "OK"}, {"atur": "WIFI_SSID", "nilai": 0}, {"tekan": "OK"}, {"jalan": 100},
+  {"gambar": "wifi-hotspot", "judul": "Wi-Fi hanya hotspot", "ket": "Tanpa SSID router robot tetap membuat hotspot LFM-X1 (sandi bawaan lfmx1234): laptop sambung ke situ lalu buka http://192.168.4.1 untuk halaman kontrol."}
 ]

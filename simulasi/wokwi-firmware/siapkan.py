@@ -18,7 +18,7 @@ SRC_DIRS = [REPO / "firmware" / "lib" / "LineFollower" / "src", REPO / "firmware
 # urutan file .cpp: library dulu, lalu program bawaan (main.cpp paling akhir)
 CPP_FILES = [
     "LineFollower.cpp", "LfEncoders.cpp", "LfRoute.cpp",
-    "Routes.cpp", "Console.cpp", "Ui.cpp", "WifiOta.cpp", "main.cpp",
+    "Routes.cpp", "Console.cpp", "Ui.cpp", "WifiOta.cpp", "WebUi.cpp", "main.cpp",
 ]
 COPY = ["diagram.json", "libraries.txt", "robot-lfm.chip.json", "robot-lfm.chip.c"]
 INCLUDE_RE = re.compile(r'^\s*#\s*include\s*[<"]([^>"]+)[>"]')

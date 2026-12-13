@@ -21,7 +21,7 @@ get() { [ -s "$2" ] || curl -sSfL -o "$2" "$1"; }
 get $GH/arduino/arduino-cli/releases/download/v1.1.1/arduino-cli_1.1.1_Linux_64bit.tar.gz cli.tgz
 [ -x arduino-cli ] || tar xzf cli.tgz arduino-cli
 mkdir -p fakectags && printf '#!/bin/sh\nexit 0\n' > fakectags/ctags && chmod +x fakectags/ctags
-[ -d U8g2 ] || GIT_LFS_SKIP_SMUDGE=1 git clone -q --depth 1 --branch 2.35.30 https://github.com/olikraus/u8g2_arduino U8g2
+[ -d U8g2 ] || GIT_LFS_SKIP_SMUDGE=1 git -c advice.detachedHead=false clone -q --depth 1 --branch 2.35.30 https://github.com/olikraus/u8g2_arduino U8g2
 python3 -c "import serial" 2>/dev/null || pip install -q pyserial
 
 SB=$E/sb$CORE
@@ -38,7 +38,7 @@ if [ ! -f "$P/platform.txt" ]; then
       'runtime.tools.esptool_py.path={runtime.platform.path}/tools/esptool' > "$P/platform.local.txt"
   else
     # rilis 4.0.0 tidak punya zip core: ambil dari git, alat dari rilis (versi sesuai package_esp32_index 4.0.0)
-    GIT_LFS_SKIP_SMUDGE=1 git clone -q --depth 1 --branch 4.0.0 https://github.com/espressif/arduino-esp32 "$P"
+    GIT_LFS_SKIP_SMUDGE=1 git -c advice.detachedHead=false clone -q --depth 1 --branch 4.0.0 https://github.com/espressif/arduino-esp32 "$P"
     get $GH/espressif/crosstool-NG/releases/download/esp-15.2.0_20251204/xtensa-esp-elf-15.2.0_20251204-x86_64-linux-gnu.tar.gz gcc4.tgz
     get $GH/espressif/esptool/releases/download/v5.3.1/esptool-v5.3.1-linux-amd64.tar.gz esptool4.tgz
     get $GH/espressif/esp32-arduino-lib-builder/releases/download/idf-release_v6.1/esp32-arduino-libs-idf-release_v6.1-051e4c4e-v2.zip libs4.zip

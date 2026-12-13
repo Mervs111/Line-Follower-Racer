@@ -342,11 +342,13 @@ bool LineFollower::waitAbort() {
   uint32_t now = millis();
   if (now - lastCheck < 10) return false;
   lastCheck = now;
-  if (buttonClicked() == BTN_NONE) return false;
+  bool byButton = buttonClicked() != BTN_NONE;
+  bool byCheck = abortFn_ && abortFn_();  // selalu dipanggil: pembatal tambahan bisa perlu dilayani terus
+  if (!byButton && !byCheck) return false;
   stop();
   aborted_ = true;
   routeState_ = ROUTE_FAILED;
-  routeMsg_ = "Dibatalkan tombol";
+  routeMsg_ = byButton ? "Dibatalkan tombol" : "Dibatalkan";
   return true;
 }
 

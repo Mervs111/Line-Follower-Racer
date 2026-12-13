@@ -74,12 +74,12 @@ kecepatan paling cepat `acc` mm/s² (default 800). Rem, belok, dan perintah `m` 
 | `enc` lalu `m 100 100` | kedua angka **naik** | turun: balik `ENC_L_INVERT` / `ENC_R_INVERT`; diam: cek kabel encoder (A/B ke GPIO 13/14 dan 23/19) |
 | `enc 0`, dorong robot lurus 500 mm dengan tangan | jarak ≈ 500 mm | ukur hitungan per putaran roda → `ENCODER_PPR` (PPR belum diketahui, perkiraan 7) atau `WHEEL_DIAMETER_MM` |
 | `enc 0`, putar robot 90° dengan tangan di tempat | sudut ≈ +90 (ke kiri) | ubah `WHEEL_TRACK_MM` |
-| `btn`, tekan tombol satu per satu | nama tombol benar | lihat mV yang tercetak, sesuaikan `BTN_EDGE_*_MV` |
+| `tombol on`, `btn`, tekan tombol satu per satu | nama tombol benar | lihat mV yang tercetak, sesuaikan `BTN_EDGE_*_MV` |
 | `bat` | sama dengan multimeter ± 0,1 V | `VBAT_TRIM` = V multimeter / V terbaca |
 
 ## 6. Gerak terukur dan path planning
 
-Robot di lantai. Tombol apa pun membatalkan.
+Robot di lantai. STOP di halaman web (atau tombol, kalau `tombol on`) membatalkan.
 
 | Perintah | Harus terjadi |
 |---|---|
@@ -94,7 +94,9 @@ Titik belok terlalu awal/terlambat: ubah `APPROACH_OFFSET_MM` (+ = lebih jauh). 
 
 ## 7. Menu OLED (pemakaian tanpa laptop)
 
-Tombol kiri → kanan: **KEMBALI, ATAS, OK, BAWAH, LANJUT**.
+**13/12: OLED + board interface tidak dipakai lagi**, robot dikontrol dari laptop (bagian 8). Menu di bawah hanya
+jalan kalau OLED terpasang (dicek sekali 1 s sesudah nyala) dan tombol dinyalakan dengan `tombol on` (bawaan mati,
+diingat di NVS). Tombol kiri → kanan: **KEMBALI, ATAS, OK, BAWAH, LANJUT**.
 
 - Layar utama: OK = mulai rute terpilih (hitung mundur 3 s), ATAS/BAWAH = ganti rute, LANJUT = menu.
 - Menu: Mulai, Pilih rute, Kalibrasi (OK = robot berayun, LANJUT = geser dengan tangan), Lihat sensor, Atur PID
@@ -105,31 +107,55 @@ Tombol kiri → kanan: **KEMBALI, ATAS, OK, BAWAH, LANJUT**.
 Rute ada di `firmware/src/Routes.cpp` (satu baris = satu indeks). Rute arena IARC dibuat setelah ukuran arena asli
 diketahui.
 
-## 8. Wi-Fi dan upload lewat Wi-Fi (OTA)
+## 8. Kontrol dari laptop lewat Wi-Fi + upload lewat Wi-Fi (OTA)
 
-Ditambahkan 13/12 dari program teman (`ltm_wifi.ino`) ke `firmware/src/WifiOta.cpp`. Dicek build tanpa warning di
-core 2.0.17 dan 4.0.0 (flash 65% / 85% dari partisi app 1,25 MB), **belum dicoba di ESP32 asli**. Wi-Fi **mati
-bawaan**; robot ikut jaringan yang sudah ada (router / hotspot HP, harus 2,4 GHz), bukan membuat hotspot sendiri.
+Wi-Fi + OTA ditambahkan 13/12 dari program teman (`ltm_wifi.ino`, `firmware/src/WifiOta.cpp`), lalu hari yang sama
+(permintaan user: OLED + board interface dibuang) jadi **hotspot sendiri + halaman kontrol** (`WebUi.cpp`,
+`WebPage.h`). Dicek: build tanpa warning di core 2.0.17 dan 4.0.0 (flash 67% / 88% dari partisi app 1,25 MB),
+server web diuji di PC dengan WiFi tiruan, halaman diuji di browser dengan robot tiruan. **Belum dicoba di ESP32
+asli.** Wi-Fi **nyala bawaan**.
+
+1. Upload firmware ini sekali lewat USB. Serial menulis
+   `Wi-Fi: hotspot "LFM-X1" (sandi lfmx1234), buka http://192.168.4.1 di laptop`.
+2. Laptop: sambung Wi-Fi ke **LFM-X1**, sandi **lfmx1234** (Windows mungkin bilang "tanpa internet": biarkan).
+   Buka **http://192.168.4.1** di browser. Titik di judul hijau "tersambung", baterai dan sensor bergerak.
+3. Cek tiap bagian halaman:
+
+| Bagian | Coba | Harus terjadi |
+|---|---|---|
+| STOP | tombol merah / **Spasi** / Esc | motor langsung berhenti, rute / ikut garis / `maju` dibatalkan |
+| Sensor garis | geser robot di atas garis | bar S1–S12 + penanda posisi ikut; "nilai mentah" = 0–4095 tanpa kalibrasi |
+| Kalibrasi | "Kalibrasi (geser tangan 3 s)" lalu geser robot melintasi garis | bilah kemajuan 3 s, judul "Kalibrasi: sudah" |
+| Kemudi manual | roda diangkat, tahan **W A S D** / panah | roda berputar selama ditahan, berhenti ≤ 0,4 s sesudah dilepas |
+| Jalankan | pilih rute, "Mulai rute" | hitung mundur 3 s (buzzer), "Indeks 2/6 · 1.8 s", lalu "Terakhir: Selesai ..." |
+| Pengaturan | ubah Kp, "Terapkan", lalu "Simpan ke robot" | log "kp ... kd ...", nilai tetap sesudah robot dimatikan |
+| Konsol | ketik `help`, `bat`, `maju 300`, `rute 1` | sama dengan serial; semua yang dicetak ke Serial ikut tampil |
+| Koneksi putus | matikan Wi-Fi laptop saat kemudi manual | robot berhenti sendiri ≤ 0,4 s; halaman "terputus", nyambung lagi sendiri |
+
+4. Sambil halaman terbuka, jalankan rute / ikut garis beberapa kali: bandingkan dengan Wi-Fi mati (seharusnya sama;
+   saat robot berjalan halaman diperbarui 2–3× per detik, permintaan dilayani tiap 10 ms).
+5. Upload lewat Wi-Fi (laptop di hotspot LFM-X1, robot diam): `pio run -e x1_ota -t upload` (ke 192.168.4.1).
+   Halaman terputus sebentar, robot restart sendiri, halaman nyambung lagi. Upload saat robot berjalan harus
+   **ditolak**. Windows Firewall bisa menahan balasan robot: izinkan python saat ditanya.
+6. **Sebelum lomba: `wifi off`** (konsol halaman / serial; diingat sesudah restart). Robot wajib otonom (guidebook
+   butir B), kontrol dari laptop kemungkinan besar tidak boleh saat match. Menyalakan lagi: serial `wifi on`.
 
 ```
-wifi ssid Nama Jaringan      (boleh berspasi)
-wifi pass katasandinya       (tanpa sandi = jaringan terbuka)
-wifi on                      (atau Menu > Wi-Fi > OK)
-wifi                         -> Wi-Fi Terhubung, SSID ..., IP 192.168.x.y, sinyal -55 dBm, OTA lfm-x1.local
+wifi                         -> hotspot "LFM-X1", http://192.168.4.1, 1 perangkat; router: tidak dipakai
+wifi ssid Nama Jaringan      (opsional) robot juga ikut router 2,4 GHz, boleh berspasi; halaman di IP router
+wifi pass katasandinya       sandi router (tanpa sandi = jaringan terbuka)
+wifi scan | wifi hapus       cari jaringan | hapus SSID router (hotspot tetap)
+tombol on|off                pakai / abaikan 5 tombol board interface (bawaan off)
 ```
 
-1. Upload firmware ini sekali lewat USB, isi SSID + sandi, `wifi on`. Cek `wifi`: IP dan sinyal muncul, ikon Wi-Fi
-   tampil tetap di judul OLED (berkedip = masih menyambung). `wifi scan` menampilkan jaringan sekitar.
-2. Matikan router / hotspot sebentar: serial menulis "putus, menyambung ulang", lalu terhubung lagi sendiri.
-3. Upload lewat Wi-Fi (robot diam di menu, laptop di jaringan yang sama):
-   `pio run -e x1_ota -t upload`. OLED menampilkan "UPDATE OTA" + persen, robot restart sendiri. Kalau
-   `lfm-x1.local` tidak ketemu, pakai IP dari Menu > Wi-Fi: `pio run -e x1_ota -t upload --upload-port 192.168.x.y`.
-4. Coba upload saat robot menjalankan rute: harus **ditolak** (OTA dan sambung ulang hanya dilayani saat robot diam).
-5. Sambil Wi-Fi nyala, jalankan rute / `jalan` beberapa kali: bandingkan dengan Wi-Fi mati (seharusnya sama).
-6. `wifi off` / Menu > Wi-Fi > OK: ikon hilang. Pilihan nyala/mati **diingat sesudah restart**: matikan sebelum lomba.
+Router opsional: satu radio, jadi selama robot mencari router hotspot ikut tersendat. Percobaan dibatasi 3× (lalu
+berhenti, `wifi on` = coba lagi) dan tidak diulang selama ada laptop di hotspot. Begitu tersambung, kanal hotspot
+ikut kanal router (laptop tersambung ulang sendiri).
 
-Sandi OTA bawaan `lfmx1234`, ganti dengan `wifi ota <sandi>` (berlaku sesudah restart) lalu samakan `--auth` di
-`platformio.ini`. Ganti juga bila repo ini publik. SSID/sandi Wi-Fi tidak ada di kode (NVS namespace `lfm_wifi`).
+Sandi hotspot = sandi OTA, bawaan `lfmx1234`, ganti dengan `wifi ota <sandi>` (8–32 huruf, berlaku sesudah restart)
+lalu samakan `--auth` di `platformio.ini`. Ganti bila repo ini publik. SSID/sandi router tidak ada di kode (NVS
+namespace `lfm_wifi`). Ubah tampilan halaman tanpa robot: `python firmware/tools/web_pratinjau.py`, buka
+http://localhost:8080 (halaman asli dari `WebPage.h`, robot tiruan).
 
 ## Konstanta yang harus diukur (`firmware/lib/LineFollower/src/RobotConfig.h`)
 

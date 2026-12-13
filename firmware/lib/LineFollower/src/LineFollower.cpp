@@ -252,6 +252,7 @@ float LineFollower::headingDeg() {
 
 // ==================================================================== tombol (tangga resistor)
 uint8_t LineFollower::readButton() {
+  if (!btnEnabled_) return BTN_NONE;
   uint32_t mv = readPinMv(Pins::BUTTONS);
   if (mv < Config::BTN_EDGE_UP_MV) return BTN_UP;
   if (mv < Config::BTN_EDGE_DOWN_MV) return BTN_DOWN;

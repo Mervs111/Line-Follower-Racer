@@ -200,6 +200,13 @@ class LineFollower {
   bool buttonPressed(uint8_t id);
   // Tombol yang baru saja ditekan (sekali per tekanan), BTN_NONE kalau tidak ada. Panggil berulang-ulang.
   uint8_t buttonClicked();
+  // Matikan tombol (mis. board interface dilepas / tombol rusak): semua fungsi tombol lalu membaca BTN_NONE.
+  // Bawaan nyala.
+  void setButtonsEnabled(bool on) { btnEnabled_ = on; }
+  bool buttonsEnabled() const { return btnEnabled_; }
+  // Pembatal tambahan untuk fungsi yang menunggu (runIndex, forwardMm, turnDegrees, turnToLine, runRoute): fn
+  // dipanggil tiap ±10 ms selama menunggu, true = batalkan (mis. tombol STOP di halaman web). nullptr = tidak ada.
+  void setAbortCheck(bool (*fn)()) { abortFn_ = fn; }
 
   // ---------------------------------------------------------------- baterai
   // Tegangan baterai (V), dirata-rata. 0 kalau baterai tidak terpasang (mis. hanya USB).
@@ -261,6 +268,8 @@ class LineFollower {
   uint8_t btnStable_ = BTN_NONE;
   uint8_t btnClickPending_ = BTN_NONE;
   uint32_t btnChangedMs_ = 0;
+  bool btnEnabled_ = true;
+  bool (*abortFn_)() = nullptr;
 
   // baterai & motor
   bool voltageComp_ = true;

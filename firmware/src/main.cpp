@@ -1,10 +1,11 @@
-// main.cpp — program robot LFM X1: menu OLED + 5 tombol (Ui.cpp), perintah serial untuk tes (Console.cpp),
-// rute path planning per indeks (Routes.cpp), Wi-Fi + upload OTA (WifiOta.cpp, mati bawaan). Logika robot ada di
-// library LineFollower.
+// main.cpp — program robot LFM X1: halaman kontrol di laptop lewat Wi-Fi (WebUi.cpp + WifiOta.cpp, hotspot
+// "LFM-X1", http://192.168.4.1), perintah serial untuk tes (Console.cpp), rute path planning per indeks (Routes.cpp),
+// menu OLED + 5 tombol (Ui.cpp, hanya kalau OLED terpasang; tombol mati bawaan). Logika robot ada di library
+// LineFollower.
 //
 // loop() tidak pernah menunggu: tiap putaran mengerjakan satu langkah mode aktif (rute, ikut garis, kalibrasi,
-// tes motor), lalu serial dan menu. Layar OLED (±25 ms per kirim lewat I2C) tidak digambar saat robot berjalan
-// supaya PID tetap 1 kHz.
+// tes motor), lalu serial, menu, Wi-Fi, dan web. Layar OLED (±25 ms per kirim lewat I2C) tidak digambar saat robot
+// berjalan supaya PID tetap 1 kHz.
 #include <Arduino.h>
 #include <Preferences.h>
 
@@ -14,6 +15,7 @@
 LineFollower robot;
 Settings cfg;
 AppMode mode = MODE_IDLE;
+bool appBusy = false;
 
 uint32_t runStartMs = 0, runTimeMs = 0;
 uint8_t runIndexReached = 0;
@@ -25,6 +27,8 @@ uint16_t calDurationMs = 3000;
 static LfStep routeBuf[MAX_STEPS];
 static uint8_t routeLen = 0;
 static uint32_t motorUntil = 0;  // 0 = tes motor jalan terus sampai stop
+static bool motorQuiet = false;  // kemudi manual web: tidak mencetak "motor berhenti" tiap tombol dilepas
+static const uint32_t MANUAL_DEADMAN_MS = 400;
 static uint32_t lostSince = 0;
 static const uint32_t FOLLOW_LOST_STOP_MS = 1000;
 
@@ -54,6 +58,25 @@ static void loadSettings() {
   cfg.accel = constrain(cfg.accel, 0, 9990);
 }
 
+// Tombol board interface: kunci "btn" terpisah dari blob "cfg" supaya pengaturan lama tetap terbaca.
+static bool loadButtonsSetting() {
+  Preferences p;
+  bool on = false;
+  if (p.begin("lfm_app", true)) {
+    on = p.getBool("btn", false);
+    p.end();
+  }
+  return on;
+}
+
+void setButtons(bool on) {
+  robot.setButtonsEnabled(on);
+  Preferences p;
+  if (!p.begin("lfm_app", false)) return;
+  p.putBool("btn", on);
+  p.end();
+}
+
 void applySettings() {
   robot.setLineColor(cfg.blackLine);
   robot.setPID(cfgKp(), cfgKd());
@@ -68,21 +91,21 @@ static const char* const ACT_NAMES[] = {"lurus", "belok kiri", "belok kanan", "p
 bool startRoute(uint8_t routeNo) {
   if (mode != MODE_IDLE) stopAll(nullptr);
   if (!robot.isCalibrated()) {
-    Serial.println(F("Rute tidak dimulai: sensor belum dikalibrasi"));
+    Out.println(F("Rute tidak dimulai: sensor belum dikalibrasi"));
     return false;
   }
   routeLen = buildRoute(routeNo, (uint8_t)cfgSpeedPwm(), routeBuf, MAX_STEPS);
   if (routeLen == 0) {
-    Serial.println(F("Rute tidak dimulai: rute kosong / tidak ada jalan"));
+    Out.println(F("Rute tidak dimulai: rute kosong / tidak ada jalan"));
     return false;
   }
   applySettings();
   robot.setRouteBeep(true);
-  Serial.printf("Rute %u \"%s\", %u indeks:\n", routeNo + 1, ROUTES[routeNo].name, routeLen);
+  Out.printf("Rute %u \"%s\", %u indeks:\n", routeNo + 1, ROUTES[routeNo].name, routeLen);
   for (uint8_t i = 0; i < routeLen; i++) {
     const LfStep& s = routeBuf[i];
-    Serial.printf("  %2u: jika %s lakukan %s, lalu ikuti garis %s kec %u sejauh %u mm\n", i + 1,
-                  TRIG_NAMES[s.trigger], ACT_NAMES[s.action], s.whiteLine ? "putih" : "hitam", s.speed, s.followMm);
+    Out.printf("  %2u: jika %s lakukan %s, lalu ikuti garis %s kec %u sejauh %u mm\n", i + 1,
+               TRIG_NAMES[s.trigger], ACT_NAMES[s.action], s.whiteLine ? "putih" : "hitam", s.speed, s.followMm);
   }
   robot.routeBegin(routeBuf, routeLen);
   mode = MODE_ROUTE;
@@ -94,7 +117,7 @@ bool startRoute(uint8_t routeNo) {
 
 bool startFollow() {
   if (mode != MODE_IDLE) stopAll(nullptr);
-  if (!robot.isCalibrated()) Serial.println(F("PERINGATAN: belum kalibrasi"));
+  if (!robot.isCalibrated()) Out.println(F("PERINGATAN: belum kalibrasi"));
   applySettings();
   robot.resetFollow();
   lostSince = 0;
@@ -117,12 +140,12 @@ void finishCalibration() {
   mode = MODE_IDLE;
   robot.beep(ok ? 60 : 400);
   if (ok) {
-    Serial.println(F("Kalibrasi berhasil, disimpan ke NVS"));
+    Out.println(F("Kalibrasi berhasil, disimpan ke NVS"));
   } else {
-    Serial.print(F("Kalibrasi GAGAL, sensor tanpa beda gelap-terang:"));
+    Out.print(F("Kalibrasi GAGAL, sensor tanpa beda gelap-terang:"));
     for (uint8_t i = 0; i < LineFollower::SENSOR_COUNT; i++)
-      if (robot.calibrationBadMask() & (1u << i)) Serial.printf(" S%u", i + 1);
-    Serial.println();
+      if (robot.calibrationBadMask() & (1u << i)) Out.printf(" S%u", i + 1);
+    Out.println();
   }
 }
 
@@ -130,7 +153,21 @@ void startMotorTest(int left, int right, uint32_t ms) {
   if (mode != MODE_IDLE) stopAll(nullptr);
   robot.motor(left, right);
   motorUntil = ms ? (millis() + ms) | 1 : 0;
+  motorQuiet = false;
   mode = MODE_MOTOR;
+}
+
+bool manualDrive(int left, int right) {
+  if (appBusy || (mode != MODE_IDLE && mode != MODE_MOTOR)) return false;
+  if (left == 0 && right == 0) {
+    if (mode == MODE_MOTOR) stopAll(nullptr);
+    return true;
+  }
+  robot.motor(left, right);  // tanpa stop() dulu: perintah berikutnya tiap ±100 ms tidak boleh mengerem sesaat
+  motorUntil = (millis() + MANUAL_DEADMAN_MS) | 1;
+  motorQuiet = true;
+  mode = MODE_MOTOR;
+  return true;
 }
 
 void stopAll(const char* why) {
@@ -144,7 +181,7 @@ void stopAll(const char* why) {
     uiRouteFinished();
   }
   robot.stop();
-  if (why) Serial.printf("stop (%s)\n", why);
+  if (why) Out.printf("stop (%s)\n", why);
 }
 
 // ---------------------------------------------------------------- langkah tiap mode
@@ -153,7 +190,7 @@ static void stepRoute() {
   LfRouteState s = robot.routeUpdate();
   if (robot.routeIndex() != lastIdx) {
     lastIdx = robot.routeIndex();
-    Serial.printf("[%5lu ms] indeks %u\n", (unsigned long)(millis() - runStartMs), lastIdx);
+    Out.printf("[%5lu ms] indeks %u\n", (unsigned long)(millis() - runStartMs), lastIdx);
   }
   if (s == ROUTE_RUNNING) return;
   lastIdx = 0;
@@ -162,8 +199,8 @@ static void stepRoute() {
   runIndexReached = (s == ROUTE_DONE) ? robot.routeCount() : robot.routeIndex() - 1;
   runMessage = robot.routeMessage();
   robot.beep(s == ROUTE_DONE ? 250 : 700);
-  Serial.printf("%s, %lu.%02lu s, indeks %u/%u\n", runMessage, (unsigned long)(runTimeMs / 1000),
-                (unsigned long)(runTimeMs % 1000 / 10), runIndexReached, robot.routeCount());
+  Out.printf("%s, %lu.%02lu s, indeks %u/%u\n", runMessage, (unsigned long)(runTimeMs / 1000),
+             (unsigned long)(runTimeMs % 1000 / 10), runIndexReached, robot.routeCount());
   uiRouteFinished();
 }
 
@@ -195,7 +232,7 @@ static void stepMotor() {
   if (motorUntil && (int32_t)(millis() - motorUntil) >= 0) {
     robot.stop();
     mode = MODE_IDLE;
-    Serial.println(F("motor berhenti (waktu habis)"));
+    if (!motorQuiet) Out.println(F("motor berhenti (waktu habis)"));
   }
 }
 
@@ -205,12 +242,14 @@ void setup() {
   robot.begin();  // juga memuat kalibrasi dari NVS
   loadSettings();
   applySettings();
+  robot.setButtonsEnabled(loadButtonsSetting());
+  robot.setAbortCheck(webAbortCheck);  // STOP di halaman web membatalkan maju/putar/belok/indeks
   uiBegin();
   consoleBegin();
   wifiBegin();  // sesudah uiBegin(): layar OTA memakai OLED
   robot.beep(80);
-  Serial.printf("\nLFM X1 firmware %s siap. Kalibrasi: %s. Ketik help.\n", LF_VERSION,
-                robot.isCalibrated() ? "ada" : "BELUM");
+  Out.printf("\nLFM X1 firmware %s siap. Kalibrasi: %s. Tombol: %s. Ketik help.\n", LF_VERSION,
+             robot.isCalibrated() ? "ada" : "BELUM", robot.buttonsEnabled() ? "nyala" : "mati");
 }
 
 void loop() {
@@ -224,6 +263,7 @@ void loop() {
   }
   uiUpdate();
   wifiPoll();
+  webPoll();
 
   // Peringatan baterai lemah saat diam: bunyi tiap 10 s
   static uint32_t lastBatWarn = 0;
@@ -231,7 +271,7 @@ void loop() {
     lastBatWarn = millis();
     if (robot.batteryLow()) {
       robot.beep(150);
-      Serial.printf("PERINGATAN: baterai lemah %.2f V\n", robot.batteryVoltage());
+      Out.printf("PERINGATAN: baterai lemah %.2f V\n", robot.batteryVoltage());
     }
   }
 }

@@ -38,7 +38,9 @@ Program onsite pakai **Ardublock** (wajib di Day 2), belum dibahas terhadap renc
 - UI: OLED 0,96" I2C (bacaan sensor tampil sebagai bar) + **5 tombol 6×6 di board interface** (tangga resistor ke
   GPIO34, rev B 03/11), buzzer aktif + S8050 di PCB utama. **Tanpa IMU** (arahan dosen
   09/10: belok 90° di persimpangan pakai selisih encoder lalu dikunci ke garis oleh sensor). **Tanpa MCP23017/LED
-  indikator**. I2C hanya untuk OLED.
+  indikator**. I2C hanya untuk OLED. **13/12 sore: OLED + board interface dibuang** (user: "BUANG AJA OLED AMA PCB
+  INTERFACE ... KONTROL LEWAT LAPTOP", sesudah tombol ATAS terbaca terus), robot dikontrol dari halaman web lewat
+  hotspot Wi-Fi robot; firmware tetap mendukung OLED kalau terpasang, tombol mati bawaan (`tombol on`).
 
 ### Pin ESP32 (dari `docs/skematik-v1.md`, 13/10; sudah di `firmware/lib/LineFollower/src/Pins.h` sejak 28/11)
 TB6612 sejak 05/12 mengikuti **PCB utama tanpa PTH** (keputusan user); PCB utama versi PTH masih PWMA/AIN1/AIN2
@@ -333,6 +335,9 @@ odejs` ke PATH.
   blok Mind+**, barang X1 belum ada, **tulis M0–M5 sekaligus** (tes menyusul), **Mind+ V2**. Firmware M0–M5 + path
   planning per indeks (port `Controller` simulasi) + menu OLED (port simulasi Wokwi) + extension Mind+ (M6) + contoh
   dan panduan blok (M7) ditulis Claude; semua lolos build, belum dites di robot.
+- 13/12: Wi-Fi + OTA dari program teman masuk firmware, lalu (permintaan user) **kontrol lewat laptop**: hotspot
+  robot "LFM-X1" (sandi lfmx1234) **nyala bawaan**, halaman http://192.168.4.1 (`WebUi.cpp` + `WebPage.h`), OLED +
+  board interface tidak dipakai. Wajib `wifi off` sebelum lomba (robot otonom); belum dites di hardware.
 
 ## Aturan teknis firmware
 - **Kompatibel dengan Arduino-ESP32 core 2.x DAN 3.x.** API LEDC berubah di 3.0 (`ledcSetup/ledcAttachPin` →
@@ -359,8 +364,12 @@ motor + kompensasi tegangan, encoder PCNT, `follow()`, rute per indeks `routeBeg
 tombol, baterai). Konstanta di `RobotConfig.h`; yang bertanda (UKUR) wajib diukur di robot. Batas percepatan
 (`setAccelLimit`, serial `acc`, 04/12) hanya di `follow()`, maju lurus rute, dan `forwardMm()` lewat `driveBase()`;
 `motor()` langsung (dipakai blok Mind+ motor + `delay`) sengaja tidak dibatasi. Program bawaan
-(`firmware/src/`): menu OLED (`Ui.cpp`), perintah serial (`Console.cpp`), rute contoh (`Routes.cpp`), Wi-Fi STA +
-upload OTA (`WifiOta.cpp`, 13/12, dari program teman; mati bawaan, env `x1_ota`, tes di `docs/firmware-uji.md` bag. 8). Tidak ada
+(`firmware/src/`): **halaman kontrol web** (`WebUi.cpp` server HTTP kecil tanpa String + `WebPage.h` HTML; 13/12),
+Wi-Fi hotspot "LFM-X1" + router opsional + upload OTA (`WifiOta.cpp`, dari program teman; **nyala bawaan**, env
+`x1_ota` ke 192.168.4.1), perintah serial / konsol web (`Console.cpp`; keluaran lewat `Out` di `LogOut.h` = Serial +
+buffer log web), rute contoh (`Routes.cpp`), menu OLED (`Ui.cpp`, hanya kalau OLED terdeteksi). Tes di
+`docs/firmware-uji.md` bag. 8; pratinjau halaman tanpa robot `firmware/tools/web_pratinjau.py`. Library:
+`setButtonsEnabled()`, `setAbortCheck()` (STOP web membatalkan fungsi yang menunggu). Tidak ada
 `led()` (WS2812 tidak di rancangan).
 
 ### Milestone (kerjakan berurutan, 1 milestone = 1 commit)
@@ -396,7 +405,7 @@ Line-Follower-Racer/
 ├── CLAUDE.md
 ├── firmware/        proyek PlatformIO (lib/LineFollower/src/{LineFollower.h,.cpp, Pins.h}, src/main.cpp);
 │                    belajar-wifi/ = 3 sketch Arduino IDE untuk belajar Wi-Fi (bukan program robot; firmware robot
-│                    punya Wi-Fi STA + OTA sendiri sejak 13/12, src/WifiOta.cpp)
+│                    punya Wi-Fi + halaman kontrol sendiri sejak 13/12, src/WifiOta.cpp + src/WebUi.cpp)
 ├── mindplus-ext/    extension Mind+ V2 (lfm-x1/, contoh/, build.js; lihat README di sana)
 ├── hardware/        KiCad: sensor-garis/ (PCB sensor), pcb-utama/ (PCB utama baru), board-interface/, lfm-x2/ (side
 │                    project all-in-one), ltm-main/ (v2 lama), tools/

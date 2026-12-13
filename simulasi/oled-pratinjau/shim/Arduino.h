@@ -54,6 +54,8 @@ struct SerialShim {
     return 0;
   }
   size_t println() { return 0; }
+  size_t write(uint8_t) { return 1; }  // dipakai LogOut.h
+  size_t write(const uint8_t*, size_t n) { return n; }
 };
 extern SerialShim Serial;
 

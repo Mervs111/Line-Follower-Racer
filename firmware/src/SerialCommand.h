@@ -28,6 +28,16 @@ class SerialCommand {
     return false;
   }
 
+  // Pecah satu baris teks dari sumber lain (mis. halaman web) seperti baris serial. Teks disalin ke buffer
+  // internal (dipotong di MAX_LINE - 1). Return true kalau ada kata.
+  bool parse(const char* s, int& argc, char**& argv) {
+    strlcpy(line_, s, sizeof(line_));
+    end_ = (uint8_t)strlen(line_);
+    argc = argc_ = split();
+    argv = args_;
+    return argc > 0;
+  }
+
   // Sisa baris mulai kata ke-k apa adanya (spasi di tengah ikut, spasi di ujung dibuang), untuk SSID / kata sandi
   // yang boleh berspasi. Mengubah buffer: argv[k] dan sesudahnya jangan dipakai lagi sesudah memanggil ini.
   const char* rest(int k) {
