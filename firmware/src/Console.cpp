@@ -74,7 +74,7 @@ static void printHelp() {
   Out.println(F("  sensor balik       balik urutan S1..S12 kalau garis kiri terbaca kanan (diingat)"));
   Out.println(F("--- sensor"));
   Out.println(F("  raw                stream 12 nilai mentah S1..S12 (0-4095, gelap = besar)"));
-  Out.println(F("  cal [ms] [putar]   kalibrasi (default 3000 ms geser dengan tangan; putar = robot berayun)"));
+  Out.println(F("  cal [ms] [putar]   kalibrasi (default 10000 ms, 1000-60000; geser tangan; putar = robot berayun)"));
   Out.println(F("  calshow | muat     tampilkan min/max | muat ulang dari NVS"));
   Out.println(F("  pos                stream nilai 0-1000 + posisi (-1000..1000) + cabang kiri/kanan"));
   Out.println(F("  warna hitam|putih  warna garis"));
@@ -189,7 +189,7 @@ static void handle(int argc, char** argv) {
   } else if (!strcmp(c, "pos")) {
     toggleStream(STREAM_POS);
   } else if (!strcmp(c, "cal")) {
-    calDurationMs = argc > 1 ? (uint16_t)atoi(argv[1]) : 3000;
+    calDurationMs = (uint16_t)constrain(argc > 1 ? atoi(argv[1]) : 10000, 1000, 60000);  // 14/12: bawaan 3 -> 10 s
     bool spin = argc > 2 && !strcmp(argv[2], "putar");
     Out.printf("kalibrasi %u ms%s...\n", calDurationMs, spin ? " (robot berayun)" : ", geser robot melintasi garis");
     startCalibration(spin);

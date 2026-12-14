@@ -165,10 +165,11 @@ firmware/src/Routes.cpp; rute buatan sendiri lewat menu Program blok.</p>
 kalau lantai/lampu ruangan berubah.</p>
 <ol class="mut" style="margin:0;padding-left:20px">
 <li>Taruh robot di lantai dengan garis melintang di bawah sensor.</li>
-<li>Tekan <b>Geser tangan</b>, lalu dalam 3 detik geser robot ke kiri-kanan sampai <b>semua 12 sensor</b> melewati
+<li>Pilih lama kalibrasi, tekan <b>Geser tangan</b>, lalu selama waktu itu geser robot ke kiri-kanan sampai <b>semua 12 sensor</b> melewati
 garis hitam dan lantai putih.</li>
 <li>Lihat hasil di bawah: tiap sensor harus "OK".</li></ol>
-<div class="row"><button class="pri big" id="calh">Geser tangan (3 s)</button><button class="big" id="cals">Robot berayun sendiri (3 s)</button></div>
+<div class="row"><label class="mut">Lama <select id="cald"><option value="3000">3 detik</option><option value="5000">5 detik</option><option value="10000" selected>10 detik</option><option value="15000">15 detik</option><option value="20000">20 detik</option><option value="30000">30 detik</option></select></label></div>
+<div class="row"><button class="pri big" id="calh">Geser tangan</button><button class="big" id="cals">Robot berayun sendiri</button></div>
 <div class="prog" id="calp" hidden><i></i></div>
 <div id="calmsg" class="note">–</div>
 <h3>Hasil per sensor (angka mentah 0–4095, putih kecil, hitam besar)</h3>
@@ -389,7 +390,9 @@ cdT=setInterval(()=>{n--;if(n>0){$('cdn').textContent=n;cmd('beep 60')}else{cdCa
 $('cd').onclick=stop;$('stop').onclick=stop;
 $('go').onclick=()=>countdown('rute '+(Math.max(0,curRt)+1));$('follow').onclick=()=>countdown('jalan');
 function calStart(q){calWait=true;delete $('calmsg').dataset.set;cmd(q)}
-$('calh').onclick=()=>calStart('cal 3000');$('cals').onclick=()=>calStart('cal 3000 putar');
+try{const v=localStorage.getItem('cald');if(v&&$('cald').querySelector('option[value="'+v+'"]'))$('cald').value=v}catch(e){}
+$('cald').onchange=e=>{try{localStorage.setItem('cald',e.target.value)}catch(x){}};
+$('calh').onclick=()=>calStart('cal '+$('cald').value);$('cals').onclick=()=>calStart('cal '+$('cald').value+' putar');
 function calLog(s){const m=s.match(/Kalibrasi (berhasil[^\n]*|GAGAL[^\n]*)/);if(!m)return;calWait=false;
 const ok=m[1].startsWith('berhasil'),el=$('calmsg');el.dataset.set=1;
 el.textContent=ok?'Kalibrasi berhasil dan disimpan.':'Kalibrasi '+m[1]+' Ulangi: pastikan semua sensor melewati garis hitam DAN lantai putih.';

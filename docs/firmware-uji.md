@@ -127,7 +127,7 @@ asli.** Wi-Fi **nyala bawaan**.
 | STOP | tombol merah / **Spasi** / Esc | motor langsung berhenti, rute / ikut garis / `maju` dibatalkan |
 | 1 Mulai | "Mulai rute" / "Ikuti garis saja" | hitung mundur 3 s (buzzer), "Indeks 2/6 · 1.8 s", lalu "Terakhir: Selesai ..."; tombol mati + peringatan selama belum kalibrasi |
 | 2 Pilih rute | klik salah satu rute | `rute pilih N`, rute ditandai, tetap terpilih sesudah robot dimatikan |
-| 3 Kalibrasi | "Geser tangan (3 s)" lalu geser robot sampai **semua 12 sensor** melewati garis hitam dan lantai putih | bilah 3 s, "Kalibrasi berhasil dan disimpan."; tabel min/max/beda tiap sensor: **OK** (beda ≥ 1000), lemah (< 1000), gagal (< 100, nilai lama dipakai), belum (masih 0/4095) |
+| 3 Kalibrasi | pilih lama (bawaan 10 s, 3–30 s), "Geser tangan", lalu geser robot sampai **semua 12 sensor** melewati garis hitam dan lantai putih | bilah sesuai lama, "Kalibrasi berhasil dan disimpan."; tabel min/max/beda tiap sensor: **OK** (beda ≥ 1000), lemah (< 1000), gagal (< 100, nilai lama dipakai), belum (masih 0/4095) |
 | 4 Lihat sensor | geser robot di atas garis | bar S1–S12 + penanda posisi + tanda cabang; "nilai mentah" = 0–4095 |
 | 5 Atur PID | ubah Kp, "Terapkan", lalu "Simpan" | log "kp ... kd ...", nilai tetap sesudah robot dimatikan |
 | 6 Warna garis | pilih Putih lalu Hitam | `warna ...` + `simpan`, pilihan sekarang ditandai |

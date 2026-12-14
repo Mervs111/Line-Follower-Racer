@@ -22,7 +22,7 @@ uint8_t runIndexReached = 0;
 const char* runMessage = "";
 bool calSpin = false;
 uint32_t calStartMs = 0;
-uint16_t calDurationMs = 3000;
+uint16_t calDurationMs = 10000;
 
 static LfStep routeBuf[MAX_STEPS];
 static uint8_t routeLen = 0;

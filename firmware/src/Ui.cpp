@@ -208,7 +208,7 @@ static void handleInput(uint8_t b, uint32_t now) {
     case SCR_CALIB:
       if (calView == CAL_IDLE) {
         if (b == BTN_OK || b == BTN_NEXT) {
-          calDurationMs = 3000;
+          calDurationMs = 10000;  // 14/12: 3 s terlalu pendek (user)
           startCalibration(b == BTN_OK);  // OK = robot berayun sendiri, LANJUT = geser dengan tangan
           calView = CAL_RUNNING;
         }
