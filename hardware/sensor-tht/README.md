@@ -11,7 +11,7 @@ jalur dari J1. **Belum dicetak, belum dites.** Geometri dan net: `SPEC.md`.
 ## Sebelum mencetak
 
 1. **Ukur dulu kerusakan S7–S12 di robot** (halaman robot → Lihat sensor → Uji kanal mux, kanal 8: pin 13 IC mux harus
-   ±3,3 V terhadap pin 12). Kalau putusnya di PCB utama, kabel, atau header ESP32, PCB baru ini akan rusak dengan gejala
+   ±3,3 V terhadap GND). Kalau putusnya di PCB utama, kabel, atau header ESP32, PCB baru ini akan rusak dengan gejala
    yang sama.
 2. **Uji 1 pasang di breadboard, wajib sebelum cetak** (LED + R 150, fototransistor + R 22k, jarak 5,4 mm, ujung lensa
    ±5 mm dari banner arena): selisih hitam dan putih sebaiknya lebih dari 1000 di ADC. Ini risiko terbesar papan ini:
@@ -65,7 +65,7 @@ Beli fototransistor 2–3 lebih untuk cadangan. Merek lain bisa punya kaki terba
 ## Urutan merakit
 
 1. **8 via**: kawat dimasukkan, disolder di atas dan bawah, dipotong rata. Cek bunyi atas-bawah dengan multimeter.
-2. **U1** di sisi atas (titik kaki 1 di depan kiri). Cek kaki 13 dan 12 tidak berjembatan.
+2. **U1** di sisi atas (titik kaki 1 di depan kiri). Cek kaki yang bersebelahan tidak berjembatan, terutama 13–14 (S3–S2) dan 10–11–12.
 3. **LED lalu fototransistor**: dimasukkan dari **bawah** sampai rapat, disolder dari **atas**, kaki dipotong pendek.
    Pasang sebelum resistor, karena badan resistor mempersempit ruang solder. Pakai kertas/karton supaya tinggi rata.
    Solder cepat (≤ 3 detik per kaki, ±300 °C): titik soldernya hanya 1,6 mm dari badan komponen.

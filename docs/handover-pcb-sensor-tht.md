@@ -17,11 +17,16 @@ aja"**, dikerjakan di sesi Claude lain. Baca juga `docs/handover.md` (keadaan ro
 - **Diagnosa 14/12 (belum dibuktikan dengan multimeter):** S7–S12 = kanal mux I8–I13, satu-satunya kanal dengan
   select **S3 = HIGH**. Firmware sudah dicocokkan dengan kedua file KiCad: GPIO32 = U1 pin 6 → J5 pin 4 (PCB utama,
   satu jalur B.Cu tanpa via) → kabel XH kabel ke-4 → J1 pin 4 → U13 pin 13 (S3). Jadi bukan salah pemetaan pin.
-  Tersangka: jembatan solder U13 pin 13–12 (pin 12 = GND), solder kaki D32 header ESP32, J5/J1 pin 4, crimp kabel 4.
+  Tersangka: solder pin 13 mux, solder kaki D32 header ESP32, J5/J1 pin 4, crimp kabel 4. **Koreksi 14/12 malam:**
+  pin 12 (GND) dan pin 13 berseberangan di badan IC, jadi tidak bisa berjembatan; tetangga pin 13 hanya pin 14 (S2).
+- **Petunjuk baru dari angka mentah putih user** (621/42/5/47/…/45/2293/75/42): kalau S3 tertahan LOW, S9–S12 membaca
+  kanal yang sama dengan S1–S4, tetapi S9 = 45 ≠ S1 = 621 dan S10 = 2293 ≠ S2 = 42. Jadi **saat itu S3 bekerja**;
+  kalau sekarang ngawur, kemungkinan kontak putus-nyambung atau masalahnya bukan di S3. Uji: tahan kanal 10 (S9), tutup
+  sensor paling kiri (S1); angka ikut berubah = S3 tidak sampai ke mux.
 - **PENTING: kalau putusnya di PCB utama / kabel / header ESP32, PCB sensor baru TIDAK menyelesaikan masalah.**
   Sarankan user tetap menjalankan uji 5 menit dulu: halaman robot → menu Lihat sensor → **Uji kanal mux (− / +)**,
-  kanal 8, ukur pin 13 IC mux ke pin 12: harus ±3,3 V (kanal 7: 0 V). Uji bunyi (robot mati) D32 ↔ pin 13 mux harus
-  bunyi, pin 13 ↔ pin 12 tidak boleh bunyi.
+  kanal 8, ukur pin 13 IC mux (kaki paling belakang di sisi kanan) ke GND: harus ±3,3 V (kanal 7: 0 V). Uji bunyi (robot mati) D32 ↔ pin 13 mux harus
+  bunyi, pin 13 ↔ pin 14 dan pin 13 ↔ GND tidak boleh bunyi.
 
 ## 2. Keputusan yang harus ditanyakan ke user (jangan diasumsikan)
 
