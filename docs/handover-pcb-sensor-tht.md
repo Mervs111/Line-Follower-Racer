@@ -23,6 +23,11 @@ aja"**, dikerjakan di sesi Claude lain. Baca juga `docs/handover.md` (keadaan ro
   kanal yang sama dengan S1–S4, tetapi S9 = 45 ≠ S1 = 621 dan S10 = 2293 ≠ S2 = 42. Jadi **saat itu S3 bekerja**;
   kalau sekarang ngawur, kemungkinan kontak putus-nyambung atau masalahnya bukan di S3. Uji: tahan kanal 10 (S9), tutup
   sensor paling kiri (S1); angka ikut berubah = S3 tidak sampai ke mux.
+- **Tersangka baru 15/12 (belum diukur):** di PCB sensor rev D, +3V3 untuk pull-up **S7–S12 dan VCC mux (pin 24)** hanya
+  lewat satu jalur B.Cu + **satu via** tepat di kanan pin 24, sedangkan S1–S6 lewat jalur lain. Kontak buruk di sana
+  kena persis separuh kanan, dan mux yang catunya tidak benar bisa membuat sensor lain ikut ngawur. Laporan user 15/12:
+  sesudah uji jari, sensor yang ngawur **bertambah** (angka mentahnya belum ada). Ukur +3V3 di kaki kanan C1 dan di pin 24:
+  `hardware/sensor-garis/titik-ukur.png`. Kalau hanya pin 24 yang kurang: kawat jumper C1 kaki kanan → pin 24.
 - **PENTING: kalau putusnya di PCB utama / kabel / header ESP32, PCB sensor baru TIDAK menyelesaikan masalah.**
   Sarankan user tetap menjalankan uji 5 menit dulu: halaman robot → menu Lihat sensor → **Uji kanal mux (− / +)**,
   kanal 8, ukur pin 13 IC mux (kaki paling belakang di sisi kanan) ke GND: harus ±3,3 V (kanal 7: 0 V). Uji bunyi (robot mati) D32 ↔ pin 13 mux harus
