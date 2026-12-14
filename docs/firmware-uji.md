@@ -187,7 +187,8 @@ tersimpan (`kp`, `kd`, `acc`) dipakai lagi. Uji dan data yang dibandingkan denga
 
 | Konstanta | Nilai sekarang | Cara ukur |
 |---|---|---|
-| `MOTOR_L/R_INVERT`, `ENC_L/R_INVERT`, `SENSOR_REVERSED` | perkiraan | bagian 2, 3, 5 |
+| `MOTOR_L/R_INVERT` | kiri **true** (diuji 14/12: kabel motor kiri terbalik), kanan false | bagian 2 |
+| `ENC_L/R_INVERT`, `SENSOR_REVERSED` | perkiraan | bagian 3, 5 |
 | `ENCODER_PPR` | 7 (asumsi) | bagian 5 / tanya penjual |
 | `WHEEL_DIAMETER_MM` | 36 | bagian 5 (ban silikon Ø36 lebar 19 terpasang) |
 | `WHEEL_TRACK_MM` | 98 | bagian 5 |

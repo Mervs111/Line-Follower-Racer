@@ -16,7 +16,7 @@ lomba dan laporan.
 
 | No | Data | Satuan | Nilai sekarang | Cara ambil | Dipakai untuk |
 |---|---|---|---|---|---|
-| F1 | Arah motor kiri & kanan | maju / mundur | kiri false, kanan false (MOTOR_L/R_INVERT) | Roda diangkat, perintah "m 100 100": kedua roda harus berputar maju. Roda yang mundur: balik flag-nya. | RobotConfig.h |
+| F1 | Arah motor kiri & kanan | maju / mundur | **14/12: kanan benar, kiri terbalik → kiri true**, kanan false (MOTOR_L/R_INVERT) | Roda diangkat, perintah "m 100 100": kedua roda harus berputar maju. Roda yang mundur: balik flag-nya. | RobotConfig.h |
 | F2 | Arah encoder kiri & kanan | naik / turun | kiri false, kanan true (ENC_L/R_INVERT) | Sesudah F1. "enc" lalu "m 100 100": kedua angka harus naik. Yang turun: balik flag-nya. | RobotConfig.h |
 | F3 | Urutan sensor | normal / terbalik | normal (SENSOR_REVERSED false) | "raw", geser garis dari kiri ke kanan robot: S1 harus bereaksi duluan. | RobotConfig.h |
 | F4 | Hitungan encoder per putaran roda | hitungan | 840 (PPR 7 asumsi × gear 30 × 4) | Tandai roda, "enc 0", putar roda 10 putaran dengan tangan, baca "enc", bagi 10. PPR = hasil ÷ 120. | RobotConfig.h ENCODER_PPR |

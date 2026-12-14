@@ -17,7 +17,7 @@ constexpr float MOTOR_MAX_MM_S = 942.0f;    // 500 RPM di roda O36 tanpa beban; 
 
 // ---------------------------------------------------------------- arah (cek dengan perintah serial)
 // "m 100 100" harus membuat kedua roda maju; kalau ada yang mundur, balik flag motornya.
-constexpr bool MOTOR_L_INVERT = false;
+constexpr bool MOTOR_L_INVERT = true;          // 14/12 diuji user: "m 100 0" membuat roda kiri mundur
 constexpr bool MOTOR_R_INVERT = false;
 // Sesudah motor benar, "enc" saat maju harus naik di kedua roda; kalau turun, balik flag encodernya.
 constexpr bool ENC_L_INVERT = false;

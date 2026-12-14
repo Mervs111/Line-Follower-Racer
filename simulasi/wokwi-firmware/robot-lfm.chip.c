@@ -205,6 +205,7 @@ static float wheel_target(chip_t *c, int w, float bat, bool *coast) {
     *coast = (a == LOW);  // L/L lepas, H/H rem
     return 0.0f;
   }
+  if (w == 0) dir = -dir;  // seperti robot asli (14/12): kabel motor kiri terbalik, firmware MOTOR_L_INVERT = true
   return dir * c->duty[w] * (bat / MOTOR_NOMINAL_V) * MOTOR_MAX_MM_S * LOAD_FACTOR;
 }
 

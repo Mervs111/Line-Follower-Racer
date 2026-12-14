@@ -16,10 +16,10 @@ Pesan pembuka yang disarankan:
 - **13/12 sore: OLED + board interface dibuang** (tombol ATAS terbaca terus, penyebab tidak dicari lagi). Robot
   dikontrol dari laptop: hotspot robot **"LFM-X1"** → http://192.168.4.1 (`firmware/src/WebUi.cpp` + `WebPage.h`).
   Firmware tetap mendukung OLED kalau terpasang; tombol mati bawaan.
-- **Firmware di repo (commit 8fad07b dan sesudahnya) belum pernah di-flash ke robot.** Yang terakhir di-flash user
-  adalah versi uji tombol/baterai 13/12 (pembagi `VBAT_DIVIDER` 110/10, batas tombol 10k; kelima tombol lulus).
-  Wi-Fi + halaman kontrol + perintah `prog` hanya diuji di PC (robot tiruan) dan lolos build core 2.0.17 / 4.0.0
-  tanpa warning.
+- **Halaman kontrol Wi-Fi sudah dipakai user di robot asli (14/12 malam, kemudi WASD + konsol)**; commit mana yang
+  di-flash belum dipastikan (perintah `prog` baru ada sejak 8fad07b). Hasil pertama: **data F1** motor kanan benar,
+  **motor kiri terbalik** → `MOTOR_L_INVERT = true` (dan chip Wokwi ikut), perlu flash ulang lalu `m 100 100`.
+  Lainnya (encoder, sensor, `prog`) belum dites; build core 2.0.17 / 4.0.0 tanpa warning.
 - **Simulator web + Blockly Tahap 1 selesai 14/12**, dibuat atas permintaan user dan dihitung user sebagai salah satu
   keberhasilannya. Library robot asli berjalan di WebAssembly; program blok dikirim ke robot lewat Wi-Fi (perintah
   `prog`). Bukti keberhasilannya baru ada sesudah perbandingan robot vs simulator di lintasan uji lakban (checklist
@@ -59,34 +59,36 @@ simulator, lalu dicatat di `docs/log-kerja.md`.
 
 ## 3. Langkah berikutnya (urut)
 
-1. **Tanya user status daya** (jawaban terakhir belum ada):
+1. **Sesudah flash ulang dengan `MOTOR_L_INVERT = true`**: `m 100 100` harus maju dua roda (uji 5), lalu F2: `enc 0`,
+   `m 100 100`, `enc` harus naik dua-duanya (kalau turun, balik `ENC_L/R_INVERT`). Kemudi WASD otomatis ikut benar.
+2. **Tanya user status daya** (jawaban terakhir belum ada):
    - Trimpot MP1584 rusak 12/12; rencana resistor tetap **47k di pad 1–3** (±5,36 V) belum dilaporkan.
    - D1 kaki 1 dan Q1 kaki 3 wajib disolder dari atas (ESP32 tidak nyala tanpa USB).
    - BMS 2S 8A pengganti BMS 3S: sudah datang? Ukuran asli belum ada.
    - Tegangan akhir charger belum dicek dengan beban.
-2. **Flash firmware terbaru lewat USB** (`cd firmware`, `pio run -t upload`, `pio device monitor`), lalu checklist
+3. **Flash firmware terbaru lewat USB** (`cd firmware`, `pio run -t upload`, `pio device monitor`), lalu checklist
    uji 1–4 (Wi-Fi, STOP) dan `docs/firmware-uji.md` bagian 8.
-3. **Data F1–F11 berurutan** (arah motor → arah encoder → urutan sensor → PPR → diameter → jarak roda → ...). Tiap
+4. **Data F2–F11 berurutan** (F1 arah motor selesai 14/12; arah encoder → urutan sensor → PPR → diameter → jarak roda → ...). Tiap
    angka pasti: ubah `RobotConfig.h`, build, catat. F4–F6 mengubah semua jarak/sudut, jadi uji gerak sesudahnya.
-4. **Program blok di robot** (uji 25–30), lalu **robot vs simulator** di lintasan uji lakban (checklist bagian C,
+5. **Program blok di robot** (uji 25–30), lalu **robot vs simulator** di lintasan uji lakban (checklist bagian C,
    4 program × 3 percobaan). Kalau `pid` sudah dituning (F9), ganti baris `pid` di program robot **dan** simulator.
-5. **Data S1–S10 → model simulator**: isi tab Model robot untuk mencoba. Supaya jadi bawaan, ubah `MODEL_DEFAULT` di
+6. **Data S1–S10 → model simulator**: isi tab Model robot untuk mencoba. Supaya jadi bawaan, ubah `MODEL_DEFAULT` di
    `halaman.html`, jalankan `bangun.py`, perbarui kolom sim (C, F) di sheet "Robot vs simulator", publish ulang.
    Konstanta `RobotConfig.h` ikut terkompilasi ke simulator: tiap berubah, `bangun.py` + publish ulang juga.
-6. **Keputusan yang ditunggu dari user** (jangan diputuskan sendiri):
+7. **Keputusan yang ditunggu dari user** (jangan diputuskan sendiri):
    - **Cara mulai program tanpa laptop.** Saat lomba Wi-Fi wajib mati (`wifi off`, robot otonom). Usulan Claude:
      tombol BOOT DevKit (GPIO0, tanpa komponen tambahan; strapping pin, aman dibaca sesudah boot). Alternatif: satu
      tombol dari pin BTN J6 (GPIO34, pull-up R5 10k di PCB utama) ke GND, terbaca sebagai tombol "ATAS" oleh tangga
      tombol yang sudah ada (perlu `tombol on`, bawaannya mati). Belum ada kode untuk keduanya.
    - Batas lulus robot vs simulator (usulan 15% waktu / 30 mm), sebaiknya disepakati dengan dosen pembimbing.
-7. Sebelum lomba: `wifi off`, ganti sandi hotspot/OTA (`wifi ota <sandi>`, samakan `--auth` di `platformio.ini`)
+8. Sebelum lomba: `wifi off`, ganti sandi hotspot/OTA (`wifi ota <sandi>`, samakan `--auth` di `platformio.ini`)
    bila repo publik; sandi bawaan `lfmx1234` tertulis di repo.
-8. Laporan (Google Doc kelompok), hanya kalau diminta:
+9. Laporan (Google Doc kelompok), hanya kalau diminta:
    - Pembagi baterai masih tertulis 100k/12k (sekarang 100k/10k).
    - Angka Tabel 2.8/2.9, III.C, Gambar 2.1–2.3 masih versi 04/12 (massa sekarang ±336 g, lebar 117 mm).
    - Daftar Isi diperbarui user sendiri.
    - Simulator web belum disebut di laporan.
-9. Ringan / opsional:
+10. Ringan / opsional:
    - Wiring diagram: bagian board interface + OLED dihapus atau ditandai "tidak dipakai".
    - Logbook utama: isi hanya dari kegiatan yang diceritakan user.
    - Simulator Tahap 2–3 sisa (`docs/rencana-simulator-web.md`).
