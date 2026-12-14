@@ -46,6 +46,12 @@ void LineFollower::readRaw(uint16_t out[]) {
   }
 }
 
+uint16_t LineFollower::readMuxChannel(uint8_t ch) {
+  muxSelect(ch & 0x0F);
+  delayMicroseconds(Config::MUX_SETTLE_US);
+  return analogRead(Pins::MUX_SIG);
+}
+
 // ==================================================================== kalibrasi (min/max mentah, NVS)
 static const char* const NVS_NAMESPACE = "lfm";
 

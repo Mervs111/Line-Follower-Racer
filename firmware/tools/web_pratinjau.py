@@ -105,6 +105,9 @@ def status(q):
         d["bmv"] = 3108
         if q.get("raw") == ["1"]:
             d["r"] = raw
+    if s.get("mux", -1) >= 0 and s["mode"] == "idle":
+        c = s["mux"]
+        d.update(mx=c, mv=raw[c - 2] if 2 <= c <= 13 else 1800)
     if q.get("cal") == ["1"]:
         d.update(cmin=CMIN if s["cal"] else [0] * N, cmax=CMAX if s["cal"] else [4095] * N)
     text = "".join(log).encode("utf-8")
@@ -122,8 +125,11 @@ def command(line):
     if c == "help":
         out("--- (pratinjau) perintah sama dengan serial: info, m, stop, cal, kp, kd, spd, acc, simpan, jalan, rute ...\n")
     elif c == "cal":
-        s.update(mode="calib", mode_t=now(), cal_dur=int(w[1]) / 1000 if len(w) > 1 else 3.0)
+        s.update(mode="calib", mode_t=now(), cal_dur=int(w[1]) / 1000 if len(w) > 1 else 10.0)
         out(f"kalibrasi {int(s['cal_dur'] * 1000)} ms{' (robot berayun)' if 'putar' in w else ', geser robot melintasi garis'}...\n")
+    elif c == "mux":
+        s["mux"] = -1 if len(w) < 2 or w[1] == "off" else max(0, min(15, int(w[1])))
+        out("uji mux selesai\n" if s["mux"] < 0 else f"mux kanal {s['mux']}\n")
     elif c == "rute" and len(w) > 2 and w[1] == "pilih":
         s["rt"] = int(w[2]) - 1
         out(f"rute dipilih + disimpan: {w[2]}. {ROUTES[s['rt']]}\n")

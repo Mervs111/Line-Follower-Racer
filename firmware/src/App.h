@@ -28,6 +28,7 @@ void applySettings();  // warna garis + PID ke library
 // Mode kerja. Hanya satu yang jalan; loop() memanggil langkahnya terus tanpa delay().
 enum AppMode : uint8_t { MODE_IDLE, MODE_FOLLOW, MODE_ROUTE, MODE_CALIB, MODE_MOTOR };
 extern AppMode mode;
+extern int8_t muxHold;  // uji mux: kanal 0..15 ditahan (perintah mux), -1 = mati
 
 // Mulai / hentikan. Semua mengembalikan false kalau tidak bisa dimulai (alasannya di Serial).
 bool startRoute(uint8_t routeNo);  // 0-based

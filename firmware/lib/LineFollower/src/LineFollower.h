@@ -54,6 +54,9 @@ class LineFollower {
   // Baca 12 sensor lewat mux ke out[0..11] (S1 paling kiri .. S12 paling kanan), nilai ADC 0-4095.
   // QRE1113 dengan pull-up: makin gelap permukaan, makin besar nilainya.
   void readRaw(uint16_t out[]);
+  // Uji hardware: pilih kanal mux 0..15 (S1 = kanal MUX_FIRST_CHANNEL) lalu baca ADC; kanal TETAP terpilih sesudahnya
+  // supaya tegangan pin S0..S3 bisa diukur multimeter.
+  uint16_t readMuxChannel(uint8_t ch);
 
   // ---------------------------------------------------------------- kalibrasi
   // Kalibrasi selama durationMs. spin = false: geser robot melintasi garis dengan tangan (semua sensor harus

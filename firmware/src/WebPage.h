@@ -193,6 +193,17 @@ Biru OK, oranye lemah (beda &lt; 1000), merah gagal (beda &lt; 100).</p>
 tertulis "garis di kiri". Kalau malah kanan, urutan sensor terbalik dan robot akan membelok menjauhi garis: tekan
 tombol ini sekali (diingat), lalu cek lagi.</p>
 <button id="srev">Balik urutan sensor</button>
+<h3>Rekam bacaan</h3>
+<p class="lead">Simpan nilai mentah S1–S12 + posisi tiap ±0,25 s ke file CSV (buka di Excel). Geser robot selama merekam.</p>
+<div class="row"><label class="mut">Lama <select id="recd"><option value="5">5 detik</option><option value="10" selected>10 detik</option><option value="30">30 detik</option><option value="60">60 detik</option></select></label>
+<button id="rec">Rekam</button><span class="mut" id="recs"></span></div>
+<h3>Uji kanal mux (− / +)</h3>
+<p class="lead">Robot menahan satu kanal mux, jadi tegangan pin select bisa diukur multimeter (pin IC mux: S0 = 10,
+S1 = 11, S2 = 14, S3 = 13, GND = 12; HIGH ±3,3 V, LOW 0 V). S1 = kanal 2 … S12 = kanal 13. Sensor S7–S12 butuh S3 = HIGH.
+Coba juga tutup sensornya dengan jari: angka harus berubah.</p>
+<div class="row"><button id="mxm">−</button><span class="num" id="mxc" style="min-width:4ch;text-align:center">–</span><button id="mxp">+</button>
+<button id="mxoff">Selesai</button></div>
+<div class="row mut" id="mxi">belum aktif</div>
 </section>
 
 <section class="page" id="p-pid">
@@ -378,11 +389,11 @@ rows.status.push('<span class="'+(s==='OK'?'ok':s==='lemah'?'warn':'bad')+'">'+s
 $('calt').innerHTML=[['Putih (min)',rows.min],['Hitam (max)',rows.max],['Beda',rows.beda],['Status',rows.status]]
 .map(([k,a])=>'<tr><td>'+k+'</td>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}
 async function poll(){let d=250;
-const wantRaw=(page==='sensor'&&raw)||page==='kalibrasi',wantCal=page==='kalibrasi';
+const wantRaw=(page==='sensor'&&(raw||rec))||page==='kalibrasi',wantCal=page==='kalibrasi';
 try{const j=await get('/s?n='+logN+(wantRaw?'&raw=1':'')+(wantCal?'&cal=1':''));setOnline(true);
 if(st.up!==undefined&&j.up<st.up){logAdd('\n--- robot menyala ulang ---\n');logN=-1}
 else{if(j.rst)logAdd('\n--- robot menyala ulang ---\n');if(j.lg)logAdd(j.lg);logN=j.ln}
-st=j;render(j);if(j.more)d=20;else if(j.m==='route'||j.m==='follow'||j.m==='busy')d=400}
+st=j;render(j);recAdd(j);mxRender(j);if(j.more)d=20;else if(j.m==='route'||j.m==='follow'||j.m==='busy')d=400}
 catch(e){setOnline(false);d=800}setTimeout(poll,d)}
 function cdCancel(){if(cdT){clearInterval(cdT);cdT=null}$('cd').classList.remove('show')}
 function countdown(q){if(cdT)return;let n=3;$('cdn').textContent=n;$('cd').classList.add('show');cmd('beep 60');
@@ -397,7 +408,22 @@ function calLog(s){const m=s.match(/Kalibrasi (berhasil[^\n]*|GAGAL[^\n]*)/);if(
 const ok=m[1].startsWith('berhasil'),el=$('calmsg');el.dataset.set=1;
 el.textContent=ok?'Kalibrasi berhasil dan disimpan.':'Kalibrasi '+m[1]+' Ulangi: pastikan semua sensor melewati garis hitam DAN lantai putih.';
 el.className=ok?'note':'note bad'}
-$('raw').onchange=e=>raw=e.target.checked;$('srev').onclick=()=>cmd('sensor balik');$('enc0').onclick=()=>cmd('enc 0');
+$('raw').onchange=e=>raw=e.target.checked;
+let rec=null;
+$('rec').onclick=()=>{if(rec)return;rec={t0:Date.now(),until:Date.now()+$('recd').value*1000,rows:[]};$('rec').disabled=true};
+function recAdd(j){if(!rec)return;const t=Date.now();
+if(j.r)rec.rows.push([((t-rec.t0)/1000).toFixed(2),...j.r,j.pos,j.line]);
+$('recs').textContent=' merekam… '+rec.rows.length+' sampel';
+if(t>=rec.until){const h='waktu_s,'+Array.from({length:12},(_,i)=>'S'+(i+1)).join(',')+',posisi,garis\n';
+const b=new Blob([h+rec.rows.map(r=>r.join(',')).join('\n')+'\n'],{type:'text/csv'});
+const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='rekam-sensor-'+new Date().toISOString().slice(0,19).replace(/:/g,'')+'.csv';
+document.body.appendChild(a);a.click();a.remove();$('recs').textContent=' selesai: '+rec.rows.length+' sampel, file CSV diunduh';
+rec=null;$('rec').disabled=false}}
+let mxCh=-1;const mxSet=c=>{mxCh=Math.max(0,Math.min(15,c));cmd('mux '+mxCh)};
+$('mxm').onclick=()=>mxSet(mxCh<0?8:mxCh-1);$('mxp').onclick=()=>mxSet(mxCh<0?8:mxCh+1);
+$('mxoff').onclick=()=>{mxCh=-1;cmd('mux off');$('mxc').textContent='–';$('mxi').textContent='belum aktif'};
+function mxRender(j){if(j.mx===undefined)return;const c=j.mx,sn=c-1,b=[3,2,1,0].map(k=>(c>>k)&1).join('');
+$('mxc').textContent=c;$('mxi').textContent='kanal '+c+' = '+(sn>=1&&sn<=12?'S'+sn:'kaki kosong')+' · S3 S2 S1 S0 = '+b+' · ADC '+j.mv}$('srev').onclick=()=>cmd('sensor balik');$('enc0').onclick=()=>cmd('enc 0');
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>cmd('m '+b.dataset.m+' 1500'));
 $('btnt').onclick=()=>cmd('tombol '+(st.btn?'off':'on'));
 $('wfoff').onclick=()=>{if(confirm('Matikan Wi-Fi robot? Halaman ini akan terputus.\nNyalakan lagi lewat kabel USB: perintah serial "wifi on".'))cmd('wifi off')};

@@ -72,6 +72,7 @@ static void printHelp() {
   Out.println(F("  btn                stream tombol board interface (mV di GPIO34)"));
   Out.println(F("  tombol on|off      pakai / abaikan 5 tombol board interface (bawaan off, diingat)"));
   Out.println(F("  sensor balik       balik urutan S1..S12 kalau garis kiri terbaca kanan (diingat)"));
+  Out.println(F("  mux <0-15>|off     uji mux: tahan satu kanal + baca (S1 = kanal 2), ukur pin S0..S3"));
   Out.println(F("--- sensor"));
   Out.println(F("  raw                stream 12 nilai mentah S1..S12 (0-4095, gelap = besar)"));
   Out.println(F("  cal [ms] [putar]   kalibrasi (default 10000 ms, 1000-60000; geser tangan; putar = robot berayun)"));
@@ -250,6 +251,19 @@ static void handle(int argc, char** argv) {
     programCommand(sub, (argc > 2 && !strcmp(sub, "+")) ? cmd->rest(2) : "");
   } else if (!strcmp(c, "wifi")) {
     handleWifi(argc, argv);
+  } else if (!strcmp(c, "mux")) {  // uji jalur mux: tahan satu kanal, ukur pin S0..S3 dengan multimeter
+    if (argc < 2 || !strcmp(argv[1], "off")) {
+      muxHold = -1;
+      Out.println(F("uji mux selesai"));
+      return;
+    }
+    int ch = constrain(atoi(argv[1]), 0, 15);
+    muxHold = (int8_t)ch;
+    uint16_t v = robot.readMuxChannel((uint8_t)ch);
+    int sn = ch - (int)Pins::MUX_FIRST_CHANNEL + 1;
+    Out.printf("mux kanal %d (S3..S0 = %d%d%d%d) = %u", ch, (ch >> 3) & 1, (ch >> 2) & 1, (ch >> 1) & 1, ch & 1, v);
+    if (sn >= 1 && sn <= LineFollower::SENSOR_COUNT) Out.printf(" -> sensor S%d (urutan normal)\n", sn);
+    else Out.println(F(" -> kaki mux kosong (mengambang)"));
   } else if (!strcmp(c, "sensor")) {  // urutan sensor: cek di menu Lihat sensor, garis di kiri harus terbaca kiri
     if (argc > 1) {
       bool rev = !strcmp(argv[1], "balik") ? !robot.sensorReversed() : !strcmp(argv[1], "terbalik");

@@ -129,6 +129,7 @@ asli.** Wi-Fi **nyala bawaan**.
 | 2 Pilih rute | klik salah satu rute | `rute pilih N`, rute ditandai, tetap terpilih sesudah robot dimatikan |
 | 3 Kalibrasi | pilih lama (bawaan 10 s, 3–30 s), "Geser tangan", lalu geser robot sampai **semua 12 sensor** melewati garis hitam dan lantai putih | bilah sesuai lama, "Kalibrasi berhasil dan disimpan."; tabel min/max/beda tiap sensor: **OK** (beda ≥ 1000), lemah (< 1000), gagal (< 100, nilai lama dipakai), belum (masih 0/4095) |
 | 4 Lihat sensor | geser robot di atas garis | bar S1–S12 + penanda posisi + tanda cabang; "nilai mentah" = 0–4095 |
+| 4 Lihat sensor: Rekam / Uji kanal mux | Rekam 10 s; − / + kanal (perintah `mux <0-15>`, `mux off`) | file CSV terunduh; pin S3 IC mux (pin 13) ±3,3 V di kanal 8–15, 0 V di kanal 0–7 |
 | 5 Atur PID | ubah Kp, "Terapkan", lalu "Simpan" | log "kp ... kd ...", nilai tetap sesudah robot dimatikan |
 | 6 Warna garis | pilih Putih lalu Hitam | `warna ...` + `simpan`, pilihan sekarang ditandai |
 | 7 Tes motor | roda diangkat: 4 tes OLED, 4 tes per roda (1,5 s), **W A S D** / panah | roda yang benar berputar ke arah yang benar; encoder bertambah saat maju |

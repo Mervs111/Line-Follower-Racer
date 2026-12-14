@@ -216,6 +216,9 @@ void handleStatus(const char* q) {
     for (uint8_t i = 0; i < LineFollower::SENSOR_COUNT; i++) add(i ? ",%u" : "%u", (unsigned)r[i]);
     add("]");
   }
+  if (muxHold >= 0 && !moving && !calib) {  // uji mux: kanal yang ditahan dibaca ulang (dan tetap terpilih)
+    add(",\"mx\":%d,\"mv\":%u", muxHold, (unsigned)robot.readMuxChannel((uint8_t)muxHold));
+  }
   if (getLong(q, "cal", 0)) {  // menu Kalibrasi: min/max mentah tersimpan per sensor
     const uint16_t* mn = robot.calibrationMin();
     const uint16_t* mx = robot.calibrationMax();
