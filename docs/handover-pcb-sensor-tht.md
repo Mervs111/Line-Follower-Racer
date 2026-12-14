@@ -27,6 +27,14 @@ untuk 12 LED. Pilihan umum: pembanding **LM393/LM339** per sensor (ambang trimpo
 tetap ke mux; atau transistor kecil per sensor. Kalau LED penerang (merah/putih), ingat cahayanya ikut terbaca
 fototransistor IR (TCRT5000 punya filter, tetap cek) dan pemakaian arus +5V.
 
+**Transistor untuk LED? (pertanyaan user 14/12)** Umumnya **tidak perlu**:
+- LED indikator lewat LM393/LM339: keluaran open collector sanggup menarik arus LED langsung (dijamin ≥ 6 mA, khas
+  16 mA). Rangkai +5V → R 1k → LED → keluaran pembanding (±3 mA per LED). **Catu LM393/LM339 dari +5V, bukan +3V3**:
+  masukan hanya benar sampai Vcc − 1,5 V (3,5 V di 5 V; 1,8 V di 3,3 V, sinyal gelap sensor sampai ±3,3 V akan salah).
+- LED penerang selalu nyala: cukup resistor dari +5V. Transistor/MOSFET hanya kalau mau dinyalakan-matikan ESP32, dan
+  J1 8 pin tidak punya pin sisa untuk itu.
+- Transistor per sensor tanpa pembanding tidak disarankan: arus basisnya ikut membebani sinyal analog ke mux.
+
 1. **Sensor THT apa?** Paling umum: **TCRT5000** (THT, 10,2 × 5,8 × 7 mm, jarak baca terbaik ±2,5 mm, rentang
    0,2–15 mm). Kit panitia IARC juga TCRT5000. Alternatif: ITR20001/T, atau LED IR 3/5 mm + fototransistor terpisah.
 2. **Berapa sensor?** Firmware mendukung 12 (`SENSOR_COUNT`); mengubah jumlah = mengubah library, simulator, extension
