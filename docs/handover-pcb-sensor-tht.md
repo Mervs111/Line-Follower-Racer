@@ -28,8 +28,9 @@ tetap ke mux; atau transistor kecil per sensor. Kalau LED penerang (merah/putih)
 fototransistor IR (TCRT5000 punya filter, tetap cek) dan pemakaian arus +5V.
 
 **DIPUTUSKAN USER (14/12): LED PENERANG** ("aku buat led penerang aja deh butuh soalnya"), bukan indikator per
-sensor → tanpa LM393/LM339, tanpa transistor: tiap LED + resistor langsung ke +5V/GND, selalu nyala. Masih ditanyakan:
-**warna dan jumlah**. Saran: **putih** (hampir tanpa IR; merah 620–660 nm masih sedikit lolos filter fototransistor),
+sensor → tanpa LM393/LM339, tanpa transistor: tiap LED + resistor langsung ke +5V/GND, selalu nyala. **Warna putih
+(user 14/12)**; jumlah: **usulan Claude 4 LED** (user minta saran, belum konfirmasi akhir), sebaris simetris di
+belakang deret sensor, merata selebar PCB, tiap LED ≥ 5 mm dari lubang sensor; 6 hanya kalau PCB jauh lebih lebar. Saran: **putih** (hampir tanpa IR; merah 620–660 nm masih sedikit lolos filter fototransistor),
 LED 3 mm di antara sensor, tidak tepat di sebelah lubang fototransistor; R 220 Ω untuk putih (Vf ±3 V, ±9 mA), 330 Ω
 untuk merah. Arus +5V sudah ±200 mA untuk 12 LED IR sensor; 4–6 LED penerang menambah ±40–55 mA (MP1584 cukup).
 Kalibrasi wajib dilakukan dengan LED penerang menyala; cek kontras hitam/putih (`Lihat sensor` → Rekam) dengan LED
