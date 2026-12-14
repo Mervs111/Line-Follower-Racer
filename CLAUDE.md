@@ -443,7 +443,7 @@ Line-Follower-Racer/
 - FreeRouting mentok: cari leher botol (celah antar baris kaki) daripada menambah passes.
 
 ## Workflow dengan Claude Code
-- **PCB sensor THT baru (14/12 malam, permintaan user): `docs/handover-pcb-sensor-tht.md`** (batasan + keputusan terbuka; user minta LED menghadap ke bawah, diputuskan **LED penerang**).
+- **PCB sensor THT baru (14/12 malam, permintaan user): `docs/handover-pcb-sensor-tht.md`** (batasan + keputusan terbuka; user minta LED menghadap ke bawah, diputuskan LED + fototransistor terpisah, cetak Shelter PCB Surabaya tanpa PTH + via minimal).
 - **Handover terbaru: `docs/handover.md` (14/12)**: keadaan robot, link artifact, langkah berikutnya, cara kerja
   laptop/cloud, jebakan. Setup laptop + MCP KiCad tetap di `docs/handover-claude-lokal.md` (22/10).
 - Tiap selesai milestone: `pio run` harus sukses tanpa warning baru.

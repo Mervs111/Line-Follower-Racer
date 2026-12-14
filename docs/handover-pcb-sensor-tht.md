@@ -67,9 +67,20 @@ tcrt, pake photodioda/phototransistor seperti umumnya".** Usulan Claude (menungg
 3. **Mux:** tetap pakai (ADC1 ESP32 tidak cukup pin untuk 12 sensor tanpa mux). Pilihan THT: **CD74HC4067E (DIP-24)**,
    atau **modul breakout mux 16 kanal** (HW-178, header 2,54) ditancap di PCB. Mux SOIC yang sudah terpasang bisa
    dipindah? (cuma 1, tanpa cadangan.)
-4. **Tempat cetak dan PTH:** PCB utama dicetak di ELMECH tanpa PTH (jalur ≥ 0,5, lubang ≥ 0,6, jarak ≥ 0,35, jarak
-   pour ≥ 0,8, PDF hitam-putih). PCB sensor lama dicetak di tempat lain ber-PTH. THT satu sisi (semua jalur di B.Cu,
-   komponen dari atas) paling gampang dicetak dan disolder tanpa PTH.
+4. **Tempat cetak: DIPUTUSKAN USER (14/12) → Surabaya, utamanya SHELTER PCB: TANPA PTH (lubang tidak berlapis) dan
+   via harus sesedikit mungkin** (via = kawat yang disolder atas-bawah manual). Aturan desain Shelter PCB (lebar jalur,
+   jarak, lubang, jarak pour) **belum diketahui → tanyakan user**; sementara pakai aturan ELMECH yang lebih ketat (jalur
+   ≥ 0,5, lubang ≥ 0,6, jarak ≥ 0,35, jarak pour ≥ 0,8, PDF hitam-putih tanpa mirror) dan aturan tanpa PTH di
+   `CLAUDE.md` (kaki THT hanya bisa disolder di sisi seberang badan; via 1,8/0,8, tidak di bawah badan komponen).
+   Akibatnya untuk PCB ini:
+   - LED + fototransistor menghadap lantai → **badan di sisi bawah, disolder di sisi atas (F.Cu)** → rancang
+     **satu sisi: semua jalur di F.Cu**, sisi bawah tanpa tembaga (atau hanya pour GND tanpa sambungan ke pad tertutup).
+     Persilangan jalur: lewat sela kaki, resistor THT sebagai jembatan, atau kawat jumper; via hanya kalau terpaksa.
+   - Mux: SOIC (atau modul) di **sisi atas** supaya pad/kaki tersolder di F.Cu. Modul HW-178 di header: header dari
+     atas berarti solder di bawah → bentrok; pakai SOIC SMD di F.Cu, atau modul dipasang dari bawah (cek tinggi ke lantai).
+   - J1 XH 8 dari atas → kakinya tersolder di B.Cu → perlu ±8 via ke F.Cu. Pilihan lain: kaki J1 disolder dari sisi
+     atas (header diangkat ±1 mm), atau kabel langsung disolder ke pad F.Cu. **Tanyakan user.**
+   - Catat jumlah via akhir di README PCB; targetnya 0.
 5. **Bentuk:** tetap jangkar/busur seperti rev B–D, atau **lurus** seperti umumnya (lebih gampang, tikungan tajam sedikit
    lebih buruk; arena IARC semuanya simpang T 90°, jadi lurus cukup).
 6. **Tinggi pasang (lihat 3.4):** TCRT5000 tinggi ±7 mm, tidak muat di bawah PCB pada tinggi sekarang.
