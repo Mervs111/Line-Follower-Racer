@@ -19,6 +19,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 HERE = pathlib.Path(__file__).resolve().parent
 PAGE_H = HERE.parent / "src" / "WebPage.h"
 ROUTES = ["Contoh: lurus-kiri-kanan", "Rute terpendek grid (BFS)"]
+RLEN = [6, 9]
+# min/max kalibrasi tiruan = angka mentah robot asli 14/12 (putih / hitam, foto user); S10 sengaja lemah
+CMIN = [621, 42, 5, 47, 629, 50, 64, 50, 45, 2293, 75, 42]
+CMAX = [4049, 4094, 3346, 3233, 4053, 4074, 3900, 3850, 3700, 3090, 3800, 3880]
 N = 12
 
 lock = threading.Lock()
@@ -101,6 +105,8 @@ def status(q):
         d["bmv"] = 3108
         if q.get("raw") == ["1"]:
             d["r"] = raw
+    if q.get("cal") == ["1"]:
+        d.update(cmin=CMIN if s["cal"] else [0] * N, cmax=CMAX if s["cal"] else [4095] * N)
     text = "".join(log).encode("utf-8")
     n = int(q.get("n", ["-1"])[0])
     start = 0 if n < 0 or n > log_total else n
@@ -118,6 +124,9 @@ def command(line):
     elif c == "cal":
         s.update(mode="calib", mode_t=now(), cal_dur=int(w[1]) / 1000 if len(w) > 1 else 3.0)
         out(f"kalibrasi {int(s['cal_dur'] * 1000)} ms{' (robot berayun)' if 'putar' in w else ', geser robot melintasi garis'}...\n")
+    elif c == "rute" and len(w) > 2 and w[1] == "pilih":
+        s["rt"] = int(w[2]) - 1
+        out(f"rute dipilih + disimpan: {w[2]}. {ROUTES[s['rt']]}\n")
     elif c == "rute" and len(w) > 1:
         s.update(mode="route", mode_t=now(), route_n=6)
         out(f"Rute {w[1]} \"{ROUTES[int(w[1]) - 1]}\", 6 indeks:\n")
@@ -132,6 +141,10 @@ def command(line):
         out("garis hitam\n" if s["blk"] else "garis putih\n")
     elif c == "simpan":
         out("pengaturan disimpan\n")
+    elif c == "m" and len(w) > 2:
+        ms = int(w[3]) if len(w) > 3 else 1500
+        s.update(mode="motor", drive=(int(w[1]), int(w[2])), drive_until=now() + ms / 1000)
+        out(f"motor kiri {w[1]} kanan {w[2]}\n")
     elif c == "tombol":
         if len(w) > 1:
             s["btn"] = int(w[1] != "off")
@@ -166,7 +179,7 @@ class H(BaseHTTPRequestHandler):
             if u.path == "/":
                 return self.send(page(), "text/html; charset=utf-8")
             if u.path == "/i":
-                d = {"v": "0.1.0", "host": "lfm-x1", "ap": "LFM-X1", "routes": ROUTES}
+                d = {"v": "0.1.0", "host": "lfm-x1", "ap": "LFM-X1", "routes": ROUTES, "rlen": RLEN}
             elif u.path == "/s":
                 d = status(q)
             elif u.path == "/c":

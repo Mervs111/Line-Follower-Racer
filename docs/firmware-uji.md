@@ -111,7 +111,7 @@ diketahui.
 
 Wi-Fi + OTA ditambahkan 13/12 dari program teman (`ltm_wifi.ino`, `firmware/src/WifiOta.cpp`), lalu hari yang sama
 (permintaan user: OLED + board interface dibuang) jadi **hotspot sendiri + halaman kontrol** (`WebUi.cpp`,
-`WebPage.h`). Dicek: build tanpa warning di core 2.0.17 dan 4.0.0 (flash 67% / 88% dari partisi app 1,25 MB),
+`WebPage.h`). Dicek: build tanpa warning di core 2.0.17 dan 4.0.0 (flash 69% / 89% dari partisi app 1,25 MB sesudah halaman menu 14/12),
 server web diuji di PC dengan WiFi tiruan, halaman diuji di browser dengan robot tiruan. **Belum dicoba di ESP32
 asli.** Wi-Fi **nyala bawaan**.
 
@@ -119,18 +119,26 @@ asli.** Wi-Fi **nyala bawaan**.
    `Wi-Fi: hotspot "LFM-X1" (sandi lfmx1234), buka http://192.168.4.1 di laptop`.
 2. Laptop: sambung Wi-Fi ke **LFM-X1**, sandi **lfmx1234** (Windows mungkin bilang "tanpa internet": biarkan).
    Buka **http://192.168.4.1** di browser. Titik di judul hijau "tersambung", baterai dan sensor bergerak.
-3. Cek tiap bagian halaman:
+3. Halaman berbentuk **menu seperti menu OLED** (14/12, permintaan user): daftar menu di kiri (di HP jadi strip di
+   atas), satu halaman per menu, kepala berisi koneksi / baterai / mode / kalibrasi + **STOP**. Cek tiap menu:
 
-| Bagian | Coba | Harus terjadi |
+| Menu | Coba | Harus terjadi |
 |---|---|---|
 | STOP | tombol merah / **Spasi** / Esc | motor langsung berhenti, rute / ikut garis / `maju` dibatalkan |
-| Sensor garis | geser robot di atas garis | bar S1–S12 + penanda posisi ikut; "nilai mentah" = 0–4095 tanpa kalibrasi |
-| Kalibrasi | "Kalibrasi (geser tangan 3 s)" lalu geser robot melintasi garis | bilah kemajuan 3 s, judul "Kalibrasi: sudah" |
-| Kemudi manual | roda diangkat, tahan **W A S D** / panah | roda berputar selama ditahan, berhenti ≤ 0,4 s sesudah dilepas |
-| Jalankan | pilih rute, "Mulai rute" | hitung mundur 3 s (buzzer), "Indeks 2/6 · 1.8 s", lalu "Terakhir: Selesai ..." |
-| Pengaturan | ubah Kp, "Terapkan", lalu "Simpan ke robot" | log "kp ... kd ...", nilai tetap sesudah robot dimatikan |
-| Konsol | ketik `help`, `bat`, `maju 300`, `rute 1` | sama dengan serial; semua yang dicetak ke Serial ikut tampil |
+| 1 Mulai | "Mulai rute" / "Ikuti garis saja" | hitung mundur 3 s (buzzer), "Indeks 2/6 · 1.8 s", lalu "Terakhir: Selesai ..."; tombol mati + peringatan selama belum kalibrasi |
+| 2 Pilih rute | klik salah satu rute | `rute pilih N`, rute ditandai, tetap terpilih sesudah robot dimatikan |
+| 3 Kalibrasi | "Geser tangan (3 s)" lalu geser robot sampai **semua 12 sensor** melewati garis hitam dan lantai putih | bilah 3 s, "Kalibrasi berhasil dan disimpan."; tabel min/max/beda tiap sensor: **OK** (beda ≥ 1000), lemah (< 1000), gagal (< 100, nilai lama dipakai), belum (masih 0/4095) |
+| 4 Lihat sensor | geser robot di atas garis | bar S1–S12 + penanda posisi + tanda cabang; "nilai mentah" = 0–4095 |
+| 5 Atur PID | ubah Kp, "Terapkan", lalu "Simpan" | log "kp ... kd ...", nilai tetap sesudah robot dimatikan |
+| 6 Warna garis | pilih Putih lalu Hitam | `warna ...` + `simpan`, pilihan sekarang ditandai |
+| 7 Tes motor | roda diangkat: 4 tes OLED, 4 tes per roda (1,5 s), **W A S D** / panah | roda yang benar berputar ke arah yang benar; encoder bertambah saat maju |
+| 8 Info / 9 Wi-Fi | buka | versi, konstanta, rute; status hotspot + router |
+| Program blok / Konsol | tempel program / ketik `help`, `bat` | sama dengan serial; baris log terakhir tampil di bawah tiap halaman (klik = buka Konsol) |
 | Koneksi putus | matikan Wi-Fi laptop saat kemudi manual | robot berhenti sendiri ≤ 0,4 s; halaman "terputus", nyambung lagi sendiri |
+
+**Sensor "tidak mendeteksi hitam maupun putih"** (14/12): bacaan mentah robot sehat (putih 5–75, hitam 3200–4094;
+S10 putih 2293 = lemah). Penyebabnya kalibrasi belum/gagal sebagian: tanpa kalibrasi min/max = 0/4095, dan sensor
+yang beda < 100 saat kalibrasi memakai nilai lama. Lihat tabel di menu Kalibrasi.
 
 4. Sambil halaman terbuka, jalankan rute / ikut garis beberapa kali: bandingkan dengan Wi-Fi mati (seharusnya sama;
    saat robot berjalan halaman diperbarui 2–3× per detik, permintaan dilayani tiap 10 ms).

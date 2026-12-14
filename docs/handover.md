@@ -20,6 +20,10 @@ Pesan pembuka yang disarankan:
   di-flash belum dipastikan (perintah `prog` baru ada sejak 8fad07b). Hasil pertama: **data F1** motor kanan benar,
   **motor kiri terbalik** → `MOTOR_L_INVERT = true` (dan chip Wokwi ikut), perlu flash ulang lalu `m 100 100`.
   Lainnya (encoder, sensor, `prog`) belum dites; build core 2.0.17 / 4.0.0 tanpa warning.
+- **Sensor 14/12 malam**: user lapor garis hitam/putih tidak terdeteksi; bacaan mentah dari user sehat (putih 5–75,
+  hitam 3200–4094, **S10 lemah**: putih 2293) → masalahnya kalibrasi, bukan hardware. Halaman kontrol dirombak jadi
+  **menu seperti OLED** (Mulai, Pilih rute, Kalibrasi dengan tabel min/max/status per sensor, Lihat sensor, Atur PID,
+  Warna garis, Tes motor, Info, Wi-Fi + Program blok, Konsol), perintah baru `rute pilih <n>`. Flash core 4 sudah 89%.
 - **Simulator web + Blockly Tahap 1 selesai 14/12**, dibuat atas permintaan user dan dihitung user sebagai salah satu
   keberhasilannya. Library robot asli berjalan di WebAssembly; program blok dikirim ke robot lewat Wi-Fi (perintah
   `prog`). Bukti keberhasilannya baru ada sesudah perbandingan robot vs simulator di lintasan uji lakban (checklist

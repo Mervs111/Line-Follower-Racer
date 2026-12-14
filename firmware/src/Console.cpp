@@ -88,7 +88,7 @@ static void printHelp() {
   Out.println(F("  belok kiri|kanan   putar sampai garis terkunci sensor tengah"));
   Out.println(F("  indeks <pemicu> <aksi> [mm]   satu indeks: pemicu simpang|kiri|kanan|dua|ujung|langsung,"));
   Out.println(F("                     aksi lurus|kiri|kanan|balik|berhenti"));
-  Out.println(F("  rute [n]           daftar rute / jalankan rute n"));
+  Out.println(F("  rute [n]           daftar rute / jalankan rute n; rute pilih n = pilih untuk Mulai (disimpan)"));
   Out.println(F("--- program blok (dari simulator web, simulasi/simulator-web)"));
   Out.println(F("  prog               tampilkan program tersimpan"));
   Out.println(F("  prog baru | prog + <baris> | prog simpan   kirim program baris per baris lalu simpan ke NVS"));
@@ -255,6 +255,17 @@ static void handle(int argc, char** argv) {
   } else if (!strcmp(c, "rute")) {
     if (argc < 2) {
       for (uint8_t i = 0; i < ROUTE_COUNT; i++) Out.printf("  %u: %s\n", i + 1, ROUTES[i].name);
+      return;
+    }
+    if (!strcmp(argv[1], "pilih") && argc > 2) {  // pilih rute untuk tombol Mulai tanpa menjalankan (menu web/OLED)
+      int n = atoi(argv[2]);
+      if (n < 1 || n > ROUTE_COUNT) {
+        Out.printf("rute 1..%u\n", (unsigned)ROUTE_COUNT);
+        return;
+      }
+      cfg.route = (uint8_t)(n - 1);
+      saveSettings();
+      Out.printf("rute dipilih + disimpan: %u. %s\n", (unsigned)n, ROUTES[n - 1].name);
       return;
     }
     int n = atoi(argv[1]);

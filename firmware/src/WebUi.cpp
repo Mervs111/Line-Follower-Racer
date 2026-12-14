@@ -13,7 +13,8 @@
 // Alamat (semua GET, jawaban JSON kecuali halaman):
 //   /           halaman kontrol
 //   /i          versi, nama hotspot, daftar rute
-//   /s?n=&raw=  status robot + log sejak posisi n (raw=1: 12 nilai mentah, hanya saat diam)
+//   /s?n=&raw=&cal=  status robot + log sejak posisi n (raw=1: 12 nilai mentah, hanya saat diam; cal=1: min/max
+//               kalibrasi)
 //   /c?q=       antrekan perintah konsol (beberapa baris dipisah \n), dijalankan di loop() sesudah jawaban dikirim
 //   /d?l=&r=    kemudi manual PWM -255..255; berhenti sendiri 400 ms sesudah perintah terakhir
 //   /x          STOP sekarang (juga membatalkan perintah yang menunggu dan antrean perintah)
@@ -184,6 +185,8 @@ void handleInfo() {
     if (i) add(",");
     addStr(ROUTES[i].name);
   }
+  add("],\"rlen\":[");  // jumlah indeks tiap rute (menu Pilih rute)
+  for (uint8_t i = 0; i < ROUTE_COUNT; i++) add(i ? ",%u" : "%u", (unsigned)ROUTES[i].count);
   add("]}");
   sendJson();
 }
@@ -211,6 +214,15 @@ void handleStatus(const char* q) {
     robot.readRaw(r);
     add(",\"r\":[");
     for (uint8_t i = 0; i < LineFollower::SENSOR_COUNT; i++) add(i ? ",%u" : "%u", (unsigned)r[i]);
+    add("]");
+  }
+  if (getLong(q, "cal", 0)) {  // menu Kalibrasi: min/max mentah tersimpan per sensor
+    const uint16_t* mn = robot.calibrationMin();
+    const uint16_t* mx = robot.calibrationMax();
+    add(",\"cmin\":[");
+    for (uint8_t i = 0; i < LineFollower::SENSOR_COUNT; i++) add(i ? ",%u" : "%u", (unsigned)mn[i]);
+    add("],\"cmax\":[");
+    for (uint8_t i = 0; i < LineFollower::SENSOR_COUNT; i++) add(i ? ",%u" : "%u", (unsigned)mx[i]);
     add("]");
   }
   add(",\"el\":%ld,\"er\":%ld,\"mm\":%.1f,\"deg\":%.1f", robot.encoderLeft(), robot.encoderRight(),
@@ -310,7 +322,7 @@ void handleRequest() {
     handleCommand(q);
   } else if (!strcmp(path, "/")) {
     sendHead(200, "text/html; charset=utf-8", sizeof(WEB_PAGE) - 1);
-    client.write((const uint8_t*)WEB_PAGE, sizeof(WEB_PAGE) - 1);  // ±15 KB: menunggu terkirim, hanya saat buka
+    client.write((const uint8_t*)WEB_PAGE, sizeof(WEB_PAGE) - 1);  // ±25 KB: menunggu terkirim, hanya saat buka
   } else if (!strcmp(path, "/i")) {
     handleInfo();
   } else if (!strcmp(path, "/favicon.ico")) {
