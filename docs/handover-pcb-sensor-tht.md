@@ -1,0 +1,107 @@
+# Handover: PCB sensor THT baru (14/12/2026)
+
+Untuk sesi Claude berikutnya. Permintaan user (14/12 malam): **"aku mau bikin PCB sensor THT yang seperti umumnya
+aja"**, dikerjakan di sesi Claude lain. Baca juga `docs/handover.md` (keadaan robot keseluruhan) dan `CLAUDE.md`.
+
+## 1. Kenapa
+
+- PCB sensor sekarang (`hardware/sensor-garis/`, rev D, 12× QRE1113GR SMD di sisi bawah + mux CD74HC4067M SOIC-24,
+  sudah dicetak ber-PTH dan dirakit): **S1–S6 sehat, S7–S12 (kanan) ngawur** (laporan user 14/12).
+- Bacaan mentah sensor yang sehat bagus: putih 5–75, hitam 3200–4094 (S10 lemah, putih 2293).
+- **Diagnosa 14/12 (belum dibuktikan dengan multimeter):** S7–S12 = kanal mux I8–I13, satu-satunya kanal dengan
+  select **S3 = HIGH**. Firmware sudah dicocokkan dengan kedua file KiCad: GPIO32 = U1 pin 6 → J5 pin 4 (PCB utama,
+  satu jalur B.Cu tanpa via) → kabel XH kabel ke-4 → J1 pin 4 → U13 pin 13 (S3). Jadi bukan salah pemetaan pin.
+  Tersangka: jembatan solder U13 pin 13–12 (pin 12 = GND), solder kaki D32 header ESP32, J5/J1 pin 4, crimp kabel 4.
+- **PENTING: kalau putusnya di PCB utama / kabel / header ESP32, PCB sensor baru TIDAK menyelesaikan masalah.**
+  Sarankan user tetap menjalankan uji 5 menit dulu: halaman robot → menu Lihat sensor → **Uji kanal mux (− / +)**,
+  kanal 8, ukur pin 13 IC mux ke pin 12: harus ±3,3 V (kanal 7: 0 V). Uji bunyi (robot mati) D32 ↔ pin 13 mux harus
+  bunyi, pin 13 ↔ pin 12 tidak boleh bunyi.
+
+## 2. Keputusan yang harus ditanyakan ke user (jangan diasumsikan)
+
+1. **Sensor THT apa?** Paling umum: **TCRT5000** (THT, 10,2 × 5,8 × 7 mm, jarak baca terbaik ±2,5 mm, rentang
+   0,2–15 mm). Kit panitia IARC juga TCRT5000. Alternatif: ITR20001/T, atau LED IR 3/5 mm + fototransistor terpisah.
+2. **Berapa sensor?** Firmware mendukung 12 (`SENSOR_COUNT`); mengubah jumlah = mengubah library, simulator, extension
+   Mind+, halaman web (banyak tempat memakai 12). **Paling aman tetap 12.**
+3. **Mux:** tetap pakai (ADC1 ESP32 tidak cukup pin untuk 12 sensor tanpa mux). Pilihan THT: **CD74HC4067E (DIP-24)**,
+   atau **modul breakout mux 16 kanal** (HW-178, header 2,54) ditancap di PCB. Mux SOIC yang sudah terpasang bisa
+   dipindah? (cuma 1, tanpa cadangan.)
+4. **Tempat cetak dan PTH:** PCB utama dicetak di ELMECH tanpa PTH (jalur ≥ 0,5, lubang ≥ 0,6, jarak ≥ 0,35, jarak
+   pour ≥ 0,8, PDF hitam-putih). PCB sensor lama dicetak di tempat lain ber-PTH. THT satu sisi (semua jalur di B.Cu,
+   komponen dari atas) paling gampang dicetak dan disolder tanpa PTH.
+5. **Bentuk:** tetap jangkar/busur seperti rev B–D, atau **lurus** seperti umumnya (lebih gampang, tikungan tajam sedikit
+   lebih buruk; arena IARC semuanya simpang T 90°, jadi lurus cukup).
+6. **Tinggi pasang (lihat 3.4):** TCRT5000 tinggi ±7 mm, tidak muat di bawah PCB pada tinggi sekarang.
+
+## 3. Batasan dari bagian robot yang lain (supaya PCB utama, kabel, firmware tidak ikut diubah)
+
+### 3.1 Konektor (wajib sama kalau kabel + PCB utama tetap)
+**J1 = JST XH 8 pin tegak (B8B-XH-A)**, urutan pin: 1 +5V, 2 +3V3, 3 GND, 4 MUX_S3, 5 MUX_S2, 6 MUX_S1, 7 MUX_S0,
+8 MUX_SIG. Pasangannya J5 di PCB utama (urutan sama). Posisi J1 sekarang: KiCad (208,75; 83,06) = robot x +8,75,
+y 97,49 mm; steker dicolok dari atas, kabel ke J5 di tepi kiri PCB utama.
+
+### 3.2 Listrik (firmware mengandaikan ini)
+- **Tegangan sinyal maks 3,3 V**: pull-up fototransistor ke **+3V3** (bukan +5V), VCC mux +3V3 + 100 nF. ADC ESP32
+  GPIO36, atenuasi 11 dB.
+- Polaritas: **gelap / garis hitam = angka besar** (fototransistor kolektor-ke-pull-up, emitor ke GND). Rangkaian
+  sekarang: LED IR ← 220 Ω ← +5V (±17 mA), kolektor ← 12k (rancangan 10k) ← +3V3. TCRT5000: LED 220 Ω dari 5 V OK
+  (±16 mA), pull-up 10k ke 3V3 (bisa dituning; lantai abu-abu arena → lihat `docs/firmware-uji.md` bag. 8).
+- LED IR selalu nyala (tidak ada pin IR_EN). Total arus 12 LED ±200 mA dari +5V (buck MP1584).
+- **Kanal mux:** sekarang S1..S12 = I2..I13 (`Pins::MUX_FIRST_CHANNEL = 2`, `firmware/lib/LineFollower/src/Pins.h`).
+  Boleh diganti (mis. I0..I11 → `MUX_FIRST_CHANNEL = 0`), asal 12 kanal berurutan. S1 = sensor paling **kiri** dilihat
+  dari belakang robot. Kalau terbalik tidak perlu ubah kode: perintah `sensor balik` / tombol di menu Lihat sensor.
+- Select mux S0..S3 = GPIO 26 / 25 / 33 / 32.
+
+### 3.3 Posisi + pemasangan mekanik (sasis cetak `mechanical/cetak-x1/`)
+- Koordinat: KiCad **X = 200 + x robot**, **Y = 180,55 − y robot** (y = mm di depan poros roda, + x = kanan). Proyek
+  KiCad baru sebaiknya memakai sistem yang sama.
+- **2 lubang M3 H1/H2**: KiCad (195,25; 95,00) dan (204,75; 95,00) = robot (±4,75; 85,55). Baut M3 × 10 dari atas
+  hidung sasis → spacer → lubang H1/H2 → skid cetak di bawahnya (mur tertanam di skid). Pertahankan lubang ini.
+- Outline sekarang: KiCad X 152,82–247,18, Y 49,55–100,50 (±94,4 × 51 mm), tangkai + tab 2 lubang menempel di bawah
+  hidung sasis. Kalau outline baru melebar/memanjang, cek tabrakan dengan sasis + roda (robot 117 mm lebar, ban di
+  x ±49 dari tengah, Ø36): jalankan `python3 mechanical/cetak-x1/kicad_tanpa_pcbnew.py` (membaca
+  `hardware/sensor-garis/sensor-garis.kicad_pcb`; ganti path kalau proyek baru di folder lain) → "Cek tabrakan".
+- Sensor lama: 12 titik jarak 8 mm di busur, tabel di `hardware/sensor-garis/REVISI.md` (rev B). Garis hitam 2 cm:
+  jarak antar sensor **≤ 10 mm** supaya posisi halus (minimal 2 sensor di atas garis).
+
+### 3.4 Tinggi (ini yang paling berubah dengan THT)
+- Sekarang: sisi bawah PCB sensor **z = 4,8 mm** dari lantai, muka QRE1113 ±3,1 mm (QRE tipis ±1,7 mm), spacer 3,6 mm
+  (lama) / 4,6 mm (gen terbaru), skid di bawah H1/H2.
+- **TCRT5000 tinggi badan ±7 mm** → kalau dipasang di sisi bawah pada z 4,8 akan menabrak lantai. Pilihan:
+  (a) PCB dinaikkan: sisi bawah PCB ±9–10 mm (muka TCRT ±2–3 mm dari lantai) → spacer + skid di `gen_cetak_x1.py`
+  (`SB_Z`, spacer, skid) dibuat ulang, sasis tidak perlu dicetak ulang kalau baut M3 cukup panjang;
+  (b) TCRT dipasang dari atas lewat lubang/coakan PCB (umum di robot kit) supaya tinggi PCB tetap.
+  Tanyakan user, lalu sesuaikan `SB_Z` dan konstanta spacer/skid di `mechanical/cetak-x1/gen_cetak_x1.py`.
+- Massa robot ±336 g, batas lomba 350 g: PCB THT + TCRT lebih berat dari QRE (perkiraan +5–10 g), cek lagi.
+
+## 4. Yang harus diubah sesudah PCB baru jadi
+
+1. `firmware/lib/LineFollower/src/RobotConfig.h`: `SENSOR_X_CMM` (x tiap sensor, 0,01 mm, S1..S12 kiri → kanan),
+   `SENSOR_Y_MM` (mm di depan poros), mungkin `MIN_CAL_RANGE`, `LINE_THRESHOLD`. `Pins.h`: `MUX_FIRST_CHANNEL` kalau
+   kanal berubah.
+2. Build: `bash firmware/tools/cek_build_cloud.sh` dan `... 4` (core 2.0.17 + 4.0.0, wajib tanpa warning; flash core 4
+   sudah 90%).
+3. Simulator: `python3 simulasi/simulator-web/bangun.py` (10 uji harus LULUS) lalu publish ulang
+   https://claude.ai/artifact/ByWTfeFgAx591Pyo72D8sY. Wokwi: `python3 simulasi/wokwi-firmware/siapkan.py` (chip tiruan
+   `robot-lfm.chip.c` mungkin punya posisi sensor sendiri, cek).
+4. Mekanik: `kicad_tanpa_pcbnew.py` (spacer/skid/tabrakan), publish ulang viewer
+   https://claude.ai/artifact/PNojYiuq8fW5ogUY8qWuLw (index.html + cetak-x1-model.json).
+5. Wiring diagram https://claude.ai/artifact/Enb11oGXVb5YkwQmU6DhJY (`docs/wiring-diagram-src/gen_wiring.py`), laporan
+   (Google Doc kelompok, edit kecil lewat konektor, jangan isi ulang), `CLAUDE.md` bagian PCB, `docs/log-kerja.md`.
+
+## 5. Alat yang sudah ada untuk menguji PCB sensor baru (firmware 14/12, belum dites di robot)
+
+Halaman robot http://192.168.4.1 (hotspot LFM-X1), menu:
+- **3 Kalibrasi**: lama 3–30 s (bawaan 10), tabel min/max/beda/status per sensor; sensor gagal dimatikan, robot tetap
+  jalan kalau S6/S7 baik dan maks 2 gagal.
+- **4 Lihat sensor**: bar + nilai mentah, cek arah + tombol "Balik urutan sensor", **Rekam** (CSV), **Uji kanal mux − / +**
+  (perintah `mux <0-15>|off`, kanal ditahan supaya pin select bisa diukur).
+- Konsol: `raw`, `pos`, `calshow`, `sensor balik|normal|terbalik`, `mux`.
+
+## 6. Cara kerja user (ringkas)
+
+Bahasa Indonesia santai, sering huruf besar kalau buru-buru; kuota Claude user sedang tipis → **catat progres di
+`docs/log-kerja.md` dan commit + push sering**. KiCad 10 ada di laptop user (MCP KiCad di `hardware/tools/kicad-mcp/`,
+lihat `docs/handover-claude-lokal.md`); sesi cloud tidak punya KiCad tapi bisa membaca `.kicad_pcb` dengan
+`mechanical/cetak-x1/kicad_tanpa_pcbnew.py` (parser s-expression) dan membuat file KiCad dengan generator Python
+(contoh `hardware/tools/gen_sch_utama.py` + `kisym.py`). Konfirmasi keputusan besar sebelum mengerjakan.
