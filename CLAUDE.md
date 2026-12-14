@@ -338,6 +338,10 @@ odejs` ke PATH.
 - 13/12: Wi-Fi + OTA dari program teman masuk firmware, lalu (permintaan user) **kontrol lewat laptop**: hotspot
   robot "LFM-X1" (sandi lfmx1234) **nyala bawaan**, halaman http://192.168.4.1 (`WebUi.cpp` + `WebPage.h`), OLED +
   board interface tidak dipakai. Wajib `wifi off` sebelum lomba (robot otonom); belum dites di hardware.
+- 14/12: **simulator web + Blockly** (referensi video IDLINEBOT, ringkasan di `docs/referensi/simulator-web/`):
+  arsitektur disetujui = **firmware asli dikompilasi ke WebAssembly** (bukan tulis ulang JS), program blok = daftar
+  langkah untuk interpreter C++ yang sama di robot dan simulator. **Ditunda** sampai robot asli dites (pilihan user).
+  Rencana + tahapan di `docs/rencana-simulator-web.md`.
 
 ## Aturan teknis firmware
 - **Kompatibel dengan Arduino-ESP32 core 2.x DAN 3.x.** API LEDC berubah di 3.0 (`ledcSetup/ledcAttachPin` →
