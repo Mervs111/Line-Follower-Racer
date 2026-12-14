@@ -19,6 +19,14 @@ aja"**, dikerjakan di sesi Claude lain. Baca juga `docs/handover.md` (keadaan ro
 
 ## 2. Keputusan yang harus ditanyakan ke user (jangan diasumsikan)
 
+**Permintaan tetap user (14/12): "jangan lupa kasih LED madep bawah"** → PCB baru WAJIB punya LED yang menghadap ke
+bawah (ke lantai). Tanyakan detailnya: LED indikator per sensor (menyala saat sensor melihat garis, seperti robot kit
+umumnya) atau LED penerang; warna (umumnya merah/putih 3 mm). Catatan listrik: LED indikator per sensor **tidak boleh**
+digantung langsung di jalur sinyal sensor ke mux (membebani pull-up, bacaan ADC rusak) dan tidak ada pin ESP32 sisa
+untuk 12 LED. Pilihan umum: pembanding **LM393/LM339** per sensor (ambang trimpot) yang menyalakan LED, sinyal analog
+tetap ke mux; atau transistor kecil per sensor. Kalau LED penerang (merah/putih), ingat cahayanya ikut terbaca
+fototransistor IR (TCRT5000 punya filter, tetap cek) dan pemakaian arus +5V.
+
 1. **Sensor THT apa?** Paling umum: **TCRT5000** (THT, 10,2 × 5,8 × 7 mm, jarak baca terbaik ±2,5 mm, rentang
    0,2–15 mm). Kit panitia IARC juga TCRT5000. Alternatif: ITR20001/T, atau LED IR 3/5 mm + fototransistor terpisah.
 2. **Berapa sensor?** Firmware mendukung 12 (`SENSOR_COUNT`); mengubah jumlah = mengubah library, simulator, extension
