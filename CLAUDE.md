@@ -244,6 +244,9 @@ odejs` ke PATH.
   terpasang), 7 blok + cek multimeter + tabel pin ESP32; jalankan ulang + publish ulang tiap rangkaian berubah)
 - Diagram blok (21/10; kendali 03/11: 2 jalur PWM, encoder kiri/kanan): https://claude.ai/artifact/VgPaH3FbRFSDaHB658YTcT (`docs/diagram-blok.png`,
   `docs/diagram-blok-kendali.png`, sumber `docs/diagram-blok-src/`)
+- **Simulator web + Blockly** (library asli di WebAssembly, 14/12): https://claude.ai/artifact/ByWTfeFgAx591Pyo72D8sY
+  (`simulasi/simulator-web/simulator.html`, dibuat `bangun.py` dari `halaman.html` + `dunia.js` + `blok.js`; jangan
+  edit `simulator.html` langsung)
 - Pratinjau menu OLED (firmware asli di WebAssembly, 01/12): https://claude.ai/artifact/5214jvQaMXbjTbSZEzdqfG
   (`simulasi/oled-pratinjau/`; jalankan `bangun.py` lalu publish ulang tiap `Ui.cpp` berubah)
 - Arsitektur sistem: https://claude.ai/artifact/9dNV7sB3TdaNBcSojbtzAa; flowchart 3 slide:
@@ -340,8 +343,12 @@ odejs` ke PATH.
   board interface tidak dipakai. Wajib `wifi off` sebelum lomba (robot otonom); belum dites di hardware.
 - 14/12: **simulator web + Blockly** (referensi video IDLINEBOT, ringkasan di `docs/referensi/simulator-web/`):
   arsitektur disetujui = **firmware asli dikompilasi ke WebAssembly** (bukan tulis ulang JS), program blok = daftar
-  langkah untuk interpreter C++ yang sama di robot dan simulator. **Ditunda** sampai robot asli dites (pilihan user).
-  Rencana + tahapan di `docs/rencana-simulator-web.md`.
+  langkah untuk interpreter C++ yang sama di robot dan simulator. Rencana + tahapan di `docs/rencana-simulator-web.md`.
+  Sempat ditunda, lalu (user, hari yang sama) **Tahap 1 selesai**: `simulasi/simulator-web/` (README),
+  https://claude.ai/artifact/ByWTfeFgAx591Pyo72D8sY; robot menerima program lewat perintah `prog` / panel "Program
+  blok". **Checklist data + uji** (27 data, 34 uji, robot vs simulator di lintasan uji lakban):
+  https://claude.ai/artifact/Buf3U2BRVZcPco8Ak12ip6 (salinan `docs/checklist-uji-data.md`). Belum diputuskan: cara
+  mulai program tanpa laptop (usulan tombol BOOT GPIO0), batas lulus sim vs robot (usulan 15% / 30 mm).
 
 ## Aturan teknis firmware
 - **Kompatibel dengan Arduino-ESP32 core 2.x DAN 3.x.** API LEDC berubah di 3.0 (`ledcSetup/ledcAttachPin` →
@@ -373,7 +380,10 @@ Wi-Fi hotspot "LFM-X1" + router opsional + upload OTA (`WifiOta.cpp`, dari progr
 `x1_ota` ke 192.168.4.1), perintah serial / konsol web (`Console.cpp`; keluaran lewat `Out` di `LogOut.h` = Serial +
 buffer log web), rute contoh (`Routes.cpp`), menu OLED (`Ui.cpp`, hanya kalau OLED terdeteksi). Tes di
 `docs/firmware-uji.md` bag. 8; pratinjau halaman tanpa robot `firmware/tools/web_pratinjau.py`. Library:
-`setButtonsEnabled()`, `setAbortCheck()` (STOP web membatalkan fungsi yang menunggu). Tidak ada
+`setButtonsEnabled()`, `setAbortCheck()` (STOP web membatalkan fungsi yang menunggu), `followMs/motorMs/waitMs`,
+`pollAbort()`. **`LfProgram`** (`LfProgram.h`, 14/12) = interpreter teks program blok, sama di robot
+(`firmware/src/Program.cpp`, perintah `prog`, NVS `lfm_prog`) dan simulator web; tiap library / `RobotConfig.h` berubah
+jalankan `simulasi/simulator-web/bangun.py` lalu publish ulang artifact simulator. Tidak ada
 `led()` (WS2812 tidak di rancangan).
 
 ### Milestone (kerjakan berurutan, 1 milestone = 1 commit)
@@ -416,6 +426,7 @@ Line-Follower-Racer/
 ├── mechanical/      model 3D v16 (CadQuery, STEP, DXF, STL, render)
 ├── simulasi/        logika kendali + uji 2D + CoppeliaSim (lihat simulasi/README.md); wokwi-firmware/ = firmware
 │                    asli di wokwi.com + custom chip tiruan robot (jalankan siapkan.py tiap firmware berubah)
+│                    simulator-web/ = simulator + Blockly di browser (library asli WebAssembly, bangun.py)
 ├── docs/            charter, skematik, wiring diagram, logbook, referensi
 └── arsip/           file yang sudah digantikan (lihat arsip/README.md)
 ```

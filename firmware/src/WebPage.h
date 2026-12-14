@@ -76,6 +76,8 @@ select,input[type=number],input[type=text]{padding:6px 8px;border-radius:8px;bor
 #log{height:300px;overflow:auto;margin:0;padding:10px;border-radius:8px;background:#0d1014;color:#d5dae0;
 font:12.5px/1.4 var(--mono);white-space:pre-wrap;word-break:break-word}
 #cin{flex:1;min-width:220px;font-family:var(--mono)}
+#ptxt{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);
+font:12.5px/1.45 var(--mono);resize:vertical}
 #cd{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;
 background:rgba(0,0,0,.6);z-index:9;color:#fff;cursor:pointer}
 #cd b{font-size:160px;line-height:1}
@@ -144,6 +146,16 @@ value="110" style="flex:1"><b class="num" id="spd2v">110</b></div>
 </div>
 <div class="row"><button class="pri" id="apply">Terapkan</button><button id="save">Simpan ke robot</button>
 <span class="mut" id="formmsg">Terapkan = langsung dipakai, Simpan = tetap diingat sesudah robot mati.</span></div>
+</section>
+<section class="c12">
+<h2>Program blok <span class="mut" id="pinfo" style="text-transform:none;letter-spacing:0;font-weight:400"></span></h2>
+<textarea id="ptxt" rows="7" spellcheck="false" placeholder="Tempel teks program dari simulator web (tab Teks program, tombol Salin), mis.
+pid 0.07 3.5
+indeks kanan kanan 120 80
+indeks ujung berhenti 120 0"></textarea>
+<div class="row"><button id="psave">Simpan ke robot</button><button class="pri" id="prun">Jalankan program</button>
+<button id="pshow">Lihat tersimpan (di konsol)</button><span class="mut" id="pmsg">Simpan dulu, lalu Jalankan (hitung mundur 3 s).
+Program yang sama bisa dicoba dulu di simulator.</span></div>
 </section>
 <section class="c12">
 <h2>Konsol <button id="clr">Bersihkan</button></h2>
@@ -235,7 +247,8 @@ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>cmd(b.dataset.c))
 $('clr').onclick=()=>$('log').textContent='';
 $('spd2').oninput=e=>$('spd2v').textContent=e.target.value;
 const KM={w:'w',arrowup:'w',s:'s',arrowdown:'s',a:'a',arrowleft:'a',d:'d',arrowright:'d'};
-const typing=t=>t&&((t.tagName==='INPUT'&&t.type!=='range'&&t.type!=='checkbox')||t.tagName==='SELECT');
+const typing=t=>t&&((t.tagName==='INPUT'&&t.type!=='range'&&t.type!=='checkbox')||t.tagName==='SELECT'||
+t.tagName==='TEXTAREA');
 function padShow(){document.querySelectorAll('#pad button').forEach(b=>b.classList.toggle('act',!!keys[b.dataset.k]))}
 addEventListener('keydown',e=>{if(e.key==='Escape'){stop();return}if(typing(e.target))return;
 if(e.key===' '){e.preventDefault();stop();return}const k=KM[e.key.toLowerCase()];
@@ -249,6 +262,21 @@ setInterval(async()=>{const f=(keys.w?1:0)-(keys.s?1:0),t=(keys.d?1:0)-(keys.a?1
 if(f){l=r=v*f;if(t>0)r=Math.round(r*.35);if(t<0)l=Math.round(l*.35)}else if(t){l=Math.round(v*.6*t);r=-l}
 if((!l&&!r&&!driving)||dBusy)return;driving=!!(l||r);dBusy=true;try{await get('/d?l='+l+'&r='+r,500)}catch(e){}
 dBusy=false},100);
+let progWait=null;
+async function progSave(){const t=$('ptxt').value.replace(/\r/g,'');if(!t.trim()){$('pmsg').textContent='Program kosong.';return false}
+if(t.length>2000){$('pmsg').textContent='Terlalu panjang untuk robot (maks 2000 huruf).';return false}
+$('pmsg').textContent='Mengirim…';if(!await cmd('prog baru'))return false;
+let ch=[];const flush=async()=>{if(ch.length&&!await cmd(ch.join('\n')))return false;ch=[];return true};
+for(const l of t.split('\n')){const c='prog + '+l.replace(/#.*/,'').trim().slice(0,90);
+if(ch.join('\n').length+c.length>200&&!await flush())return false;ch.push(c)}
+if(!await flush()||!await cmd('prog simpan'))return false;
+progWait=Date.now();$('pmsg').textContent='Terkirim, menunggu robot…';return true}
+$('psave').onclick=progSave;
+$('prun').onclick=()=>countdown('prog jalan');
+$('pshow').onclick=()=>cmd('prog');
+const progLog=s=>{if(!progWait)return;const m=s.match(/program (disimpan[^\n]*|salah[^\n]*|terlalu panjang[^\n]*)/);
+if(m){$('pmsg').textContent='Robot: '+m[0];progWait=null}};
+const logAdd0=logAdd;logAdd=s=>{logAdd0(s);progLog(s)};
 loadInfo();poll();
 </script>
 </body>

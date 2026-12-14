@@ -56,6 +56,9 @@ extern uint16_t calDurationMs;
 void consoleBegin();
 void consolePoll();
 void consoleRun(const char* line);  // jalankan satu baris perintah (sama dengan serial), dipakai halaman web
+// Program blok (Program.cpp): teks dari simulator web, disimpan di NVS "lfm_prog", dijalankan LfProgram.
+void programBegin();
+void programCommand(const char* sub, const char* rest);  // perintah konsol "prog <sub> <rest>"
 void uiBegin();
 void uiUpdate();         // tombol + gambar layar (tidak menggambar saat robot berjalan)
 void uiRouteFinished();  // dipanggil saat rute selesai / gagal / dihentikan

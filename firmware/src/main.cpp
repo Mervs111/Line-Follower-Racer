@@ -246,6 +246,7 @@ void setup() {
   robot.setAbortCheck(webAbortCheck);  // STOP di halaman web membatalkan maju/putar/belok/indeks
   uiBegin();
   consoleBegin();
+  programBegin();
   wifiBegin();  // sesudah uiBegin(): layar OTA memakai OLED
   robot.beep(80);
   Out.printf("\nLFM X1 firmware %s siap. Kalibrasi: %s. Tombol: %s. Ketik help.\n", LF_VERSION,

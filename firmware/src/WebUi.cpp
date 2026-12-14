@@ -17,6 +17,8 @@
 //   /c?q=       antrekan perintah konsol (beberapa baris dipisah \n), dijalankan di loop() sesudah jawaban dikirim
 //   /d?l=&r=    kemudi manual PWM -255..255; berhenti sendiri 400 ms sesudah perintah terakhir
 //   /x          STOP sekarang (juga membatalkan perintah yang menunggu dan antrean perintah)
+// Program blok dari simulator dikirim lewat /c: "prog baru", lalu "prog + <baris>" (beberapa per permintaan), lalu
+// "prog simpan" (Program.cpp).
 #include <WiFi.h>
 #include <stdarg.h>
 
@@ -82,12 +84,15 @@ void addStr(const char* s) {
 }
 
 void sendHead(int code, const char* type, size_t len) {
-  char h[192];
+  char h[256];
   const char* why = code == 200 ? "OK" : code == 204 ? "No Content" : code == 404 ? "Not Found" : "Bad Request";
+  // JSON boleh dibaca halaman lain (simulator web yang dibuka dari berkas di laptop, tombol "Kirim ke robot").
+  // Tidak menambah celah: GET tanpa header ini pun sudah sampai ke robot, header hanya mengizinkan membaca jawaban.
+  bool json = !strcmp(type, "application/json");
   int n = snprintf(h, sizeof(h),
                    "HTTP/1.1 %d %s\r\nContent-Type: %s\r\nContent-Length: %u\r\nCache-Control: no-store\r\n"
-                   "Connection: close\r\n\r\n",
-                   code, why, type, (unsigned)len);
+                   "%sConnection: close\r\n\r\n",
+                   code, why, type, (unsigned)len, json ? "Access-Control-Allow-Origin: *\r\n" : "");
   client.write((const uint8_t*)h, (size_t)n);
 }
 

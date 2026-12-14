@@ -89,6 +89,10 @@ static void printHelp() {
   Out.println(F("  indeks <pemicu> <aksi> [mm]   satu indeks: pemicu simpang|kiri|kanan|dua|ujung|langsung,"));
   Out.println(F("                     aksi lurus|kiri|kanan|balik|berhenti"));
   Out.println(F("  rute [n]           daftar rute / jalankan rute n"));
+  Out.println(F("--- program blok (dari simulator web, simulasi/simulator-web)"));
+  Out.println(F("  prog               tampilkan program tersimpan"));
+  Out.println(F("  prog baru | prog + <baris> | prog simpan   kirim program baris per baris lalu simpan ke NVS"));
+  Out.println(F("  prog jalan | prog hapus                    jalankan (STOP = batal) | hapus"));
   Out.println(F("--- Wi-Fi (nyala bawaan: hotspot LFM-X1, buka http://192.168.4.1; matikan sebelum lomba)"));
   Out.println(F("  wifi [status]      status hotspot + jaringan router, IP, sinyal"));
   Out.println(F("  wifi on | off      nyalakan / matikan, diingat sesudah restart"));
@@ -240,6 +244,9 @@ static void handle(int argc, char** argv) {
     robot.stop();
     if (!ok) Out.println(robot.routeMessage());
     reportBlocking(ok);
+  } else if (!strcmp(c, "prog")) {
+    const char* sub = argc > 1 ? argv[1] : "";
+    programCommand(sub, (argc > 2 && !strcmp(sub, "+")) ? cmd->rest(2) : "");
   } else if (!strcmp(c, "wifi")) {
     handleWifi(argc, argv);
   } else if (!strcmp(c, "tombol")) {
@@ -262,7 +269,7 @@ void consoleBegin() {}
 void consoleRun(const char* line) {
   int argc;
   char** argv;
-  Out.printf("> %s\n", line);
+  if (strncmp(line, "prog + ", 7)) Out.printf("> %s\n", line);  // baris kiriman program tidak digemakan
   if (!webCmd.parse(line, argc, argv)) return;
   cmd = &webCmd;
   handle(argc, argv);

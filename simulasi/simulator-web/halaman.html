@@ -1,0 +1,617 @@
+<title>Simulator LFM X1</title>
+<meta name="claude:search" content="Simulator robot line follower di browser: susun program dengan blok (Blockly), tekan Jalankan, dan robot dua roda dengan 12 sensor mengikuti garis hitam di arena yang digambar dari atas. Ada lintasan oval, kotak, grid, dan arena lomba bentuk tangga, papan waktu, bar sensor, teks program, dan pengaturan model motor. Mirip simulator robot pendidikan berbasis blok seperti Scratch.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool for students and their team, a race-day pit wall
+   IDEA the timing board beside a line-follower track: arena from above, live clock, sensor strip
+   PICTURE the arena canvas with the robot, its 12 sensor dots and its trail, drawn large and live
+   COLOUR white banner + black line; graphite band; signal red accent (start zone), PCB green support
+   TYPE Barlow Semi Condensed for titles and the clock, Barlow for text
+   LAYOUT laptop: band on top, arena left and Blockly editor right; phone: band, arena, controls, editor */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#15171a,#e9ebee);--mut:light-dark(#5d646d,#9aa2ac);
+--line:light-dark(#d9dde2,#2c3138);--panel:light-dark(#f4f5f7,#1a1d21);--band:light-dark(#1b1e22,#0b0c0e);
+--bandink:#f2f3f5;--bandmut:#a4abb4;--red:light-dark(#d92d20,#ff5a4a);--green:light-dark(#17724f,#3cc38a);
+--amber:light-dark(#a35a00,#f0a63a);--floor:#ffffff;--stage:light-dark(#e9ecef,#1f2328);--acc:var(--red)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:1440px;margin:0 auto;padding-left:max(2.5vw,16px,env(safe-area-inset-left,0px));
+padding-right:max(2.5vw,16px,env(safe-area-inset-right,0px))}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;
+font-weight:500}
+button:hover:not(:disabled){border-color:var(--mut)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+select,input{min-height:40px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:16px}
+/* band */
+.band{background:var(--band);color:var(--bandink)}
+.band .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding-block:14px}
+h1{margin:0;font:700 clamp(26px,3.2vw,36px)/1.05 "Barlow Semi Condensed",Barlow,sans-serif;letter-spacing:-.02em}
+.sub{color:var(--bandmut);font-size:14px;max-width:44ch;line-height:1.35}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto}
+.band select,.band button{background:#262a30;border-color:#3a4049;color:var(--bandink)}
+.band button:hover:not(:disabled){border-color:#7d8590}
+#run{background:var(--red);border-color:var(--red);color:#fff;font-weight:600;padding-inline:20px}
+.clock{font:700 clamp(30px,3.6vw,42px)/1 "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums;
+letter-spacing:-.01em;min-width:5.2ch;text-align:right}
+/* main grid */
+main.wrap{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,10fr);gap:20px;padding-block:18px 28px;align-items:start}
+main .ed{grid-column:2;grid-row:1 / span 2}main .rk{grid-column:1;grid-row:2}
+.rk h2{margin-top:0}
+@media(max-width:900px){main.wrap{grid-template-columns:minmax(0,1fr)}main .ed,main .rk{grid-column:1;grid-row:auto}}
+.stage{background:var(--stage);border-radius:12px;position:relative;overflow:hidden}
+#cv{display:block;width:100%;height:100%}
+.cam{position:absolute;left:10px;top:10px;display:flex;gap:6px}
+.cam button{min-height:34px;padding:4px 10px;font-size:14px;background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.cam button[aria-pressed=true]{border-color:var(--ink)}
+.state{position:absolute;right:10px;top:10px;padding:5px 12px;border-radius:99px;font-size:14px;font-weight:600;
+background:var(--band);color:#fff}
+.state[data-s=jalan]{background:var(--red)}.state[data-s=jeda]{background:var(--amber)}
+.state[data-s=finish],.state[data-s=selesai]{background:var(--green)}
+.state[data-s=gagal],.state[data-s=keluar],.state[data-s=waktu]{background:#7a1b14}
+.result{margin:12px 0 0;font-size:17px;font-weight:600;min-height:1.5em}
+.result small{display:block;font-size:14px;font-weight:400;color:var(--mut)}
+/* sensor strip */
+.sens{margin-top:14px}
+.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;height:64px}
+.bars div{position:relative;background:var(--panel);border-radius:4px;overflow:hidden}
+.bars i{position:absolute;left:0;right:0;bottom:0;background:var(--ink);opacity:.85}
+.lbl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;text-align:center;font-size:13px;color:var(--mut)}
+.posbar{position:relative;height:14px;margin-top:6px;background:var(--panel);border-radius:7px}
+.posbar b{position:absolute;top:2px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--red);left:50%}
+.posbar::before{content:"";position:absolute;left:50%;top:2px;bottom:2px;border-left:1px dashed var(--mut)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px 16px;margin-top:14px}
+.kv div{border-top:1px solid var(--line);padding-top:6px}
+.kv span{display:block;font-size:13px;color:var(--mut)}
+.kv b{font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.note{font-size:14px;color:var(--mut);margin:12px 0 0}
+h2{font:700 20px/1.2 "Barlow Semi Condensed",sans-serif;margin:22px 0 8px;letter-spacing:-.01em}
+.rek{list-style:none;margin:0;padding:0;font-variant-numeric:tabular-nums}
+.rek li{display:grid;grid-template-columns:2em max-content minmax(0,1fr);gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:15px}
+.rek li span:last-child{color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* editor */
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:8px 12px;color:var(--mut)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red);font-weight:600}
+.pane{padding-top:12px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.tools .grow{flex:1}
+#bk{height:min(620px,72vh);min-height:420px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#txt{width:100%;min-height:360px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);
+font:14px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical;tab-size:2}
+.msg{font-size:14px;color:var(--mut);margin:8px 0 0}
+.msg.bad{color:var(--red)}.msg.ok{color:var(--green)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px 16px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
+.form label b{color:var(--ink);font-weight:600}
+.form input{width:100%}
+.ukur{display:inline-block;font-size:12px;font-weight:600;color:var(--amber);margin-left:4px}
+.fixed{font-size:14px;color:var(--mut);border-top:1px solid var(--line);margin-top:16px;padding-top:10px}
+ol.steps{margin:0;padding-left:1.3em}ol.steps li{margin:6px 0}
+code{font:14px ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.loading{padding:40px 0;color:var(--mut)}
+@media(max-width:600px){.ctl{margin-left:0}.clock{text-align:left}#bk{height:480px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+
+<header class="band">
+<div class="wrap">
+<div><h1>Simulator LFM X1</h1><div class="sub">Program blok dijalankan oleh library robot asli (WebAssembly), sama dengan yang di ESP32.</div></div>
+<div class="ctl">
+<select id="track" aria-label="Lintasan"></select>
+<button id="run">▶ Jalankan</button><button id="pause" disabled>Jeda</button><button id="stop" disabled>Stop</button>
+<button id="reset">Ulang</button>
+<select id="spd" aria-label="Kecepatan simulasi"><option value="0.25">0,25×</option><option value="0.5">0,5×</option>
+<option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="16">16×</option></select>
+<button id="snd" aria-pressed="true" title="Bunyi buzzer">Bunyi on</button>
+<div class="clock" id="clock">0,00 s</div>
+</div>
+</div>
+</header>
+
+<main class="wrap">
+<section>
+<div class="stage" id="stage"><canvas id="cv" aria-label="Arena dari atas dengan robot"></canvas>
+<div class="cam"><button id="camA" aria-pressed="true">Seluruh arena</button><button id="camR" aria-pressed="false">Ikuti robot</button></div>
+<div class="state" id="state" data-s="siap">Siap</div></div>
+<p class="result" id="result">Tekan Jalankan untuk mencoba program di lintasan ini.</p>
+<div class="sens"><div class="bars" id="bars"></div><div class="lbl" id="lbl"></div><div class="posbar"><b id="posm"></b></div></div>
+<div class="kv">
+<div><span>Langkah program</span><b id="kLine">–</b></div>
+<div><span>Indeks rute</span><b id="kIdx">–</b></div>
+<div><span>PWM kiri / kanan</span><b id="kPwm">–</b></div>
+<div><span>Kecepatan</span><b id="kSpd">–</b></div>
+<div><span>Jarak tempuh</span><b id="kDist">–</b></div>
+</div>
+<p class="note" id="tnote"></p>
+</section>
+
+<section class="ed">
+<div class="tabs" role="tablist">
+<button role="tab" id="tb-blok" aria-selected="true">Blok</button><button role="tab" id="tb-teks" aria-selected="false">Teks program</button>
+<button role="tab" id="tb-model" aria-selected="false">Model robot</button><button role="tab" id="tb-robot" aria-selected="false">Kirim ke robot</button>
+</div>
+<div class="pane" id="p-blok">
+<div class="tools"><select id="ex" aria-label="Contoh program"></select><button id="exLoad">Pakai contoh</button>
+<span class="grow"></span><button id="zIn" aria-label="Perbesar">+</button><button id="zOut" aria-label="Perkecil">−</button>
+<button id="zFit">Rapikan</button></div>
+<div id="bk"><div class="loading">Memuat Blockly…</div></div>
+<p class="msg" id="bkMsg"></p>
+</div>
+<div class="pane" id="p-teks" hidden>
+<div class="tools"><button id="copy">Salin teks</button><button id="apply" disabled>Terapkan ke blok</button><span class="grow"></span>
+<span class="msg" id="size" style="margin:0"></span></div>
+<textarea id="txt" spellcheck="false" aria-label="Teks program"></textarea>
+<p class="msg" id="txtMsg">Teks ini yang dikirim ke robot. Boleh diedit lalu Terapkan ke blok.</p>
+</div>
+<div class="pane" id="p-model" hidden>
+<p class="msg" style="margin:0 0 12px">Angka bertanda <span class="ukur">UKUR</span> masih perkiraan: ganti dengan hasil tes robot supaya simulasi mendekati robot asli. Berlaku saat Jalankan berikutnya.</p>
+<div class="form" id="form"></div>
+<div class="tools" style="margin-top:12px"><button id="mReset">Kembalikan bawaan</button></div>
+<p class="fixed" id="fixed"></p>
+</div>
+<div class="pane" id="p-robot" hidden>
+<ol class="steps">
+<li>Nyalakan robot, sambungkan laptop ke Wi-Fi <b>LFM-X1</b>.</li>
+<li>Cara A: tab Teks program → <b>Salin teks</b>, buka <code>http://192.168.4.1</code>, tempel di panel <b>Program blok</b>, klik <b>Simpan ke robot</b> lalu <b>Jalankan program</b>.</li>
+<li>Cara B (langsung dari sini): buka berkas <code>simulasi/simulator-web/simulator.html</code> dari laptop (bukan dari claude.ai), lalu pakai tombol di bawah.</li>
+<li>Sebelum menjalankan: robot di garis start, sensor sudah dikalibrasi (<code>cal 3000 putar</code>).</li>
+</ol>
+<div class="tools" style="margin-top:14px"><input id="ip" value="192.168.4.1" aria-label="Alamat robot" style="width:11em">
+<button id="rSend">Kirim ke robot</button><button id="rRun">Jalankan di robot</button><button id="rStop">STOP robot</button></div>
+<p class="msg" id="rMsg"></p>
+<p class="msg">Perintah konsol yang sama: <code>prog baru</code>, <code>prog + &lt;baris&gt;</code>, <code>prog simpan</code>, <code>prog jalan</code>, <code>prog</code>.</p>
+</div>
+</section>
+
+<section class="rk">
+<h2>Catatan waktu terbaik</h2>
+<ol class="rek" id="rek"></ol>
+<p class="note" id="rekEmpty">Belum ada. Waktu tercatat saat robot finish atau program selesai (disimpan di browser ini).</p>
+</section>
+</main>
+
+<script id="wasm" type="application/octet-stream">__WASM_BASE64__</script>
+<script>/*__DUNIA__*/</script>
+<script>/*__BLOCKLY__*/</script>
+<script>/*__BLOCKLY_MSG__*/</script>
+<script>/*__BLOK__*/</script>
+<script>
+(() => {
+'use strict';
+const $ = (id) => document.getElementById(id);
+const L = globalThis.LFM, LB = globalThis.LFMBlok, Bk = globalThis.Blockly;
+const fmt = (v, d = 2) => v.toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d });
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('lfm-sim-' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('lfm-sim-' + k, JSON.stringify(v)); } catch (e) { /* tanpa penyimpanan */ } },
+};
+
+// ---------------------------------------------------------------- keadaan
+let wasmMod = null, track = L.TRACKS[0], raster = null, run = null, preview = null, ws = null;
+let playing = false, paused = false, speed = 1, cam = 'arena', lastT = 0, prog = { text: '', blockOfLine: [] };
+let model = Object.assign({}, L.MODEL_DEFAULT, store.get('model', {}));
+let mute = store.get('mute', false), lastHL = null, textDirty = false, runFromBlocks = true;
+
+// ---------------------------------------------------------------- audio buzzer
+let ac = null, osc = null;
+function buzz(on) {
+  if (!ac || mute) on = false;
+  if (on && !osc) {
+    osc = ac.createOscillator(); const g = ac.createGain();
+    osc.type = 'square'; osc.frequency.value = 2700; g.gain.value = 0.04;
+    osc.connect(g).connect(ac.destination); osc.start();
+  } else if (!on && osc) { try { osc.stop(); } catch (e) {} osc = null; }
+}
+function audioUnlock() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) { ac = null; } }
+$('snd').onclick = () => { mute = !mute; store.set('mute', mute); sndShow(); if (mute) buzz(false); else audioUnlock(); };
+function sndShow() { $('snd').textContent = mute ? 'Bunyi off' : 'Bunyi on'; $('snd').setAttribute('aria-pressed', String(!mute)); }
+
+// ---------------------------------------------------------------- lintasan
+for (const t of L.TRACKS) $('track').add(new Option(t.name, t.id));
+function setTrack(id, keepProgram) {
+  track = L.TRACKS.find((t) => t.id === id) || L.TRACKS[0];
+  $('track').value = track.id; store.set('track', track.id);
+  raster = L.rasterize(track, 20);
+  $('tnote').textContent = track.note || '';
+  const ex = $('ex'); ex.length = 0;
+  track.examples.forEach((e, i) => ex.add(new Option(e.name, i)));
+  if (!keepProgram && ws) loadText(track.examples[0].text);
+  stopRun(); sizeStage(); makePreview(); showRecords();
+}
+$('track').onchange = (e) => setTrack(e.target.value, false);
+
+async function makePreview() {
+  if (!wasmMod) return;
+  preview = await L.SimRun.create(wasmMod, track, raster, '', model);
+  run = null; setState('siap', 'Siap');
+  $('result').textContent = 'Tekan Jalankan untuk mencoba program di lintasan ini.';
+  $('clock').textContent = '0,00 s';
+  showFixed(); draw();
+}
+
+// ---------------------------------------------------------------- jalan / jeda / stop
+function setState(s, label) { const e = $('state'); e.dataset.s = s; e.textContent = label; }
+function buttons() {
+  $('run').textContent = playing && !paused ? '▶ Berjalan' : paused ? '▶ Lanjut' : '▶ Jalankan';
+  $('run').disabled = playing && !paused; $('pause').disabled = !playing || paused; $('stop').disabled = !playing;
+}
+async function startRun() {
+  audioUnlock();
+  if (paused) { paused = false; setState('jalan', 'Berjalan'); buttons(); return; }
+  if (!wasmMod) return;
+  if (textDirty) applyText();
+  regen();
+  const r = await L.SimRun.create(wasmMod, track, raster, prog.text, model, { onBuzzer: (on) => buzz(on) });
+  if (r.compileError) {
+    setState('gagal', 'Program salah'); showCompileError(r.compileError); return;
+  }
+  run = r; playing = true; paused = false; lastT = performance.now();
+  runFromBlocks = true; setState('jalan', 'Berjalan'); $('result').textContent = 'Berjalan…';
+  buttons();
+}
+function stopRun(why) {
+  if (playing && run && !run.done) { run.done = true; run.state = 'dihentikan'; setState('siap', 'Dihentikan'); $('result').textContent = why || 'Dihentikan.'; }
+  playing = false; paused = false; buzz(false); highlight(null); buttons();
+}
+$('run').onclick = startRun;
+$('pause').onclick = () => { if (playing) { paused = true; buzz(false); setState('jeda', 'Jeda'); buttons(); } };
+$('stop').onclick = () => stopRun('Dihentikan.');
+$('reset').onclick = () => { stopRun(); makePreview(); };
+$('spd').onchange = (e) => { speed = +e.target.value; };
+function showCompileError(ce) {
+  const id = prog.blockOfLine[ce.line - 1];
+  $('result').innerHTML = '';
+  $('result').append('Program salah di baris ' + ce.line + ': ' + ce.msg);
+  if (id && ws) { const b = ws.getBlockById(id); if (b) { b.select(); ws.centerOnBlock(id); } }
+}
+
+const LABEL = { selesai: 'Selesai', finish: 'Finish', gagal: 'Gagal', keluar: 'Keluar', waktu: 'Waktu habis' };
+function finishRun() {
+  playing = false; paused = false; buzz(false); highlight(null); buttons();
+  const t = run.endTimeS || run.timeUs() / 1e6, o = run.objectAtNose();
+  setState(run.state, LABEL[run.state] || run.state);
+  const res = $('result'); res.textContent = '';
+  const head = run.state === 'finish' ? 'Finish dalam ' + fmt(t) + ' s' :
+    run.state === 'selesai' ? 'Program selesai dalam ' + fmt(t) + ' s' : (run.result || 'Berhenti') + ' (' + fmt(t) + ' s)';
+  res.append(head);
+  const sm = document.createElement('small');
+  const tgt = (track.objects || []).find((q) => q.target);
+  sm.textContent = (o ? 'Berhenti di ' + o.name + '. ' : '') +
+    (tgt && run.state === 'selesai' ? 'Jarak ke tujuan ' + fmt(Math.hypot(run.x - tgt.x, run.y - tgt.y), 1) + ' mm. ' : '') +
+    (run.state === 'selesai' && run.result && run.result !== 'Selesai' ? run.result : '');
+  if (sm.textContent) res.append(sm);
+  if (run.state === 'finish' || run.state === 'selesai') addRecord(t, o);
+}
+
+// ---------------------------------------------------------------- catatan waktu (per browser)
+function addRecord(t, o) {
+  const k = 'rekor-' + track.id, list = store.get(k, []);
+  const d = new Date(), day = d.getDate() + '/' + (d.getMonth() + 1);
+  const ex = $('ex').selectedOptions[0];
+  list.push({ t, note: (o ? o.name : track.id === 'oval' || track.id === 'kotak' ? 'finish' : 'selesai') + ', ' + day });
+  list.sort((a, b) => a.t - b.t); store.set(k, list.slice(0, 5)); showRecords();
+  void ex;
+}
+function showRecords() {
+  const list = store.get('rekor-' + track.id, []), ol = $('rek'); ol.textContent = '';
+  $('rekEmpty').hidden = list.length > 0;
+  list.forEach((r, i) => {
+    const li = document.createElement('li');
+    for (const s of [String(i + 1), fmt(r.t) + ' s', r.note]) { const sp = document.createElement('span'); sp.textContent = s; li.append(sp); }
+    ol.append(li);
+  });
+}
+
+// ---------------------------------------------------------------- gambar arena
+const cv = $('cv'), cx = cv.getContext('2d'), stage = $('stage');
+let view = { s: 1, ox: 0, oy: 0 };
+function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+function sizeStage() {
+  const w = stage.clientWidth, asp = track.h / track.w;
+  const h = Math.round(Math.max(320, Math.min(w * asp, window.innerHeight * 0.72)));
+  stage.style.height = h + 'px';
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+new ResizeObserver(() => { sizeStage(); draw(); }).observe(stage);
+for (const [id, c] of [['camA', 'arena'], ['camR', 'robot']]) $(id).onclick = () => {
+  cam = c; $('camA').setAttribute('aria-pressed', String(c === 'arena')); $('camR').setAttribute('aria-pressed', String(c === 'robot')); draw();
+};
+function cur() { return run || preview; }
+function setView() {
+  const W = stage.clientWidth, H = stage.clientHeight, r = cur();
+  if (cam === 'robot' && r) {
+    const s = Math.min(W, H) / 700;
+    view = { s, ox: W / 2 - r.x * s, oy: H / 2 + r.y * s };
+  } else {
+    const pad = 16, s = Math.min((W - 2 * pad) / track.w, (H - 2 * pad) / track.h);
+    view = { s, ox: (W - track.w * s) / 2, oy: (H + track.h * s) / 2 };
+  }
+}
+const X = (x) => view.ox + x * view.s, Y = (y) => view.oy - y * view.s;
+function draw() {
+  if (!raster) return;
+  const W = stage.clientWidth, H = stage.clientHeight, s = view.s;
+  setView();
+  cx.clearRect(0, 0, W, H);
+  // lantai (banner putih) + garis hitam 2 cm
+  cx.fillStyle = '#ffffff'; cx.fillRect(X(0), Y(track.h), track.w * view.s, track.h * view.s);
+  cx.strokeStyle = 'rgba(0,0,0,.18)'; cx.lineWidth = 1; cx.strokeRect(X(0), Y(track.h), track.w * view.s, track.h * view.s);
+  for (const o of track.objects || []) if (o.shape === 'zone') {
+    cx.fillStyle = o.color + '1f'; cx.strokeStyle = o.color + '99'; cx.lineWidth = 1.5;
+    cx.fillRect(X(o.x), Y(o.y + o.h), o.w * view.s, o.h * view.s); cx.strokeRect(X(o.x), Y(o.y + o.h), o.w * view.s, o.h * view.s);
+  }
+  cx.strokeStyle = '#111'; cx.lineWidth = Math.max(1, 20 * view.s); cx.lineCap = 'square';
+  for (const p of track.lines) {
+    cx.beginPath();
+    if (p.t === 'seg') { cx.moveTo(X(p.x1), Y(p.y1)); cx.lineTo(X(p.x2), Y(p.y2)); cx.lineCap = 'square'; }
+    else { cx.lineCap = 'butt'; cx.arc(X(p.cx), Y(p.cy), p.r * view.s, -p.a0, -p.a1, true); }
+    cx.stroke();
+  }
+  for (const o of track.objects || []) {
+    if (o.shape === 'circle') { cx.fillStyle = o.color; cx.beginPath(); cx.arc(X(o.x), Y(o.y), o.r * view.s, 0, 7); cx.fill(); }
+    else if (o.shape === 'hexagon') {
+      cx.fillStyle = o.color; cx.beginPath();
+      for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; cx.lineTo(X(o.x + o.r * Math.cos(a)), Y(o.y + o.r * Math.sin(a))); }
+      cx.closePath(); cx.fill();
+    } else if (o.shape === 'start') { cx.fillStyle = o.color; cx.fillRect(X(o.x - 45), Y(o.y + 12), 90 * view.s, 24 * view.s); }
+    else if (o.shape === 'label') { cx.fillStyle = '#111'; cx.font = '600 ' + Math.max(13, 70 * view.s) + 'px Barlow,sans-serif'; cx.fillText(o.text, X(o.x), Y(o.y)); }
+  }
+  if (track.finish) {  // pita kotak-kotak memotong garis
+    const f = track.finish, n = 4, q = 10;
+    for (let i = 0; i < 2; i++) for (let j = 0; j < n; j++) {
+      cx.fillStyle = (i + j) % 2 ? '#111' : '#fff';
+      cx.fillRect(X(f.x - q + i * q), Y(f.y + 2 * q - j * q), q * view.s, q * view.s);
+    }
+    cx.fillStyle = '#5d646d'; cx.font = '600 13px Barlow,sans-serif'; cx.fillText(f.label || 'FINISH', X(f.x) - 30, Y(f.y + 46));
+  }
+  const r = cur();
+  if (!r || !r.cfg) return;
+  // jejak
+  if (r.trail.length > 1) {
+    cx.strokeStyle = css('--red') || '#d92d20'; cx.globalAlpha = 0.75; cx.lineWidth = 2.5; cx.lineCap = 'round'; cx.lineJoin = 'round';
+    cx.beginPath(); r.trail.forEach(([x, y], i) => (i ? cx.lineTo(X(x), Y(y)) : cx.moveTo(X(x), Y(y)))); cx.lineTo(X(r.x), Y(r.y)); cx.stroke();
+    cx.globalAlpha = 1;
+  }
+  if (view.s < 0.3) {  // arena penuh: robot kecil, beri cincin penanda
+    cx.strokeStyle = css('--red') || '#d92d20'; cx.lineWidth = 2;
+    cx.beginPath(); cx.arc(X(r.x + 50 * Math.cos(r.a)), Y(r.y + 50 * Math.sin(r.a)), 18, 0, 7); cx.stroke();
+  }
+  drawRobot(r);
+  void W; void H; void s;
+}
+function drawRobot(r) {
+  const c = r.cfg, ord = sensorOrder(r);
+  cx.save();
+  cx.translate(X(r.x), Y(r.y)); cx.scale(view.s, -view.s); cx.rotate(r.a - Math.PI / 2);
+  // bayangan + sasis
+  cx.fillStyle = 'rgba(0,0,0,.18)'; poly([[-41, -74], [41, -74], [41, 28], [33, 86], [-33, 86], [-41, 28]], 3, -3);
+  cx.fillStyle = '#2b2f36'; poly([[-40, -72], [40, -72], [40, 28], [32, 84], [-32, 84], [-40, 28]]);
+  cx.fillStyle = '#1d5b3a'; poly([[-28, 24], [28, 24], [22, 78], [-22, 78]]);  // PCB utama
+  cx.fillStyle = '#3a3f47'; cx.fillRect(-26, -66, 52, 30);  // holder baterai
+  // roda
+  const tw = c.track / 2;
+  cx.fillStyle = '#111';
+  for (const sx of [-1, 1]) cx.fillRect(sx * tw - 9.5, -c.wheelD / 2, 19, c.wheelD);
+  // PCB sensor: pita melengkung lewat posisi sensor
+  cx.strokeStyle = '#1d5b3a'; cx.lineWidth = 15; cx.lineCap = 'round'; cx.lineJoin = 'round';
+  cx.beginPath(); ord.forEach((k, i) => (i ? cx.lineTo(c.sx[k], c.sy[k]) : cx.moveTo(c.sx[k], c.sy[k]))); cx.stroke();
+  cx.lineWidth = 12; cx.beginPath(); cx.moveTo(0, 80); cx.lineTo(0, Math.min(...c.sy) + 4); cx.stroke();
+  const vals = sensorVals(r);
+  for (const k of ord) {
+    const v = Math.max(0, Math.min(1, vals[k] / 1000));
+    cx.fillStyle = `rgb(${Math.round(60 + 195 * v)},${Math.round(64 - 20 * v)},${Math.round(70 - 30 * v)})`;
+    cx.beginPath(); cx.arc(c.sx[k], c.sy[k], 3.4, 0, 7); cx.fill();
+  }
+  cx.restore();
+}
+function poly(pts, dx = 0, dy = 0) { cx.beginPath(); pts.forEach(([x, y], i) => (i ? cx.lineTo(x + dx, y + dy) : cx.moveTo(x + dx, y + dy))); cx.closePath(); cx.fill(); }
+let _ord = null;
+function sensorOrder(r) { if (!_ord) _ord = [...Array(12).keys()].sort((a, b) => r.cfg.sx[a] - r.cfg.sx[b]); return _ord; }
+function sensorVals(r) {
+  if (run && r === run && r.ticks > 0) return r.snap().values;
+  const v = []; for (let k = 0; k < 12; k++) v.push(Math.round(1000 * r.sensorDark(k))); return v;
+}
+
+// ---------------------------------------------------------------- panel angka
+for (let i = 0; i < 12; i++) { $('bars').append(document.createElement('div')); $('bars').lastChild.append(document.createElement('i')); }
+function panel() {
+  const r = cur(); if (!r || !r.cfg) return;
+  const ord = sensorOrder(r), vals = sensorVals(r), bars = $('bars').children;
+  if (!$('lbl').children.length) ord.forEach((k) => { const s = document.createElement('span'); s.textContent = 'S' + (k + 1); $('lbl').append(s); });
+  let sw = 0, sp = 0;
+  ord.forEach((k, i) => { bars[i].firstChild.style.height = Math.min(100, vals[k] / 10) + '%'; sw += vals[k]; sp += vals[k] * r.cfg.sx[k]; });
+  const xs = ord.map((k) => r.cfg.sx[k]), span = xs[xs.length - 1] - xs[0];
+  $('posm').style.left = (sw > 300 ? 50 + 100 * ((sp / sw) / span) : 50) + '%';
+  if (r === run && r.ticks > 0) {
+    const sn = r.snap(), lines = prog.text.split('\n');
+    $('kLine').textContent = sn.line ? sn.line + ': ' + (lines[sn.line - 1] || '').trim() : '–';
+    $('kIdx').textContent = sn.routeIdx ? String(sn.routeIdx) : '–';
+    const pw = (m, d) => (m === 1 ? (d > 0 ? '+' : '') + d : m === 2 ? 'rem' : 'lepas');
+    $('kPwm').textContent = pw(sn.modeL, sn.dutyL) + ' / ' + pw(sn.modeR, sn.dutyR);
+    $('kSpd').textContent = fmt((r.v[0] + r.v[1]) / 2000) + ' m/s';
+    $('kDist').textContent = fmt((r.dist[0] + r.dist[1]) / 2000) + ' m';
+    $('clock').textContent = fmt(r.timeUs() / 1e6) + ' s';
+    if (playing && runFromBlocks) highlight(prog.blockOfLine[sn.line - 1] || null);
+  } else { for (const k of ['kLine', 'kIdx', 'kPwm', 'kSpd', 'kDist']) $(k).textContent = '–'; }
+}
+function highlight(id) {
+  if (!ws || id === lastHL) return;
+  try { if (lastHL) ws.highlightBlock(lastHL, false); if (id) ws.highlightBlock(id, true); } catch (e) {}
+  lastHL = id;
+}
+
+// ---------------------------------------------------------------- putaran utama
+function frame(now) {
+  if (playing && !paused && run) {
+    const dt = Math.min(0.1, (now - lastT) / 1000);
+    run.step(Math.max(500, dt * speed * 1e6));
+    if (run.done) finishRun();
+  }
+  lastT = now;
+  draw(); panel();
+  requestAnimationFrame(frame);
+}
+
+// ---------------------------------------------------------------- Blockly
+function theme(dark) {
+  return Bk.Theme.defineTheme(dark ? 'lfm-gelap' : 'lfm-terang', {
+    base: Bk.Themes.Classic,
+    componentStyles: dark ? { workspaceBackgroundColour: '#15181c', toolboxBackgroundColour: '#1d2126', toolboxForegroundColour: '#e9ebee',
+      flyoutBackgroundColour: '#23282e', flyoutForegroundColour: '#e9ebee', flyoutOpacity: 1, scrollbarColour: '#4a515b', insertionMarkerColour: '#fff' }
+      : { workspaceBackgroundColour: '#fbfbfc', toolboxBackgroundColour: '#f1f3f5', toolboxForegroundColour: '#15171a',
+        flyoutBackgroundColour: '#e8ebee', flyoutForegroundColour: '#15171a', flyoutOpacity: 1, scrollbarColour: '#c3c8ce' },
+    fontStyle: { family: 'Barlow, system-ui, sans-serif', weight: '600', size: 12 },
+  });
+}
+function isDark() {
+  const t = document.documentElement.dataset.theme;
+  return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+}
+function initBlockly(saved) {
+  LB.define();
+  $('bk').textContent = '';
+  ws = Bk.inject($('bk'), {
+    toolbox: LB.TOOLBOX, renderer: 'zelos', theme: theme(isDark()), sounds: false, trashcan: false, media: 'media/',
+    zoom: { controls: false, wheel: true, pinch: true, startScale: 0.68, maxScale: 1.6, minScale: 0.35 },
+    move: { scrollbars: true, drag: true, wheel: false }, grid: { spacing: 24, length: 2, colour: isDark() ? '#2a2f36' : '#dfe3e8', snap: true },
+  });
+  const retheme = () => { ws.setTheme(theme(isDark())); };
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme);
+  new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  new ResizeObserver(() => Bk.svgResize(ws)).observe($('bk'));
+  let ok = false;
+  if (saved) { try { Bk.serialization.workspaces.load(saved, ws); ok = ws.getTopBlocks(false).length > 0; } catch (e) { ok = false; } }
+  if (!ok) loadText(track.examples[0].text);
+  ws.addChangeListener((e) => { if (e.isUiEvent) return; regen(); store.set('ws', Bk.serialization.workspaces.save(ws)); });
+  regen();
+}
+function loadText(text) {
+  const { state, errors } = LB.programToState(text);
+  Bk.serialization.workspaces.load(state, ws);
+  ws.scrollCenter();
+  $('bkMsg').className = 'msg' + (errors.length ? ' bad' : '');
+  $('bkMsg').textContent = errors.length ? 'Sebagian teks tidak dikenal: ' + errors.join('; ') : '';
+  textDirty = false; $('apply').disabled = true;
+  regen();
+}
+function regen() {
+  if (!ws) return;
+  prog = LB.workspaceToProgram(ws);
+  if (!textDirty) $('txt').value = prog.text;
+  const n = prog.text.length;
+  $('size').textContent = n + ' huruf' + (n > 2000 ? ' (robot maks 2000)' : '');
+  $('size').className = 'msg' + (n > 2000 ? ' bad' : '');
+  if (!$('bkMsg').classList.contains('bad'))
+    $('bkMsg').textContent = prog.starts === 0 ? 'Pasang blok "saat robot mulai" di atas program.' : prog.starts > 1 ? 'Ada lebih dari satu blok "saat robot mulai": hanya yang paling atas dijalankan.' : '';
+}
+$('exLoad').onclick = () => { const e = track.examples[+$('ex').value]; if (e) loadText(e.text); };
+$('zIn').onclick = () => ws && ws.zoomCenter(1);
+$('zOut').onclick = () => ws && ws.zoomCenter(-1);
+$('zFit').onclick = () => { if (ws) { ws.cleanUp(); ws.scrollCenter(); } };
+$('txt').addEventListener('input', () => { textDirty = true; $('apply').disabled = false; $('txtMsg').textContent = 'Teks diubah: klik Terapkan ke blok supaya dipakai saat Jalankan.'; });
+function applyText() { loadText($('txt').value); $('txtMsg').className = 'msg'; $('txtMsg').textContent = 'Teks diterapkan ke blok.'; }
+$('apply').onclick = applyText;
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('txt').value); $('txtMsg').textContent = 'Tersalin. Tempel di panel Program blok halaman robot.'; }
+  catch (e) { $('txt').select(); $('txtMsg').textContent = 'Browser menolak menyalin: teks sudah dipilih, tekan Ctrl+C.'; }
+};
+
+// ---------------------------------------------------------------- tab
+const TABS = ['blok', 'teks', 'model', 'robot'];
+TABS.forEach((t) => { $('tb-' + t).onclick = () => {
+  TABS.forEach((u) => { $('p-' + u).hidden = u !== t; $('tb-' + u).setAttribute('aria-selected', String(u === t)); });
+  if (t === 'blok' && ws) Bk.svgResize(ws);
+}; });
+
+// ---------------------------------------------------------------- model
+const FIELDS = [
+  ['vbat', 'Tegangan baterai', 'V', 0.1, false], ['vMaxMmS', 'Kecepatan roda maks pada 6 V', 'mm/s', 10, true],
+  ['vDead', 'Tegangan mulai berputar', 'V', 0.05, true], ['tauMs', 'Waktu naik motor (63%)', 'ms', 5, true],
+  ['gainR', 'Roda kanan ÷ kiri (PWM sama)', '×', 0.01, true], ['sensorWhite', 'ADC di lantai putih', '0–4095', 10, true],
+  ['sensorBlack', 'ADC di garis hitam', '0–4095', 10, true], ['sensorNoise', 'Derau ADC', 'simpangan', 1, false],
+  ['seed', 'Benih acak', '', 1, false],
+];
+function buildForm() {
+  const f = $('form'); f.textContent = '';
+  for (const [k, name, unit, step, uk] of FIELDS) {
+    const lab = document.createElement('label'), b = document.createElement('b'), inp = document.createElement('input');
+    b.textContent = name; if (uk) { const u = document.createElement('span'); u.className = 'ukur'; u.textContent = 'UKUR'; b.append(u); }
+    inp.type = 'number'; inp.step = step; inp.id = 'm-' + k; inp.value = model[k];
+    inp.oninput = () => { const v = parseFloat(inp.value); if (isFinite(v)) { model[k] = v; store.set('model', model); } };
+    lab.append(b, inp, unit); f.append(lab);
+  }
+}
+$('mReset').onclick = () => { model = Object.assign({}, L.MODEL_DEFAULT); store.set('model', {}); buildForm(); };
+function showFixed() {
+  const c = preview && preview.cfg; if (!c) return;
+  $('fixed').textContent = 'Dari RobotConfig.h (ikut firmware, ubah di sana lalu bangun ulang): roda Ø' + fmt(c.wheelD, 1) + ' mm, jarak roda ' +
+    fmt(c.track, 1) + ' mm, ' + c.cpr + ' hitungan encoder per putaran roda, ' + c.sensorCount + ' sensor, PID ' + c.followHz + ' Hz.';
+}
+
+// ---------------------------------------------------------------- kirim ke robot (hanya dari berkas lokal)
+const online = location.protocol === 'http:' || location.protocol === 'file:';
+if (!online) for (const id of ['rSend', 'rRun', 'rStop']) $(id).disabled = true;
+$('rMsg').textContent = online ? '' : 'Dari claude.ai (https) browser memblokir alamat http robot: pakai Cara A, atau buka simulator.html dari laptop.';
+async function rGet(p, t = 2000) {
+  const c = new AbortController(), h = setTimeout(() => c.abort(), t);
+  try { const r = await fetch('http://' + $('ip').value.trim() + p, { signal: c.signal, cache: 'no-store' }); return await r.json(); }
+  finally { clearTimeout(h); }
+}
+async function rCmd(q) {
+  for (let k = 0; k < 30; k++) {
+    try { const j = await rGet('/c?q=' + encodeURIComponent(q)); if (j.ok) return true; if (j.err !== 'sibuk') throw new Error(j.err); } catch (e) { if (k > 4) throw e; }
+    await new Promise((r) => setTimeout(r, 120));
+  }
+  throw new Error('robot sibuk');
+}
+$('rSend').onclick = async () => {
+  const msg = $('rMsg'); regen(); const t = textDirty ? $('txt').value : prog.text;
+  if (t.length > 2000) { msg.className = 'msg bad'; msg.textContent = 'Program terlalu panjang untuk robot (maks 2000 huruf).'; return; }
+  msg.className = 'msg'; msg.textContent = 'Mengirim…';
+  try {
+    const s0 = await rGet('/s?n=-1'); let n = s0.ln;
+    await rCmd('prog baru');
+    let ch = [];
+    for (const l of t.split('\n')) {
+      const c = 'prog + ' + l.replace(/#.*/, '').trim().slice(0, 90);
+      if (ch.join('\n').length + c.length > 200) { await rCmd(ch.join('\n')); ch = []; }
+      ch.push(c);
+    }
+    if (ch.length) await rCmd(ch.join('\n'));
+    await rCmd('prog simpan');
+    for (let k = 0; k < 20; k++) {
+      await new Promise((r) => setTimeout(r, 150));
+      const s = await rGet('/s?n=' + n); n = s.ln;
+      const m = (s.lg || '').match(/program (disimpan[^\n]*|salah[^\n]*|terlalu panjang[^\n]*)/);
+      if (m) { msg.className = 'msg ' + (/disimpan/.test(m[0]) ? 'ok' : 'bad'); msg.textContent = 'Robot: ' + m[0]; return; }
+    }
+    msg.textContent = 'Terkirim, tapi robot belum menjawab. Cek konsol di http://' + $('ip').value.trim();
+  } catch (e) { msg.className = 'msg bad'; msg.textContent = 'Gagal tersambung ke robot: ' + (e.message || e) + '. Sudah tersambung ke Wi-Fi LFM-X1?'; }
+};
+$('rRun').onclick = async () => { try { await rCmd('prog jalan'); $('rMsg').className = 'msg ok'; $('rMsg').textContent = 'Program berjalan di robot. STOP untuk membatalkan.'; } catch (e) { $('rMsg').className = 'msg bad'; $('rMsg').textContent = 'Gagal: ' + (e.message || e); } };
+$('rStop').onclick = async () => { try { await rGet('/x', 800); $('rMsg').textContent = 'STOP terkirim.'; } catch (e) { $('rMsg').textContent = 'STOP gagal: ' + (e.message || e); } };
+
+// ---------------------------------------------------------------- mulai
+async function start(hot) {
+  sndShow(); buildForm(); buttons();
+  const bin = Uint8Array.from(atob($('wasm').textContent.trim()), (c) => c.charCodeAt(0));
+  wasmMod = await WebAssembly.compile(bin);
+  setTrack(hot.track || store.get('track', 'oval'), true);
+  initBlockly(hot.ws || store.get('ws', null));
+  await makePreview(); sizeStage();
+  requestAnimationFrame((t) => { lastT = t; frame(t); });
+}
+window.claude?.hot?.snapshot?.(() => ({ track: track.id, ws: ws ? Bk.serialization.workspaces.save(ws) : null }));
+const boot = (d) => start(d || {}).catch((e) => { $('result').textContent = 'Gagal memuat simulator: ' + (e.message || e); });
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+})();
+</script>

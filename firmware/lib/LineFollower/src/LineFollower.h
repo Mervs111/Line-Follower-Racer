@@ -172,6 +172,16 @@ class LineFollower {
   bool turnDegrees(int speed, int deg);
   // Putar di tempat ke kiri/kanan sampai sensor tengah menemukan garis (minimal 60 derajat).
   bool turnToLine(bool left, int speed);
+  // Ikuti garis (PID rute, setPID) selama ms milidetik. Robot tetap jalan sesudahnya supaya langkah berikutnya
+  // menyambung (berhenti sendiri 300 ms kemudian kalau tidak ada perintah gerak lagi). Garis hilang 1,5 s = gagal.
+  bool followMs(int speed, uint32_t ms);
+  // Motor kiri/kanan (-255..255) selama ms milidetik, lalu rem.
+  bool motorMs(int left, int right, uint32_t ms);
+  // Rem lalu diam selama ms milidetik (tetap bisa dibatalkan tombol / pembatal tambahan).
+  bool waitMs(uint32_t ms);
+  // Untuk perulangan di program sendiri: cek tombol / pembatal tambahan (paling sering tiap 10 ms).
+  // true = dibatalkan (motor sudah direm, fungsi menunggu berikutnya langsung false sampai routeReset()).
+  bool pollAbort() { return aborted_ || waitAbort(); }
 
   // ---------------------------------------------------------------- rute terpendek (grid)
   // Rute terpendek di grid cols x rows simpul (simpul (x, y), x ke timur, y ke utara, maks 8 x 8). Robot

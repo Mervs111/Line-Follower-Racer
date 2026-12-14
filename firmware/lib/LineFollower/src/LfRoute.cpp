@@ -450,6 +450,56 @@ bool LineFollower::turnToLine(bool left, int speed) {
   return true;
 }
 
+bool LineFollower::followMs(int speed, uint32_t ms) {
+  if (aborted_) return false;
+  syncButtons();
+  speed = constrain(speed, 0, 255);
+  uint32_t t0 = millis(), lost = 0;
+  while (millis() - t0 < ms) {
+    follow(speed, kp_, kd_);
+    if (lineSeen_) {
+      lost = 0;
+    } else if (lost == 0) {
+      lost = millis() | 1;
+    } else if (millis() - lost >= Config::LOST_FAIL_MS) {
+      stop();
+      aborted_ = true;
+      routeState_ = ROUTE_FAILED;
+      routeMsg_ = "Gagal: garis hilang";
+      return false;
+    }
+    if (waitAbort()) return false;
+    yield();
+  }
+  armChainWatchdog();  // tetap jalan; langkah berikutnya menyambung
+  return true;
+}
+
+bool LineFollower::motorMs(int left, int right, uint32_t ms) {
+  if (aborted_) return false;
+  syncButtons();
+  motor(left, right);
+  uint32_t t0 = millis();
+  while (millis() - t0 < ms) {
+    if (waitAbort()) return false;
+    yield();
+  }
+  stop();
+  return true;
+}
+
+bool LineFollower::waitMs(uint32_t ms) {
+  if (aborted_) return false;
+  syncButtons();
+  stop();
+  uint32_t t0 = millis();
+  while (millis() - t0 < ms) {
+    if (waitAbort()) return false;
+    yield();
+  }
+  return true;
+}
+
 // ==================================================================== rute terpendek untuk blok
 void LineFollower::blockNode(uint8_t x, uint8_t y) {
   if (nBlocked_ >= sizeof(blocked_) / 2) return;

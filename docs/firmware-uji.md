@@ -157,6 +157,32 @@ lalu samakan `--auth` di `platformio.ini`. Ganti bila repo ini publik. SSID/sand
 namespace `lfm_wifi`). Ubah tampilan halaman tanpa robot: `python firmware/tools/web_pratinjau.py`, buka
 http://localhost:8080 (halaman asli dari `WebPage.h`, robot tiruan).
 
+## 9. Program blok dari simulator (`prog`)
+
+Program disusun di simulator web (`simulasi/simulator-web/`, blok → teks), disimpan di NVS robot (namespace
+`lfm_prog`, maks 2047 huruf, tetap ada sesudah restart), lalu dijalankan interpreter `LfProgram` yang sama dengan
+di simulator. Format teks: kepala `firmware/lib/LineFollower/src/LfProgram.h`.
+
+```
+prog                 -> tampilkan program tersimpan
+prog baru            mulai menulis program baru (buffer kosong)
+prog + <baris>       tambah satu baris, mis. "prog + indeks simpang kiri 120 250"
+prog simpan          periksa lalu simpan; salah -> "program salah di baris N: ..." dan program lama tetap
+prog jalan           jalankan; selesai -> "program selesai dalam X s" (STOP / Spasi membatalkan)
+prog hapus           hapus program tersimpan
+```
+
+Di halaman kontrol (http://192.168.4.1) ada panel **Program blok**: tempel teks dari simulator (tab Teks program →
+Salin), **Simpan ke robot**, **Jalankan program** (hitung mundur 3 s). Halaman mengirim baris demi baris lewat
+`/c` (paling banyak 200 huruf per permintaan). Simulator juga bisa mengirim langsung (tab Kirim ke robot) kalau
+`simulator.html` dibuka dari laptop, bukan dari claude.ai: browser memblokir halaman https memanggil http robot.
+Untuk itu jawaban JSON robot memuat `Access-Control-Allow-Origin: *`; ini tidak menambah akses karena halaman robot
+sendiri sudah terbuka tanpa sandi bagi siapa pun di hotspot.
+
+Pengaturan di program (`pid`, `warna`, `akselerasi`) hanya berlaku selama program jalan; sesudahnya nilai
+tersimpan (`kp`, `kd`, `acc`) dipakai lagi. Uji dan data yang dibandingkan dengan simulator:
+`docs/checklist-uji-data.md` (uji 25–30, bagian C).
+
 ## Konstanta yang harus diukur (`firmware/lib/LineFollower/src/RobotConfig.h`)
 
 | Konstanta | Nilai sekarang | Cara ukur |

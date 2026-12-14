@@ -4,6 +4,10 @@ Extension "Robot LFM X1" untuk Mind+ V2 (cara memasang: [`mindplus-ext/README.md
 Pilih papan **ESP32**. Robot belum dirakit saat panduan ini ditulis (28/11/2026), jadi nilai awal (kecepatan,
 Kp, Kd) masih dari simulasi dan perlu disetel di robot asli (lihat [`firmware-uji.md`](firmware-uji.md)).
 
+Jalur kedua tanpa Mind+ (14/12): **simulator web + Blockly** (`simulasi/simulator-web/`). Program blok di sana
+dicoba di lintasan virtual lalu dikirim ke robot lewat Wi-Fi (perintah `prog`, `firmware-uji.md` bagian 9) tanpa
+upload ulang firmware. Bloknya lebih sedikit (18) dan berbentuk daftar langkah, bukan kode C++.
+
 ## Dasar
 
 - Blok di bagian **setup** (atas) dijalankan sekali; blok di **ulangi selamanya** (loop) dijalankan terus.

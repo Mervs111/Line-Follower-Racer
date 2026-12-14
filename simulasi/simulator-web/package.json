@@ -1,0 +1,9 @@
+{
+  "name": "lfm-simulator-web",
+  "private": true,
+  "description": "Alat bangun simulator web LFM X1 (Blockly disisipkan ke halaman, binaryen untuk Asyncify)",
+  "devDependencies": {
+    "binaryen": "132.0.0",
+    "blockly": "13.5.1"
+  }
+}
