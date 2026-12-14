@@ -79,8 +79,9 @@ tcrt, pake photodioda/phototransistor seperti umumnya".** Usulan Claude (menungg
    - Mux: SOIC (atau modul) di **sisi atas** supaya pad/kaki tersolder di F.Cu. Modul HW-178 di header: header dari
      atas berarti solder di bawah → bentrok; pakai SOIC SMD di F.Cu, atau modul dipasang dari bawah (cek tinggi ke lantai).
    - J1 XH 8 dari atas → kakinya tersolder di B.Cu → perlu ±8 via ke F.Cu. Pilihan lain: kaki J1 disolder dari sisi
-     atas (header diangkat ±1 mm), atau kabel langsung disolder ke pad F.Cu. **Tanyakan user.**
-   - Catat jumlah via akhir di README PCB; targetnya 0.
+     atas (header diangkat ±1 mm), atau kabel langsung disolder ke pad F.Cu. **DIPUTUSKAN USER (14/12): J1 XH 8 dari
+     atas, kaki disolder di B.Cu, 8 via ke F.Cu** ("tetep 8 via deh"); via di luar badan J1, dekat kakinya.
+   - Catat jumlah via akhir di README PCB; targetnya **8 (hanya untuk J1)**, via lain hanya kalau terpaksa.
 5. **Bentuk:** tetap jangkar/busur seperti rev B–D, atau **lurus** seperti umumnya (lebih gampang, tikungan tajam sedikit
    lebih buruk; arena IARC semuanya simpang T 90°, jadi lurus cukup).
 6. **Tinggi pasang (lihat 3.4):** TCRT5000 tinggi ±7 mm, tidak muat di bawah PCB pada tinggi sekarang.
