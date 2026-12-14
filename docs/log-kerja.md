@@ -5,6 +5,7 @@ logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi k
 Entri terbaru di atas.
 
 ## 14/12/2026
+- **PCB sensor THT: tanpa TCRT5000, LED + fototransistor terpisah, lebih lebar** (user): usulan dicatat di `docs/handover-pcb-sensor-tht.md` (LED superbright 3 mm per sensor jadi pemancar, fototransistor bening pull-up 22k–47k, uji breadboard 2 kanal dulu, pelindung heat shrink, batas lebar/massa). Menunggu konfirmasi user.
 - **LED penerang PCB sensor THT: putih, usulan 4 LED** (user minta saran jumlah): 4 LED 3 mm sebaris simetris di belakang deret sensor, R 220 Ω (±36 mA total), ≥ 5 mm dari sensor. Dicatat di `docs/handover-pcb-sensor-tht.md`.
 - **PCB sensor THT: LED penerang dipilih** (user: "aku buat led penerang aja deh butuh soalnya"): dicatat di `docs/handover-pcb-sensor-tht.md` (tanpa LM393/transistor, LED + R langsung +5V, saran putih 3 mm R 220 Ω di antara sensor, kalibrasi dengan LED menyala; warna + jumlah masih ditanyakan).
 - **LED PCB sensor THT perlu transistor?** (pertanyaan user): umumnya tidak. LED indikator langsung di keluaran LM393/LM339 (+5V → 1k → LED, ±3 mA), pembanding dicatu +5V (masukan maks Vcc − 1,5 V); LED penerang cukup resistor; transistor hanya kalau mau dinyalakan ESP32 (J1 tidak punya pin sisa). Ditambahkan ke `docs/handover-pcb-sensor-tht.md` bagian 2.

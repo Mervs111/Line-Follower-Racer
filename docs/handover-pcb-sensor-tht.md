@@ -36,6 +36,22 @@ untuk merah. Arus +5V sudah ±200 mA untuk 12 LED IR sensor; 4–6 LED penerang 
 Kalibrasi wajib dilakukan dengan LED penerang menyala; cek kontras hitam/putih (`Lihat sensor` → Rekam) dengan LED
 penerang dicabut vs terpasang.
 
+**UPDATE USER (14/12, lebih baru, menggantikan saran TCRT5000 di butir 1): "mau dibuat lebih lebar lagi dan gamau pake
+tcrt, pake photodioda/phototransistor seperti umumnya".** Usulan Claude (menunggu konfirmasi user):
+- Per sensor = **1 LED superbright 3 mm menghadap bawah + 1 fototransistor 3 mm lensa bening** (gaya kit robot umum).
+  LED penerang di atas jadi **pemancar sensor** (12 LED, satu per sensor), bukan 4 LED hiasan lagi.
+- **Fototransistor, bukan photodioda**: arusnya jauh lebih besar, cocok dengan rangkaian sekarang (+3V3 → R pull-up →
+  kolektor = S1..S12, emitor → GND; gelap = bacaan besar, firmware tidak berubah). Photodioda butuh R 100k–1M, sinyal
+  lambat menetap di mux (perlu `MUX_SETTLE_US` lebih lama).
+- Nilai awal: LED putih +5V → 150–220 Ω (±9–13 mA, 12 LED ±110–160 mA); pull-up fototransistor **22k–47k** (cahaya
+  pantul tampak lebih lemah dari QRE; tentukan dari uji breadboard 2 kanal dulu, rekam putih/hitam/arena dengan
+  `Lihat sensor` → Rekam). Fototransistor silikon lebih peka ke merah daripada putih: kalau sinyal putih kurang, merah.
+- Tiap fototransistor diberi **pelindung (heat shrink hitam / sekat)** supaya tidak melihat LED langsung; lebih peka
+  cahaya lampu ruangan daripada pasangan IR → kalibrasi wajib di arena.
+- **Lebih lebar**: robot maks 25 × 20 × 10 cm, massa sekarang ±336 g dari batas 350 g (FR4 1,6 mm ±0,3 g/cm²: tambah
+  40 cm² = +12 g, mepet). Jarak sensor tengah tetap ≤ 10 mm (garis 2 cm harus kena ≥ 2 sensor); kerapatan sensor luar
+  boleh renggang (untuk simpang T). `SENSOR_X_CMM`/`SENSOR_Y_MM` diisi ulang dari posisi baru.
+
 **Transistor untuk LED? (pertanyaan user 14/12)** Umumnya **tidak perlu**:
 - LED indikator lewat LM393/LM339: keluaran open collector sanggup menarik arus LED langsung (dijamin ≥ 6 mA, khas
   16 mA). Rangkai +5V → R 1k → LED → keluaran pembanding (±3 mA per LED). **Catu LM393/LM339 dari +5V, bukan +3V3**:
