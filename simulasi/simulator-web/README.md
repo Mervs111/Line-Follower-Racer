@@ -39,8 +39,9 @@ python simulasi/simulator-web/bangun.py
 
 `bangun.py`: zig mengompilasi library + `hal.cpp` + `sim.cpp` ke `build/sim_raw.wasm` (harus tanpa peringatan),
 `asyncify.mjs` (binaryen) menambahkan Asyncify, `uji.mjs` menjalankan semua contoh program (harus LULUS), lalu
-`halaman.html` + `dunia.js` + Blockly + `blok.js` + wasm (base64) digabung jadi `simulator.html`. Sesudah itu
-publish ulang artifact-nya dari berkas yang sama.
+`halaman.html` + `dunia.js` + Blockly + `blok.js` + wasm (base64) digabung jadi `simulator.html`. Cek di browser:
+`node simulasi/simulator-web/cek_halaman.cjs` (Playwright: 2 contoh sampai selesai, terang/gelap/HP, lebar halaman,
+error). Sesudah itu publish ulang artifact-nya dari berkas yang sama.
 
 ## Isi folder
 
@@ -53,6 +54,7 @@ publish ulang artifact-nya dari berkas yang sama.
 | `blok.js` | 18 blok (Rute & garis, Gerak, Kontrol, Suara, Pengaturan), blok → teks program, teks → blok |
 | `halaman.html` | tampilan (sumber `simulator.html`) |
 | `uji.mjs` | uji tanpa browser: `node uji.mjs` |
+| `cek_halaman.cjs` | cek halaman di Chromium (Playwright), gambar ke `build/cek/` |
 
 Format teks program dan daftar perintah: kepala `firmware/lib/LineFollower/src/LfProgram.h`. Di robot: perintah
 konsol `prog` (`firmware/src/Program.cpp`, uji di `docs/firmware-uji.md` bagian 9).

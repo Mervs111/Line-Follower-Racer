@@ -26,7 +26,10 @@ python3 -c "import serial" 2>/dev/null || pip install -q pyserial
 
 SB=$E/sb$CORE
 P=$SB/hardware/espressif/esp32
-if [ ! -f "$P/platform.txt" ]; then
+# penanda .lfm-siap ditulis paling akhir: jalan yang terputus (mis. kena batas waktu) dipasang ulang dari awal,
+# bukan dilewati setengah jadi (14/12: platform.local.txt hilang -> "{runtime.tools.ctags.path}/ctags")
+if [ ! -f "$P/.lfm-siap" ]; then
+  rm -rf "$SB/hardware"
   mkdir -p "$SB/hardware/espressif" "$SB/libraries"
   if [ "$CORE" = 2 ]; then
     get $GH/espressif/arduino-esp32/releases/download/2.0.17/esp32-2.0.17.zip core2.zip
@@ -49,6 +52,7 @@ if [ ! -f "$P/platform.txt" ]; then
       '*/esp32c61/*' '*/esp32h2/*' '*/esp32p4/*' -d "$P/tools"
   fi
   echo "runtime.tools.ctags.path=$E/fakectags" >> "$P/platform.local.txt"
+  touch "$P/.lfm-siap"
 fi
 mkdir -p "$SB/libraries" "$E/data$CORE"
 ln -sfn "$E/U8g2" "$SB/libraries/U8g2"

@@ -440,7 +440,8 @@ Line-Follower-Racer/
 - FreeRouting mentok: cari leher botol (celah antar baris kaki) daripada menambah passes.
 
 ## Workflow dengan Claude Code
-- Kerja di laptop user sejak 22/10/2026: status, pekerjaan tertunda, dan cara setup di `docs/handover-claude-lokal.md`.
+- **Handover terbaru: `docs/handover.md` (14/12)**: keadaan robot, link artifact, langkah berikutnya, cara kerja
+  laptop/cloud, jebakan. Setup laptop + MCP KiCad tetap di `docs/handover-claude-lokal.md` (22/10).
 - Tiap selesai milestone: `pio run` harus sukses tanpa warning baru.
 - Flash dan tes di hardware dilakukan Merv. Tunggu hasil tesnya sebelum lanjut ke milestone berikutnya.
 - Kalau ada keputusan desain yang belum jelas, tanya dulu, jangan diasumsikan. **Konfirmasi keputusan besar**
