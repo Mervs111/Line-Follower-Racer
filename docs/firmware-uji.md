@@ -136,6 +136,11 @@ asli.** Wi-Fi **nyala bawaan**.
 | Program blok / Konsol | tempel program / ketik `help`, `bat` | sama dengan serial; baris log terakhir tampil di bawah tiap halaman (klik = buka Konsol) |
 | Koneksi putus | matikan Wi-Fi laptop saat kemudi manual | robot berhenti sendiri ≤ 0,4 s; halaman "terputus", nyambung lagi sendiri |
 
+**Arah sensor** (14/12, belum pernah dites): di menu Lihat sensor, dilihat dari belakang robot, garis di bawah sisi
+kiri harus terbaca "garis di kiri". Kalau terbalik, robot membelok menjauhi garis: tombol "Balik urutan sensor" /
+`sensor balik` (diingat). **Kalibrasi sebagian** (14/12): sensor yang gagal dimatikan, sisanya disimpan; robot tetap
+jalan kalau S6/S7 baik dan paling banyak 2 sensor gagal.
+
 **Sensor "tidak mendeteksi hitam maupun putih"** (14/12): bacaan mentah robot sehat (putih 5–75, hitam 3200–4094;
 S10 putih 2293 = lemah). Penyebabnya kalibrasi belum/gagal sebagian: tanpa kalibrasi min/max = 0/4095, dan sensor
 yang beda < 100 saat kalibrasi memakai nilai lama. Lihat tabel di menu Kalibrasi.

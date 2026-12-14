@@ -39,7 +39,7 @@ static inline void muxSelect(uint8_t ch) {
 
 void LineFollower::readRaw(uint16_t out[]) {
   for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
-    uint8_t s = Config::SENSOR_REVERSED ? (SENSOR_COUNT - 1 - i) : i;
+    uint8_t s = sensorReversed_ ? (SENSOR_COUNT - 1 - i) : i;
     muxSelect(Pins::MUX_FIRST_CHANNEL + s);
     delayMicroseconds(Config::MUX_SETTLE_US);  // beberapa us saja, bukan delay() ms
     out[i] = analogRead(Pins::MUX_SIG);
@@ -71,20 +71,60 @@ void LineFollower::calibrationUpdate() {
 }
 
 bool LineFollower::calibrationFinish(bool save) {
-  // Sensor yang rentangnya cukup memakai hasil baru; yang gagal tetap memakai nilai lama.
-  calBadMask_ = 0;
+  // Sensor yang rentangnya cukup memakai hasil baru; yang gagal dimatikan (min = max = 0, selalu terbaca 0) sampai
+  // kalibrasi berikutnya. 14/12: dulu satu sensor gagal = tidak ada yang disimpan, sesudah restart semua kembali ke
+  // 0/4095, dan robot menolak jalan; sekarang hasil sensor yang baik tetap disimpan.
+  bool any = false;
+  bool allNew = true;
   for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
     if (workMax_[i] > workMin_[i] && workMax_[i] - workMin_[i] >= Config::MIN_CAL_RANGE) {
       calMin_[i] = workMin_[i];
       calMax_[i] = workMax_[i];
+      any = true;
     } else {
-      calBadMask_ |= (uint16_t)(1u << i);
+      calMin_[i] = 0;
+      calMax_[i] = 0;
+      allNew = false;
     }
   }
-  calibrated_ = (calBadMask_ == 0);
-  if (calibrated_ && save) saveCalibration();
+  updateCalState();
+  if (any && save) saveCalibration();
   haveRead_ = false;  // bacaan berikutnya memakai kalibrasi baru
-  return calibrated_;
+  return allNew && calBadMask_ == 0;
+}
+
+// Sensor rentang < MIN_CAL_RANGE = mati (calBadMask_). Robot boleh jalan kalau sensor tengah (S6, S7) baik dan
+// paling banyak 2 sensor mati.
+void LineFollower::updateCalState() {
+  calBadMask_ = 0;
+  uint8_t bad = 0;
+  for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
+    if (calMax_[i] <= calMin_[i] || calMax_[i] - calMin_[i] < Config::MIN_CAL_RANGE) {
+      calBadMask_ |= (uint16_t)(1u << i);
+      bad++;
+    }
+  }
+  const uint16_t center = (uint16_t)((1u << (SENSOR_COUNT / 2 - 1)) | (1u << (SENSOR_COUNT / 2)));
+  calibrated_ = bad <= 2 && (calBadMask_ & center) == 0;
+}
+
+void LineFollower::reverseCal() {
+  for (uint8_t i = 0, j = SENSOR_COUNT - 1; i < j; i++, j--) {
+    uint16_t t = calMin_[i];
+    calMin_[i] = calMin_[j];
+    calMin_[j] = t;
+    t = calMax_[i];
+    calMax_[i] = calMax_[j];
+    calMax_[j] = t;
+  }
+}
+
+void LineFollower::setSensorReversed(bool reversed) {
+  if (reversed == sensorReversed_) return;
+  sensorReversed_ = reversed;
+  reverseCal();
+  updateCalState();
+  haveRead_ = false;
 }
 
 bool LineFollower::calibrate(uint16_t durationMs, bool spin) {
@@ -106,11 +146,15 @@ bool LineFollower::calibrate(uint16_t durationMs, bool spin) {
   return calibrationFinish(true);
 }
 
+// NVS menyimpan kalibrasi menurut urutan kanal mux (seperti urutan tidak dibalik), supaya tetap cocok kalau urutan
+// sensor diganti sesudahnya.
 bool LineFollower::saveCalibration() {
   Preferences prefs;
   if (!prefs.begin(NVS_NAMESPACE, false)) return false;
+  if (sensorReversed_) reverseCal();
   size_t a = prefs.putBytes("cmin", calMin_, sizeof(calMin_));
   size_t b = prefs.putBytes("cmax", calMax_, sizeof(calMax_));
+  if (sensorReversed_) reverseCal();
   prefs.end();
   return a == sizeof(calMin_) && b == sizeof(calMax_);
 }
@@ -123,15 +167,13 @@ bool LineFollower::loadCalibration() {
             prefs.getBytes("cmin", mn, sizeof(mn)) == sizeof(mn) && prefs.getBytes("cmax", mx, sizeof(mx)) == sizeof(mx);
   prefs.end();
   if (!ok) return false;
-  for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
-    if (mx[i] <= mn[i] || mx[i] - mn[i] < Config::MIN_CAL_RANGE) return false;
-  }
+  // 14/12: sensor yang datanya buruk tidak lagi membuat seluruh kalibrasi ditolak (sensor itu saja yang mati)
   memcpy(calMin_, mn, sizeof(mn));
   memcpy(calMax_, mx, sizeof(mx));
-  calibrated_ = true;
-  calBadMask_ = 0;
+  if (sensorReversed_) reverseCal();
+  updateCalState();
   haveRead_ = false;
-  return true;
+  return calibrated_;
 }
 
 // ==================================================================== garis & posisi
@@ -153,6 +195,7 @@ void LineFollower::readSensors() {
     int32_t v = range > 0 ? ((int32_t)raw_[i] - calMin_[i]) * 1000 / range : 0;
     v = constrain(v, 0, 1000);
     if (!blackLine_) v = 1000 - v;  // garis putih: yang terang jadi 1000
+    if (calBadMask_ & (1u << i)) v = 0;  // sensor mati (gagal kalibrasi): tidak ikut posisi / pola
     val_[i] = (uint16_t)v;
     if (v >= Config::LINE_THRESHOLD) pattern |= (uint16_t)(1u << i);
     if (v > Config::NOISE_FLOOR) {

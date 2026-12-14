@@ -71,6 +71,7 @@ static void printHelp() {
   Out.println(F("  enc [0]            stream encoder, jarak, sudut; enc 0 = reset"));
   Out.println(F("  btn                stream tombol board interface (mV di GPIO34)"));
   Out.println(F("  tombol on|off      pakai / abaikan 5 tombol board interface (bawaan off, diingat)"));
+  Out.println(F("  sensor balik       balik urutan S1..S12 kalau garis kiri terbaca kanan (diingat)"));
   Out.println(F("--- sensor"));
   Out.println(F("  raw                stream 12 nilai mentah S1..S12 (0-4095, gelap = besar)"));
   Out.println(F("  cal [ms] [putar]   kalibrasi (default 3000 ms geser dengan tangan; putar = robot berayun)"));
@@ -249,6 +250,13 @@ static void handle(int argc, char** argv) {
     programCommand(sub, (argc > 2 && !strcmp(sub, "+")) ? cmd->rest(2) : "");
   } else if (!strcmp(c, "wifi")) {
     handleWifi(argc, argv);
+  } else if (!strcmp(c, "sensor")) {  // urutan sensor: cek di menu Lihat sensor, garis di kiri harus terbaca kiri
+    if (argc > 1) {
+      bool rev = !strcmp(argv[1], "balik") ? !robot.sensorReversed() : !strcmp(argv[1], "terbalik");
+      setSensorOrder(rev, true);
+    }
+    Out.printf("urutan sensor %s (disimpan; sensor balik|normal|terbalik)\n",
+               robot.sensorReversed() ? "TERBALIK (S1 = kanal mux terakhir)" : "normal");
   } else if (!strcmp(c, "tombol")) {
     if (argc > 1) setButtons(strcmp(argv[1], "off") != 0);
     Out.printf("tombol board interface %s (tombol on|off)\n", robot.buttonsEnabled() ? "NYALA" : "MATI");

@@ -377,7 +377,8 @@ tombol, baterai). Konstanta di `RobotConfig.h`; yang bertanda (UKUR) wajib diuku
 (`setAccelLimit`, serial `acc`, 04/12) hanya di `follow()`, maju lurus rute, dan `forwardMm()` lewat `driveBase()`;
 `motor()` langsung (dipakai blok Mind+ motor + `delay`) sengaja tidak dibatasi. Program bawaan
 (`firmware/src/`): **halaman kontrol web** (`WebUi.cpp` server HTTP kecil tanpa String + `WebPage.h` HTML; 13/12; **14/12 berbentuk menu
-seperti OLED**, satu halaman per menu, tabel kalibrasi per sensor),
+seperti OLED**, satu halaman per menu, tabel kalibrasi per sensor; kalibrasi per sensor: sensor gagal dimatikan, robot jalan kalau S6/S7 baik dan maks 2 gagal;
+urutan sensor bisa dibalik `sensor balik`, NVS `srev`),
 Wi-Fi hotspot "LFM-X1" + router opsional + upload OTA (`WifiOta.cpp`, dari program teman; **nyala bawaan**, env
 `x1_ota` ke 192.168.4.1), perintah serial / konsol web (`Console.cpp`; keluaran lewat `Out` di `LogOut.h` = Serial +
 buffer log web), rute contoh (`Routes.cpp`), menu OLED (`Ui.cpp`, hanya kalau OLED terdeteksi). Tes di

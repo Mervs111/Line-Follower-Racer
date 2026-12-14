@@ -71,6 +71,10 @@ class LineFollower {
   bool isCalibrated() const { return calibrated_; }
   // Bit i = 1 kalau sensor S(i+1) gagal di kalibrasi terakhir (beda gelap-terang terlalu kecil).
   uint16_t calibrationBadMask() const { return calBadMask_; }
+  // Urutan sensor dibalik (S1 <-> S12) tanpa mengubah kode, mis. kalau "garis di kiri" terbaca di kanan. Kalibrasi
+  // ikut dibalik; di NVS kalibrasi selalu disimpan menurut urutan kanal mux, jadi tidak rusak saat urutan diganti.
+  void setSensorReversed(bool reversed);
+  bool sensorReversed() const { return sensorReversed_; }
   const uint16_t* calibrationMin() const { return calMin_; }
   const uint16_t* calibrationMax() const { return calMax_; }
 
@@ -301,6 +305,9 @@ class LineFollower {
   uint16_t workMin_[SENSOR_COUNT];
   uint16_t workMax_[SENSOR_COUNT];
   uint16_t calBadMask_ = 0;
+  bool sensorReversed_ = Config::SENSOR_REVERSED;
+  void updateCalState();   // hitung calBadMask_ + calibrated_ dari rentang calMin_/calMax_
+  void reverseCal();
   bool calibrated_ = false;
   bool blackLine_ = true;
   bool haveRead_ = false;

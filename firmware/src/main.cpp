@@ -69,6 +69,25 @@ static bool loadButtonsSetting() {
   return on;
 }
 
+// Urutan sensor (S1 <-> S12), kunci "srev" terpisah dari blob "cfg" (14/12)
+void setSensorOrder(bool reversed, bool save) {
+  robot.setSensorReversed(reversed);
+  if (!save) return;
+  Preferences p;
+  if (!p.begin("lfm_app", false)) return;
+  p.putBool("srev", reversed);
+  p.end();
+}
+
+static void loadSensorOrder() {
+  Preferences p;
+  if (!p.begin("lfm_app", true)) return;
+  bool has = p.isKey("srev");
+  bool rev = p.getBool("srev", false);
+  p.end();
+  if (has) robot.setSensorReversed(rev);
+}
+
 void setButtons(bool on) {
   robot.setButtonsEnabled(on);
   Preferences p;
@@ -142,10 +161,13 @@ void finishCalibration() {
   if (ok) {
     Out.println(F("Kalibrasi berhasil, disimpan ke NVS"));
   } else {
-    Out.print(F("Kalibrasi GAGAL, sensor tanpa beda gelap-terang:"));
+    Out.print(F("Kalibrasi GAGAL di"));
     for (uint8_t i = 0; i < LineFollower::SENSOR_COUNT; i++)
       if (robot.calibrationBadMask() & (1u << i)) Out.printf(" S%u", i + 1);
-    Out.println();
+    if (robot.isCalibrated())
+      Out.println(F(" (sensor itu tidak dipakai; hasil sensor lain disimpan, robot tetap bisa jalan)."));
+    else
+      Out.println(F(" (sensor tengah S6/S7 gagal atau lebih dari 2 sensor: robot belum bisa jalan)."));
   }
 }
 
@@ -242,6 +264,7 @@ void setup() {
   robot.begin();  // juga memuat kalibrasi dari NVS
   loadSettings();
   applySettings();
+  loadSensorOrder();
   robot.setButtonsEnabled(loadButtonsSetting());
   robot.setAbortCheck(webAbortCheck);  // STOP di halaman web membatalkan maju/putar/belok/indeks
   uiBegin();

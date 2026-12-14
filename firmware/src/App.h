@@ -43,6 +43,7 @@ void stopAll(const char* why);
 extern bool appBusy;
 // Tombol board interface (disimpan di NVS "lfm_app" kunci "btn", bawaan MATI sejak kontrol pindah ke laptop).
 void setButtons(bool on);
+void setSensorOrder(bool reversed, bool save);
 
 // Info rute terakhir untuk layar hasil
 extern uint32_t runStartMs, runTimeMs;

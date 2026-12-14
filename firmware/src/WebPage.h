@@ -187,6 +187,11 @@ Biru OK, oranye lemah (beda &lt; 1000), merah gagal (beda &lt; 100).</p>
 <div class="track" id="trk"><i></i></div>
 <div class="row"><span class="flag" id="fl">◀ cabang kiri</span><span class="num pos" id="pos">–</span>
 <span class="flag" id="fr">cabang kanan ▶</span></div>
+<h3>Cek arah sensor</h3>
+<p class="lead">Lihat dari belakang robot, taruh garis di bawah sisi <b>kiri</b> sensor: bar kiri harus penuh dan
+tertulis "garis di kiri". Kalau malah kanan, urutan sensor terbalik dan robot akan membelok menjauhi garis: tekan
+tombol ini sekali (diingat), lalu cek lagi.</p>
+<button id="srev">Balik urutan sensor</button>
 </section>
 
 <section class="page" id="p-pid">
@@ -389,7 +394,7 @@ function calLog(s){const m=s.match(/Kalibrasi (berhasil[^\n]*|GAGAL[^\n]*)/);if(
 const ok=m[1].startsWith('berhasil'),el=$('calmsg');el.dataset.set=1;
 el.textContent=ok?'Kalibrasi berhasil dan disimpan.':'Kalibrasi '+m[1]+' Ulangi: pastikan semua sensor melewati garis hitam DAN lantai putih.';
 el.className=ok?'note':'note bad'}
-$('raw').onchange=e=>raw=e.target.checked;$('enc0').onclick=()=>cmd('enc 0');
+$('raw').onchange=e=>raw=e.target.checked;$('srev').onclick=()=>cmd('sensor balik');$('enc0').onclick=()=>cmd('enc 0');
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>cmd('m '+b.dataset.m+' 1500'));
 $('btnt').onclick=()=>cmd('tombol '+(st.btn?'off':'on'));
 $('wfoff').onclick=()=>{if(confirm('Matikan Wi-Fi robot? Halaman ini akan terputus.\nNyalakan lagi lewat kabel USB: perintah serial "wifi on".'))cmd('wifi off')};
