@@ -58,6 +58,14 @@ Semua pin taruh di `Pins.h` sebagai satu-satunya sumber kebenaran. Kedua jalur P
 memakai pin map yang sama.
 
 ### PCB
+- **PCB sensor THT rev A (14/12, belum dicetak)**: `hardware/sensor-tht/` (README + SPEC), pengganti PCB sensor QRE. 12
+  LED putih 3 mm + 12 PT204-6C menghadap lantai, busur landai 119,6 × 62,7 mm (pilihan user), jarak sensor 9,6, mux
+  SOIC-24 di atas, J1 + H1/H2 + kanal I2–I13 sama dengan PCB lama. **Tanpa PTH**: semua jalur di F.Cu tanpa persilangan
+  (resistor THT = jembatan di atas rel), **8 via** semuanya untuk J1. Papan dibuat skrip `hardware/tools/gen_pcb_sensor_tht.py`
+  (koordinat pasti, tanpa autorouter), sambungan per sisi dicek `cek_tanpa_pth_sensor.py` (DRC KiCad menganggap lubang
+  berlapis). Pad satu sisi = `*.Cu` + "remove unused layers"; pad yang lapisnya hanya F.Cu diubah KiCad 10 jadi dua sisi
+  saat dimuat. Dudukan: `mechanical/sensor-tht/` (menempel di bawah hidung, skid 10,4 mm). `RobotConfig.h` belum diubah
+  (angkanya di README), diganti saat papan terpasang.
 - **PCB sensor**: `hardware/sensor-garis/` (KiCad 10, buatan user; asli di `C:\ITS\LineFollowerRacer\PCB_LFM_FIX\` →
   sekarang salinannya di `LineFollowerRacer/` dalam repo, di-gitignore). **Rev B (disetujui)**: bentuk jangkar, lebar
   95 mm, 12 QRE jarak 8 mm di busur (tengah ±4,25, segmen 5/5/12/25/40°), DRC 0. Koordinat sensor untuk firmware

@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "sensor-tht")(type "KiCad")(uri "${KIPRJMOD}/sensor-tht.pretty")(options "")(descr "Footprint PCB sensor THT tanpa PTH"))
+)

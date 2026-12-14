@@ -1,5 +1,11 @@
 # Handover: PCB sensor THT baru (14/12/2026)
 
+> **Status 14/12 malam: PCB rev A sudah dirancang** di `hardware/sensor-tht/` (README di sana: daftar komponen, urutan
+> solder, pemasangan, angka firmware). Keputusan user: **busur landai 120 mm**, mux **IC SOIC-24** di sisi atas, aturan
+> cetak aman sementara (jalur 0,8/0,6, jarak 0,6, pour 0,8, lubang 0,8). Dudukan: `mechanical/sensor-tht/` (skid baru
+> 10,4 mm, tanpa spacer, sasis lama). Belum dicetak. Yang masih terbuka: uji jalur MUX_S3 (bagian 1), uji 1 pasang LED +
+> fototransistor di breadboard, aturan Shelter PCB, timbang robot. Isi di bawah = latar belakang.
+
 Untuk sesi Claude berikutnya. Permintaan user (14/12 malam): **"aku mau bikin PCB sensor THT yang seperti umumnya
 aja"**, dikerjakan di sesi Claude lain. Baca juga `docs/handover.md` (keadaan robot keseluruhan) dan `CLAUDE.md`.
 

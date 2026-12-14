@@ -11,10 +11,11 @@ Pesan pembuka yang disarankan:
 
 ## 1. Keadaan sekarang (14/12 malam)
 
-- **TERBARU (14/12 malam): user mau membuat PCB sensor THT baru "seperti umumnya" di sesi Claude lain → baca
-  `docs/handover-pcb-sensor-tht.md`** (alasan, keputusan yang harus ditanyakan, batasan konektor/listrik/posisi/tinggi,
-  apa yang diubah sesudahnya). S7–S12 sensor sekarang ngawur, dugaan jalur MUX_S3 (belum diukur); PCB baru tidak
-  menolong kalau putusnya di PCB utama/kabel.
+- **TERBARU (14/12 malam): PCB sensor THT rev A sudah dirancang**, belum dicetak: `hardware/sensor-tht/README.md` (cek
+  sebelum cetak, komponen, urutan solder, angka firmware), dudukan `mechanical/sensor-tht/`, latar belakang
+  `docs/handover-pcb-sensor-tht.md`. Menunggu user: ukur jalur MUX_S3 (S7–S12 ngawur; PCB baru tidak menolong kalau
+  putusnya di PCB utama/kabel), uji 1 pasang LED + fototransistor di breadboard, aturan Shelter PCB. `RobotConfig.h`
+  baru diganti saat papan terpasang.
 - Firmware 14/12 malam (sudah di `main`, belum dites di robot): kalibrasi disimpan per sensor, lama kalibrasi bisa
   dipilih (bawaan 10 s), urutan sensor bisa dibalik (`sensor balik`), rekam CSV + uji kanal mux (`mux <0-15>`) di menu
   Lihat sensor. Velg: lubang as Ø3,3 + 3 rusuk penjepit (belum dicetak).

@@ -1,0 +1,6 @@
+(version 1)
+
+# via = kawat yang disolder di atas dan bawah: tidak boleh tertutup badan komponen
+(rule "via_di_bawah_badan"
+	(constraint disallow via)
+	(condition "A.intersectsCourtyard('U1') || A.intersectsCourtyard('J1') || A.intersectsCourtyard('C1')"))

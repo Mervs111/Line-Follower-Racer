@@ -11,6 +11,7 @@ hardware/
 │   └── ltm.pretty/          footprint SEMENTARA (lihat checklist)
 ├── pcb-utama/               **PCB utama baru** (KiCad 10, 22/10): outline + gambar bantu, skematik digambar user
 ├── ltm-main/                PCB utama v2 lama (13/10, kabel pita IDC), tidak dipakai lagi
+├── sensor-tht/              **PCB sensor THT rev A** (14/12, LED + fototransistor 3 mm, tanpa PTH, belum dicetak)
 ├── sensor-garis/            **PCB sensor terbaru buatan user** (KiCad 10, 12 QRE1113GR + CD74HC4067);
 │                            riwayat revisi di sensor-garis/REVISI.md
 ├── outline/                 outline simetris PCB sensor (DXF) dari layout user
