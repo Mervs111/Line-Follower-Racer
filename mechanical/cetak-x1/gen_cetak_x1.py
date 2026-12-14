@@ -13,7 +13,7 @@ posisi lubang dan kaki THT dibaca langsung dari KiCad (PCB utama rev B, PCB sens
   rangka interface  pelat 2,5 mm + 4 kaki di baut M3 PCB utama, memikul board interface (dari konsep v18; boss depan
                     dipapas supaya tidak di atas tepi ESP32 DevKit)
   velg              untuk ban silikon O36 x 19 (beli jadi 33, dipotong user 13/12): dudukan polos selebar ban, 5 jari-jari Y di muka
-                    luar, lubang D O3,25 untuk as N20 (masuk + lem). Ban TPU O34 x 18 (22/11) tidak dipakai lagi
+                    luar, lubang D O3,3 + 3 rusuk penjepit untuk as N20 (ditekan; 14/12). Ban TPU O34 x 18 (22/11) tidak dipakai lagi
   skid sensor       tumpuan depan di bawah lubang H1/H2 PCB sensor, mur M3 tertanam (dipakai selama ball caster belum
                     ada; ball caster di RAB belum punya ukuran)
   spacer sensor     cincin 4,6 mm di antara PCB sensor dan sasis (12/12: 3,6 -> 4,6, sasis naik 1 mm karena roda O36)
@@ -163,10 +163,21 @@ def ring(x, y, ro, ri, n=96):
     return circ(x, y, ro, n).difference(circ(x, y, ri, n))
 
 
-def d_hole(x, y, d, flat):
-    """lubang D as N20: lingkaran O d, sisi rata sejauh flat dari pusat (as asli O3, tebal di sisi rata 2,5)"""
+def d_hole(x, y, d, flat, rib=None):
+    """lubang D as N20: lingkaran O d, sisi rata sejauh flat dari pusat (as asli O3, tebal di sisi rata 2,5).
+    rib = jari-jari ujung 3 rusuk penjepit (crush rib) di sisi bulat: satu di seberang sisi rata (mendorong as ke sisi
+    rata, jadi tidak oglek), dua mendatar di kiri-kanan (menjepit tanpa menarik as dari sisi rata); rusuk tergerus waktu as ditekan, jadi tahan selisih ukuran printer"""
     r = d / 2
-    return circ(x, y, r, 40).intersection(sbox(x - r, y - r, x + r, y + flat))
+    h = circ(x, y, r, 48).intersection(sbox(x - r, y - r, x + r, y + flat))
+    if rib is None:
+        return h
+    ribs = []
+    for a in (-90.0, 0.0, 180.0):
+        t = math.radians(a)
+        c, s_ = math.cos(t), math.sin(t)
+        loc = [(r + 0.2, -0.45), (rib, -0.15), (rib, 0.15), (r + 0.2, 0.45)]      # trapesium: alas 0,9, ujung 0,3
+        ribs.append(Polygon([(x + u * c - v * s_, y + u * s_ + v * c) for u, v in loc]))
+    return h.difference(unary_union(ribs))
 
 
 def fillet_dense(right, mirror=True):
@@ -517,13 +528,17 @@ V_CH = 0.4                                       # serongan tepi dudukan (2 ting
 # As N20 O3, tebal di sisi rata 2,5 -> kelonggaran nominal 0,2 di jari-jari dan di sisi rata. 24/11: O3,1 / 1,05
 # (kelonggaran 0,05) terlalu sesak di cetakan pertama; lubang kecil FDM jadi ±0,1-0,2 lebih kecil dari STL.
 # 13/12: O3,4 / 1,2 (velg ban silikon) longgar sekali -> O3,25 / 1,1 (di antara keduanya, sisi rata 0,1 dari as)
-V_BORE = (3.25, 1.1, 8.0)
-BORE_TEST = [(3.2, 1.05), V_BORE[:2], (3.3, 1.15)]   # blok uji: 1 / 2 / 3 takik, velg = lubang 2
+# 14/12: O3,25 / 1,1 masih longgar (as berputar di lubang dan velg lepas) -> lubang O3,3 / sisi rata 1,0 (tepat as)
+# + 3 rusuk penjepit ujung r 1,40 (jepitan 0,1 di jari-jari as 1,5). Ukuran lubang dari printer tidak lagi menentukan:
+# yang menjepit rusuk, yang mengunci putaran sisi rata.
+V_BORE = (3.3, 1.0, 8.0, 1.40)                   # diameter, sisi rata, dalam, jari-jari ujung rusuk
+BORE_TEST = [(3.3, 1.0, 1.45), (3.3, 1.0, 1.40), (3.3, 1.0, 1.35)]   # blok uji: 1 / 2 / 3 takik = jepit 0,05 / 0,10 / 0,15
 
 
-def bore_cut(p, x, y, d, flat, z1, depth):
-    """lubang D dari muka atas z1 ke bawah sedalam depth, mulutnya diserong 2 tingkat supaya as mudah masuk"""
-    p.cut(z1 - depth, z1, d_hole(x, y, d, flat))
+def bore_cut(p, x, y, d, flat, z1, depth, rib=None):
+    """lubang D dari muka atas z1 ke bawah sedalam depth, mulutnya diserong 2 tingkat supaya as mudah masuk (rusuk mulai
+    di bawah serongan)"""
+    p.cut(z1 - depth, z1, d_hole(x, y, d, flat, rib))
     p.cut(z1 - 0.8, z1, d_hole(x, y, d + 0.4, flat + 0.2))
     p.cut(z1 - 0.4, z1, d_hole(x, y, d + 0.8, flat + 0.4))
 
@@ -581,8 +596,8 @@ def make_velg():
     lugs = unary_union([circ(*polar(3.5, math.pi / 2 + 2 * math.pi / 5 * (k + 0.5)), 0.55, 20) for k in range(5)])
     p.cut(0.0, 0.8, lugs)                                                              # 5 lubang baut hias
     p.cut(0.0, 0.4, circ(0, 0, 2.2, 40))                                               # cekungan tutup tengah
-    d, flat, depth = V_BORE
-    bore_cut(p, 0, 0, d, flat, W_T, depth)
+    d, flat, depth, rib = V_BORE
+    bore_cut(p, 0, 0, d, flat, W_T, depth, rib)
     return p
 
 
@@ -625,11 +640,12 @@ def make_spacer(x, y):
 
 
 def make_bore_test():
-    """blok uji lubang D (BORE_TEST): kiri ke kanan O3,2 / 3,25 / 3,3, ditandai 1 / 2 / 3 takik di sisi depan"""
+    """blok uji lubang D (BORE_TEST): kiri ke kanan rusuk jepit 0,05 / 0,10 / 0,15, ditandai 1 / 2 / 3 takik di sisi
+    depan; velg memakai lubang 2"""
     p = Layered("Uji lubang as").add(0.0, 10.0, rrect(-15.0, 15.0, -5.0, 5.0, 1.0))
-    for k, (d, flat) in enumerate(BORE_TEST):
+    for k, (d, flat, rib) in enumerate(BORE_TEST):
         x = -9.0 + 9.0 * k
-        bore_cut(p, x, 0.0, d, flat, 10.0, V_BORE[2])
+        bore_cut(p, x, 0.0, d, flat, 10.0, V_BORE[2], rib)
         for j in range(k + 1):
             xt = x - 1.2 * k + 2.4 * j
             p.cut(9.0, 10.0, sbox(xt - 0.4, -5.1, xt + 0.4, -4.3))
