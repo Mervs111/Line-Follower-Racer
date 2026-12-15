@@ -21,6 +21,8 @@ Entri terbaru di atas.
   03/12. **Koreksi user: barang datang 01/12, disolder 02/12.** Logbook tim (baris 03/12 dihapus, isinya pindah ke
   01/12), pekan 14, dan draf repo diubah. Karena cap GPS foto menyolder 01/12 21.06–21.14, 01/12 ditulis "mulai
   menyolder" dan 02/12 "penyolderan dilanjutkan".
+- Laporan (Claude Doc): dua tempat yang menulis "dirakit dan diuji sejak 11/12" (tabel perubahan dan baris Prototipe)
+  diganti "komponen disolder sejak 01/12, diuji per bagian sejak 11/12" supaya cocok dengan logbook (disetujui user).
 
 ## 15/12/2026 (bukti foto)
 
