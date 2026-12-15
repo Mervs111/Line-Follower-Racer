@@ -4,6 +4,21 @@ Catatan apa yang dikerjakan tiap hari di repo (oleh user dan Claude Code), diran
 logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi kegiatan tim yang benar-benar terjadi.
 Entri terbaru di atas.
 
+## 15/12/2026 (laporan disamakan, perhitungan dipendekkan)
+
+- **Google Doc laporan kelompok disamakan dengan laporan Claude Doc** (permintaan user), lewat konektor Google Docs:
+  ringkasan, Bab I (Tabel 1.1, Gambar 1.2, Tabel 1.2 dengan alat ukur + dasar angka, telaah acuan), Bab II.1 dan II.2
+  A–P, Bab III, pustaka [13]–[19], Lampiran B–G. Sampul, lembar pengesahan, dan Tabel peran anggota tidak disentuh.
+- **Perhitungan dipendekkan di kedua laporan** (user: terlalu detail): tinggal tiga rumus (kecepatan, torsi,
+  percepatan hidung terangkat) + Tabel 2.3 dan 2.4. Langkah lengkap dipindah ke `docs/laporan/rincian-perhitungan.md`.
+- Gambar baru di Google Doc: susunan sistem, diagram alir, render PCB, model 3D tanpa OLED, simulator web, halaman
+  kontrol (`docs/laporan/gambar/`).
+- Koreksi: MP1584 yang trimpotnya rusak **diganti modul keluaran tetap 5 V** (sesuai logbook pekan 15), bukan resistor
+  47k; "×36" → "Ø36" di Claude Doc.
+- Dicek: isi kedua laporan dibandingkan per paragraf, nomor tabel/gambar/pustaka urut, tampilan Google Doc dilihat di
+  browser (35 halaman). Belum: daftar isi harus diperbarui manual di Google Docs (konektor tidak bisa).
+- Masih kuning (belum ada datanya): hasil uji sasaran, realisasi belanja + nota, peran anggota, NIP, foto, berita acara.
+
 ## 15/12/2026 (dokumentasi logbook)
 
 - **Dokumentasi 13 logbook mingguan (pekan 4–16) dan logbook tim diisi** (permintaan user: "masukin sekarang"):

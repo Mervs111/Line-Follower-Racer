@@ -246,6 +246,10 @@ odejs` ke PATH.
   dilakukan langsung di Google Doc (edit kecil lewat konektor), bukan dengan mengisi ulang. **11/12**: II.2 A diganti
   perhitungan lengkap gaya bab robot arm (fungsi `perhitungan(w)`, Tabel 2.3–2.14, Gambar 2.1–2.3 render v19), masuk
   Google Doc lewat `gdocs_perhitungan.py`; massa 0,34 kg, torsi 0,118 kgf·cm/roda, lama pakai 3,1–6,0 jam.
+  **15/12: perhitungan dipendekkan (permintaan user, "terlalu detail"): tiga rumus + Tabel 2.3/2.4, jangan dipanjangkan
+  lagi**; rincian di `docs/laporan/rincian-perhitungan.md`. Versi terbaru = Google Doc itu dan Claude Doc
+  https://claude.ai/artifact/XeqLrKohAxSagsoDYoNi93 (isi sama); `gen_laporan.py` dan .docx masih versi lama, jangan dipakai
+  untuk mengisi ulang.
 - Belum ikut rancangan terkini: `docs/skematik-v1.md`, `docs/minsys-v1.md`, `docs/gen_rab_pemeliharaan.py`,
   generator `hardware/tools/`.
 
