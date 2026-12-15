@@ -9,10 +9,15 @@ Entri terbaru di atas.
   sudah mengisi 25/09–02/10 dengan gambar di kolom Dokumentasi, tidak diubah): tabel ditambah 20 baris, 37 entri
   05/10–15/12 dari `docs/logbook/logbook-utama.md`; kolom Dokumentasi diisi penanda `[[gambar: ...]]` untuk diganti
   gambar. Dicek ulang: 41 baris, isi sama persis dengan logbook utama.
-- **Salinan template logbook mingguan**: template di Drive ternyata `.docx` (mode Office) → konektor Google Docs bisa
-  membaca tapi tidak bisa menulis ("must not be an Office file"). Satu salinan .docx "Logbook Pekan 01" sudah dibuat
-  di folder Logbook Mingguan (belum terisi). File › Save as Google Docs dari browser pane diblokir (membuka tab baru),
-  jadi perlu diklik user; sesudah ada versi Google Docs, 16 salinan diisi dari `docs/logbook/minggu-XX.md`.
+- **16 logbook mingguan perseorangan di Drive terisi** (folder "Logbook Mingguan"): template `.docx` tidak bisa ditulis
+  konektor Google Docs, jadi user menjalankan Save as Google Docs; dari versi Google Docs itu dibuat 16 salinan
+  "Logbook Pekan NN - Mararevi Subagyo" (URL `/copy?title=…&copyDestination=<folder>` di browser pane), lalu diisi
+  dari `minggu-XX.md` oleh 3 subagent paralel (skrip `isi_pekan.py`: sel pekan + peran, 4 kotak isian, bukti).
+  Gambar kotak kosong bawaan template diganti garis tepi paragraf supaya isi berada di dalam kotak. Dicek ulang
+  ke-16 dokumen (isi sama dengan draf, bullet, garis kotak, tanpa teks tebal): semua lulus. Salinan .docx pekan 01 yang
+  sempat dibuat dipindah ke Trash. ID dokumen per pekan di `docs/logbook/README.md`. Masih untuk user: menit,
+  capaian praktik, paraf, gambar bukti, dan penanda `[[...]]` (pekan 1–3 kosong seluruhnya, pekan 4, 6, 7, 13–15
+  sebagian).
 - **Laporan disesuaikan dengan Pedoman Pelaksanaan PjBL + Panduan Persiapan Demo Akhir** (permintaan user, PDF di
   Downloads): Claude Doc https://claude.ai/artifact/XeqLrKohAxSagsoDYoNi93. Tabel 1.2 sasaran diberi alat ukur + dasar
   angka; 1.3 telaah acuan 5 pustaka 2022–2025 (DOI dicek: PeerJ CS meta-analisis line follower, IASC 2023 PID

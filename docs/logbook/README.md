@@ -43,3 +43,31 @@ Dokumentasi mingguan (foto/screenshot kegiatan), masing-masing dengan keterangan
 - Nama proyek di template: "Line Follower Microcontroller"; di charter:
   "Robot Line Tracer Micro". Sebaiknya diseragamkan.
 - Isi kegiatan harus sejalan dengan milestone di project charter.
+
+## Logbook mingguan perseorangan (Lampiran C pedoman) di Google Drive
+Folder Drive "Logbook Mingguan" (`1u3GZJ3V0yTULbEwInNxEpwEpWwAHv2qc`, dibagikan lewat link: semua file di dalamnya
+terlihat oleh pemegang link folder). Template Google Docs `13Uzlb_RtpYyzHpiFmZ5OY6ctG3JiCz7kuohysjRtJdE` (hasil
+Save as Google Docs dari `Template Logbook Personal.docx`). Pekan 1 = 31/08/2026. Isi diambil dari
+`minggu-XX.md`; menit, capaian praktik, paraf, dan gambar bukti diisi user/pembimbing.
+
+| Pekan | Google Doc |
+|---|---|
+| 01 | `1Id7MZxKtUIOpCMBgVZplT0SCNs33BdzlhiErrf6oOV8` |
+| 02 | `1xGQLKoT3hJGsZco2ZRXdlu-RoX7owJOMki53Jeq3dFI` |
+| 03 | `1e0QUsf-cHGQ3hcr7QDCJvKe7_K0EBVi_C19Ljs9s968` |
+| 04 | `1F5HhRU-0JALLdJdsVAaVdGWyhBNrye1Iz-9nSSasdH8` |
+| 05 | `1e3dzR3UGlDn9ScJsDLGO2x5bShFbNpMFbuF6-EnECAE` |
+| 06 | `1mBGBl0ZNB2XoAgfId74QdiN7zNbD2-EqfNc1uaPIqIo` |
+| 07 | `1bFPock5v-c3DC5s_IS6msaQRSgYDnHmC9q18T8ew2gk` |
+| 08 | `1yLPITVW137ah5SLtgXwBGKd07a5LHcY3O7BtYEwcfNU` |
+| 09 | `1NZ4lhzRWoPe7WRgjQIAlwxO2sV7eDOkAPoG1iyboKCI` |
+| 10 | `1e-E0UZGn-V3rOO2U6S-wPjeY2OsMuSMhIkPCaZR5l5A` |
+| 11 | `140mOgzA27zlEkKcdnwUEl3Ap4gf6jWMYMfj854yLcuY` |
+| 12 | `1c9vJGXlTHX88LEjYbu4RDC73Fuz3Y3fvaZzWpu00E5E` |
+| 13 | `10xSGGL1Z8UfY-Y2zkFcUxbBPaWZFoLy6PeJS9ZnDX-k` |
+| 14 | `1uJw6oN2RyaWQEqSrTLGxFgM9CB7dc4sfqs0TCkCWgmo` |
+| 15 | `1o9XQ3KDGm0TzD-sXNAqjpgnbAfyeXEjNBMiDA_yj9Bo` |
+| 16 | `1RpvUF9jGzuEjxJVh1AoWUSS_bNKD0l8f13yfnvHrU28` |
+
+Tautan: `https://docs.google.com/document/d/<ID>/edit`. Kotak isian template (gambar kotak kosong) diganti garis tepi
+paragraf supaya isi berada di dalam kotak.
