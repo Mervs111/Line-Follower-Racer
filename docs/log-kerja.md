@@ -5,6 +5,19 @@ logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi k
 Entri terbaru di atas.
 
 ## 15/12/2026
+- **Logbook utama diisi** (permintaan user "folder logbook tolong diisiin"): `docs/logbook/logbook-utama.md` +36 baris
+  05/10–15/12, hanya kegiatan yang tercatat di log ini dan riwayat keputusan CLAUDE.md (LFM X2 tidak dimasukkan karena
+  proyek sampingan), foto/nota yang belum ada ditandai `[[...]]`. Folder logbook di Drive belum terbuka (perlu login
+  Google; konektor Google Docs masih pending), jadi format dan nomor minggunya belum diketahui.
+- **Laporan akhir direvisi sebagai Claude Doc** (permintaan user "Perbarui laporan", pakai Claude Docs):
+  https://claude.ai/artifact/XeqLrKohAxSagsoDYoNi93. Struktur Bab II mengikuti laporan PjBL semester 3 kelompok
+  user (Drive, hanya dibaca): ketercapaian target, diagram alir program, sistem kendali (P/PI/PD/PID, alasan PD),
+  perancangan dan perhitungan Tabel 2.3–2.14 dihitung ulang untuk robot sekarang (ban Ø36 × 19, jarak ban 98, tanpa
+  OLED/board interface, pembagi 100k/10k): ±315 g / ±335 g berpemberat, titik berat ±0,6 mm di belakang poros tanpa
+  pemberat → **kantong pemberat wajib diisi** (amaks 2,5 m/s² berpemberat), torsi 0,125 kgf·cm/roda (rated 1,6×).
+  Lalu elektronik + pin, mekanik, firmware + halaman web, tabel uji hardware 04–15/12, Blockly, simulasi, RAB, tabel
+  penyimpangan; Bab III kesimpulan + saran; pustaka (+ Blockly); lampiran (SOP kontrol lewat web). Komentar di doc:
+  untuk lomba tetap kontrol laptop atau OLED dipasang lagi. Gambar 2.2–2.4 (render v19) masih perlu dirender ulang.
 - **Sensor ngawur bertambah sesudah uji jari** (laporan user). Ditelusuri dari file PCB sensor rev D: +3V3 pull-up S7–S12 dan VCC mux hanya lewat satu via di kanan pin 24 (S1–S6 lewat jalur lain) → tersangka baru selain S3, belum diukur. Gambar titik ukur `hardware/sensor-garis/titik-ukur.png`; menunggu angka mentah (putih, udara) dan tegangan dari user. `docs/handover-pcb-sensor-tht.md` ikut.
 
 ## 14/12/2026
