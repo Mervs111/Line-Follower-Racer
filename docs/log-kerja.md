@@ -5,6 +5,21 @@ logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi k
 Entri terbaru di atas.
 
 ## 15/12/2026
+- **Laporan disesuaikan dengan Pedoman Pelaksanaan PjBL + Panduan Persiapan Demo Akhir** (permintaan user, PDF di
+  Downloads): Claude Doc https://claude.ai/artifact/XeqLrKohAxSagsoDYoNi93. Tabel 1.2 sasaran diberi alat ukur + dasar
+  angka; 1.3 telaah acuan 5 pustaka 2022–2025 (DOI dicek: PeerJ CS meta-analisis line follower, IASC 2023 PID
+  kamera, Algorithms 2025 jaringan saraf, Front. Psychol. 2022 blok SD, BJET 2022) + [19] panduan demo; Tabel 2.1
+  format D2 (target, terukur, selisih, alat ukur, status); bagian baru K WBS 16 paket + realisasi RAB, L rumusan
+  optimasi pemberat (n mur M8, maks amaks, **kendala massa ≤ 350 g mengikat**, optimum n = 6, dipilih 4 karena massa
+  belum ditimbang), M pembandingan 10 alternatif + yang dikorbankan, N FMEA 12 mode (RPN, kolom pernah terjadi; 3
+  teratas: S7–S12 224, baterai terkuras 180, velg 168), O uji 3 ulangan, P keputusan keadaan terbaik PD (awal Kp 0,07 /
+  Kd 3,5 / PWM 120); Lampiran E luaran + berkas penguji, F uji prosedur orang luar, G berita acara. Skor S/O/D dan PJ
+  WBS masih usulan / `[[...]]`.
+- **Draf logbook mingguan perseorangan pekan 1–16** (template Lampiran C dari Google Doc user; pekan 16 = 14/12, jadi
+  pekan 1 = 31/08): `docs/logbook/minggu-01.md` … `minggu-16.md`, dari logbook utama + angka di log ini; pekan 1–3
+  belum ada catatan (`[[...]]`), menit/capaian/paraf dikosongkan. Belum disalin ke Drive: folder induk
+  "0. PJBL SEMESTER 5 (PERSONAL)" sudah bisa dilihat tanpa login (folder "Logbook Mingguan" kosong), tapi membuat
+  salinan template butuh login Google di browser pane atau konektor Google Drive.
 - **Logbook utama diisi** (permintaan user "folder logbook tolong diisiin"): `docs/logbook/logbook-utama.md` +36 baris
   05/10–15/12, hanya kegiatan yang tercatat di log ini dan riwayat keputusan CLAUDE.md (LFM X2 tidak dimasukkan karena
   proyek sampingan), foto/nota yang belum ada ditandai `[[...]]`. Folder logbook di Drive belum terbuka (perlu login
