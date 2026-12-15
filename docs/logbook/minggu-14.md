@@ -14,9 +14,8 @@ Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian
 ## Apa yang saya kerjakan pekan ini
 
 - 30/11: belanja komponen offline (resistor THT, kapasitor 100 nF, tombol 6×6, saklar MSK-12D19, header).
-- 01/12: ESP32 terbaca di laptop; membuat pratinjau tampilan menu OLED dari firmware asli; malamnya di lab memasang dan menyolder komponen PCB (PCB sensor, board interface, PCB utama dengan socket ESP32 dan modul TB6612).
-- 02/12: PCB sensor rev D (jumlah via dikurangi); konsep v19 memakai holder 2× 18650.
-- 03/12: menerima barang: QRE1113GR ×12, CD74HC4067M, motor N20, OLED, TB6612, MP1584, 2× 18650, modul charger.
+- 01/12: menerima barang: QRE1113GR ×12, CD74HC4067M, motor N20, OLED, TB6612, MP1584, 2× 18650, modul charger; ESP32 terbaca di laptop; membuat pratinjau tampilan menu OLED dari firmware asli; malamnya di lab mulai memasang dan menyolder komponen PCB (PCB sensor, board interface, PCB utama dengan socket ESP32 dan modul TB6612).
+- 02/12: PCB sensor rev D (jumlah via dikurangi); konsep v19 memakai holder 2× 18650; melanjutkan penyolderan komponen PCB.
 - 04/12: tes hardware pertama (ESP32 dan OLED di breadboard berhasil); sasis diperbarui untuk holder 18650, charger, BMS, dan kantong pemberat; PCB direvisi tanpa PTH.
 - 05/12: PCB utama tanpa PTH selesai dan diaudit, lalu mengirim request cetak ke ELMECH PCB; menyusun draf laporan akhir.
 
@@ -41,6 +40,6 @@ Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian
 ## Bukti dokumentasi gambar
 
 - [[foto/nota belanja 30/11]]
-- Pratinjau OLED, render PCB sensor rev D, [[foto barang datang]], [[foto uji breadboard]], Gerber dan PDF cetak.
+- Pratinjau OLED, render PCB sensor rev D, [[foto uji breadboard]], Gerber dan PDF cetak.
 - Foto pemasangan komponen di lab, 01/12/2026 malam (7 foto, folder Drive "Bukti foto dan video").
 - Gambar lain di Google Doc: [pratinjau OLED](gambar/2026-12-01-pratinjau-oled.png), PCB sensor rev D (2 sisi), [sasis holder 18650](gambar/2026-12-04-sasis-holder-18650.png), PCB utama tanpa PTH.
