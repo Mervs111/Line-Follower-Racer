@@ -4,6 +4,10 @@ Catatan apa yang dikerjakan tiap hari di repo (oleh user dan Claude Code), diran
 logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi kegiatan tim yang benar-benar terjadi.
 Entri terbaru di atas.
 
+## 15/12/2026 (bukti foto)
+
+- Folder Drive "Bukti foto dan video" (`1OiV2VVg1YAf48LS37PNeO8BqKWqflSr5`, di dalam Logbook Mingguan) dibuat; 8 foto + 4 video pemasangan komponen diunggah user. 7 foto 01/12 malam (GPS 21.06–21.14) masuk logbook pekan 14 + kalimat kegiatan 01/12. Belum: foto hot air + 4 video ke pekan 15, logbook tim, `logbook-utama.md`.
+
 ## 15/12/2026
 - **Menit pekan 11 dan 12 diturunkan** (info user: pekan itu tidak banyak kegiatan karena komponen belum datang):
   pekan 11 = 480 (47%), pekan 12 = 600 (59%). Total semester 14.820 dari 16.320 (90,8%), masih di atas batas 90%
