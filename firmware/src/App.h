@@ -34,6 +34,7 @@ extern int8_t muxHold;  // uji mux: kanal 0..15 ditahan (perintah mux), -1 = mat
 bool startRoute(uint8_t routeNo);  // 0-based
 bool startFollow();
 void startCalibration(bool spin);
+void startWhiteCalibration(uint16_t ms, uint16_t blackRaw);  // robot diam, 12 sensor di atas putih
 void finishCalibration();
 void startMotorTest(int left, int right, uint32_t ms);
 // Kemudi manual dari halaman web: motor jalan sampai MANUAL_DEADMAN_MS sesudah perintah terakhir (koneksi putus =
@@ -51,6 +52,7 @@ extern uint32_t runStartMs, runTimeMs;
 extern uint8_t runIndexReached;
 extern const char* runMessage;
 extern bool calSpin;
+extern bool calWhite;  // kalibrasi yang sedang berjalan = kalibrasi putih
 extern uint32_t calStartMs;
 extern uint16_t calDurationMs;
 

@@ -59,7 +59,10 @@ void LineFollower::calibrationStart() {
   for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
     workMin_[i] = 4095;
     workMax_[i] = 0;
+    workSum_[i] = 0;
+    workSumSq_[i] = 0;
   }
+  workCount_ = 0;
 }
 
 void LineFollower::calibrationUpdate() {
@@ -67,7 +70,10 @@ void LineFollower::calibrationUpdate() {
   for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
     if (raw_[i] < workMin_[i]) workMin_[i] = raw_[i];
     if (raw_[i] > workMax_[i]) workMax_[i] = raw_[i];
+    workSum_[i] += raw_[i];
+    workSumSq_[i] += (uint32_t)raw_[i] * raw_[i];
   }
+  workCount_++;
   // tampilan bar tetap hidup selama kalibrasi: normalisasi dengan rentang yang sedang dikumpulkan
   for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
     int32_t range = (int32_t)workMax_[i] - workMin_[i];
@@ -93,10 +99,38 @@ bool LineFollower::calibrationFinish(bool save) {
       allNew = false;
     }
   }
+  calNoisyMask_ = 0;
   updateCalState();
   if (any && save) saveCalibration();
   haveRead_ = false;  // bacaan berikutnya memakai kalibrasi baru
   return allNew && calBadMask_ == 0;
+}
+
+// Memakai rata-rata dan simpangan baku, bukan min/max: satu lonjakan ADC tidak menggagalkan sensor yang sehat,
+// sedangkan kontak putus-nyambung (sering pindah jauh) tetap ketahuan.
+bool LineFollower::calibrationFinishWhite(uint16_t blackRaw, bool save) {
+  calNoisyMask_ = 0;
+  bool any = false;
+  for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
+    calMin_[i] = 0;  // 0/0 = sensor mati, sama dengan calibrationFinish()
+    calMax_[i] = 0;
+    if (workCount_ == 0) continue;
+    uint32_t mean = (workSum_[i] + workCount_ / 2) / workCount_;
+    uint64_t sq = (uint64_t)workSum_[i] * workSum_[i] / workCount_;
+    uint32_t variance = (uint32_t)((workSumSq_[i] - sq) / workCount_);
+    if (variance > (uint32_t)Config::WHITE_CAL_MAX_STD * Config::WHITE_CAL_MAX_STD) {
+      calNoisyMask_ |= (uint16_t)(1u << i);
+      continue;
+    }
+    if (mean + Config::WHITE_CAL_MIN_RANGE > blackRaw) continue;  // terlalu gelap untuk putih
+    calMin_[i] = (uint16_t)mean;
+    calMax_[i] = blackRaw;
+    any = true;
+  }
+  updateCalState();
+  if (any && save) saveCalibration();
+  haveRead_ = false;
+  return calBadMask_ == 0;
 }
 
 // Sensor rentang < MIN_CAL_RANGE = mati (calBadMask_). Robot boleh jalan kalau sensor tengah (S6, S7) baik dan

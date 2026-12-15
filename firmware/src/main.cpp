@@ -21,6 +21,8 @@ uint32_t runStartMs = 0, runTimeMs = 0;
 uint8_t runIndexReached = 0;
 const char* runMessage = "";
 bool calSpin = false;
+bool calWhite = false;
+static uint16_t calBlackRaw = Config::WHITE_CAL_BLACK_RAW;
 uint32_t calStartMs = 0;
 uint16_t calDurationMs = 10000;
 int8_t muxHold = -1;
@@ -148,13 +150,44 @@ bool startFollow() {
 void startCalibration(bool spin) {
   if (mode != MODE_IDLE) stopAll(nullptr);
   calSpin = spin;
+  calWhite = false;
   calStartMs = millis();
   robot.calibrationStart();
   robot.beep(60);
   mode = MODE_CALIB;
 }
 
+void startWhiteCalibration(uint16_t ms, uint16_t blackRaw) {
+  startCalibration(false);
+  calWhite = true;
+  calDurationMs = ms;
+  calBlackRaw = blackRaw;
+}
+
+// Alasan gagal per sensor, lalu apakah robot tetap bisa jalan.
+static void finishWhiteCalibration() {
+  bool ok = robot.calibrationFinishWhite(calBlackRaw, true);
+  mode = MODE_IDLE;
+  robot.beep(ok ? 60 : 400);
+  if (ok) {
+    Out.printf("Kalibrasi putih berhasil, disimpan ke NVS (hitam dianggap %u)\n", (unsigned)calBlackRaw);
+    return;
+  }
+  Out.print(F("Kalibrasi putih GAGAL di"));
+  for (uint8_t i = 0; i < LineFollower::SENSOR_COUNT; i++) {
+    uint16_t bit = (uint16_t)(1u << i);
+    if (robot.calibrationBadMask() & bit)
+      Out.printf(" S%u (%s)", i + 1, (robot.calibrationNoisyMask() & bit) ? "loncat-loncat" : "terlalu gelap");
+  }
+  Out.println(robot.isCalibrated() ? F(": sensor itu tidak dipakai, robot tetap bisa jalan.")
+                                   : F(": robot belum bisa jalan."));
+}
+
 void finishCalibration() {
+  if (calWhite) {
+    finishWhiteCalibration();
+    return;
+  }
   if (calSpin) robot.stop();
   bool ok = robot.calibrationFinish(true);
   mode = MODE_IDLE;

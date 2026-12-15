@@ -41,6 +41,7 @@ Ketik `help` untuk daftar perintah. Untuk tes pertama **angkat robot** (roda tid
 | `raw` | 12 angka; di atas putih kecil, di atas hitam besar | semua sama / acak: cek kabel JST XH 8, mux, `MUX_S0..S3` |
 | geser garis dari kiri ke kanan | angka naik berurutan S1 → S12 | terbalik: `SENSOR_REVERSED = true` |
 | satu sensor ditutup, tetangganya ikut naik | — | bocor antar kanal: naikkan `MUX_SETTLE_US` (4 → 10) |
+| `cal putih` (robot diam, 12 sensor di atas putih, 2 s) | "Kalibrasi putih berhasil", min = angka putih, max = 3200 | S.. (loncat-loncat): kontak/solderan; S.. (terlalu gelap): sensor tidak di atas putih atau LED mati. Angka hitam lain: `cal putih 2000 <hitam>` |
 | `cal` lalu geser robot melintasi garis 3 s | "Kalibrasi berhasil" + tabel min/max | GAGAL S…: sensor itu tidak pernah melihat garis + lantai, ulangi |
 | `cal 3000 putar` | robot berayun kiri-kanan sendiri, lalu berhasil | ayunan terlalu kecil/besar: ubah `CAL_SWING_MS` |
 | `pos` | nilai 0–1000 per sensor, `pos` ≈ 0 saat garis di tengah, + saat garis di kanan robot | tanda terbalik = urutan sensor terbalik (lihat di atas) |
@@ -128,6 +129,7 @@ asli.** Wi-Fi **nyala bawaan**.
 | 1 Mulai | "Mulai rute" / "Ikuti garis saja" | hitung mundur 3 s (buzzer), "Indeks 2/6 · 1.8 s", lalu "Terakhir: Selesai ..."; tombol mati + peringatan selama belum kalibrasi |
 | 2 Pilih rute | klik salah satu rute | `rute pilih N`, rute ditandai, tetap terpilih sesudah robot dimatikan |
 | 3 Kalibrasi | pilih lama (bawaan 10 s, 3–30 s), "Geser tangan", lalu geser robot sampai **semua 12 sensor** melewati garis hitam dan lantai putih | bilah sesuai lama, "Kalibrasi berhasil dan disimpan."; tabel min/max/beda tiap sensor: **OK** (beda ≥ 1000), lemah (< 1000), gagal (< 100, nilai lama dipakai), belum (masih 0/4095) |
+| 3 Kalibrasi: putih saja (15/12) | robot diam, semua 12 sensor di atas putih, "Kalibrasi putih" (2 s) | "Kalibrasi putih berhasil..." atau daftar sensor yang loncat-loncat / terlalu gelap. **Wajib dicek sesudahnya** di menu Lihat sensor: geser garis melewati S1–S12, tiap bar harus penuh (nilai hitam 3200 tidak diukur, dan sensor yang macet di angka kecil tidak ketahuan di putih) |
 | 4 Lihat sensor | geser robot di atas garis | bar S1–S12 + penanda posisi + tanda cabang; "nilai mentah" = 0–4095 |
 | 4 Lihat sensor: Rekam / Uji kanal mux | Rekam 10 s; − / + kanal (perintah `mux <0-15>`, `mux off`) | file CSV terunduh; pin S3 IC mux (pin 13) ±3,3 V di kanal 8–15, 0 V di kanal 0–7 |
 | 5 Atur PID | ubah Kp, "Terapkan", lalu "Simpan" | log "kp ... kd ...", nilai tetap sesudah robot dimatikan |

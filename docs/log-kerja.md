@@ -4,6 +4,20 @@ Catatan apa yang dikerjakan tiap hari di repo (oleh user dan Claude Code), diran
 logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi kegiatan tim yang benar-benar terjadi.
 Entri terbaru di atas.
 
+## 15/12/2026 (kalibrasi putih)
+
+- **Kalibrasi putih** (permintaan user, saran temannya; kalibrasi geser tetap ada): robot diam dengan 12 sensor di atas
+  putih selama 2 s. Putih tiap sensor = rata-rata bacaan, hitam tidak diukur dan dianggap **3200** (hitam S1–S6 robot asli
+  3233–4094; S7–S12 belum pernah dicatat). Sensor dengan simpangan baku > 150 (loncat-loncat) atau kurang dari 500 di
+  bawah angka hitam (terlalu gelap) dimatikan, alasannya ditulis per sensor. Library `calibrationFinishWhite()`,
+  konsol `cal putih [ms] [hitam]`, tombol "Kalibrasi putih" + isian "Angka hitam" di menu Kalibrasi halaman web.
+- **Batasnya**: tidak memperbaiki S7–S12 kalau sebabnya jalur listrik; sensor yang macet di angka kecil terlihat seperti
+  putih sempurna, jadi sesudahnya garis wajib digeser melewati S1–S12 di menu Lihat sensor.
+- Dicek: uji library asli dengan sensor tiruan (angka putih robot 14/12; sehat, lonjakan ADC, putus-nyambung, S7–S12
+  acak, gelap terus, garis tertinggal di bawah S6/S7) semua lulus; halaman web dengan robot tiruan; build core 2.0.17
+  (72%) dan 4.0.0; simulator 10/10 LULUS, gabungan Wokwi dibuat ulang. **Belum dicoba di robot.** Artifact simulator
+  belum dipublish ulang (tidak terbuka dari akun Claude ini); isinya tidak berubah untuk pemakai.
+
 ## 15/12/2026 (laporan disamakan, perhitungan dipendekkan)
 
 - **Google Doc laporan kelompok disamakan dengan laporan Claude Doc** (permintaan user), lewat konektor Google Docs:

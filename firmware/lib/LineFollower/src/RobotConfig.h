@@ -41,6 +41,11 @@ constexpr uint16_t LINE_THRESHOLD = 500;    // nilai ternormalisasi (0-1000) yan
 constexpr uint16_t NOISE_FLOOR = 150;       // nilai di bawah ini tidak ikut rata-rata posisi
 constexpr uint16_t LOST_SUM = 300;          // jumlah nilai di atas NOISE_FLOOR di bawah ini = garis hilang
 constexpr uint16_t MIN_CAL_RANGE = 100;     // selisih max-min mentah minimal supaya sensor dianggap terkalibrasi
+// Kalibrasi putih (robot diam di atas putih, 15/12): nilai hitam tidak diukur, jadi dipakai angka ini. Hitam S1..S6
+// robot asli terbaca 3233-4094 (14/12); S7..S12 dan hitam arena belum diukur. (UKUR)
+constexpr uint16_t WHITE_CAL_BLACK_RAW = 3200;
+constexpr uint16_t WHITE_CAL_MIN_RANGE = 500;  // putih lebih dekat dari ini ke nilai hitam = sensor terlalu gelap
+constexpr uint16_t WHITE_CAL_MAX_STD = 150;    // simpangan baku saat robot diam di atas ini = sensor loncat-loncat
 constexpr uint8_t CAL_SPIN_PWM = 70;        // kecepatan ayun saat kalibrasi otomatis
 constexpr uint16_t CAL_SWING_MS = 150;      // lama tiap seperempat ayunan (kanan, kiri, kiri, kanan) (UKUR)
 

@@ -68,12 +68,19 @@ class LineFollower {
   void calibrationStart();
   void calibrationUpdate();
   bool calibrationFinish(bool save = true);
+  // Penutup untuk kalibrasi putih: calibrationStart(), calibrationUpdate() berulang selagi robot DIAM dengan ke-12
+  // sensor di atas putih, lalu fungsi ini. Putih tiap sensor = rata-rata bacaan, hitam = blackRaw (tidak diukur).
+  // Sensor yang bacaannya loncat-loncat atau terlalu gelap dimatikan. Tidak bisa mengenali sensor yang macet di angka
+  // kecil (terlihat seperti putih sempurna): cek dengan menggeser garis. Return true kalau ke-12 sensor baik.
+  bool calibrationFinishWhite(uint16_t blackRaw = Config::WHITE_CAL_BLACK_RAW, bool save = true);
   // Muat kalibrasi dari NVS (begin() sudah memanggilnya). false kalau belum pernah kalibrasi.
   bool loadCalibration();
   bool saveCalibration();
   bool isCalibrated() const { return calibrated_; }
   // Bit i = 1 kalau sensor S(i+1) gagal di kalibrasi terakhir (beda gelap-terang terlalu kecil).
   uint16_t calibrationBadMask() const { return calBadMask_; }
+  // Bagian dari calibrationBadMask() yang gagal karena loncat-loncat di kalibrasi putih terakhir.
+  uint16_t calibrationNoisyMask() const { return calNoisyMask_; }
   // Urutan sensor dibalik (S1 <-> S12) tanpa mengubah kode, mis. kalau "garis di kiri" terbaca di kanan. Kalibrasi
   // ikut dibalik; di NVS kalibrasi selalu disimpan menurut urutan kanal mux, jadi tidak rusak saat urutan diganti.
   void setSensorReversed(bool reversed);
@@ -307,7 +314,11 @@ class LineFollower {
   uint16_t calMax_[SENSOR_COUNT];
   uint16_t workMin_[SENSOR_COUNT];
   uint16_t workMax_[SENSOR_COUNT];
+  uint32_t workSum_[SENSOR_COUNT] = {};    // jumlah dan jumlah kuadrat bacaan selama kalibrasi (kalibrasi putih)
+  uint64_t workSumSq_[SENSOR_COUNT] = {};
+  uint32_t workCount_ = 0;
   uint16_t calBadMask_ = 0;
+  uint16_t calNoisyMask_ = 0;
   bool sensorReversed_ = Config::SENSOR_REVERSED;
   void updateCalState();   // hitung calBadMask_ + calibrated_ dari rentang calMin_/calMax_
   void reverseCal();

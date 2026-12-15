@@ -23,6 +23,7 @@ RLEN = [6, 9]
 # min/max kalibrasi tiruan = angka mentah robot asli 14/12 (putih / hitam, foto user); S10 sengaja lemah
 CMIN = [621, 42, 5, 47, 629, 50, 64, 50, 45, 2293, 75, 42]
 CMAX = [4049, 4094, 3346, 3233, 4053, 4074, 3900, 3850, 3700, 3090, 3800, 3880]
+CMIN0 = list(CMIN)
 N = 12
 
 lock = threading.Lock()
@@ -54,7 +55,19 @@ def step():
     t = now()
     if s["mode"] == "calib" and t - s["mode_t"] >= s["cal_dur"]:
         s["mode"], s["cal"] = "idle", 1
-        out("Kalibrasi berhasil, disimpan ke NVS\n")
+        if s.get("cw"):  # tiruan meniru library: putih = CMIN, hitam = angka dari halaman, S10 terlalu gelap kalau < 500
+            CMAX[:] = [s["black"]] * N
+            bad = [i for i in range(N) if CMAX[i] - CMIN0[i] < 500]
+            CMIN[:] = [0 if i in bad else CMIN0[i] for i in range(N)]
+            for i in bad:
+                CMAX[i] = 0
+            if bad:
+                out("Kalibrasi putih GAGAL di" + "".join(f" S{i + 1} (terlalu gelap)" for i in bad) +
+                    ": sensor itu tidak dipakai, robot tetap bisa jalan.\n")
+            else:
+                out(f"Kalibrasi putih berhasil, disimpan ke NVS (hitam dianggap {s['black']})\n")
+        else:
+            out("Kalibrasi berhasil, disimpan ke NVS\n")
     if s["mode"] == "route":
         idx = int((t - s["mode_t"]) / 1.4) + 1
         if idx > s["route_n"]:
@@ -95,7 +108,7 @@ def status(q):
          "wf": {"st": "Hotspot", "ap": "LFM-X1", "apip": "192.168.4.1", "apn": 1, "ssid": "", "ip": "-", "rssi": 0},
          "btn": s["btn"], "oled": 0}
     if s["mode"] == "calib":
-        d.update(ct=int((t - s["mode_t"]) * 1000), cd=int(s["cal_dur"] * 1000))
+        d.update(ct=int((t - s["mode_t"]) * 1000), cd=int(s["cal_dur"] * 1000), cw=int(s.get("cw", 0)))
     if s["mode"] == "route":
         d.update(ri=min(s["route_n"], int((t - s["mode_t"]) / 1.4) + 1), rn=s["route_n"],
                  rms=int((t - s["mode_t"]) * 1000))
@@ -124,7 +137,12 @@ def command(line):
     c = w[0]
     if c == "help":
         out("--- (pratinjau) perintah sama dengan serial: info, m, stop, cal, kp, kd, spd, acc, simpan, jalan, rute ...\n")
+    elif c == "cal" and len(w) > 1 and w[1] == "putih":
+        s.update(mode="calib", mode_t=now(), cal_dur=int(w[2]) / 1000 if len(w) > 2 else 2.0, cw=1,
+                 black=int(w[3]) if len(w) > 3 else 3200)
+        out(f"kalibrasi putih {int(s['cal_dur'] * 1000)} ms, robot jangan digeser...\n")
     elif c == "cal":
+        s["cw"] = 0
         s.update(mode="calib", mode_t=now(), cal_dur=int(w[1]) / 1000 if len(w) > 1 else 10.0)
         out(f"kalibrasi {int(s['cal_dur'] * 1000)} ms{' (robot berayun)' if 'putar' in w else ', geser robot melintasi garis'}...\n")
     elif c == "mux":

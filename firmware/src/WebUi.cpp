@@ -197,7 +197,8 @@ void handleStatus(const char* q) {
   respLen = 0;
   add("{\"m\":\"%s\",\"up\":%lu,\"bat\":%u,\"low\":%d,\"cal\":%d", modeCode(), (unsigned long)now,
       (unsigned)robot.batteryMillivolts(), robot.batteryLow() ? 1 : 0, robot.isCalibrated() ? 1 : 0);
-  if (mode == MODE_CALIB) add(",\"ct\":%lu,\"cd\":%u", (unsigned long)(now - calStartMs), (unsigned)calDurationMs);
+  if (mode == MODE_CALIB)
+    add(",\"ct\":%lu,\"cd\":%u,\"cw\":%d", (unsigned long)(now - calStartMs), (unsigned)calDurationMs, calWhite ? 1 : 0);
 
   // sensor: position() membaca ulang kalau bacaan terakhir > 0,5 ms (saat berjalan biasanya baru dari PID). Saat
   // kalibrasi tidak dibaca ulang: bar diisi calibrationUpdate() dengan rentang yang sedang dikumpulkan.

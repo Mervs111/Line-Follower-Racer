@@ -20,6 +20,10 @@ Pesan pembuka yang disarankan:
   dipilih (bawaan 10 s), urutan sensor bisa dibalik (`sensor balik`), rekam CSV + uji kanal mux (`mux <0-15>`) di menu
   Lihat sensor. Velg: lubang as Ø3,3 + 3 rusuk penjepit (belum dicetak).
 
+- **Kalibrasi putih (15/12, permintaan user, saran temannya)**: tombol "Kalibrasi putih" di menu Kalibrasi / `cal putih [ms]
+  [hitam]`. Robot diam di putih 2 s, hitam dianggap 3200 (bisa diganti), sensor loncat-loncat atau terlalu gelap
+  dimatikan. Tidak memperbaiki S7–S12 kalau sebabnya jalur listrik. Belum dites di robot; robot sekarang ada di user.
+
 - **Lomba IARC XII SD 9–10/01/2027.** Robot X1 sudah dirakit dari PCB tercetak (PCB sensor rev D ber-PTH, PCB utama
   tanpa PTH dari ELMECH), ban silikon Ø36 dipotong 19 mm di velg cetak, badan cetak lama.
 - **13/12 sore: OLED + board interface dibuang** (tombol ATAS terbaca terus, penyebab tidak dicari lagi). Robot
