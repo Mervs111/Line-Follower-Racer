@@ -5,6 +5,14 @@ logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi k
 Entri terbaru di atas.
 
 ## 15/12/2026
+- **Logbook tim di Google Doc "LOGBOOK P01-5" diisi** (doc user, `1MKxH2nE8frjTFHmsXFFePyuAQ6z6fGzZI2Z6_6Ams7Y`; user
+  sudah mengisi 25/09–02/10 dengan gambar di kolom Dokumentasi, tidak diubah): tabel ditambah 20 baris, 37 entri
+  05/10–15/12 dari `docs/logbook/logbook-utama.md`; kolom Dokumentasi diisi penanda `[[gambar: ...]]` untuk diganti
+  gambar. Dicek ulang: 41 baris, isi sama persis dengan logbook utama.
+- **Salinan template logbook mingguan**: template di Drive ternyata `.docx` (mode Office) → konektor Google Docs bisa
+  membaca tapi tidak bisa menulis ("must not be an Office file"). Satu salinan .docx "Logbook Pekan 01" sudah dibuat
+  di folder Logbook Mingguan (belum terisi). File › Save as Google Docs dari browser pane diblokir (membuka tab baru),
+  jadi perlu diklik user; sesudah ada versi Google Docs, 16 salinan diisi dari `docs/logbook/minggu-XX.md`.
 - **Laporan disesuaikan dengan Pedoman Pelaksanaan PjBL + Panduan Persiapan Demo Akhir** (permintaan user, PDF di
   Downloads): Claude Doc https://claude.ai/artifact/XeqLrKohAxSagsoDYoNi93. Tabel 1.2 sasaran diberi alat ukur + dasar
   angka; 1.3 telaah acuan 5 pustaka 2022–2025 (DOI dicek: PeerJ CS meta-analisis line follower, IASC 2023 PID
