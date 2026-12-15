@@ -11,14 +11,14 @@ Entri terbaru di atas.
   kegiatannya, jadi yang tampil versi yang benar-benar ada saat itu; 21 tangkapan layar/render dibuat di
   `docs/logbook/gambar/`. Pekan 15 dan logbook tim juga berisi foto pemasangan resistor SMD + cuplikan 4 video
   beserta tautan Drive. Dicek: jumlah gambar per dokumen cocok, tampilan dilihat di browser.
-- Pekan 15: kegiatan "Menyolder komponen PCB sensor" ditambahkan dari foto/video. **Tanggal foto/video pekan 15
-  (07, 11, 13/12) perkiraan, menunggu konfirmasi user.**
+- Pekan 15: kegiatan "Menyolder komponen PCB sensor" ditambahkan dari foto/video. Tanggal foto/video pekan 15
+  (07, 11, 13/12) sudah dikonfirmasi user.
 - Footer template yang melayang ("Pedoman Pelaksanaan PjBL … hal. 10") dihapus di pekan 8, 14, 15 karena menimpa gambar.
 - `logbook-utama.md` dan draf `minggu-04..16.md` ikut disesuaikan.
 - Masih `[[...]]` (tidak ada bahannya): pekan 1–3 seluruhnya; arahan dosen 05/10 dan 09/10; skematik 15/10; gambar
   arsitektur 25/10; Wokwi 23/11; hasil cetak velg 24/11; nota 30/11; barang datang 03/12; uji breadboard 04/12;
-  foto 12/12. Foto 01/12 sudah memperlihatkan 18650, ESP32, TB6612, buck, padahal logbook menulis barang datang
-  03/12: tanggalnya perlu dicek user.
+  foto 12/12. Foto 01/12 sudah memperlihatkan 18650, ESP32, TB6612, buck, sedangkan logbook menulis barang datang
+  03/12: dikonfirmasi user kedua tanggal sudah benar, logbook tidak diubah.
 
 ## 15/12/2026 (bukti foto)
 
