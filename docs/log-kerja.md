@@ -24,6 +24,11 @@ Entri terbaru di atas.
 - Laporan (Claude Doc): dua tempat yang menulis "dirakit dan diuji sejak 11/12" (tabel perubahan dan baris Prototipe)
   diganti "komponen disolder sejak 01/12, diuji per bagian sejak 11/12" supaya cocok dengan logbook (disetujui user).
   Baris jadwal WP13 (perakitan) ikut dimulai dari 01/12 (sebelumnya 04/12).
+- **Cetak ulang PCB sensor dan PCB utama antara 01/12 dan 11/12** (info user): dimasukkan ke logbook tim (01, 02, 05, 07,
+  11/12), pekan 14 dan 15, laporan Claude Doc (tabel perubahan, status Desain PCB dan Prototipe, uraian kedua PCB,
+  catatan RAB, WP7/WP8), README, dan CLAUDE.md. Dicocokkan dengan foto: 01/12 PCB sensor hijau dan PCB utama ber-PTH
+  (R THT di atas); yang terpasang sekarang PCB sensor **putih rev D** dan PCB utama **tanpa PTH** (ELMECH, request
+  05/12). Belum diketahui: tanggal PCB cetak ulang datang dan biayanya (RAB/realisasi belum memuat cetak ulang).
 
 ## 15/12/2026 (bukti foto)
 

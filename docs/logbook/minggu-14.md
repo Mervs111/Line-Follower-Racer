@@ -14,10 +14,10 @@ Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian
 ## Apa yang saya kerjakan pekan ini
 
 - 30/11: belanja komponen offline (resistor THT, kapasitor 100 nF, tombol 6×6, saklar MSK-12D19, header).
-- 01/12: menerima barang: QRE1113GR ×12, CD74HC4067M, motor N20, OLED, TB6612, MP1584, 2× 18650, modul charger; ESP32 terbaca di laptop; membuat pratinjau tampilan menu OLED dari firmware asli; malamnya di lab mulai memasang dan menyolder komponen PCB (PCB sensor, board interface, PCB utama dengan socket ESP32 dan modul TB6612).
-- 02/12: PCB sensor rev D (jumlah via dikurangi); konsep v19 memakai holder 2× 18650; melanjutkan penyolderan komponen PCB.
+- 01/12: menerima barang: QRE1113GR ×12, CD74HC4067M, motor N20, OLED, TB6612, MP1584, 2× 18650, modul charger; ESP32 terbaca di laptop; membuat pratinjau tampilan menu OLED dari firmware asli; malamnya di lab mulai memasang dan menyolder komponen PCB cetakan pertama (PCB sensor, board interface, PCB utama dengan socket ESP32 dan modul TB6612).
+- 02/12: PCB sensor rev D untuk cetak ulang (jumlah via dikurangi); konsep v19 memakai holder 2× 18650; melanjutkan penyolderan komponen PCB.
 - 04/12: tes hardware pertama (ESP32 dan OLED di breadboard berhasil); sasis diperbarui untuk holder 18650, charger, BMS, dan kantong pemberat; PCB direvisi tanpa PTH.
-- 05/12: PCB utama tanpa PTH selesai dan diaudit, lalu mengirim request cetak ke ELMECH PCB; menyusun draf laporan akhir.
+- 05/12: PCB utama tanpa PTH selesai dan diaudit, lalu mengirim request cetak ulang ke ELMECH PCB sebagai pengganti PCB utama ber-PTH; menyusun draf laporan akhir.
 
 ## Hasil ukur atau hitung yang saya peroleh, beserta angkanya
 
@@ -30,12 +30,12 @@ Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian
 ## Kesulitan yang saya temui dan bagaimana saya menanganinya
 
 - Resistor 8,2k/18k/39k tidak ada di toko: tangga tombol disusun dari kombinasi nilai yang ada.
-- Tempat cetak di Surabaya tidak bisa PTH: PCB utama didesain ulang tanpa PTH (via kawat, kaki tertutup badan di B.Cu).
+- Tempat cetak di Surabaya tidak bisa PTH: PCB utama didesain ulang tanpa PTH (via kawat, kaki tertutup badan di B.Cu) dan dicetak ulang.
 - Footprint saklar SW1 berjarak kaki 2,0 mm, padahal MSK-12D19 2,5 mm: footprint diganti.
 
 ## Rencana pekan berikutnya
 
-- Merakit PCB setelah dicetak dan menguji modul daya.
+- Merakit PCB sensor dan PCB utama hasil cetak ulang, lalu menguji modul daya.
 
 ## Bukti dokumentasi gambar
 

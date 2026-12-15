@@ -75,7 +75,8 @@ memakai pin map yang sama.
   **Rev D (02/12, permintaan user "via diminimalisir")**: 12 R10k mundur 3,3 mm ke belakang sensornya, C1 pindah ke
   antara U13 dan J1, routing ulang (`autoroute/README.md` bagian rev D): **72 → 34 via**, DRC 0 / 0 unconnected /
   parity 0. **PCB sensor sudah dicetak dengan PTH (info user 05/12): jangan diubah lagi**, aturan tanpa PTH tidak
-  berlaku untuknya (revisi yang dicetak belum dicatat). Gerber di folder proyek sudah rev D; `hardware/Gerber PCB X1/sensor-garis/`, zip, dan `PDF CETAK/` (buatan
+  berlaku untuknya. **Dicetak dua kali (info user 15/12)**: cetakan pertama hijau (disolder 01–02/12), cetak ulang
+  **rev D putih** = yang terpasang di robot (dikenali dari foto: C1 di antara U13 dan J1). Gerber di folder proyek sudah rev D; `hardware/Gerber PCB X1/sensor-garis/`, zip, dan `PDF CETAK/` (buatan
   user) masih rev C sampai diekspor ulang. Salinan `hardware/PCB X1/` milik user (dibuka di KiCad) masih rev C.
 - **PCB utama baru**: `hardware/pcb-utama/` (KiCad 10, dibuat 22/10 oleh `hardware/tools/gen_pcb_utama_awal.py`;
   nama folder boleh diganti user). Isi awal: outline **"mobil F1"** 100 × 127 (pilihan user 22/10, `MAIN_R` di
