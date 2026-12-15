@@ -5,6 +5,9 @@ logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi k
 Entri terbaru di atas.
 
 ## 15/12/2026
+- **Menit pekan 11 dan 12 diturunkan** (info user: pekan itu tidak banyak kegiatan karena komponen belum datang):
+  pekan 11 = 480 (47%), pekan 12 = 600 (59%). Total semester 14.820 dari 16.320 (90,8%), masih di atas batas 90%
+  untuk faktor perseorangan 1,00. Google Doc + draf diperbarui, dicek ulang.
 - **Menit praktik 16 logbook mingguan diisi** (permintaan user: "disesuaikan aja yang masuk akal"): pedoman = sesi
   praktik 1020 menit tiap pekan, faktor perseorangan 1,00 butuh jam praktik ≥ 90%. Menit menurut berat kegiatan:
   pekan 1–2 dan 11 = 900 (88%), 3–4, 9–10, 12, 16 = 960 (94%), 5–8 dan 13–15 = 1020 (100%); total 15.600 dari
