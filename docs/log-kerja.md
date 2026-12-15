@@ -23,6 +23,7 @@ Entri terbaru di atas.
   menyolder" dan 02/12 "penyolderan dilanjutkan".
 - Laporan (Claude Doc): dua tempat yang menulis "dirakit dan diuji sejak 11/12" (tabel perubahan dan baris Prototipe)
   diganti "komponen disolder sejak 01/12, diuji per bagian sejak 11/12" supaya cocok dengan logbook (disetujui user).
+  Baris jadwal WP13 (perakitan) ikut dimulai dari 01/12 (sebelumnya 04/12).
 
 ## 15/12/2026 (bukti foto)
 
