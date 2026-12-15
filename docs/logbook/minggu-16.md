@@ -9,7 +9,7 @@ Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian
 | Pekan ke | 16 (14/12–20/12/2026) |
 | Peran pekan ini | Project Manager; Firmware & kendali; Elektronik & PCB |
 
-**Jam dan capaian praktik** (menit dari 1020, capaian, paraf): diisi sendiri dan pembimbing.
+**Jam dan capaian praktik** (menit dari 1020, capaian, paraf): menit 960 dari 1020 (94%), capaian dan paraf diisi sendiri dan pembimbing.
 
 ## Apa yang saya kerjakan pekan ini
 

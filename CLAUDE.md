@@ -228,7 +228,8 @@ dan lepas) → Ø3,3 / sisi rata 1,0 + 3 rusuk penjepit** ujung r 1,40, blok uji
   strip, B−/B+ di satu ujung, BM/P−/P+ di ujung lain, 2 MOSFET SOP-8; kemungkinan tanpa balancing; ukuran belum).
   Charger = modul boost USB-C 40 × 20 mm (LED CR/OK, USB-C di ujung pendek), USB tanpa baterai BAT–GND ±9 V (user
   11/12) → bukan 3S, kemungkinan 2S; tegangan akhir cas belum dicek (ukur dengan beban 1 kΩ / per sel saat OK). Dinding belakang sudah disesuaikan 11/12 (lihat Konsep v19); ukur
-  BMS 2S dan tebal charger saat datang. MP1584 sudah terpasang; **12/12 trimpot R6 rusak** (diputar lewat batas, berputar bebas; kode "2?4" = 200k). Dugaan dari hasil ukur: R_atas = 10k + R6, R_bawah 10k (min 1,6 V, 5,8 V = batas dari baterai) → rencana R6 diganti **resistor tetap 47k di pad 1–3** (±5,36 V), belum dicoba.
+  BMS 2S dan tebal charger saat datang. MP1584 sudah terpasang; **12/12 trimpot R6 rusak** (diputar lewat batas, berputar bebas; kode "2?4" = 200k). Dugaan dari hasil ukur: R_atas = 10k + R6, R_bawah 10k (min 1,6 V, 5,8 V = batas dari baterai) → rencana R6 diganti **resistor tetap 47k di pad 1–3** (±5,36 V), belum dicoba. **15/12 (user, logbook pekan 15):
+  diganti modul MP1584 fixed output 5 V.**
 - Charter: `docs/charter.md`; docx dibuat ulang dengan `docs/charter-docx/gen_charter.js` (`npm i docx`, lalu
   `node gen_charter.js ../Project_Charter_PJBL.docx`; isinya harus sama dengan `charter.md`). Node.js 24 LTS sudah
   terpasang di laptop (22/10); di shell lama tambahkan `C:Program Files

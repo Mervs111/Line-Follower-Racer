@@ -5,6 +5,12 @@ logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi k
 Entri terbaru di atas.
 
 ## 15/12/2026
+- **Menit praktik 16 logbook mingguan diisi** (permintaan user: "disesuaikan aja yang masuk akal"): pedoman = sesi
+  praktik 1020 menit tiap pekan, faktor perseorangan 1,00 butuh jam praktik ≥ 90%. Menit menurut berat kegiatan:
+  pekan 1–2 dan 11 = 900 (88%), 3–4, 9–10, 12, 16 = 960 (94%), 5–8 dan 13–15 = 1020 (100%); total 15.600 dari
+  16.320 (95,6%). Sel "dari 1020 menit terjadwal" diisi persen. Dicek ulang ke-16 dokumen. Draf `minggu-XX.md` ikut.
+  User mengedit sendiri pekan 15 (trimpot MP1584 → modul MP1584 fixed 5 V; draf + CLAUDE.md ikut) dan pekan 14
+  (penanda foto di bukti dihapus).
 - **Logbook tim di Google Doc "LOGBOOK P01-5" diisi** (doc user, `1MKxH2nE8frjTFHmsXFFePyuAQ6z6fGzZI2Z6_6Ams7Y`; user
   sudah mengisi 25/09–02/10 dengan gambar di kolom Dokumentasi, tidak diubah): tabel ditambah 20 baris, 37 entri
   05/10–15/12 dari `docs/logbook/logbook-utama.md`; kolom Dokumentasi diisi penanda `[[gambar: ...]]` untuk diganti

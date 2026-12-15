@@ -9,7 +9,7 @@ Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian
 | Pekan ke | 15 (07/12–13/12/2026) |
 | Peran pekan ini | Project Manager; Firmware & kendali; Elektronik & PCB |
 
-**Jam dan capaian praktik** (menit dari 1020, capaian, paraf): diisi sendiri dan pembimbing.
+**Jam dan capaian praktik** (menit dari 1020, capaian, paraf): menit 1020 dari 1020 (100%), capaian dan paraf diisi sendiri dan pembimbing.
 
 ## Apa yang saya kerjakan pekan ini
 
@@ -30,7 +30,7 @@ Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian
 ## Kesulitan yang saya temui dan bagaimana saya menanganinya
 
 - BMS yang dibeli ternyata 3S: diganti BMS 2S 8A.
-- Trimpot MP1584 rusak (berputar bebas): direncanakan diganti resistor tetap 47 kΩ.
+- Trimpot MP1584 rusak (berputar bebas): diganti dengan mp1584 fixed output 5V
 - ESP32 tidak menyala dari baterai karena kaki tertutup badan tidak tersambung (PCB tanpa PTH): disolder dari sisi atas.
 - Tombol ATAS terbaca ditekan terus: OLED dan board interface dilepas, kontrol dipindah ke halaman web lewat Wi-Fi.
 
