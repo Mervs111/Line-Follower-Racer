@@ -42,3 +42,4 @@ Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian
 ## Bukti dokumentasi gambar
 
 - Diagram blok, render PCB, model v16, README repositori, viewer rakitan PCB, gambar arsitektur sistem.
+- Gambar di Google Doc: diagram blok 21/10, PCB sensor rev B, model v16, [README 23/10](gambar/2026-10-23-readme.png), [rakitan PCB 24/10](gambar/2026-10-24-rakitan-pcb.png).

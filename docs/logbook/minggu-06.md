@@ -36,3 +36,4 @@ Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian
 
 - [[foto/catatan arahan dosen 05/10 dan 09/10]]
 - Catatan keputusan di repositori, model 3D v11.
+- Gambar di Google Doc: [catatan keputusan 08/10](gambar/2026-10-08-catatan-keputusan.png), model 3D v11, layout PCB pertama.

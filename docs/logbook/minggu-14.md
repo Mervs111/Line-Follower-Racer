@@ -43,3 +43,4 @@ Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian
 - [[foto/nota belanja 30/11]]
 - Pratinjau OLED, render PCB sensor rev D, [[foto barang datang]], [[foto uji breadboard]], Gerber dan PDF cetak.
 - Foto pemasangan komponen di lab, 01/12/2026 malam (7 foto, folder Drive "Bukti foto dan video").
+- Gambar lain di Google Doc: [pratinjau OLED](gambar/2026-12-01-pratinjau-oled.png), PCB sensor rev D (2 sisi), [sasis holder 18650](gambar/2026-12-04-sasis-holder-18650.png), PCB utama tanpa PTH.

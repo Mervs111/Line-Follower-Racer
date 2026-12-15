@@ -33,3 +33,4 @@ Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian
 ## Bukti dokumentasi gambar
 
 - Render PCB v2, skematik sensor, model 3D v13.
+- Gambar di Google Doc: render PCB utama v2, model 3D v13 (2 sudut).

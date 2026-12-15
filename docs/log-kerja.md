@@ -4,6 +4,22 @@ Catatan apa yang dikerjakan tiap hari di repo (oleh user dan Claude Code), diran
 logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi kegiatan tim yang benar-benar terjadi.
 Entri terbaru di atas.
 
+## 15/12/2026 (dokumentasi logbook)
+
+- **Dokumentasi 13 logbook mingguan (pekan 4–16) dan logbook tim diisi** (permintaan user: "masukin sekarang"):
+  46 gambar baru di logbook mingguan, 50 di kolom Dokumentasi logbook tim. Gambar diambil dari commit pada tanggal
+  kegiatannya, jadi yang tampil versi yang benar-benar ada saat itu; 21 tangkapan layar/render dibuat di
+  `docs/logbook/gambar/`. Pekan 15 dan logbook tim juga berisi foto pemasangan resistor SMD + cuplikan 4 video
+  beserta tautan Drive. Dicek: jumlah gambar per dokumen cocok, tampilan dilihat di browser.
+- Pekan 15: kegiatan "Menyolder komponen PCB sensor" ditambahkan dari foto/video. **Tanggal foto/video pekan 15
+  (07, 11, 13/12) perkiraan, menunggu konfirmasi user.**
+- Footer template yang melayang ("Pedoman Pelaksanaan PjBL … hal. 10") dihapus di pekan 8, 14, 15 karena menimpa gambar.
+- `logbook-utama.md` dan draf `minggu-04..16.md` ikut disesuaikan.
+- Masih `[[...]]` (tidak ada bahannya): pekan 1–3 seluruhnya; arahan dosen 05/10 dan 09/10; skematik 15/10; gambar
+  arsitektur 25/10; Wokwi 23/11; hasil cetak velg 24/11; nota 30/11; barang datang 03/12; uji breadboard 04/12;
+  foto 12/12. Foto 01/12 sudah memperlihatkan 18650, ESP32, TB6612, buck, padahal logbook menulis barang datang
+  03/12: tanggalnya perlu dicek user.
+
 ## 15/12/2026 (bukti foto)
 
 - Folder Drive "Bukti foto dan video" (`1OiV2VVg1YAf48LS37PNeO8BqKWqflSr5`, di dalam Logbook Mingguan) dibuat; 8 foto + 4 video pemasangan komponen diunggah user. 7 foto 01/12 malam (GPS 21.06–21.14) masuk logbook pekan 14 + kalimat kegiatan 01/12. Belum: foto hot air + 4 video ke pekan 15, logbook tim, `logbook-utama.md`.

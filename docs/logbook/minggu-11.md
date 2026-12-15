@@ -33,3 +33,4 @@ Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian
 ## Bukti dokumentasi gambar
 
 - Model konsep v18.
+- Gambar di Google Doc: [konsep v18](gambar/2026-11-14-konsep-v18.png), board interface rev B.

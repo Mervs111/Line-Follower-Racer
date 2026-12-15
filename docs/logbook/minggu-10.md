@@ -34,3 +34,4 @@ Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian
 ## Bukti dokumentasi gambar
 
 - Model konsep v17, diagram blok kendali, render PCB.
+- Gambar di Google Doc: [konsep v17](gambar/2026-11-03-konsep-v17.png), diagram blok kendali, render PCB utama rev B dan board interface rev A.

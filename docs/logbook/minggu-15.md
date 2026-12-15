@@ -14,6 +14,7 @@ Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian
 ## Apa yang saya kerjakan pekan ini
 
 - 07/12: membeli resistor SMD 0805 (1k, 100k, 220 Ω, 12k).
+- Menyolder komponen PCB sensor (resistor SMD, QRE1113GR, multiplexer).
 - 08/12: mengisi laporan akhir ke Google Doc kelompok.
 - 11/12: uji OLED dan tombol pertama lewat PCB utama (tombol BAWAH disolder ulang); memeriksa modul daya: BMS ternyata 3S, diganti BMS 2S 8A; memasang MP1584; menyesuaikan dinding belakang sasis; memperluas bagian perhitungan laporan.
 - 12/12: ESP32 tidak menyala dari baterai, kaki D1 dan Q1 disolder dari sisi atas; trimpot MP1584 rusak saat disetel; roda diganti ban silikon Ø36 dengan velg cetak baru; memperbarui wiring diagram menjadi panduan rakit.
@@ -40,5 +41,6 @@ Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian
 
 ## Bukti dokumentasi gambar
 
-- [[foto/nota resistor]]
-- Google Doc laporan, [[foto uji OLED dan tombol]], wiring diagram, [[foto robot]].
+- Foto pemasangan komponen PCB sensor
+- Google Doc laporan, video uji OLED dan tombol, wiring diagram, video robot.
+- Gambar di Google Doc: foto pemasangan resistor SMD, cuplikan 4 video (PCB sensor, uji OLED dan tombol, menu OLED, robot menyala dari baterai) beserta tautannya, [wiring diagram](gambar/2026-12-12-wiring.png), gambar urai robot.

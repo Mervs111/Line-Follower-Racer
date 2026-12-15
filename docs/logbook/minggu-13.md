@@ -36,3 +36,4 @@ Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian
 ## Bukti dokumentasi gambar
 
 - Proyek Wokwi, [[foto hasil cetak velg]], model cetak X1, repositori firmware.
+- Gambar di Google Doc: [sasis sebelum/sesudah](gambar/2026-11-25-sasis-kantong-tht.png), [library firmware](gambar/2026-11-28-library-firmware.png), [panduan blok](gambar/2026-11-28-panduan-blok.png).

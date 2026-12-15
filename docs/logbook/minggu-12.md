@@ -33,3 +33,4 @@ Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian
 ## Bukti dokumentasi gambar
 
 - Gerber dan PDF cetak, viewer cetak X1.
+- Gambar di Google Doc: [PDF cetak](gambar/2026-11-21-pdf-cetak.png), [badan cetak X1](gambar/2026-11-22-badan-cetak-x1.png).

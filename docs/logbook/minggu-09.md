@@ -36,3 +36,4 @@ Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian
 ## Bukti dokumentasi gambar
 
 - Deck pitching, video dan screenshot simulasi CoppeliaSim, dokumen perhitungan.
+- Gambar di Google Doc: deck ([sampul](gambar/2026-10-26-deck-sampul.png), [RAB](gambar/2026-10-27-deck-rab.png)), 2 screenshot CoppeliaSim, [perhitungan](gambar/2026-10-27-perhitungan.png), tautan 2 video simulasi.

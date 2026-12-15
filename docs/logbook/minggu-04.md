@@ -30,3 +30,4 @@ Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian
 ## Bukti dokumentasi gambar
 
 - Screenshot rapat online bimbingan komunal (25/09).
+- Gambar di Google Doc: screenshot rapat daring 25/09.

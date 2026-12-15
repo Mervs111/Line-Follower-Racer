@@ -32,3 +32,4 @@ Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian
 ## Bukti dokumentasi gambar
 
 - Foto lembar telaah (draf), scan lembar telaah bertanda tangan.
+- Gambar di Google Doc: lembar telaah 01/10 dan yang ditandatangani 02/10.

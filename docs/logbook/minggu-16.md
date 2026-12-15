@@ -35,3 +35,4 @@ Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian
 ## Bukti dokumentasi gambar
 
 - Simulator web, checklist uji, gambar titik ukur, draf laporan.
+- Gambar di Google Doc: [simulator web](gambar/2026-12-14-simulator-web.png), [checklist uji](gambar/2026-12-14-checklist.png), PCB sensor THT rev A, titik ukur PCB sensor.
