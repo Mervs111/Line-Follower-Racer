@@ -28,7 +28,9 @@ Entri terbaru di atas.
   11/12), pekan 14 dan 15, laporan Claude Doc (tabel perubahan, status Desain PCB dan Prototipe, uraian kedua PCB,
   catatan RAB, WP7/WP8), README, dan CLAUDE.md. Dicocokkan dengan foto: 01/12 PCB sensor hijau dan PCB utama ber-PTH
   (R THT di atas); yang terpasang sekarang PCB sensor **putih rev D** dan PCB utama **tanpa PTH** (ELMECH, request
-  05/12). Belum diketahui: tanggal PCB cetak ulang datang dan biayanya (RAB/realisasi belum memuat cetak ulang).
+  05/12). PCB utama tanpa PTH **diambil 08/12 malam** (info user), ikut dicatat di
+  logbook tim, pekan 15, dan laporan. Belum diketahui: tanggal PCB sensor cetak ulang datang dan biaya kedua papan
+  (RAB/realisasi belum memuat cetak ulang).
 
 ## 15/12/2026 (bukti foto)
 
