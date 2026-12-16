@@ -11,6 +11,15 @@ aja"**, dikerjakan di sesi Claude lain. Baca juga `docs/handover.md` (keadaan ro
 
 ## 1. Kenapa
 
+- **TEMUAN USER 15/12 malam (menggeser diagnosa di bawah):** dengan penerangan tambahan menghadap lantai (senter),
+  **semua sensor membaca garis dengan baik**. Angka mentahnya belum dicatat. Artinya jalur baca ke-12 kanal (fototransistor,
+  pull-up, mux, MUX_S3, kabel, ADC) bekerja saat itu, jadi tersangka MUX_S3 dan via +3V3 melemah (kontak putus-nyambung
+  belum sepenuhnya gugur). Dugaan sekarang: **cahaya yang sampai ke fototransistor kurang** (LED IR QRE redup/mati,
+  solder LED atau R 220 Ω, atau sensor terlalu tinggi/miring). Belum dibuktikan. Dicek dari PCB rev D: +5V untuk 12 LED IR
+  = satu jalur berantai di F.Cu tanpa via, masuk dari S12 lalu ke S1, jadi satu putus di jalur itu akan mematikan S1 dulu,
+  bukan hanya S7–S12. Cek berikutnya: LED IR ke-12 sensor lewat kamera HP tanpa senter; tegangan di tiap R 220 Ω
+  (hitungan ±3,8 V = ±17 mA); rekam CSV dengan dan tanpa senter. Penerangan harus menempel di robot (bukan senter
+  tangan) dan kalibrasi diulang dengan lampu menyala.
 - PCB sensor sekarang (`hardware/sensor-garis/`, rev D, 12× QRE1113GR SMD di sisi bawah + mux CD74HC4067M SOIC-24,
   sudah dicetak ber-PTH dan dirakit): **S1–S6 sehat, S7–S12 (kanan) ngawur** (laporan user 14/12).
 - Bacaan mentah sensor yang sehat bagus: putih 5–75, hitam 3200–4094 (S10 lemah, putih 2293).

@@ -11,6 +11,9 @@ Pesan pembuka yang disarankan:
 
 ## 1. Keadaan sekarang (14/12 malam)
 
+- **TERBARU (15/12 malam, info user): semua sensor membaca garis dengan baik kalau lantai diberi penerangan tambahan
+  (senter menghadap ke bawah).** Dugaan bergeser dari MUX_S3 ke cahaya yang kurang; rincian dan cek berikutnya di
+  `docs/handover-pcb-sensor-tht.md` bagian 1. Belum: angka mentah, lampu permanen di robot, kalibrasi ulang, uji jalan.
 - **TERBARU (14/12 malam): PCB sensor THT rev A sudah dirancang**, belum dicetak: `hardware/sensor-tht/README.md` (cek
   sebelum cetak, komponen, urutan solder, angka firmware), dudukan `mechanical/sensor-tht/`, latar belakang
   `docs/handover-pcb-sensor-tht.md`. Menunggu user: ukur jalur MUX_S3 (S7–S12 ngawur; PCB baru tidak menolong kalau

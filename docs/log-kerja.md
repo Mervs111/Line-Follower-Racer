@@ -4,6 +4,17 @@ Catatan apa yang dikerjakan tiap hari di repo (oleh user dan Claude Code), diran
 logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi kegiatan tim yang benar-benar terjadi.
 Entri terbaru di atas.
 
+## 16/12/2026
+
+- **Sensor: penerangan tambahan menolong** (info user, dicoba 15/12 malam): dengan senter menghadap lantai semua sensor
+  membaca garis dengan baik. Jalur baca ke-12 kanal berarti bekerja, dugaan bergeser dari MUX_S3 / via +3V3 ke cahaya
+  yang kurang (LED IR QRE, solder, atau tinggi sensor), belum dibuktikan. Dicek dari PCB rev D: +5V ke 12 LED IR satu
+  jalur berantai tanpa via yang masuk dari S12, jadi tidak menjelaskan kerusakan khusus S7–S12. Angka mentah dengan dan
+  tanpa senter belum ada. `docs/handover-pcb-sensor-tht.md`, `handover.md`, dan logbook utama ikut.
+- Bahan EAS user disusun di chat mengikuti outline ETS (posisi gerbang G3, batas biaya Rp1.000.000, kendali PD,
+  progres per bagian). Temuan saat menyusun: batas berhenti saat garis hilang di firmware masih 1.000 ms (ikut garis) dan
+  1.500 ms (rute), sasaran charter ≤ 500 ms; rute terpendek di firmware = Dijkstra, Tabel 2.7 laporan masih menulis BFS.
+
 ## 15/12/2026 (kalibrasi putih)
 
 - **Kalibrasi putih** (permintaan user, saran temannya; kalibrasi geser tetap ada): robot diam dengan 12 sensor di atas
