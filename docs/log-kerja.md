@@ -6,6 +6,7 @@ Entri terbaru di atas.
 
 ## 16/12/2026
 
+- **Audit laporan Google Doc** (permintaan user, hanya dibaca, tidak diubah): `docs/laporan/audit-laporan-16-12.md`: 28 isian kuning (pengesahan, dasar angka Tabel 1.2, hasil uji Tabel 2.1, folder data, status, PD hasil setel, peran anggota, cara mulai tanpa laptop, berita acara) + 17 hal yang perlu diubah: 1.3.1 masih ESP32-S3 + VL6180X, flowchart Gambar 1.3 masih OLED/tombol, judul sampul ≠ pengesahan, BFS vs Dijkstra, SOP kalibrasi belum per bagian, penomoran bagian campur (2.2.x + J–Q, rujukan "bagian C/G/Q"), 2.2.3 bukan heading, Tabel 2.19 sebelum 2.18, daftar isi, kalimat RAB terpotong, lampu 12 LED belum di anggaran daya.
 - **Uji awal di robot (rekaman layar user 18.47–18.59)**: bukti langsung MUX_S2 selalu 0 dari uji kanal halaman web, 8 dari 8
   pasang kanal yang hanya beda di bit S2 bernilai hampir sama: 0/4 498–625 dan 614, 1/5 999/991, 2/6 113/132, 3/7 108/82,
   8/12 2581/2578, 9/13 2402/2406, 10/14 1520/1517, 11/15 1386/1391. Putih hasil kalibrasi juga kembar: S1/S5 153/154, S2/S6
