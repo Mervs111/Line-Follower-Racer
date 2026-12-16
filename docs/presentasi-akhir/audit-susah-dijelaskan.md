@@ -61,7 +61,7 @@ mengukurnya.
 
 ### 7. OLED: dilepas atau dipakai?
 
-- **Kenapa susah:** laporan dan slide 5, 10, 16 menulis OLED dilepas 13/12, sedangkan slide 20 menulis OLED bekerja.
+- **Kenapa susah:** laporan dan slide 5, 10, 16 menulis OLED dilepas 13/12, sedangkan laporan bagian S menulis OLED bekerja.
 - **Jawab:** "OLED sudah berfungsi lagi pada 17/12, tetapi kontrol utamanya tetap halaman web."
 - **Awas:** tinggi ±37 mm dan massa ±315 g dihitung **tanpa** OLED dan board interface. Kalau keduanya terpasang, perkiraannya 52,4 mm dan ±336 g, dan
   dengan empat pemberat ±357 g, lewat batas lomba 350 g. **Timbang robotnya** kalau ada timbangan.
