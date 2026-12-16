@@ -6,6 +6,8 @@ Entri terbaru di atas.
 
 ## 16/12/2026
 
+- **VS Code "cannot open source file freertos/FreeRTOS.h"**: bukan error kode. Build `x1_terbaru` menimpa paket inti ESP32
+  (2.0.17 → 4.0.0) yang dirujuk IntelliSense; dikembalikan dengan `pio run -e x1`. Aturannya dicatat di `CLAUDE.md`.
 - **Kalibrasi dibagi dua: S1–S6 lalu S7–S12** (usul user): dulu setiap kalibrasi menilai ke-12 sensor, jadi kalibrasi
   sebelah menghapus hasil sebelahnya. Sekarang `calibrationStart(mask)` hanya mengubah sensor di bagian itu. Perintah
   `cal 1-6 [ms]`, `cal 7-12 [ms]`, `cal putih 1-6 [ms] [hitam]` (rentang bebas, mis. `cal 5-5`); di halaman web tombol

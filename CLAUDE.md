@@ -384,7 +384,8 @@ odejs` ke PATH.
 - Semua dokumentasi dan komentar dalam Bahasa Indonesia, nama kode tetap bahasa Inggris.
 - `platformio.ini` (28/11): env `x1` (default, espressif32@^6.9.0 = Arduino core 2.0.17) dan `x1_terbaru`
   (pioarduino stable, core 4.0.0; jalankan dari **PowerShell**, Git Bash ditolak; build pertama kadang gagal
-  "TypeError ... NoneType", ulangi). Keduanya wajib lolos tanpa warning. `build_src_flags` tidak mencakup library:
+  "TypeError ... NoneType", ulangi). **Sesudah `x1_terbaru` selalu tutup dengan `pio run -e x1`**: keduanya berbagi folder
+  paket `framework-arduinoespressif32`, jadi IntelliSense VS Code user rusak (FreeRTOS.h tidak ketemu, 16/12). Keduanya wajib lolos tanpa warning. `build_src_flags` tidak mencakup library:
   cek warning library dengan `PLATFORMIO_BUILD_FLAGS="-Wall -Wextra"` sesudah menghapus `.pio/build/x1/lib*`.
 
 ### API library
