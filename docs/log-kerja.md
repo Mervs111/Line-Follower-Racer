@@ -6,6 +6,15 @@ Entri terbaru di atas.
 
 ## 17/12/2026
 
+- **Laporan, PPT, dan audit sebelum presentasi** (permintaan user). Laporan Google Doc: Gambar 2.1 diganti diagram alir bersimbol standar
+  (segi enam = inisialisasi, dst., dari `docs/laporan/gen_diagram_alir.py`), hasil uji 17/12 masuk Ringkasan, Tabel 2.1, 2.2, 2.7, 2.17, bagian Q,
+  bagian S (Tabel 2.24 baru = catatan tiap ulangan), Kesimpulan, dan Rekomendasi; isi Tabel 2.1 baris 8 milik anggota lain tidak diubah. Canva
+  `DAHd57qvFCQ`: kotak slide 19 jadi "Keadaan 17/12: terbaca lagi", target uji simpang di slide 20 jadi 40 (sesuai Tabel 1.2). Sensor pulih
+  **tanpa perbaikan, sebabnya belum diketahui** (info user), jadi kaki 14–15 mux tetap perlu dibersihkan.
+- **Audit bagian yang susah dijelaskan**: `docs/presentasi-akhir/audit-susah-dijelaskan.md` + PDF untuk dikirim ke grup (10 hal tersulit +
+  jawaban, angka yang membingungkan, yang tidak cocok di laporan/PPT, isian kosong, pembagian belajar). `tanya-jawab.md` dan `naskah-bicara.md`
+  diperbarui ke keadaan 17/12; naskah jadi 27 slide (slide 20 baru = hasil uji robot). Temuan terpenting: Tabel 2.1 baris 8 "3.3 V, Lulus" tidak
+  cocok dengan firmware, Bab I masih menjelaskan ESP32-S3 + VL6180X, encoder kiri belum dikonfirmasi beres.
 - **Hasil uji robot 17/12 masuk laporan dan PPT** (permintaan user). Laporan Google Doc: bagian baru "S. Hasil uji robot 17/12/2026" +
   Tabel 2.23, Tabel 2.1 baris 7 ditambah bacaan video. Canva `DAHd57qvFCQ`: slide baru 20 "Hasil uji robot, 17 Desember 2026", slide 21
   (status sasaran) baris kecepatan, simpang, dan garis hilang diperbarui, satu butir di kesimpulan, nomor slide sesudahnya digeser satu

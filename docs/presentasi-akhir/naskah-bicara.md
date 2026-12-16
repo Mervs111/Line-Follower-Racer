@@ -1,6 +1,6 @@
 # Naskah bicara presentasi akhir LFM X1 (17/12/2026)
 
-Pegangan untuk 26 slide + lampiran A–C, target **±15 menit**, lalu tanya jawab (`tanya-jawab.md`). Tiap slide berisi:
+Pegangan untuk 27 slide + lampiran A–C, target **±15 menit**, lalu tanya jawab (`tanya-jawab.md`). Tiap slide berisi:
 kalimat yang diucapkan, satu angka kunci, dan **asal angka** (dibaca kalau dosen bertanya "angka ini dari mana?", tidak
 ikut waktu bicara). Kalimat boleh diganti gaya sendiri, asal angkanya tetap. **[...]** = aksi pembicara atau isian.
 
@@ -16,8 +16,8 @@ Dibagi blok berurutan supaya pergantian hanya tiga kali. Waktu dihitung dari jum
 | 1 | 1–6 | Achmad Iqbal Adiputra | Pembuka, latar belakang, reverse engineering, arsitektur | 3:05 |
 | 2 | 7–11 | Fernandy Raditya Wardhana | Kendali, diagram alir, PCB, mekanik, kecepatan dan torsi | 3:10 |
 | 3 | 12–16 | Adhityanoval Dewa Mahendra | Daya dan baterai, firmware, blok, simulasi, uji per bagian | 3:05 |
-| 4 | 17–26 | Mararevi Subagyo | Kendala sensor, status, anggaran, risiko, penutup | 5:15 |
-| | | | **Total** | **14:35** |
+| 4 | 17–27 | Mararevi Subagyo | Kendala sensor, uji robot, status, anggaran, risiko, penutup | 5:45 |
+| | | | **Total** | **15:05** |
 
 Kalau Mararevi ingin membuka sebagai project manager: Mararevi membawakan slide 1–2, Iqbal mulai dari slide 3.
 
@@ -28,7 +28,7 @@ Kalau Mararevi ingin membuka sebagai project manager: Mararevi membawakan slide 
 - [ ] Slide 18: bawa multimeter. Ukur **hambatan kaki 14–15 dalam ohm** dengan robot mati; baru "berbunyi" yang tercatat,
       nilai ohmnya belum. Ukur juga dengan kabel J1 dilepas, supaya pasti hubung singkatnya ada di papan sensor.
 - [ ] Buka `simulasi/simulator-web/simulator.html` di laptop, siap diserahkan ke penguji.
-- [ ] Jangan menyalakan robot lama-lama: GPIO33 tersambung ke ground lewat hubung singkat itu.
+- [ ] Ukur kaki 14–15 sebelum robot dinyalakan. Kalau masih terhubung, jangan menyalakan robot lama-lama: GPIO33 tersambung ke ground.
 - [ ] Latihan sekali penuh dengan stopwatch, lalu sekali lagi dengan blok ditukar.
 
 ## Slide 1
@@ -338,6 +338,9 @@ Berikutnya, kami bersihkan sisi dalam kakinya. Kalau masih terhubung, kaki 14 ka
 konektor. Cadangannya, papan sensor pengganti sudah selesai dirancang, tetapi belum dicetak. Perbaikan kami nyatakan berhasil
 kalau multimeter tidak berbunyi lagi, dan tiap sensor bereaksi sendiri saat garis lewat di bawahnya.
 
+Tadi pagi dua belas sensornya terbaca lagi, padahal belum kami perbaiki, dan sebabnya belum kami ketahui. Karena bisa kambuh, kaki 14 dan 15
+tetap akan kami bersihkan.
+
 **Angka kunci:** 1 hubung singkat yang harus dihilangkan, 12 sensor dikalibrasi ulang.
 
 **Asal angka:**
@@ -348,21 +351,37 @@ kalau multimeter tidak berbunyi lagi, dan tiap sensor bereaksi sendiri saat gari
 
 ## Slide 20
 
+**Hasil uji robot, 17 Desember** · Mararevi Subagyo · 0:30
+
+Tadi pagi robotnya kami uji lagi. Sepuluh kali jalan, sepuluh kali sampai finish: lima dengan senter, lima tanpa senter. Persimpangan kami uji
+tiga kali, dua benar dan satu salah, jadi belum memenuhi target 95 persen. Waktu berhenti saat garis hilang terbaca sekitar sebelas per
+seratus detik, tetapi angka ini masih kami periksa ulang karena tidak cocok dengan batas satu detik di firmware.
+
+**Angka kunci:** 10 dari 10 jalan sampai finish, 2 dari 3 simpang benar.
+
+**Asal angka:**
+- 10 dari 10: "Dihitung langsung saat uji. Catatannya di Tabel 2.24 laporan."
+- 67 persen: "Dua dibagi tiga. Ulangannya masih sedikit, targetnya minimal 40 simpang."
+- 0,11 detik: "Rata-rata 0,10, 0,12, dan 0,11 detik, dibaca dari video HP."
+- PWM 65: "Skalanya 0 sampai 255. Kami pakai pelan dulu supaya aman; kecepatannya belum kami ukur."
+
+## Slide 21
+
 **Status sasaran** · Mararevi Subagyo · 0:25
 
 Dari sepuluh sasaran, baru satu yang lulus, yaitu biaya, dan itu berdasarkan rencana anggaran. Delapan sasaran kinerja belum
-terbukti. Ujinya sudah kami mulai, tetapi hasilnya belum bagus karena kendala sensor. Dokumentasi masih kami lengkapi. Kami sengaja menulis "belum terbukti", karena simulasi
+terbukti. Ujinya sudah kami mulai dan robot sudah sampai finish, tetapi kecepatan dan akurasinya belum kami ukur. Dokumentasi masih kami lengkapi. Kami sengaja menulis "belum terbukti", karena simulasi
 dan perhitungan tidak bisa menggantikan pengujian robot.
 
 **Angka kunci:** 1 dari 10 sasaran lulus.
 
 **Asal angka:**
-- 1 dari 10: "Dari tabel status sasaran, per 15 Desember. Yang lulus sasaran kesembilan, biaya di bawah satu juta."
+- 1 dari 10: "Dari tabel status sasaran, per 17 Desember. Yang lulus sasaran kesembilan, biaya di bawah satu juta."
 - 8 belum terbukti: "Sasaran satu sampai delapan: akurasi, kecepatan, keterulangan, persimpangan, rute, titik berhenti, garis
   hilang, dan baterai lemah."
 - Angka pendukung: "Semua angka simulasi di tabel ini hanya pendukung, bukan hasil ukur."
 
-## Slide 21
+## Slide 22
 
 **WBS (1/2)** · Mararevi Subagyo · 0:15
 
@@ -374,7 +393,7 @@ dan mekanik.
 **Asal angka:**
 - 100%: "Rata-rata sub-pekerjaan di WBS. Semua sub-pekerjaan di dua tahap itu sudah selesai."
 
-## Slide 22
+## Slide 23
 
 **WBS (2/2)** · Mararevi Subagyo · 0:20
 
@@ -387,7 +406,7 @@ separuh. Laporan, manual, dan arsip desain masih kami lengkapi.
 - 92%: "Rata-rata lima kelompok pekerjaan implementasi: 100, 93, 82, 95, dan 92 persen."
 - 50%: "Isian kemajuan kelompok. Ujinya sudah dimulai, tetapi belum ada yang memenuhi target dan harus diulang."
 
-## Slide 23
+## Slide 24
 
 **Anggaran dan jadwal (WBS)** · Mararevi Subagyo · 0:40
 
@@ -404,7 +423,7 @@ yang tersisa paling besar adalah mengulang pengujian sasaran setelah sensor dipe
 - Persen di WBS (kalau tampil di slide): "Persen itu isian kemajuan dari kelompok, bukan hasil uji sasaran."
 - Nomor pekan: "Di laporan, pekan satu dihitung dari 31 Agustus. Di spreadsheet WBS, minggu satu dihitung dari 21 September."
 
-## Slide 24
+## Slide 25
 
 **Analisis bahaya** · Mararevi Subagyo · 0:35
 
@@ -421,12 +440,12 @@ terjadi pada kami. Sebagian pencegahan sudah terpasang, tetapi untuk ketiganya b
 - Skor 1 sampai 10: "Skornya penilaian kami dari kejadian selama pengerjaan. Sepuluh berarti paling parah, paling sering, atau
   paling sulit dideteksi."
 
-## Slide 25
+## Slide 26
 
 **Kesimpulan dan langkah berikutnya** · Mararevi Subagyo · 0:35
 
-Kesimpulannya, PCB, badan, firmware, dan simulator sudah jadi, dan logika rutenya lulus di simulasi. Yang belum terbukti adalah
-kinerja robot di lintasan. Langkah berikutnya tiga: memperbaiki hubung singkat di papan sensor, mengkalibrasi ulang dua belas
+Kesimpulannya, PCB, badan, firmware, dan simulator sudah jadi, dan logika rutenya lulus di simulasi. Tadi pagi robotnya juga sampai
+finish sepuluh dari sepuluh jalan. Yang belum terbukti adalah kecepatan, akurasi, dan rutenya di robot. Langkah berikutnya tiga: memperbaiki hubung singkat di papan sensor, mengkalibrasi ulang dua belas
 sensor, lalu menjalankan robot tiga kali berturut-turut. Setelah itu robot kami siapkan untuk lomba IARC, 9 dan 10 Januari 2027.
 
 **Angka kunci:** 3 kali jalan berturut-turut tanpa perbaikan.
@@ -435,7 +454,7 @@ sensor, lalu menjalankan robot tiga kali berturut-turut. Setelah itu robot kami 
 - 3 kali: "Syarat butir 5 di pedoman PjBL, harus berturut-turut tanpa perbaikan di antaranya."
 - 9 dan 10 Januari 2027: "Jadwal lomba IARC Smart Robotics tingkat SD."
 
-## Slide 26
+## Slide 27
 
 **Terima kasih** · Mararevi Subagyo · 0:20
 

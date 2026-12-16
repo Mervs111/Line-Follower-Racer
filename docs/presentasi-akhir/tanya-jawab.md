@@ -4,46 +4,47 @@ Cara menjawab: sebut angkanya dulu, lalu asalnya, lalu tunjukkan berkasnya. Kala
 ukur" dan sebutkan cara ukurnya. Jangan melempar jawaban ke anggota lain: di panduan demo, menyerahkan jawaban ke anggota
 lain hanya mendapat skor 1 dari 4 (unsur D4).
 
+**Hal yang paling susah dijelaskan, lengkap dengan jawaban pendeknya, ada di `audit-susah-dijelaskan.md`; baca itu dulu.**
+
 "Tabel" dan "Gambar" merujuk ke laporan akhir. Path dihitung dari akar repo.
 
-## Sepuluh angka yang wajib dihafal semua anggota
+## Sebelas angka yang wajib dihafal semua anggota
 
 | No | Angka | Asalnya |
 |---|---|---|
 | 1 | **12 sensor, jarak 8 mm**, garis 20 mm | 20 / 8 = 2,5, jadi 2–3 sensor selalu di atas garis |
-| 2 | **1 ms** per siklus kendali (1.000 kali per detik), Kp 0,07 dan Kd 3,5 | Laju ditetapkan di firmware; Kp dan Kd nilai awal dari simulasi, belum disetel di lintasan |
+| 2 | **1 ms** per siklus kendali (1.000 kali per detik), Kp 0,07 dan Kd 3,5 | Laju ditetapkan di firmware; Kp dan Kd nilai awal dari simulasi, dipakai pada uji robot 17/12 (10 dari 10 sampai finish) |
 | 3 | **0,94 m/s** kecepatan maksimum teoritis, sasaran ≥ 0,5 m/s | π × 0,036 × 500 / 60; untuk 0,5 m/s cukup 265 RPM (53%) |
 | 4 | **0,125 kgf·cm** torsi yang dibutuhkan per roda, motor 0,20 (**1,6 kali**) | Massa 0,34 kg, percepatan 1,8 m/s², faktor keamanan 2 |
 | 5 | **2,53–4,67 W** daya total | Arus tiap komponen dari datasheet, buck 85% |
 | 6 | **3.000 mAh → 4,3–7,9 jam**, minimal 2,1 Ah | 7,4 V × 3 Ah × 0,9 = 20 Wh, dibagi daya |
 | 7 | **Rp937.390**, batas Rp1.000.000, sisa **Rp62.610** | 862.390 + 50.000 + 25.000 (RAB 27/10/2026) |
 | 8 | Simulasi **8,30 s / 12,6 mm** dan **5,69 s / 11,2 mm**, batas 30 mm | CoppeliaSim, 26/10/2026 |
-| 9 | Kaki **14 (MUX_S2) dan 15 (GND)** terhubung singkat, **6 dari 12** sensor yang terbaca | Multimeter + angka berpasangan, misalnya S1/S5 = 621/629 |
+| 9 | 16/12: kaki **14 (MUX_S2) dan 15 (GND)** terhubung singkat, **6 dari 12** sensor terbaca. 17/12: **12 dari 12** terbaca lagi | Multimeter + angka berpasangan, misalnya S1/S5 = 621/629; pulih tanpa perbaikan, sebabnya belum diketahui |
 | 10 | **1 dari 10** sasaran lulus (biaya); risiko tertinggi **224** | Tabel 2.1; 7 × 8 × 4 |
+| 11 | Uji robot 17/12: **10 dari 10** jalan sampai finish, simpang **2 dari 3** (67%) | Tabel 2.23 dan 2.24: 5 jalan dengan senter + 5 tanpa senter, Kp 0,07, Kd 3,5, PWM 65 |
 
 ## Laporan dan keadaan terbaru: jangan sampai berbeda jawaban
 
-Laporan ditulis per 15/12. Kalau penguji membaca bagian ini, pakai kolom kanan.
+Laporan sudah diperbarui per 17/12. Dua bagian di bawah ini sengaja menceritakan keadaan yang berbeda tanggal.
 
-| Tertulis di laporan | Yang benar sekarang |
+| Di laporan | Cara menjelaskannya |
 |---|---|
-| S7–S12 bermasalah, dugaan MUX_S3 atau via +3V3 (Tabel 2.7, 2.15) | Penyebabnya MUX_S2 (kaki 14) terhubung singkat ke GND (kaki 15), ditemukan 16/12 |
-| S1–S6 bekerja (Ringkasan) | S5 dan S6 sebenarnya salinan S1 dan S2; S3 dan S4 membaca kanal kosong |
-| Kendali PID (Ringkasan) | Yang dipakai PD: suku integral tidak dipakai (Bab II bagian B) |
-| Rute terpendek dengan BFS | Di firmware memakai Dijkstra; di grid panjang rutenya sama dengan BFS |
-| Realisasi Rp937.390 (Tabel 2.1) | Itu angka RAB. Realisasi dari nota belum direkap (Tabel 2.12 masih kosong) |
-| Saringan noise belum ditulis | Ditambahkan 16/12, baru diuji di simulator |
+| Bagian Q: hanya 6 dari 12 sensor terbaca | Itu keadaan 16/12. Bagian S adalah keadaan 17/12 |
+| Bagian S: 12 sensor dan OLED bekerja | Pulih tanpa perbaikan, sebabnya belum diketahui, jadi hubung singkatnya tetap akan dibersihkan |
+| Kendali PID di tujuan dan kata kunci | Yang dipakai PD: suku integral tidak dipakai (Bab II) |
+| Rute terpendek disebut Dijkstra dan BFS | Firmware memakai Dijkstra; di grid yang ruasnya sama panjang, panjang rutenya sama dengan BFS |
+| Biaya Rp937.390 LULUS | Itu angka RAB. Realisasi dari nota belum direkap (Tabel 2.12 masih kosong) |
 
 ## A. Kendala sensor
 
-### 1. Kenapa robotnya belum bisa jalan di lintasan?
+### 1. Robotnya sudah bisa jalan di lintasan?
 
-Karena dari 12 sensor, hanya 6 yang benar-benar terbaca: S1, S2, S7, S8, S9, dan S10. S5 dan S6 menyalin S1 dan S2, S11 dan S12
-menyalin S7 dan S8, lalu S3 dan S4 membaca kanal kosong. Posisi garis yang dihitung jadi salah, jadi hasil
-uji lintasan yang sudah kami mulai belum bagus dan harus diulang.
-Motor dan halaman kontrolnya sudah berfungsi, robot sudah bisa dikemudikan dari laptop.
+Sudah. Pada 17 Desember pagi robot sampai finish 10 dari 10 jalan, lima dengan senter dan lima tanpa senter, memakai Kp 0,07, Kd 3,5, dan
+PWM 65. Yang belum memenuhi target adalah persimpangan, baru 2 dari 3 yang benar. Kecepatannya belum bisa kami sebut karena panjang lintasan
+dan waktunya belum dicatat. Sehari sebelumnya hanya 6 dari 12 sensor yang terbaca, jadi hasil 16 Desember memang belum bagus.
 
-**Berkas bukti:** `docs/log-kerja.md` (16/12/2026), `hardware/sensor-garis/cek-mux-s2.png`, Tabel 2.7.
+**Berkas bukti:** Tabel 2.23 dan 2.24, `docs/log-kerja.md` (16 dan 17/12/2026).
 
 ### 2. Bagaimana kalian yakin penyebabnya hubung singkat, bukan sensor yang rusak?
 
@@ -82,14 +83,14 @@ robot dirakit.
 
 **Berkas bukti:** `docs/log-kerja.md` (14–16/12/2026), Tabel 2.7.
 
-### 5. Solusinya sudah ketemu, kenapa belum diterapkan? Kapan selesai?
+### 5. Katanya sensor rusak, kok sekarang bisa? Solusinya sudah diterapkan?
 
-Penyebabnya baru ditemukan 16 Desember, sehari sebelum presentasi. Pembersihan solder pertama sudah dicoba, tetapi multimeter
-masih berbunyi. Berikutnya sisi dalam kaki dibersihkan; kalau gagal, kaki 14 diangkat dan disambung langsung ke konektor pin 5, lalu
-12 sensor dikalibrasi ulang. Cadangannya PCB sensor THT rev A yang sudah dirancang dengan DRC 0 error, tetapi belum dicetak.
-Tanggal selesai: **[belum ditetapkan, sepakati sebelum tampil]**.
+Belum diterapkan. Pada 17 Desember pagi ke-12 sensor terbaca lagi tanpa kami perbaiki, dan sebabnya belum kami ketahui. Dugaan kami sambungan
+solder di kaki 14 dan 15 yang kadang menempel dan kadang lepas, tetapi itu belum kami buktikan. Karena bisa kambuh, perbaikannya tetap kami
+rencanakan: bersihkan sisi dalam kaki, dan kalau masih terhubung, kaki 14 diangkat dan disambung langsung ke konektor pin 5, lalu 12 sensor
+dikalibrasi ulang. Cadangannya PCB sensor THT rev A, sudah dirancang dengan DRC 0 error, tetapi belum dicetak.
 
-**Berkas bukti:** `hardware/sensor-tht/README.md`, `docs/log-kerja.md` (16/12/2026).
+**Berkas bukti:** `hardware/sensor-tht/README.md`, `docs/log-kerja.md` (16 dan 17/12/2026), laporan bagian Q dan S.
 
 ## B. Kendali dan algoritma
 
@@ -104,10 +105,11 @@ u = Kp · e + Kd · (e − e sebelumnya), dihitung tiap 1 ms.
 ### 7. Nilai Kp 0,07 dan Kd 3,5 dari mana? Sudah paling baik?
 
 Itu nilai awal dari simulasi, yang kami ubah ke satuan firmware. Di simulasi Kp 0,006 meter per detik per milimeter; dikali 0,041 mm per
-satuan posisi dan 300 PWM per meter per detik, hasilnya sekitar 0,074, dibulatkan 0,07. Nilai terbaik belum ada, karena harus disetel di
-lintasan: Kp dinaikkan sampai robot berayun, lalu Kd dinaikkan sampai ayunannya teredam.
+satuan posisi dan 300 PWM per meter per detik, hasilnya sekitar 0,074, dibulatkan 0,07. Pada uji 17 Desember nilai ini
+sudah membawa robot sampai finish 10 dari 10 jalan dengan PWM 65. Nilai terbaik belum ada, karena nilai lain belum kami bandingkan: Kp
+dinaikkan sampai robot berayun, lalu Kd dinaikkan sampai ayunannya teredam.
 
-**Berkas bukti:** `firmware/lib/LineFollower/src/LineFollower.h`, `simulasi/README.md`, Tabel 2.17 (set hasil setel masih kosong).
+**Berkas bukti:** `firmware/lib/LineFollower/src/LineFollower.h`, `simulasi/README.md`, Tabel 2.17 (baris 2).
 
 ### 8. Kenapa path planning-nya pakai peta yang ditentukan di awal, bukan pemetaan otonom?
 
@@ -181,7 +183,9 @@ kaki 1 dioda D1 dan kaki 3 transistor Q1 disolder dari sisi atas.
 
 Sasaran kami minimal 0,5 m/s, dan batas teoritis motornya 0,94 m/s. Kami memilih motor 500 RPM karena versi itu punya encoder; versi
 1000 RPM di toko yang sama tidak punya, padahal encoder kami perlukan untuk belok tanpa IMU. Di simulasi robot dijalankan 0,4 m/s karena
-rutenya penuh belokan 90 derajat, dan logika yang sama lulus sampai 0,7 m/s di uji 2D. Kecepatan nyata belum kami ukur.
+rutenya penuh belokan 90 derajat, dan logika yang sama lulus sampai 0,7 m/s di uji 2D. Pada uji robot 17 Desember kami memakai PWM 65 dari
+255 supaya aman; di simulator itu ±0,14 m/s, jadi target 0,5 m/s belum dicapai dan PWM-nya harus dinaikkan bertahap. Kecepatan nyata belum
+kami ukur.
 
 **Berkas bukti:** Tabel 2.5, Tabel 2.14, `simulasi/README.md`.
 
@@ -238,8 +242,8 @@ ada, dan blok Mind+ belum dicoba di aplikasinya.
 
 ### 23. Berapa sasaran yang tercapai?
 
-Satu dari sepuluh, yaitu biaya, dan itu berdasarkan RAB. Delapan sasaran kinerja belum terbukti: ujinya sudah dimulai, tetapi
-hasilnya belum bagus karena sensor salah baca, jadi harus diulang setelah diperbaiki. Dokumentasi masih dilengkapi. Dua hal di firmware juga harus diubah dulu: berhenti saat
+Satu dari sepuluh, yaitu biaya, dan itu berdasarkan RAB. Delapan sasaran kinerja belum terbukti: ujinya sudah
+dimulai dan robot sudah sampai finish 10 dari 10 jalan, tetapi kecepatan dan akurasinya belum terukur, dan simpangnya baru 2 dari 3 yang benar. Dokumentasi masih dilengkapi. Dua hal di firmware juga harus diubah dulu: berhenti saat
 garis hilang masih 1.000–1.500 ms dari sasaran 500 ms, dan motor belum diputus di bawah 3,2 V per sel.
 
 **Berkas bukti:** Tabel 2.1, Tabel 2.10, `docs/checklist-uji-data.md` (27 data, 34 uji).
@@ -321,7 +325,7 @@ Tiap anggota menjawab sendiri dengan berkas terbuka. Contoh pertanyaannya dituli
 | Di titik mana kecepatan paling tinggi pada rekaman, dan mengapa? | Di ruas lurus: ±0,4 m/s, puncaknya 0,41 m/s di sekitar detik 7,8, di ruas terakhir menuju tujuan, karena di situ robot tidak sedang belok. Dihitung dari posisi tiap 0,05 s di `simulasi/hasil/coppeliasim_slide.json` (simulasi, bukan robot asli) |
 | Ubah satu titik lintasan, jalankan ulang, apa yang berubah? | Nomor 30 |
 | Dari rancangan yang dibandingkan, mana yang ditolak dan apa yang dikorbankan? | Nomor 27 |
-| Tunjukkan satu keadaan yang gagal, dan sebabnya | Nomor 1 sampai 4; kegagalan lain: velg longgar, ESP32 tidak menyala dari baterai (Tabel 2.7) |
+| Tunjukkan satu keadaan yang gagal, dan sebabnya | Nomor 2 sampai 5; kegagalan lain: velg longgar, ESP32 tidak menyala dari baterai (Tabel 2.7) |
 | Batas ruang kerja, dan bedanya dengan merancang arsitektur IoT | Rute terpendek berlaku di grid bersudut 90 derajat, di firmware paling besar 8 × 8 simpul. Di sisi IoT, robot memancarkan Wi-Fi dan menyajikan halaman web sendiri, tanpa server luar; saat lomba Wi-Fi wajib dimatikan |
 
 ## Latihan silang (unsur D4)
@@ -333,14 +337,15 @@ Penguji menunjuk satu anggota secara acak. Tiap orang menguasai bloknya sendiri 
 | Achmad Iqbal Adiputra | Slide 1–6 | 1–5, 18, 19 |
 | Fernandy Raditya Wardhana | Slide 7–11 | 1–5, 21, 22, 25 |
 | Adhityanoval Dewa Mahendra | Slide 12–16 | 1–5, 6, 8, 17 |
-| Mararevi Subagyo | Slide 17–26 | 14, 18, 22, 30 |
+| Mararevi Subagyo | Slide 17–27 | 14, 18, 22, 30 |
 
 ## Data yang belum ada: jawab "belum diukur", jangan menebak
 
-- Semua hasil uji sasaran 1–8 di robot, dan tiga ulangan berturut-turut (Tabel 2.16).
+- Akurasi posisi, kecepatan, keterulangan waktu, path planning, dan titik berhenti di robot, serta Tabel 2.16.
+- Penyebab sensor dan OLED pulih pada 17/12, dan penyebab simpang pertama salah.
 - Hambatan kaki 14–15 dalam ohm, dan titik pasti hubung singkatnya.
 - Bacaan sensor dalam berkas `.csv`; angka sensor sekarang hanya tercatat di `docs/log-kerja.md`.
-- Nilai Kp dan Kd hasil penyetelan (Tabel 2.17).
+- Nilai Kp dan Kd terbaik; yang ada baru nilai awal yang dipakai pada uji 17/12 (Tabel 2.17).
 - Massa robot hasil timbang, arus nyata, kapasitas asli sel, dan pulsa encoder per putaran.
 - Realisasi belanja per nota, termasuk cetak ulang dua PCB.
 - Peran tiap anggota, tanggal target perbaikan sensor, dan apakah pemberat serta BMS 2S sudah terpasang.
