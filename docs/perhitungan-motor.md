@@ -145,6 +145,9 @@ ESP32), bukan interrupt.
 
 ## 6. Daya dan baterai
 
+**Diperbarui 16/12/2026:** angka yang dipakai laporan sekarang dihitung dari datasheet: 2,53–4,67 W dan 4,3–7,9 jam
+(`docs/laporan/rincian-perhitungan.md`, Tabel 2.13). Isi di bawah ini adalah perkiraan lama.
+
 **Rel +5 V.** MP1584 diatur 5,0 V, lalu melewati dioda D1 1N5819 (mencegah arus USB balik ke buck), turun ±0,35 V
 → +5 V ≈ **4,65 V**. ESP32, OLED, dan encoder mengambil 3,3 V dari regulator ESP32 yang dipasok +5 V, jadi arusnya
 dihitung di rel 5 V.

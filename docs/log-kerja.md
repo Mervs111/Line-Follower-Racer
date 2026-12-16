@@ -6,6 +6,12 @@ Entri terbaru di atas.
 
 ## 16/12/2026
 
+- **Hitungan daya dan baterai masuk laporan, berdasar datasheet** (permintaan user, untuk EAS): asumsi lama (ESP32 150 mA,
+  motor 1–2 W, efisiensi 88%) diganti angka datasheet ESP32, QRE1113, 1N5819, MP1584, TB6612, DRV5013, motor N20
+  sejenis, dan sel Samsung 30Q. Hasil: **2,53 W (ringan) sampai 4,67 W (berat)**, baterai 3.000 mAh tahan **4,3–7,9 jam**,
+  kapasitas minimal untuk 3 jam ±2.100 mAh. Claude Doc dan Google Doc kelompok sama: paragraf "Daya dan baterai" +
+  Tabel 2.4 baru (tabel sesudahnya bergeser satu, rujukannya ikut), rekap, batas 2,5 V per sel di Tabel 1.2, pustaka
+  [20]–[24]. Rincian sumber di `docs/laporan/rincian-perhitungan.md`. Belum diukur: arus robot dan kapasitas nyata sel.
 - **Lampu permanen sensor garis dirancang** (permintaan user): 12 LED putih 3 mm + R 220 Ω dari +5V/GND J1 PCB sensor,
   dudukan cetak 3D di depan PCB sensor rev D (`mechanical/lampu-sensor/`), panduan bergambar
   https://claude.ai/artifact/7Y9KnTvGNTexvYtJM7ifk1. Dicek di model: 0 tabrakan, cahaya ke-12 LED tidak terhalang, STL

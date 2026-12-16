@@ -158,7 +158,7 @@ Tabel 2.11 Parameter geometri dan pembacaan sensor garis
 
 Karena garis 20 mm selalu menutupi 2–3 sensor, rata-rata berbobot dapat menentukan posisi di antara dua sensor. Pembacaan 12 sensor (±0,36 ms) juga muat dalam satu siklus kendali 1 ms.
 
-8. Rangkaian dan daya. Keluaran buck converter MP1584 dirancang 5,35 V supaya rel +5 V setelah dioda pelindung D1 (turun ±0,35 V) bernilai ±5,0 V. Trimpot MP1584 rusak saat disetel (12/12/2026) dan direncanakan diganti resistor tetap 47 kΩ (±5,36 V); tegangan keluaran sekarang [[isi hasil ukur]]. Perhitungan pada Tabel 2.12 memakai nilai resistor yang terpasang: pull-up 12 sensor 12 kΩ, sedangkan pembagi baterai, pull-down buzzer, dan pull-up tombol di PCB utama 10 kΩ (dicek 13/12/2026).
+8. Rangkaian dan daya. (Sejak 15/12/2026 modulnya MP1584 keluaran tetap 5,0 V, sehingga rel +5 V setelah D1 ±4,66 V dan arus LED sensor 15,7 mA. Anggaran daya di Tabel 2.13 sudah memakai nilai baru, sedangkan Tabel 2.12 masih nilai rancangan lama.) Keluaran buck converter MP1584 dirancang 5,35 V supaya rel +5 V setelah dioda pelindung D1 (turun ±0,35 V) bernilai ±5,0 V. Trimpot MP1584 rusak saat disetel (12/12/2026) dan direncanakan diganti resistor tetap 47 kΩ (±5,36 V); tegangan keluaran sekarang [[isi hasil ukur]]. Perhitungan pada Tabel 2.12 memakai nilai resistor yang terpasang: pull-up 12 sensor 12 kΩ, sedangkan pembagi baterai, pull-down buzzer, dan pull-up tombol di PCB utama 10 kΩ (dicek 13/12/2026).
 
 Tabel 2.12 Perhitungan komponen rangkaian
 
@@ -172,21 +172,45 @@ Tabel 2.12 Perhitungan komponen rangkaian
 | Tangga resistor 5 tombol (pull-up 10 kΩ; Rk = 1k, 3k9, 10k, 18k, 39k), tidak dipakai sejak 13/12 | V = 3,3 · Rk / (10k + Rk) | 0,30 / 0,93 / 1,65 / 2,12 / 2,63 V |
 | Arus basis buzzer (R 1 kΩ, pull-down 10 kΩ, S8050) | IB = (3,3 − 0,7) / 1k − 0,7 / 10k | 2,53 mA, cukup untuk arus kolektor ±215 mA (hFE ≥ 85) |
 
-Tabel 2.13 Anggaran arus rel +5 V
+Tabel 2.13 Anggaran daya (dihitung ulang 16/12/2026 dari datasheet; di laporan = Tabel 2.4)
 
-| Beban | Arus | Keterangan |
-|---|---|---|
-| 12 LED IR QRE1113GR | 207 mA | Tabel 2.12 |
-| ESP32 dengan Wi-Fi aktif | 150 mA | Rata-rata (asumsi), puncak ±300 mA; hotspot kini selalu menyala |
-| 2 encoder motor | 10 mA | Asumsi |
-| 12 pull-up fototransistor | 3,3 mA | Tabel 2.12 |
-| Total | ±370 mA | Buzzer (±30 mA) hanya sesekali |
+| Beban | Dasar angka | Ringan | Berat |
+|---|---|---|---|
+| 12 LED IR QRE1113GR | (4,66 − 1,2) V / 220 Ω = 15,7 mA per LED | 189 mA | 189 mA |
+| ESP32 dengan Wi-Fi menyala | Menerima 100 mA, mengirim 240 mA | 100 mA | 240 mA |
+| 2 encoder (4 sensor Hall) | Maks. 3,5 mA per sensor, sejenis DRV5013 | 14 mA | 14 mA |
+| 12 pull-up 12 kΩ dan logika TB6612 | 3,3 V / 12 kΩ per sensor; 1,8 mA | 5 mA | 5 mA |
+| Jumlah arus rel 5 V | Penjumlahan empat baris di atas | 308 mA | 448 mA |
+| Daya rel 5 V dari baterai | 5 V · I / 0,85 | 1,81 W | 2,63 W |
+| 2 motor N20 | 2 · 6 V · 60 mA tanpa beban; 2 · 6 V · 170 mA rated | 0,72 W | 2,04 W |
+| **Daya total** | Daya rel 5 V + daya motor | **2,53 W** | **4,67 W** |
 
-Daya keluaran buck 5,35 V · 0,37 A ≈ 1,98 W; dengan efisiensi 88% (asumsi) diambil ±2,3 W dari baterai. Motor saat berjalan memakai 1–2 W (asumsi), sehingga daya total ±3,3–4,3 W. Energi baterai 2 × 3000 mAh pada 7,4 V yang dipakai sampai 3,2 V per sel (±90%) adalah ±20,0 Wh; untuk sel yang kapasitas sebenarnya hanya 2000 mAh menjadi ±13,3 Wh. Lama pakai t = E / P:
+Sumber angka (PDF-nya dibaca 16/12/2026):
+
+| Angka | Sumber |
+|---|---|
+| VF LED IR 1,2 V (tipikal, 20 mA), maks. 50 mA | onsemi QRE1113, Rev. 9 |
+| Penerimaan Wi-Fi 95–100 mA; pengiriman 802.11b 240 mA, 11g 190 mA, 11n 180 mA | Espressif ESP32 Series v5.3, Tabel 5-4 |
+| VF dioda D1 0,34 V (maks., 0,1 A), jadi rel = 5,0 − 0,34 = 4,66 V | onsemi 1N5819, Rev. 11 |
+| Efisiensi ±86% pada 0,3–0,5 A (grafik, VIN 12 V, VOUT 3,3 V, 500 kHz); dipakai 85% | MPS MP1584, Rev. 1.0, hal. 1 |
+| Arus sensor Hall maks. 3,5 mA | TI DRV5013, SLIS150N (IC di encoder motor kita tidak diketahui) |
+| Arus logika TB6612 maks. 1,8 mA (VCC 3 V) | Toshiba TB6612FNG |
+| Arus motor tanpa beban 60 mA | Lembar motor BJ-N20-12-1000 (versi 12 V, 1:30), motor sejenis |
+| Arus motor rated 170 mA | Listing penjual (bukan datasheet) |
+| Kapasitas diuji pada 0,2C (600 mA), batas buang 2,5 V per sel | Samsung INR18650-30Q, sel sejenis (merek sel kita lain) |
+
+Yang masih asumsi: pemakaian 90% isi baterai sampai ±3,2 V per sel. Yang belum dihitung karena kecil: arus diam regulator
+dan LED indikator papan ESP32, rugi TB6612 (±0,03 W), dan buzzer yang hanya sesekali.
+
+Energi 7,4 V · 3 Ah · 0,9 ≈ 20 Wh (dua sel seri: tegangan dijumlahkan, kapasitas tetap 3.000 mAh). Lama pakai t = E / P:
 
 ```latex
-t = \frac{13{,}3}{4{,}3} \approx 3{,}1\ \text{jam (terburuk)} \quad\text{sampai}\quad t = \frac{20{,}0}{3{,}3} \approx 6{,}1\ \text{jam (nominal)}
+t = \frac{20}{4{,}67} \approx 4{,}3\ \text{jam (berat)} \quad\text{sampai}\quad t = \frac{20}{2{,}53} \approx 7{,}9\ \text{jam (ringan)}
 ```
+
+Kapasitas minimal untuk ±3 jam pada beban berat: 4,67 · 3 / (7,4 · 0,9) ≈ 2,1 Ah, jadi 3.000 mAh bercadangan 1,4 kali dan
+masih di bawah batas 4.000 mAh guidebook. Bila kapasitas nyata sel hanya 2.000 mAh, lama pakai beban berat ±2,8 jam.
+Bila lampu sensor (12 LED putih, ±85 mA) dipasang, daya berat menjadi ±5,2 W dan lama pakainya ±3,9 jam.
 
 Pengisian dengan adaptor 5 V 2 A (10 W, efisiensi charger 85%, asumsi) memberi arus ±1,0 A ke baterai 8,4 V, sehingga baterai penuh dalam ±3–3,5 jam.
 
@@ -205,10 +229,10 @@ Tabel 2.14 Rekapitulasi hasil perhitungan rancangan
 | Satuan posisi garis | 0,041 mm | Akurasi ≤ 2 mm | Memenuhi |
 | Waktu baca 12 sensor | ±0,36 ms | Siklus kendali 1 ms | Memenuhi |
 | Arus LED sensor | 17,3 mA | Maks. 50 mA | Memenuhi |
-| Daya total | ±3,3–4,3 W | – | – |
-| Lama pakai berjalan terus | ±3,1–6,1 jam | ±3 jam (Project Charter) | Memenuhi |
+| Daya total | 2,53–4,67 W | – | – |
+| Lama pakai berjalan terus | ±4,3–7,9 jam (3.000 mAh) | ±3 jam (Project Charter) | Memenuhi |
 
-Perhitungan di atas merupakan pendekatan statis dan kuasi-statis: massa komponen belum ditimbang, PPR encoder belum dikonfirmasi penjual, koefisien hambatan gulir, efisiensi buck, dan arus beban diperkirakan, serta gesekan gearbox, slip ban, dan perubahan arah belum diperhitungkan. Diameter roda, jarak antar ban, PPR encoder, koreksi pembacaan ADC, dan batas percepatan akan diukur ulang di robot, lalu nilainya diperbarui pada konstanta firmware.
+Perhitungan di atas merupakan pendekatan statis dan kuasi-statis: massa komponen belum ditimbang, PPR encoder belum dikonfirmasi penjual, koefisien hambatan gulir diperkirakan, arus beban dihitung dari datasheet dan belum diukur, serta gesekan gearbox, slip ban, dan perubahan arah belum diperhitungkan. Diameter roda, jarak antar ban, PPR encoder, koreksi pembacaan ADC, dan batas percepatan akan diukur ulang di robot, lalu nilainya diperbarui pada konstanta firmware.
 
 ## L. Rumusan optimasi
 
