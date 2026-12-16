@@ -6,6 +6,19 @@ Entri terbaru di atas.
 
 ## 16/12/2026
 
+- **Bahan presentasi akhir 17/12** (`docs/presentasi-akhir/`): PPT baru 23 slide + lampiran RAB A–C, gaya template Canva
+  kelompok, semua teks/tabel/diagram bisa diedit, dan tiap slide punya baris "Asal angka" (arahan dosen: semua angka harus ada
+  penjelasannya). Perhitungan kecepatan/torsi di slide 11, daya/baterai di slide 12. Kendala sensor di slide 17–18 sesuai saran
+  dosen: solusi sudah ditemukan, belum diterapkan. Generator `generator/build.js` + `bantu.js` (`npm i pptxgenjs`, lalu
+  `node build.js <keluaran.pptx> ../naskah-bicara.md`); .pptx dan foto perakitan tidak masuk repo publik. Tampilan dicek lewat
+  PowerPoint, belum dibuka di Canva. Naskah bicara ±13:40 (`naskah-bicara.md`) dan 30 tanya jawab (`tanya-jawab.md`).
+- **WBS kelompok (Google Sheet) diperbarui**: tanggal Actual, % Work, catatan, salah ketik, dua rumus induk yang tadinya angka
+  mati. Persiapan 100%, perancangan 100%, implementasi 92,4%, pengujian 62,5%, penyelesaian 77,5%. Belum diubah: uji sasaran
+  baris 62–70 tertulis 50% (tadi malam masih 40%, diubah orang lain) dan evaluasi baris 72 100%, padahal laporan menulis
+  belum terbukti.
+- **Laporan (Google Doc) ditambah** bagian "Q. Kendala sensor dan solusinya" + Tabel 2.18, uji saringan noise Tabel 2.19, status
+  per 16/12. Koreksi: kendali PD (bukan PID), rute terpendek Dijkstra (bukan BFS), realisasi biaya "belum direkap". Salinan di
+  Claude Docs belum ikut; daftar isi perlu diperbarui manual di Google Docs.
 - **Tersangka kuat: `MUX_S2` tertahan LOW (IC mux U13 pin 14 nyambung ke pin 15 = GND)**. User mengukur pin 2 dan 3 sisi kanan
   IC nyambung; di PCB pin 13 = MUX_S3, 14 = MUX_S2, 15 = GND, tidak ada yang seharusnya nyambung. Kalau S2 selalu LOW, kanal
   4–7 terbaca sebagai 0–3 dan 12–13 sebagai 8–9, jadi S5 = S1, S6 = S2, S11 = S7, S12 = S8, dan S3/S4 membaca kanal kosong.

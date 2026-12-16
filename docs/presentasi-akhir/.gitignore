@@ -1,0 +1,4 @@
+# PPT jadi dan foto perakitan tidak masuk repo publik
+*.pptx
+generator/img/foto_*.jpg
+node_modules/
