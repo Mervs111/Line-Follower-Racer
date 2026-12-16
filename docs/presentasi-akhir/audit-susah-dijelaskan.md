@@ -91,6 +91,7 @@ mengukurnya.
 
 | Angka | Jawaban satu kalimat |
 |---|---|
+| Baterai lemah 3,2 V dan 3,4 V per sel | 3,2 adalah target motor mati, belum diuji; 3,4 (6,8 V total) adalah peringatan yang sudah ada di firmware |
 | Percepatan 1,8 m/s² (slide 11) dan 0,8 m/s² (slide 25) | 1,8 dipakai untuk memilih motor supaya ada cadangan; 0,8 batas di firmware supaya hidung robot tidak terangkat |
 | Daya 4,67 W, lama pakai 4,3 jam | Hitungan dari arus di datasheet, belum diukur di robot |
 | Torsi 0,125 kgf·cm | Kebutuhan tiap roda, sudah dikali faktor keamanan 2; motor mampu 0,20 menurut penjual |
@@ -104,19 +105,18 @@ mengukurnya.
 
 ## C. Bagian yang tidak cocok dan masih bisa dibetulkan
 
-Tulisan anggota lain tidak diubah; yang menulis silakan membetulkan sendiri.
+Sudah dibetulkan di laporan atas persetujuan Mararevi: Tabel 2.1 baris 8 (baterai lemah) sekarang BELUM TERBUKTI, dan bagian 1.3.1 menjelaskan ESP32 biasa tanpa
+sensor jarak. Kalau angka 3,3 V yang dulu tertulis di baris 8 memang hasil ukur, simpan catatannya untuk ditunjukkan.
 
 | Tempat | Masalah | Saran |
 |---|---|---|
-| **Tabel 2.1 baris 8** (baterai lemah) | Tertulis "3.3 V, Lulus". Firmware hanya memberi peringatan di 3,4 V per sel, dan 3,3 bukan di bawah 3,2. Slide 21 menulis belum lulus | Paling mudah dipatahkan. Ganti ke BELUM TERBUKTI, atau siapkan catatan ukurnya |
-| **Laporan bagian komponen mikrokontroler** (Bab I) | Menjelaskan ESP32-S3 dan sensor jarak VL6180X, padahal robot memakai ESP32 DevKit tanpa sensor jarak | Ganti ke ESP32, hapus VL6180X |
 | Laporan Gambar 1.3 dan penjelasannya | Masih memakai tombol dan OLED | Tambah satu kalimat: rancangan alur awal, program sekarang di Gambar 2.1 |
 | Slide 25, baterai terkuras | Menulis "pemutusan di firmware", padahal belum ada | Sebut sebagai rencana; yang ada peringatan 6,8 V dan BMS |
 | Slide 23, uji coba oleh pengguna 50% | Jadwalnya 21–25/12 dan belum ada hasil uji tertulis | Sepakati satu contoh kegiatan yang sudah dilakukan |
 | Slide 14, 29 blok Mind+ | Belum pernah dicoba di aplikasi Mind+ | Katakan apa adanya; tunjukkan simulator web |
 | Laporan, kantong pemberat "wajib diisi" | Belum ada catatan 4 mur M8 sudah dipasang | Cek robotnya sebelum tampil |
 
-**Isian laporan yang masih kosong:** NIP dosen, peran dan tugas tiap anggota (Lampiran A), dasar angka sasaran 3 dan 4 (Tabel 1.2), tanda [cek] di baris 6, status
+**Isian laporan yang masih kosong:** NIP dosen, peran Achmad Iqbal Adiputra (Lampiran A), dasar angka sasaran 3 dan 4 (Tabel 1.2), tanda [cek] di baris 6, status
 lintasan uji dan laporan mingguan (Tabel 2.2), [folder data] dan [folder Drive], Tabel 2.12 (nota belanja), Tabel 2.16 (tiga jalan berturut-turut), dan berita
 acara.
 
@@ -125,8 +125,7 @@ acara.
 1. Ukur panjang lintasan, lalu catat waktu tiga jalan berturut-turut. Ini sekaligus mengisi kecepatan dan Tabel 2.16.
 2. Cek encoder kiri lewat Tes motor.
 3. Rekam video robot sampai finish sebagai cadangan kalau sensornya kambuh saat demo.
-4. Betulkan Tabel 2.1 baris 8 dan bagian ESP32-S3.
-5. Sepakati peran tiap anggota supaya jawabannya sama dengan slide 2.
+4. Samakan peran anggota di slide 2 dengan Lampiran A laporan, dan isi peran Achmad Iqbal Adiputra yang masih "-".
 
 ## E. Siapa belajar yang mana
 
