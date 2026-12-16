@@ -10,7 +10,7 @@ Entri terbaru di atas.
   preparation (Inisialisasi), input/output (Tunggu perintah, Baca 12 sensor), decision (Perintah?, rute selesai / garis hilang / STOP,
   ada simpang), process (Kendali PD, Motor berhenti), predefined process (Kalibrasi sensor, Jalankan indeks), on-page connector A dan B.
   Tata letak di `generator/alir.js`; naskah slide 8 ikut diubah. **Slide 8 di Canva tidak diubah**: sudah diisi anggota tim dengan gambar
-  "Flowchart Line Tracer" Diagram 1 dan 2, menunggu pilihan user. Isi gambar itu masih rancangan lama (OLED, push button, PID).
+  "Flowchart Line Tracer" Diagram 1 dan 2, dan user memilih memakai punya tim. Isi gambar itu masih rancangan lama (OLED, push button, PID).
 
 ## 16/12/2026
 
