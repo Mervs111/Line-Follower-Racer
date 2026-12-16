@@ -33,8 +33,9 @@ extern int8_t muxHold;  // uji mux: kanal 0..15 ditahan (perintah mux), -1 = mat
 // Mulai / hentikan. Semua mengembalikan false kalau tidak bisa dimulai (alasannya di Serial).
 bool startRoute(uint8_t routeNo);  // 0-based
 bool startFollow();
-void startCalibration(bool spin);
-void startWhiteCalibration(uint16_t ms, uint16_t blackRaw);  // robot diam, 12 sensor di atas putih
+// mask = sensor yang dikalibrasi; sensor lain tetap memakai hasil sebelumnya (kalibrasi dibagi dua, 16/12)
+void startCalibration(bool spin, uint16_t mask = LineFollower::CAL_ALL);
+void startWhiteCalibration(uint16_t ms, uint16_t blackRaw, uint16_t mask = LineFollower::CAL_ALL);  // robot diam di putih
 void finishCalibration();
 void startMotorTest(int left, int right, uint32_t ms);
 // Kemudi manual dari halaman web: motor jalan sampai MANUAL_DEADMAN_MS sesudah perintah terakhir (koneksi putus =

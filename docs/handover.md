@@ -28,6 +28,10 @@ Pesan pembuka yang disarankan:
   [hitam]`. Robot diam di putih 2 s, hitam dianggap 3200 (bisa diganti), sensor loncat-loncat atau terlalu gelap
   dimatikan. Tidak memperbaiki S7–S12 kalau sebabnya jalur listrik. Belum dites di robot; robot sekarang ada di user.
 
+- **Kalibrasi dibagi dua (16/12, usul user)**: tombol "Kalibrasi S1–S6" / "Kalibrasi S7–S12" (dan "Putih S1–S6" / "Putih
+  S7–S12") di menu Kalibrasi, atau `cal 1-6 [ms]`, `cal 7-12 [ms]`, `cal putih 1-6 [ms] [hitam]`. Hasil sensor di luar
+  bagian itu tetap. Lolos uji di laptop, belum di-flash ke robot.
+
 - **Lomba IARC XII SD 9–10/01/2027.** Robot X1 sudah dirakit dari PCB tercetak (PCB sensor rev D ber-PTH, PCB utama
   tanpa PTH dari ELMECH), ban silikon Ø36 dipotong 19 mm di velg cetak, badan cetak lama.
 - **13/12 sore: OLED + board interface dibuang** (tombol ATAS terbaca terus, penyebab tidak dicari lagi). Robot

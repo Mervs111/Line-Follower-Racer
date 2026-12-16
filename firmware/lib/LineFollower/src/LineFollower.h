@@ -65,18 +65,25 @@ class LineFollower {
   // Menunggu sampai selesai (tanpa delay(); loop millis()).
   bool calibrate(uint16_t durationMs = 3000, bool spin = false);
   // Versi tanpa menunggu (untuk menu OLED): start, update berulang-ulang, lalu finish.
-  void calibrationStart();
+  // mask = sensor yang dikalibrasi (bit i = S(i+1)), mis. CAL_S1_S6 lalu CAL_S7_S12: hasil sensor di luar mask tidak
+  // berubah. Kalau belum pernah ada kalibrasi sama sekali, sensor di luar mask dianggap mati sampai gilirannya.
+  static constexpr uint16_t CAL_ALL = (uint16_t)((1u << SENSOR_COUNT) - 1);
+  static constexpr uint16_t CAL_S1_S6 = (uint16_t)((1u << (SENSOR_COUNT / 2)) - 1);
+  static constexpr uint16_t CAL_S7_S12 = (uint16_t)(CAL_ALL & ~CAL_S1_S6);
+  void calibrationStart(uint16_t mask = CAL_ALL);
   void calibrationUpdate();
   bool calibrationFinish(bool save = true);
   // Penutup untuk kalibrasi putih: calibrationStart(), calibrationUpdate() berulang selagi robot DIAM dengan ke-12
   // sensor di atas putih, lalu fungsi ini. Putih tiap sensor = rata-rata bacaan, hitam = blackRaw (tidak diukur).
   // Sensor yang bacaannya loncat-loncat atau terlalu gelap dimatikan. Tidak bisa mengenali sensor yang macet di angka
-  // kecil (terlihat seperti putih sempurna): cek dengan menggeser garis. Return true kalau ke-12 sensor baik.
+  // kecil (terlihat seperti putih sempurna): cek dengan menggeser garis. Return true kalau semua sensor di mask baik.
   bool calibrationFinishWhite(uint16_t blackRaw = Config::WHITE_CAL_BLACK_RAW, bool save = true);
   // Muat kalibrasi dari NVS (begin() sudah memanggilnya). false kalau belum pernah kalibrasi.
   bool loadCalibration();
   bool saveCalibration();
   bool isCalibrated() const { return calibrated_; }
+  // Sensor yang dikalibrasi oleh calibrationStart() terakhir.
+  uint16_t calibrationMask() const { return calMask_; }
   // Bit i = 1 kalau sensor S(i+1) gagal di kalibrasi terakhir (beda gelap-terang terlalu kecil).
   uint16_t calibrationBadMask() const { return calBadMask_; }
   // Bagian dari calibrationBadMask() yang gagal karena loncat-loncat di kalibrasi putih terakhir.
@@ -319,6 +326,9 @@ class LineFollower {
   uint32_t workCount_ = 0;
   uint16_t calBadMask_ = 0;
   uint16_t calNoisyMask_ = 0;
+  uint16_t calMask_ = CAL_ALL;
+  bool haveCal_ = false;   // calMin_/calMax_ berisi hasil kalibrasi (bukan rentang bawaan 0-4095)
+  bool calibrationEnd(bool any, bool save);
   bool sensorReversed_ = Config::SENSOR_REVERSED;
   void updateCalState();   // hitung calBadMask_ + calibrated_ dari rentang calMin_/calMax_
   void reverseCal();

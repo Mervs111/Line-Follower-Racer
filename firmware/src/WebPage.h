@@ -169,6 +169,7 @@ loncat-loncat atau terlalu gelap otomatis tidak dipakai. Nilai hitam tidak diuku
 tidak terbaca, isi dengan angka mentah hitam terkecil dari menu Lihat sensor.</p>
 <div class="row"><button class="pri big" id="calw">Kalibrasi putih</button>
 <label class="mut">Angka hitam <input type="number" id="calb" min="600" max="4095" step="50" value="3200" style="width:6em"></label></div>
+<div class="row"><span class="mut">Sebagian saja:</span><button id="calw1">Putih S1–S6</button><button id="calw2">Putih S7–S12</button></div>
 <h3>Cara lengkap: putih dan hitam</h3>
 <ol class="mut" style="margin:0;padding-left:20px">
 <li>Taruh robot di lantai dengan garis melintang di bawah sensor.</li>
@@ -177,12 +178,16 @@ garis hitam dan lantai putih.</li>
 <li>Lihat hasil di bawah: tiap sensor harus "OK".</li></ol>
 <div class="row"><label class="mut">Lama <select id="cald"><option value="3000">3 detik</option><option value="5000">5 detik</option><option value="10000" selected>10 detik</option><option value="15000">15 detik</option><option value="20000">20 detik</option><option value="30000">30 detik</option></select></label></div>
 <div class="row"><button class="big" id="calh">Geser tangan</button><button class="big" id="cals">Robot berayun sendiri</button></div>
+<h3>Dibagi dua: S1–S6, lalu S7–S12</h3>
+<p class="lead">Sama seperti Geser tangan, tapi garis cukup melewati 6 sensor itu. Hasil 6 sensor lainnya <b>tidak berubah</b>,
+jadi kalau satu bagian gagal, ulangi bagian itu saja. Lampu / cahaya harus sama dengan waktu robot jalan.</p>
+<div class="row"><button class="big" id="calA">Kalibrasi S1–S6</button><button class="big" id="calB">Kalibrasi S7–S12</button></div>
 <div class="prog" id="calp" hidden><i></i></div>
 <div id="calmsg" class="note">–</div>
 <h3>Hasil per sensor (angka mentah 0–4095, putih kecil, hitam besar)</h3>
 <div id="calg"></div><div class="bars lbl" id="calgl"></div>
 <p class="mut" style="font-size:12px;margin:6px 0 0">Pita = rentang putih→hitam yang tersimpan, garis = bacaan sekarang.
-Biru OK, oranye lemah (beda &lt; 1000), merah gagal (beda &lt; 100).</p>
+Biru OK, oranye lemah (beda &lt; 1000), merah gagal atau belum dikalibrasi (beda &lt; 100).</p>
 <div style="overflow-x:auto;margin-top:10px"><table><thead><tr><th></th><th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>S5</th><th>S6</th>
 <th>S7</th><th>S8</th><th>S9</th><th>S10</th><th>S11</th><th>S12</th></tr></thead><tbody id="calt"></tbody></table></div>
 </section>
@@ -306,7 +311,7 @@ const $=id=>document.getElementById(id),N=12,PAGES=['mulai','rute','kalibrasi','
 'wifi','program','konsol'];
 const MODES={idle:'DIAM',follow:'IKUT GARIS',route:'RUTE',calib:'KALIBRASI',motor:'MOTOR',busy:'BERGERAK'};
 let st={},curRt=-1,info=null,logN=-1,online=false,raw=false,dirty=false,keys={},cdT=null,driving=false,dBusy=false,page='mulai',
-calWait=false;
+calWait=false,calPart='semua sensor';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function mkBars(id,vid,lid){const b=$(id);for(let i=0;i<N;i++){b.insertAdjacentHTML('beforeend','<div class="b"><i></i></div>');
@@ -366,8 +371,8 @@ const useRaw=raw&&j.r,v=useRaw?j.r:j.s;bars(sb,v,useRaw?4095:1000,j.s);for(let i
 $('trk').firstChild.style.left=(50+j.pos/20)+'%';$('trk').classList.toggle('lost',!j.line);$('pos').textContent=posText(j);
 $('fl').classList.toggle('lit',!!j.bl);$('fr').classList.toggle('lit',!!j.br);
 // Kalibrasi
-const cal=j.m==='calib';$('calp').hidden=!cal;$('calw').disabled=$('calh').disabled=$('cals').disabled=moving;
-if(cal){$('calp').firstChild.style.width=Math.min(100,100*j.ct/j.cd)+'%';$('calmsg').textContent=j.cw?'Mengukur putih… robot jangan digeser.':'Mengkalibrasi… geser robot melintasi garis.';
+const cal=j.m==='calib';$('calp').hidden=!cal;['calw','calw1','calw2','calh','cals','calA','calB'].forEach(k=>$(k).disabled=moving);
+if(cal){$('calp').firstChild.style.width=Math.min(100,100*j.ct/j.cd)+'%';$('calmsg').textContent=j.cw?'Mengukur putih '+calPart+'… robot jangan digeser.':'Mengkalibrasi '+calPart+'… geser robot melintasi garis.';
 $('calmsg').className='note'}
 else if(!calWait&&!$('calmsg').dataset.set){$('calmsg').textContent=j.cal?'Sudah dikalibrasi. Cek tabel: semua sensor harus OK.':
 'Belum dikalibrasi.';$('calmsg').className=j.cal?'note':'note bad'}
@@ -385,8 +390,8 @@ $('sta').textContent=w.ssid?w.ssid+': '+w.st+(w.ip!=='-'?' · '+w.ip+' · '+w.rs
 const fa=document.activeElement;
 if(!dirty&&!(fa&&fa.closest&&fa.closest('.form'))){$('kp').value=j.kp.toFixed(3);$('kd').value=j.kd.toFixed(1);
 $('spd').value=j.spd;$('acc').value=j.acc}}
-function renderCal(j){const rows={min:[],max:[],beda:[],status:[]};
-for(let i=0;i<N;i++){const mn=j.cmin[i],mx=j.cmax[i],d=mx-mn,def=mn===0&&mx===4095;
+function renderCal(j){const rows={min:[],max:[],beda:[],status:[]},none=!j.cal&&j.cmin.every(x=>x===0)&&j.cmax.every(x=>x===4095);
+for(let i=0;i<N;i++){const mn=j.cmin[i],mx=j.cmax[i],d=mx-mn,def=none;
 const s=def?'belum':d<100?'gagal':d<1000?'lemah':'OK';
 const c=cg[i];c.className='c '+(s==='gagal'||s==='belum'?'gagal':s==='lemah'?'lemah':'');
 c.firstChild.style.bottom=100*mn/4095+'%';c.firstChild.style.top=100*(1-mx/4095)+'%';
@@ -407,19 +412,22 @@ function countdown(q){if(cdT)return;let n=3;$('cdn').textContent=n;$('cd').class
 cdT=setInterval(()=>{n--;if(n>0){$('cdn').textContent=n;cmd('beep 60')}else{cdCancel();cmd(q)}},1000)}
 $('cd').onclick=stop;$('stop').onclick=stop;
 $('go').onclick=()=>countdown('rute '+(Math.max(0,curRt)+1));$('follow').onclick=()=>countdown('jalan');
-function calStart(q){calWait=true;delete $('calmsg').dataset.set;cmd(q)}
+function calStart(q){const p=q.match(/(\d+)-(\d+)/);calPart=p?'S'+p[1]+'–S'+p[2]:'semua sensor';calWait=true;delete $('calmsg').dataset.set;cmd(q)}
 try{const v=localStorage.getItem('cald');if(v&&$('cald').querySelector('option[value="'+v+'"]'))$('cald').value=v}catch(e){}
 $('cald').onchange=e=>{try{localStorage.setItem('cald',e.target.value)}catch(x){}};
 $('calh').onclick=()=>calStart('cal '+$('cald').value);$('cals').onclick=()=>calStart('cal '+$('cald').value+' putar');
+$('calA').onclick=()=>calStart('cal 1-6 '+$('cald').value);$('calB').onclick=()=>calStart('cal 7-12 '+$('cald').value);
 try{const v=+localStorage.getItem('calb');if(v>=600&&v<=4095)$('calb').value=v}catch(e){}
-$('calw').onclick=()=>{const b=Math.min(4095,Math.max(600,Math.round(+$('calb').value)||3200));$('calb').value=b;
-try{localStorage.setItem('calb',b)}catch(x){}calStart('cal putih 2000 '+b)};
-function calLog(s){const m=s.match(/Kalibrasi (putih )?(berhasil[^\n]*|GAGAL[^\n]*)/);if(!m)return;calWait=false;
-const w=!!m[1],ok=m[2].startsWith('berhasil'),el=$('calmsg');el.dataset.set=1;
+const calWhite=part=>{const b=Math.min(4095,Math.max(600,Math.round(+$('calb').value)||3200));$('calb').value=b;
+try{localStorage.setItem('calb',b)}catch(x){}calStart('cal putih '+part+'2000 '+b)};
+$('calw').onclick=()=>calWhite('');$('calw1').onclick=()=>calWhite('1-6 ');$('calw2').onclick=()=>calWhite('7-12 ');
+function calLog(s){const m=s.match(/Kalibrasi (putih )?(?:(S\d+-S\d+) )?(berhasil[^\n]*|GAGAL[^\n]*)/);if(!m)return;calWait=false;
+const w=!!m[1],part=m[2],ok=m[3].startsWith('berhasil'),el=$('calmsg');el.dataset.set=1;el.className=ok?'note':'note bad';
+if(part){el.textContent='Kalibrasi '+(w?'putih ':'')+part+' '+m[3]+(ok?(w?' Cek hitamnya di menu Lihat sensor.':''):' Ulangi bagian ini saja: '+
+(w?'pastikan keenam sensor itu di atas putih.':'pastikan keenam sensor itu melewati garis hitam DAN lantai putih.'));return}
 el.textContent=w?(ok?'Kalibrasi putih berhasil dan disimpan. Sekarang cek hitamnya: di menu Lihat sensor, geser garis melewati S1 sampai S12, tiap bar harus penuh.':
-'Kalibrasi putih '+m[2]+' Pastikan semua sensor di atas putih lalu ulangi. Kalau sensor yang sama gagal lagi, cek solderan dan kabelnya.'):
-ok?'Kalibrasi berhasil dan disimpan.':'Kalibrasi '+m[2]+' Ulangi: pastikan semua sensor melewati garis hitam DAN lantai putih.';
-el.className=ok?'note':'note bad'}
+'Kalibrasi putih '+m[3]+' Pastikan semua sensor di atas putih lalu ulangi. Kalau sensor yang sama gagal lagi, cek solderan dan kabelnya.'):
+ok?'Kalibrasi berhasil dan disimpan.':'Kalibrasi '+m[3]+' Ulangi: pastikan semua sensor melewati garis hitam DAN lantai putih.'}
 $('raw').onchange=e=>raw=e.target.checked;
 let rec=null;
 $('rec').onclick=()=>{if(rec)return;rec={t0:Date.now(),until:Date.now()+$('recd').value*1000,rows:[]};$('rec').disabled=true};

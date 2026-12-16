@@ -397,7 +397,8 @@ tombol, baterai). Konstanta di `RobotConfig.h`; yang bertanda (UKUR) wajib diuku
 (`firmware/src/`): **halaman kontrol web** (`WebUi.cpp` server HTTP kecil tanpa String + `WebPage.h` HTML; 13/12; **14/12 berbentuk menu
 seperti OLED**, satu halaman per menu, tabel kalibrasi per sensor; kalibrasi per sensor: sensor gagal dimatikan, robot jalan kalau S6/S7 baik dan maks 2 gagal;
 urutan sensor bisa dibalik `sensor balik`, NVS `srev`; **15/12 kalibrasi putih** `cal putih [ms] [hitam]`: robot diam di
-putih, hitam dianggap `WHITE_CAL_BLACK_RAW` 3200, sensor loncat-loncat / terlalu gelap dimatikan; belum dites di robot),
+putih, hitam dianggap `WHITE_CAL_BLACK_RAW` 3200, sensor loncat-loncat / terlalu gelap dimatikan; **16/12 kalibrasi dibagi dua** `cal 1-6`, `cal 7-12`, `cal putih 1-6`
+(`calibrationStart(mask)`, sensor di luar mask tetap); keduanya belum dites di robot),
 Wi-Fi hotspot "LFM-X1" + router opsional + upload OTA (`WifiOta.cpp`, dari program teman; **nyala bawaan**, env
 `x1_ota` ke 192.168.4.1), perintah serial / konsol web (`Console.cpp`; keluaran lewat `Out` di `LogOut.h` = Serial +
 buffer log web), rute contoh (`Routes.cpp`), menu OLED (`Ui.cpp`, hanya kalau OLED terdeteksi). Tes di

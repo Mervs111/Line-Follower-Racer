@@ -147,37 +147,74 @@ bool startFollow() {
   return true;
 }
 
-void startCalibration(bool spin) {
+void startCalibration(bool spin, uint16_t mask) {
   if (mode != MODE_IDLE) stopAll(nullptr);
   calSpin = spin;
   calWhite = false;
   calStartMs = millis();
-  robot.calibrationStart();
+  robot.calibrationStart(mask);
   robot.beep(60);
   mode = MODE_CALIB;
 }
 
-void startWhiteCalibration(uint16_t ms, uint16_t blackRaw) {
-  startCalibration(false);
+void startWhiteCalibration(uint16_t ms, uint16_t blackRaw, uint16_t mask) {
+  startCalibration(false, mask);
   calWhite = true;
   calDurationMs = ms;
   calBlackRaw = blackRaw;
 }
 
+// "S1-S6 " kalau hanya sebagian sensor yang dikalibrasi, kosong kalau semua. Halaman web membaca teks ini.
+static void printCalPart() {
+  const uint16_t mask = robot.calibrationMask();
+  if (mask == LineFollower::CAL_ALL) return;
+  uint8_t first = 0, last = LineFollower::SENSOR_COUNT - 1;
+  while (!(mask & (1u << first))) first++;
+  while (!(mask & (1u << last))) last--;
+  Out.printf("S%u-S%u ", first + 1, last + 1);
+}
+
+// Penutup laporan kalibrasi sebagian: sensor bagian lain yang belum dikalibrasi / gagal, dan apakah robot bisa jalan.
+static void printCalRest() {
+  const uint16_t rest = (uint16_t)(robot.calibrationBadMask() & ~robot.calibrationMask());
+  if (rest) {
+    Out.print(F(" Bagian lain belum/gagal:"));
+    for (uint8_t i = 0; i < LineFollower::SENSOR_COUNT; i++)
+      if (rest & (1u << i)) Out.printf(" S%u", i + 1);
+    Out.print(F("."));
+  }
+  Out.println(robot.isCalibrated() ? F(" Robot bisa jalan.") : F(" Robot belum bisa jalan."));
+}
+
 // Alasan gagal per sensor, lalu apakah robot tetap bisa jalan.
 static void finishWhiteCalibration() {
   bool ok = robot.calibrationFinishWhite(calBlackRaw, true);
+  const uint16_t mask = robot.calibrationMask();
+  const bool part = mask != LineFollower::CAL_ALL;
   mode = MODE_IDLE;
   robot.beep(ok ? 60 : 400);
+  Out.print(F("Kalibrasi putih "));
+  printCalPart();
   if (ok) {
-    Out.printf("Kalibrasi putih berhasil, disimpan ke NVS (hitam dianggap %u)\n", (unsigned)calBlackRaw);
+    Out.printf("berhasil, disimpan ke NVS (hitam dianggap %u)", (unsigned)calBlackRaw);
+    if (part) {
+      Out.print(F("."));
+      printCalRest();
+    } else {
+      Out.println();
+    }
     return;
   }
-  Out.print(F("Kalibrasi putih GAGAL di"));
+  Out.print(F("GAGAL di"));
   for (uint8_t i = 0; i < LineFollower::SENSOR_COUNT; i++) {
     uint16_t bit = (uint16_t)(1u << i);
-    if (robot.calibrationBadMask() & bit)
+    if (robot.calibrationBadMask() & mask & bit)
       Out.printf(" S%u (%s)", i + 1, (robot.calibrationNoisyMask() & bit) ? "loncat-loncat" : "terlalu gelap");
+  }
+  if (part) {
+    Out.print(F("."));
+    printCalRest();
+    return;
   }
   Out.println(robot.isCalibrated() ? F(": sensor itu tidak dipakai, robot tetap bisa jalan.")
                                    : F(": robot belum bisa jalan."));
@@ -190,15 +227,28 @@ void finishCalibration() {
   }
   if (calSpin) robot.stop();
   bool ok = robot.calibrationFinish(true);
+  const uint16_t mask = robot.calibrationMask();
+  const bool part = mask != LineFollower::CAL_ALL;
   mode = MODE_IDLE;
   robot.beep(ok ? 60 : 400);
+  Out.print(F("Kalibrasi "));
+  printCalPart();
   if (ok) {
-    Out.println(F("Kalibrasi berhasil, disimpan ke NVS"));
+    Out.print(F("berhasil, disimpan ke NVS"));
+    if (part) {
+      Out.print(F("."));
+      printCalRest();
+    } else {
+      Out.println();
+    }
   } else {
-    Out.print(F("Kalibrasi GAGAL di"));
+    Out.print(F("GAGAL di"));
     for (uint8_t i = 0; i < LineFollower::SENSOR_COUNT; i++)
-      if (robot.calibrationBadMask() & (1u << i)) Out.printf(" S%u", i + 1);
-    if (robot.isCalibrated())
+      if (robot.calibrationBadMask() & mask & (1u << i)) Out.printf(" S%u", i + 1);
+    if (part) {
+      Out.print(F("."));
+      printCalRest();
+    } else if (robot.isCalibrated())
       Out.println(F(" (sensor itu tidak dipakai; hasil sensor lain disimpan, robot tetap bisa jalan)."));
     else
       Out.println(F(" (sensor tengah S6/S7 gagal atau lebih dari 2 sensor: robot belum bisa jalan)."));

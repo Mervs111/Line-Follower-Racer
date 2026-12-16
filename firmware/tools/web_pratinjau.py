@@ -23,7 +23,7 @@ RLEN = [6, 9]
 # min/max kalibrasi tiruan = angka mentah robot asli 14/12 (putih / hitam, foto user); S10 sengaja lemah
 CMIN = [621, 42, 5, 47, 629, 50, 64, 50, 45, 2293, 75, 42]
 CMAX = [4049, 4094, 3346, 3233, 4053, 4074, 3900, 3850, 3700, 3090, 3800, 3880]
-CMIN0 = list(CMIN)
+CMIN0, CMAX0 = list(CMIN), list(CMAX)
 N = 12
 
 lock = threading.Lock()
@@ -53,8 +53,23 @@ def now():
 def step():
     """Majukan robot tiruan (dipanggil tiap permintaan)."""
     t = now()
+    if s["mode"] == "calib" and t - s["mode_t"] >= s["cal_dur"] and s.get("part"):
+        # tiruan kalibrasi sebagian (cal 1-6): hanya sensor di rentang yang berubah, sisanya tetap
+        a, b = s["part"]
+        s["mode"] = "idle"
+        if not s["cal"] and not s.get("have"):
+            CMIN[:], CMAX[:] = [0] * N, [0] * N
+        s["have"] = True
+        for i in range(a - 1, b):
+            CMIN[i], CMAX[i] = CMIN0[i], s["black"] if s.get("cw") else CMAX0[i]
+        bad = [i for i in range(N) if CMAX[i] - CMIN[i] < 100]
+        s["cal"] = int(len(bad) <= 2 and 5 not in bad and 6 not in bad)
+        out(f"Kalibrasi {'putih ' if s.get('cw') else ''}S{a}-S{b} berhasil, disimpan ke NVS" +
+            (f" (hitam dianggap {s['black']})" if s.get("cw") else "") + "." +
+            (" Bagian lain belum/gagal:" + "".join(f" S{i + 1}" for i in bad) + "." if bad else "") +
+            (" Robot bisa jalan.\n" if s["cal"] else " Robot belum bisa jalan.\n"))
     if s["mode"] == "calib" and t - s["mode_t"] >= s["cal_dur"]:
-        s["mode"], s["cal"] = "idle", 1
+        s["mode"], s["cal"], s["have"] = "idle", 1, True
         if s.get("cw"):  # tiruan meniru library: putih = CMIN, hitam = angka dari halaman, S10 terlalu gelap kalau < 500
             CMAX[:] = [s["black"]] * N
             bad = [i for i in range(N) if CMAX[i] - CMIN0[i] < 500]
@@ -122,7 +137,8 @@ def status(q):
         c = s["mux"]
         d.update(mx=c, mv=raw[c - 2] if 2 <= c <= 13 else 1800)
     if q.get("cal") == ["1"]:
-        d.update(cmin=CMIN if s["cal"] else [0] * N, cmax=CMAX if s["cal"] else [4095] * N)
+        ada = s["cal"] or s.get("have")
+        d.update(cmin=CMIN if ada else [0] * N, cmax=CMAX if ada else [4095] * N)
     text = "".join(log).encode("utf-8")
     n = int(q.get("n", ["-1"])[0])
     start = 0 if n < 0 or n > log_total else n
@@ -135,6 +151,10 @@ def command(line):
     out(f"> {line}\n")
     w = line.split()
     c = w[0]
+    if c == "cal":  # cal [putih] 1-6 ...: rentang sensor dikeluarkan dulu dari daftar kata
+        part = next((x for x in w[1:] if re.fullmatch(r"\d+-\d+", x)), None)
+        s["part"] = tuple(int(x) for x in part.split("-")) if part else None
+        w = [x for x in w if x != part]
     if c == "help":
         out("--- (pratinjau) perintah sama dengan serial: info, m, stop, cal, kp, kd, spd, acc, simpan, jalan, rute ...\n")
     elif c == "cal" and len(w) > 1 and w[1] == "putih":

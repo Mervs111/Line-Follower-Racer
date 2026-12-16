@@ -55,7 +55,8 @@ uint16_t LineFollower::readMuxChannel(uint8_t ch) {
 // ==================================================================== kalibrasi (min/max mentah, NVS)
 static const char* const NVS_NAMESPACE = "lfm";
 
-void LineFollower::calibrationStart() {
+void LineFollower::calibrationStart(uint16_t mask) {
+  calMask_ = (mask & CAL_ALL) ? (mask & CAL_ALL) : CAL_ALL;
   for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
     workMin_[i] = 4095;
     workMax_[i] = 0;
@@ -78,8 +79,25 @@ void LineFollower::calibrationUpdate() {
   for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
     int32_t range = (int32_t)workMax_[i] - workMin_[i];
     int32_t v = range > 0 ? ((int32_t)raw_[i] - workMin_[i]) * 1000 / range : 0;
-    val_[i] = (uint16_t)constrain(v, 0, 1000);
+    val_[i] = (calMask_ & (1u << i)) ? (uint16_t)constrain(v, 0, 1000) : 0;
   }
+}
+
+// Penutup bersama: 16/12 kalibrasi boleh sebagian sensor (calMask_), sensor lain memakai hasil sebelumnya.
+bool LineFollower::calibrationEnd(bool any, bool save) {
+  if (!haveCal_) {
+    // Rentang bawaan 0-4095 terlihat seperti sensor sehat. Tanpa ini robot dianggap siap sesudah setengah kalibrasi.
+    for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
+      if (calMask_ & (1u << i)) continue;
+      calMin_[i] = 0;
+      calMax_[i] = 0;
+    }
+    haveCal_ = true;
+  }
+  updateCalState();
+  if (any && save) saveCalibration();
+  haveRead_ = false;  // bacaan berikutnya memakai kalibrasi baru
+  return (calBadMask_ & calMask_) == 0;
 }
 
 bool LineFollower::calibrationFinish(bool save) {
@@ -87,8 +105,8 @@ bool LineFollower::calibrationFinish(bool save) {
   // kalibrasi berikutnya. 14/12: dulu satu sensor gagal = tidak ada yang disimpan, sesudah restart semua kembali ke
   // 0/4095, dan robot menolak jalan; sekarang hasil sensor yang baik tetap disimpan.
   bool any = false;
-  bool allNew = true;
   for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
+    if (!(calMask_ & (1u << i))) continue;
     if (workMax_[i] > workMin_[i] && workMax_[i] - workMin_[i] >= Config::MIN_CAL_RANGE) {
       calMin_[i] = workMin_[i];
       calMax_[i] = workMax_[i];
@@ -96,22 +114,19 @@ bool LineFollower::calibrationFinish(bool save) {
     } else {
       calMin_[i] = 0;
       calMax_[i] = 0;
-      allNew = false;
     }
   }
-  calNoisyMask_ = 0;
-  updateCalState();
-  if (any && save) saveCalibration();
-  haveRead_ = false;  // bacaan berikutnya memakai kalibrasi baru
-  return allNew && calBadMask_ == 0;
+  calNoisyMask_ &= (uint16_t)~calMask_;
+  return calibrationEnd(any, save);
 }
 
 // Memakai rata-rata dan simpangan baku, bukan min/max: satu lonjakan ADC tidak menggagalkan sensor yang sehat,
 // sedangkan kontak putus-nyambung (sering pindah jauh) tetap ketahuan.
 bool LineFollower::calibrationFinishWhite(uint16_t blackRaw, bool save) {
-  calNoisyMask_ = 0;
+  calNoisyMask_ &= (uint16_t)~calMask_;
   bool any = false;
   for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
+    if (!(calMask_ & (1u << i))) continue;
     calMin_[i] = 0;  // 0/0 = sensor mati, sama dengan calibrationFinish()
     calMax_[i] = 0;
     if (workCount_ == 0) continue;
@@ -127,10 +142,7 @@ bool LineFollower::calibrationFinishWhite(uint16_t blackRaw, bool save) {
     calMax_[i] = blackRaw;
     any = true;
   }
-  updateCalState();
-  if (any && save) saveCalibration();
-  haveRead_ = false;
-  return calBadMask_ == 0;
+  return calibrationEnd(any, save);
 }
 
 // Sensor rentang < MIN_CAL_RANGE = mati (calBadMask_). Robot boleh jalan kalau sensor tengah (S6, S7) baik dan
@@ -211,6 +223,7 @@ bool LineFollower::loadCalibration() {
   memcpy(calMin_, mn, sizeof(mn));
   memcpy(calMax_, mx, sizeof(mx));
   if (sensorReversed_) reverseCal();
+  haveCal_ = true;
   updateCalState();
   haveRead_ = false;
   return calibrated_;
@@ -576,6 +589,7 @@ void LineFollower::begin() {
     calMin_[i] = 0;
     calMax_[i] = 4095;
   }
+  haveCal_ = false;
   calibrated_ = false;
   loadCalibration();
 

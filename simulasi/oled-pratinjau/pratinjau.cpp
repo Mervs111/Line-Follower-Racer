@@ -115,7 +115,7 @@ bool LineFollower::branchRight() {
 }
 bool LineFollower::junction() { return branchLeft() || branchRight(); }
 
-void LineFollower::calibrationStart() {
+void LineFollower::calibrationStart(uint16_t) {  // pratinjau: selalu ke-12 sensor
   for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
     workMin_[i] = 4095;
     workMax_[i] = 0;
@@ -230,7 +230,7 @@ bool startRoute(uint8_t routeNo) {
 
 bool startFollow() { return false; }  // hanya lewat perintah serial "jalan", tidak ada di menu
 
-void startCalibration(bool spin) {
+void startCalibration(bool spin, uint16_t) {
   if (mode != MODE_IDLE) stopAll(nullptr);
   calSpin = spin;
   calStartMs = millis();

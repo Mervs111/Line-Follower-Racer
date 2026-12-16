@@ -6,6 +6,15 @@ Entri terbaru di atas.
 
 ## 16/12/2026
 
+- **Kalibrasi dibagi dua: S1–S6 lalu S7–S12** (usul user): dulu setiap kalibrasi menilai ke-12 sensor, jadi kalibrasi
+  sebelah menghapus hasil sebelahnya. Sekarang `calibrationStart(mask)` hanya mengubah sensor di bagian itu. Perintah
+  `cal 1-6 [ms]`, `cal 7-12 [ms]`, `cal putih 1-6 [ms] [hitam]` (rentang bebas, mis. `cal 5-5`); di halaman web tombol
+  "Kalibrasi S1–S6", "Kalibrasi S7–S12", "Putih S1–S6", "Putih S7–S12". Kalau belum pernah kalibrasi sama sekali, sensor
+  yang belum dapat giliran dianggap mati, jadi robot tidak jalan dengan setengah kalibrasi. Ikut diperbaiki: tabel web
+  menulis "belum" untuk sensor yang rentangnya kebetulan tepat 0–4095. Uji laptop: library asli di tiruan hardware 20/20,
+  perintah serial 17 contoh, tombol web di pratinjau, build core 2.0.17 (flash 72%) + 4.0.0 (flash **93%**, hampir penuh) tanpa warning. **Belum
+  dites di robot.** `simulator.html` dibangun ulang (10/10 contoh lulus), tetapi artifact simulator tidak bisa dibuka dari
+  akun sesi ini, jadi belum dipublish ulang (perilakunya tidak berubah).
 - **Hitungan daya dan baterai masuk laporan, berdasar datasheet** (permintaan user, untuk EAS): asumsi lama (ESP32 150 mA,
   motor 1–2 W, efisiensi 88%) diganti angka datasheet ESP32, QRE1113, 1N5819, MP1584, TB6612, DRV5013, motor N20
   sejenis, dan sel Samsung 30Q. Hasil: **2,53 W (ringan) sampai 4,67 W (berat)**, baterai 3.000 mAh tahan **4,3–7,9 jam**,

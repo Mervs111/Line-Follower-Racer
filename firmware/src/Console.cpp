@@ -77,6 +77,7 @@ static void printHelp() {
   Out.println(F("  raw                stream 12 nilai mentah S1..S12 (0-4095, gelap = besar)"));
   Out.println(F("  cal [ms] [putar]   kalibrasi (default 10000 ms, 1000-60000; geser tangan; putar = robot berayun)"));
   Out.println(F("  cal putih [ms] [hitam]   robot diam, 12 sensor di atas putih (default 2000 ms, hitam dianggap 3200)"));
+  Out.println(F("  cal 1-6 [ms] | cal 7-12 [ms] | cal putih 1-6 [ms] [hitam]   sebagian sensor, hasil sensor lain tetap"));
   Out.println(F("  calshow | muat     tampilkan min/max | muat ulang dari NVS"));
   Out.println(F("  pos                stream nilai 0-1000 + posisi (-1000..1000) + cabang kiri/kanan"));
   Out.println(F("  warna hitam|putih  warna garis"));
@@ -149,6 +150,44 @@ static void handleWifi(int argc, char** argv) {
   }
 }
 
+// "1-6" -> bit 0..5 (S1..S6). 0 = tulisan salah.
+static uint16_t parseSensorRange(const char* w) {
+  const char* dash = strchr(w, '-');
+  int a = atoi(w), b = dash ? atoi(dash + 1) : 0;
+  if (a < 1 || b < a || b > LineFollower::SENSOR_COUNT) return 0;
+  return (uint16_t)(((1u << b) - 1) & ~((1u << (a - 1)) - 1));
+}
+
+// cal [putih] [a-b] [ms] [putar | hitam]
+static void handleCal(int argc, char** argv) {
+  int k = 1;
+  const bool white = argc > k && !strcmp(argv[k], "putih");  // 15/12: kalibrasi putih
+  if (white) k++;
+  uint16_t mask = LineFollower::CAL_ALL;
+  const char* part = nullptr;
+  if (argc > k && strchr(argv[k], '-')) {  // 16/12: sebagian sensor
+    part = argv[k];
+    mask = parseSensorRange(part);
+    if (mask == 0) {
+      Out.println(F("rentang sensor salah, contoh: cal 1-6 | cal 7-12 | cal putih 1-6"));
+      return;
+    }
+    k++;
+  }
+  if (part) Out.printf("sensor S%s saja: ", part);
+  if (white) {
+    uint16_t ms = (uint16_t)constrain(argc > k ? atoi(argv[k]) : 2000, 500, 10000);
+    uint16_t black = (uint16_t)constrain(argc > k + 1 ? atoi(argv[k + 1]) : (int)Config::WHITE_CAL_BLACK_RAW, 600, 4095);
+    Out.printf("kalibrasi putih %u ms, robot jangan digeser...\n", (unsigned)ms);
+    startWhiteCalibration(ms, black, mask);
+    return;
+  }
+  calDurationMs = (uint16_t)constrain(argc > k ? atoi(argv[k]) : 10000, 1000, 60000);  // 14/12: bawaan 3 -> 10 s
+  bool spin = argc > k + 1 && !strcmp(argv[k + 1], "putar");
+  Out.printf("kalibrasi %u ms%s...\n", calDurationMs, spin ? " (robot berayun)" : ", geser robot melintasi garis");
+  startCalibration(spin, mask);
+}
+
 static void handle(int argc, char** argv) {
   const char* c = argv[0];
   if (!strcmp(c, "help") || !strcmp(c, "?")) {
@@ -190,16 +229,8 @@ static void handle(int argc, char** argv) {
     toggleStream(STREAM_RAW);
   } else if (!strcmp(c, "pos")) {
     toggleStream(STREAM_POS);
-  } else if (!strcmp(c, "cal") && argc > 1 && !strcmp(argv[1], "putih")) {  // 15/12: kalibrasi putih
-    uint16_t ms = (uint16_t)constrain(argc > 2 ? atoi(argv[2]) : 2000, 500, 10000);
-    uint16_t black = (uint16_t)constrain(argc > 3 ? atoi(argv[3]) : (int)Config::WHITE_CAL_BLACK_RAW, 600, 4095);
-    Out.printf("kalibrasi putih %u ms, robot jangan digeser...\n", (unsigned)ms);
-    startWhiteCalibration(ms, black);
   } else if (!strcmp(c, "cal")) {
-    calDurationMs = (uint16_t)constrain(argc > 1 ? atoi(argv[1]) : 10000, 1000, 60000);  // 14/12: bawaan 3 -> 10 s
-    bool spin = argc > 2 && !strcmp(argv[2], "putar");
-    Out.printf("kalibrasi %u ms%s...\n", calDurationMs, spin ? " (robot berayun)" : ", geser robot melintasi garis");
-    startCalibration(spin);
+    handleCal(argc, argv);
   } else if (!strcmp(c, "calshow")) {
     printCalibration();
   } else if (!strcmp(c, "muat")) {
