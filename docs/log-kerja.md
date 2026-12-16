@@ -12,6 +12,10 @@ Entri terbaru di atas.
   214/214, S7/S11 359/358, S8/S12 1170/1170. Rute "Uji simpang" 3 kali: 1,04 s, 0,99 s, 0,99 s; percobaan pertama simpang sudah
   terpicu di 5 ms karena cabang kanan (S11/S12 meniru S7/S8) menyala sebelum jalan. "Ikuti garis" 1 kali: berhenti sendiri, garis
   hilang 1 s. Kalibrasi putih S1–S6 dua kali gagal (loncat-loncat) lalu berhasil. Baterai terbaca 7,3–7,8 V.
+- **Slide 7: contoh rute per indeks diganti ke arena IARC (malam, permintaan user)**, di Canva dan PPT. Rute "Start merah ke hexagon
+  50 poin" dari simulator web (4 indeks: lewati cabang kanan 2×, belok kanan, berhenti di ujung garis), lulus 10 dari 10 (10 benih acak, lima di
+  antaranya dengan derau sensor 4×), 10,55 s. Gambar `generator/img/rute_iarc.png` digambar dari jejak simulator; arena diputar 90°. Letak garis
+  arena masih perkiraan dari gambar guidebook. Naskah slide 7 ikut diubah. Laporan hanya dibaca (daftar isian kuning untuk user), tidak diubah.
 - **Versi Canva yang bisa diedit (malam, permintaan user)**: https://www.canva.com/design/DAHd57qvFCQ/edit, 29 halaman. Teks, kotak,
   tabel, dan gambarnya terpisah, jadi bisa diketik ulang dan digeser. Dibuat Canva AI dari PDF kita, lalu dibetulkan lewat konektor:
   latar asli dipasang lagi, gambar robot dan PCB karangan AI diganti gambar asli, grafik slide 19 (label Sebelum/Sesudah tertukar)

@@ -77,7 +77,7 @@ node(s, 3.45, 5.1, 2.0, 0.64, 'Penurun 5 V', 'MP1584');
  ['Kontrol lewat laptop', 'Robot memancarkan Wi-Fi sendiri. Laptop membuka halaman kontrol tanpa instalasi.']].forEach((t, i) => card(s, 8.3, 1.5 + i * 1.5, 4.4, 1.4, t[0], t[1], { bs: 15 }));
 
 // 7
-s = S('KENDALI PD DAN PATH PLANNING', 'Kp dan Kd adalah nilai awal di firmware, disetel ulang di lintasan. Posisi −1000 sampai +1000 = rata-rata berbobot 12 sensor, 0 = tepat di tengah.');
+s = S('KENDALI PD DAN PATH PLANNING', 'Kp dan Kd adalah nilai awal di firmware, disetel ulang di lintasan. Posisi −1000 sampai +1000 = rata-rata berbobot 12 sensor, 0 = tepat di tengah. Poin dan bentuk arena dari guidebook IARC, letak garisnya diukur dari gambar. Jejak robot dari simulator web.');
 box(s, 0.6, 1.5, 7.55, 2.75, '12263F');
 path(s, [[2.1, 2.1], [2.4, 2.1]]); path(s, [[2.85, 2.1], [3.15, 2.1]]); lab(s, 2.82, 1.78, 0.3, 'e'); path(s, [[4.4, 2.1], [4.7, 2.1]]); lab(s, 4.42, 1.78, 0.3, 'u'); path(s, [[6.2, 2.1], [6.5, 2.1]]);
 path(s, [[7.25, 2.5], [7.25, 3.25]]); path(s, [[6.5, 3.65], [5.6, 3.65]]); path(s, [[3.15, 3.65], [2.62, 3.65], [2.62, 2.33]]); lab(s, 0.75, 3.35, 1.8, 'letak garis sekarang');
@@ -89,8 +89,8 @@ node(s, 6.5, 1.7, 1.5, 0.8, '2 motor', 'lewat driver');
 node(s, 6.5, 3.25, 1.5, 0.8, 'Robot', 'bergerak');
 node(s, 3.15, 3.25, 2.45, 0.8, '12 sensor garis', 'rata-rata berbobot');
 card(s, 0.6, 4.35, 7.55, 1.5, 'u = Kp × e + Kd × (e − e sebelumnya)', [{ text: 'e = letak garis dari tengah robot. Kp = 0,07 menarik robot ke garis, Kd = 3,5 meredam goyangan.', options: { breakLine: true } }, { text: 'Suku I tidak dipakai karena nilainya menumpuk saat garis hilang.' }], { hs: 18, bs: 14 });
-img(s, 'uji2d.png', 8.4, 1.5, 4.3, 2.75);
-card(s, 8.4, 4.35, 4.3, 1.5, 'Rute per indeks', 'Tiap angka di peta = satu langkah: kenali simpang, belok, lalu ikuti garis lagi. Belok diukur encoder.', { bs: 14 });
+img(s, 'rute_iarc.png', 8.4, 1.5, 4.3, 2.75, true, 'Rute per indeks di arena IARC, dari simulator web');
+card(s, 8.4, 4.35, 4.3, 1.5, 'Rute per indeks di arena IARC', '1 dan 2: lewati cabang kanan. 3: belok kanan. 4: garis habis, berhenti di hexagon 50 poin. Belok diukur encoder.', { bs: 14 });
 
 // 8
 s = S('DIAGRAM ALIR PROGRAM', '1 ms = siklus tetap di firmware. 1.000 ms = batas garis hilang di firmware saat ini (1.500 ms saat menjalankan rute). Targetnya 500 ms, jadi masih perlu diturunkan.');

@@ -121,8 +121,8 @@ Selanjutnya Fernandy akan menjelaskan cara robot mengikuti garis.
 
 Kendalinya loop tertutup. Setiap satu milidetik, robot menghitung seberapa jauh garis dari tengah, lalu mengoreksi
 kecepatan roda kiri dan kanan. Kami memakai PD, bukan PID penuh, karena suku integral terus menumpuk saat garis hilang.
-Untuk rute, kami memakai peta yang ditentukan di awal, sesuai usulan Bu Fira. Rutenya ditulis per indeks: tunggu
-persimpangan, lakukan aksi, misalnya belok kiri, lalu ikuti garis lagi.
+Untuk rute, kami memakai peta yang ditentukan di awal, sesuai usulan Bu Fira. Contohnya di arena lomba IARC ini. Indeks
+satu dan dua melewati cabang, indeks tiga belok kanan, dan indeks empat berhenti di hexagon 50 poin.
 
 **Angka kunci:** 1.000 koreksi per detik.
 
@@ -131,6 +131,10 @@ persimpangan, lakukan aksi, misalnya belok kiri, lalu ikuti garis lagi.
 - 0,36 milidetik: "Dua belas sensor dikali sekitar 30 mikrodetik per sensor."
 - Kp 0,07 dan Kd 3,5: "Itu nilai awal dari simulasi. Nilai akhirnya baru ada setelah disetel di lintasan."
 - Posisi −1000 sampai +1000: "Seribu artinya garis tepat di sensor paling ujung, 41,4 milimeter dari tengah."
+- 50 poin dan bentuk arena: "Dari guidebook IARC tingkat SD. Arenanya 4 × 3 meter. Letak garis di dalamnya tidak tertulis, jadi kami
+  ukur dari gambar dan masih perkiraan."
+- Rute di gambar: "Dijalankan di simulator web memakai kode robot yang sama, 10 dari 10 berhasil, 10,6 detik. Di robot asli belum
+  dicoba, menunggu sensor diperbaiki."
 
 ## Slide 8
 
