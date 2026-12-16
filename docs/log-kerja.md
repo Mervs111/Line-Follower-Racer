@@ -13,8 +13,10 @@ Entri terbaru di atas.
   terpicu di 5 ms karena cabang kanan (S11/S12 meniru S7/S8) menyala sebelum jalan. "Ikuti garis" 1 kali: berhenti sendiri, garis
   hilang 1 s. Kalibrasi putih S1–S6 dua kali gagal (loncat-loncat) lalu berhasil. Baterai terbaca 7,3–7,8 V.
 - **PPT jadi 26 slide**: ditambah slide 17 "Uji awal di robot", slide 18 memakai tabel uji kanal, slide 21–22 isi WBS; status sasaran jadi
-  "mulai diuji, belum lulus" (info user: uji baris 62–70 WBS sudah dimulai, hasilnya terkendala sensor, jadi 50% benar). PPTX tidak
-  bisa masuk Canva lewat konektor (format ditolak), harus diunggah manual.
+  "mulai diuji, belum lulus" (info user: uji baris 62–70 WBS sudah dimulai, hasilnya terkendala sensor, jadi 50% benar). Masuk ke
+  Canva sebagai desain baru "Presentasi Akhir LFM P01-5" (29 halaman, https://www.canva.com/design/DAHd5-pMMCk/edit): konektor
+  menolak PPTX, jadi tiap slide diunggah sebagai gambar 1920 × 1080 dan dipasang jadi latar halaman. Tampilannya sama persis, tetapi
+  teksnya tidak bisa diedit di Canva; untuk itu unggah PPTX-nya dari Canva. Deck lama kelompok tidak diubah.
 - **Laporan Google Doc sedang diisi anggota lain (info user, malam): jangan diubah dulu.**
 - **Bahan presentasi akhir 17/12** (`docs/presentasi-akhir/`): PPT baru 26 slide + lampiran RAB A–C, gaya template Canva
   kelompok, semua teks/tabel/diagram bisa diedit, dan tiap slide punya baris "Asal angka" (arahan dosen: semua angka harus ada
