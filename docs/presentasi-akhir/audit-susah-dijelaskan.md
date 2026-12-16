@@ -9,11 +9,11 @@ mengukurnya.
 
 ### 1. Sensor rusak 16/12, tiba-tiba bisa 17/12
 
-- **Kenapa susah:** slide 18 bilang hubung singkat, slide 20 bilang semua sensor bekerja, padahal tidak ada perbaikan yang berhasil.
-- **Jawab:** "Tadi pagi ke-12 sensor terbaca lagi tanpa kami perbaiki, dan sebabnya belum kami ketahui. Dugaan kami sambungan solder di kaki 14 dan 15
-  kadang menempel, kadang lepas, tetapi belum terbukti. Karena bisa kambuh, perbaikannya tetap kami lakukan."
-- **Jangan bilang:** "sudah kami perbaiki".
-- **Bukti:** slide 18–20, laporan bagian Q dan S.
+- **Kenapa susah:** slide 18 bilang hubung singkat, slide 20 bilang robot sampai finish 10 dari 10, padahal tidak ada perbaikan solder yang berhasil.
+- **Jawab:** "Ke-12 sensor lolos kalibrasi dan robot sampai finish 10 dari 10. Tetapi di rekaman pukul 02.54, nilai S6, S11, dan S12 masih kembar dengan
+  S2, S7, dan S8, jadi hubung singkat di kaki 14 dan 15 belum bisa kami nyatakan hilang. Perbaikannya tetap kami lakukan."
+- **Jangan bilang:** "sudah kami perbaiki" atau "12 sensor sudah normal".
+- **Bukti:** slide 18–20, laporan bagian Q dan S (paragraf "Batasan data"), rekaman di `docs/data-uji/2026-12-17/`.
 
 ### 2. Garis hilang 0,11 detik, padahal batas di firmware 1 detik
 
@@ -35,7 +35,7 @@ mengukurnya.
 
 - **Kenapa susah:** 67% di bawah target 95%, dan tiga kali uji terlalu sedikit untuk disimpulkan.
 - **Jawab:** "Dua dari tiga benar. Satu salah sudah menurunkan 33 poin persen, jadi datanya belum cukup. Target ujinya minimal 40 simpang. Penyebab yang
-  salah belum kami ketahui. Firmware sudah ditambah fitur mengerem di cabang, baru diuji di simulator."
+  salah belum pasti; kemungkinannya S11 dan S12 meniru S7 dan S8, jadi robot mengira ada cabang di kanan. Firmware sudah ditambah fitur mengerem di cabang, baru diuji di simulator."
 - **Jangan bilang:** "fitur rem sudah memperbaiki simpang".
 - **Bukti:** Tabel 1.2 baris 4, Tabel 2.24.
 
@@ -48,12 +48,16 @@ mengukurnya.
 - **Yang harus dicek dulu:** buka Tes motor di halaman web, putar roda kiri dengan tangan, lihat angkanya naik banyak atau tidak.
 - **Bukti:** slide 7 dan 15, Tabel 2.1 baris 5, Tabel 2.8.
 
-### 6. Kenapa pakai senter? Jadi perlu lampu atau tidak?
+### 6. Kenapa pakai senter, lalu kenapa tanpa senter juga bisa?
 
-- **Kenapa susah:** hasil dengan dan tanpa senter sama, 5 dari 5, tetapi langkah berikutnya di slide 26 menambahkan LED.
-- **Jawab:** "Dari data ini lampu belum terbukti perlu, karena tanpa senter pun robot sampai finish. LED kami siapkan sebagai cadangan, sebab pada 15/12 sensor
-  baru membaca dengan baik saat diberi cahaya."
-- **Bukti:** Tabel 2.24, `mechanical/lampu-sensor/`.
+- **Kenapa susah:** hasilnya sama, 5 dari 5 dan 5 dari 5, jadi gampang ditanya "terus senternya buat apa?".
+- **Jawab:** "Sebelumnya, tanpa senter, sensor sulit membedakan garis dan robot sering keluar jalur. Jadi kalibrasinya kami lakukan dengan senter. Batas
+  putih dan hitam tiap sensor tersimpan di robot, jadi setelah senter dilepas robot tetap memakai batas itu. Kalau kalibrasinya jelek, batasnya salah dan
+  pembacaan garis ikut jelek."
+- **Jangan bilang:** "sensornya jadi terlatih" atau "sensornya terbiasa". Sensor IR tidak punya memori. Yang tersimpan adalah angka kalibrasinya.
+- **Angka:** beda hitam dikurangi putih 1.545 (S5) sampai 2.574 (S9), batas OK di firmware 1.000.
+- **Kalau ditanya "jadi lampu wajib?":** "Belum terbukti. Kalibrasi tanpa senter belum kami bandingkan. LED kami siapkan sebagai cadangan."
+- **Bukti:** Tabel 2.24 dan 2.25, slide 20, `mechanical/lampu-sensor/`.
 
 ### 7. OLED: dilepas atau dipakai?
 

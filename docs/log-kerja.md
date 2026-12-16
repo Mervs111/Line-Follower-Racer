@@ -6,6 +6,13 @@ Entri terbaru di atas.
 
 ## 17/12/2026
 
+- **Penjelasan senter dan kalibrasi masuk laporan dan PPT** (permintaan user). Laporan Google Doc bagian S: paragraf "Pengaruh senter dan
+  kalibrasi", Tabel 2.25 (putih / hitam / beda 12 sensor, kalibrasi dengan senter, beda 1.545–2.574), "Mutu kalibrasi", dan "Batasan data";
+  Lampiran E menunjuk `docs/data-uji`. Canva `DAHd57qvFCQ` slide 19 dan 20 disesuaikan. Audit + PDF, tanya jawab, dan naskah ikut. Yang bertahan
+  setelah senter dilepas adalah batas kalibrasi di NVS, bukan sensor yang "terlatih".
+  - **Temuan dari rekaman user** (`docs/data-uji/2026-12-17/`, 66 baris, 02.54–02.55): S6 = S2, S11 = S7, S12 = S8 (beda rata-rata 10–13 dari
+    4.095), jadi hubung singkat kaki 14–15 mux masih ada saat itu. Status "OK" di kalibrasi hanya memeriksa beda ≥ 1.000, tidak memeriksa kanal.
+    Sesudah user melaporkan sensor pulih belum ada rekaman baru.
 - **Laporan Google Doc: Tabel 2.1 baris 8 dan bagian 1.3.1 dibetulkan** (permintaan user, tulisan anggota lain). Baris 8 (baterai lemah):
   "3.3 V … | 0.1 V | Lulus" → "Robot belum terukur … | – | BELUM TERBUKTI", karena firmware hanya memberi peringatan di 3,4 V per sel. Bagian 1.3.1:
   ESP32-S3 + sensor jarak VL6180X → ESP32, 12 sensor garis lewat multiplexer, encoder, dan Wi-Fi. Audit dan PDF-nya ikut diperbarui.

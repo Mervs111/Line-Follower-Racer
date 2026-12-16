@@ -20,9 +20,10 @@ lain hanya mendapat skor 1 dari 4 (unsur D4).
 | 6 | **3.000 mAh → 4,3–7,9 jam**, minimal 2,1 Ah | 7,4 V × 3 Ah × 0,9 = 20 Wh, dibagi daya |
 | 7 | **Rp937.390**, batas Rp1.000.000, sisa **Rp62.610** | 862.390 + 50.000 + 25.000 (RAB 27/10/2026) |
 | 8 | Simulasi **8,30 s / 12,6 mm** dan **5,69 s / 11,2 mm**, batas 30 mm | CoppeliaSim, 26/10/2026 |
-| 9 | 16/12: kaki **14 (MUX_S2) dan 15 (GND)** terhubung singkat, **6 dari 12** sensor terbaca. 17/12: **12 dari 12** terbaca lagi | Multimeter + angka berpasangan, misalnya S1/S5 = 621/629; pulih tanpa perbaikan, sebabnya belum diketahui |
+| 9 | 16/12: kaki **14 (MUX_S2) dan 15 (GND)** terhubung singkat, **6 dari 12** sensor terbaca. 17/12: **12 dari 12** lolos kalibrasi, tetapi S6, S11, S12 masih kembar dengan S2, S7, S8 di rekaman 02.54 | Multimeter + angka berpasangan, misalnya S1/S5 = 621/629; rekaman 17/12 di `docs/data-uji/` (66 baris, beda rata-rata paling besar 13 dari 4.095) |
 | 10 | **1 dari 10** sasaran lulus (biaya); risiko tertinggi **224** | Tabel 2.1; 7 × 8 × 4 |
 | 11 | Uji robot 17/12: **10 dari 10** jalan sampai finish, simpang **2 dari 3** (67%) | Tabel 2.23 dan 2.24: 5 jalan dengan senter + 5 tanpa senter, Kp 0,07, Kd 3,5, PWM 65 |
+| 12 | Kalibrasi dengan senter: beda hitam − putih **1.545–2.574**, batas OK **1.000** | Tabel 2.25, dari halaman kalibrasi robot |
 
 ## Laporan dan keadaan terbaru: jangan sampai berbeda jawaban
 
@@ -31,7 +32,7 @@ Laporan sudah diperbarui per 17/12. Dua bagian di bawah ini sengaja menceritakan
 | Di laporan | Cara menjelaskannya |
 |---|---|
 | Bagian Q: hanya 6 dari 12 sensor terbaca | Itu keadaan 16/12. Bagian S adalah keadaan 17/12 |
-| Bagian S: 12 sensor dan OLED bekerja | Pulih tanpa perbaikan, sebabnya belum diketahui, jadi hubung singkatnya tetap akan dibersihkan |
+| Bagian S: 12 sensor dan OLED bekerja | Artinya lolos kalibrasi dan robot bisa jalan. Rekaman 02.54 masih menunjukkan nilai kembar, jadi hubung singkatnya tetap akan dibersihkan |
 | Kendali PID di tujuan dan kata kunci | Yang dipakai PD: suku integral tidak dipakai (Bab II) |
 | Rute terpendek disebut Dijkstra dan BFS | Firmware memakai Dijkstra; di grid yang ruasnya sama panjang, panjang rutenya sama dengan BFS |
 | Biaya Rp937.390 LULUS | Itu angka RAB. Realisasi dari nota belum direkap (Tabel 2.12 masih kosong) |
@@ -85,12 +86,24 @@ robot dirakit.
 
 ### 5. Katanya sensor rusak, kok sekarang bisa? Solusinya sudah diterapkan?
 
-Belum diterapkan. Pada 17 Desember pagi ke-12 sensor terbaca lagi tanpa kami perbaiki, dan sebabnya belum kami ketahui. Dugaan kami sambungan
-solder di kaki 14 dan 15 yang kadang menempel dan kadang lepas, tetapi itu belum kami buktikan. Karena bisa kambuh, perbaikannya tetap kami
-rencanakan: bersihkan sisi dalam kaki, dan kalau masih terhubung, kaki 14 diangkat dan disambung langsung ke konektor pin 5, lalu 12 sensor
-dikalibrasi ulang. Cadangannya PCB sensor THT rev A, sudah dirancang dengan DRC 0 error, tetapi belum dicetak.
+Perbaikan soldernya belum diterapkan. Pada 17 Desember ke-12 sensor lolos kalibrasi dan robot sampai finish 10 dari 10 jalan. Tetapi di rekaman
+pukul 02.54 nilai S6, S11, dan S12 masih kembar dengan S2, S7, dan S8, jadi hubung singkat di kaki 14 dan 15 belum bisa kami nyatakan hilang.
+Robot tetap bisa mengikuti garis karena S2 dan S7–S10 masih membaca kanalnya sendiri, tetapi simpang bisa salah terbaca. Rencananya: bersihkan sisi
+dalam kaki, dan kalau masih terhubung, kaki 14 diangkat dan disambung langsung ke konektor pin 5, lalu 12 sensor dikalibrasi ulang. Cadangannya
+PCB sensor THT rev A, sudah dirancang dengan DRC 0 error, tetapi belum dicetak.
 
-**Berkas bukti:** `hardware/sensor-tht/README.md`, `docs/log-kerja.md` (16 dan 17/12/2026), laporan bagian Q dan S.
+**Berkas bukti:** `docs/data-uji/2026-12-17/`, `hardware/sensor-tht/README.md`, `docs/log-kerja.md` (16 dan 17/12/2026), laporan bagian Q dan S.
+
+### 5a. Senternya buat apa, kalau tanpa senter juga bisa?
+
+Senter dipakai saat kalibrasi. Sebelumnya, tanpa senter, sensor sulit membedakan garis dan robot sering keluar jalur. Dengan senter, beda putih dan
+hitam tiap sensor 1.545 sampai 2.574, di atas batas OK 1.000. Batas putih dan hitam itu tersimpan di memori robot, jadi setelah senter dilepas robot
+tetap memakainya dan sampai finish 5 dari 5. Kalau kalibrasinya jelek, batasnya salah dan pembacaan garis ikut jelek, jadi kalibrasi diulang tiap
+ganti lintasan atau cahaya. Kalibrasi tanpa senter belum kami bandingkan, jadi lampu belum terbukti wajib.
+
+**Jangan bilang** "sensornya jadi terlatih": sensor IR tidak punya memori, yang tersimpan adalah angka kalibrasinya.
+
+**Berkas bukti:** Tabel 2.24 dan 2.25.
 
 ## B. Kendali dan algoritma
 

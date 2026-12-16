@@ -338,8 +338,8 @@ Berikutnya, kami bersihkan sisi dalam kakinya. Kalau masih terhubung, kaki 14 ka
 konektor. Cadangannya, papan sensor pengganti sudah selesai dirancang, tetapi belum dicetak. Perbaikan kami nyatakan berhasil
 kalau multimeter tidak berbunyi lagi, dan tiap sensor bereaksi sendiri saat garis lewat di bawahnya.
 
-Tadi pagi dua belas sensornya terbaca lagi, padahal belum kami perbaiki, dan sebabnya belum kami ketahui. Karena bisa kambuh, kaki 14 dan 15
-tetap akan kami bersihkan.
+Tadi pagi dua belas sensornya lolos kalibrasi, tetapi di rekaman pukul 02.54 tiga sensor nilainya masih kembar dengan sensor lain. Jadi kaki 14
+dan 15 tetap akan kami perbaiki.
 
 **Angka kunci:** 1 hubung singkat yang harus dihilangkan, 12 sensor dikalibrasi ulang.
 
@@ -353,14 +353,16 @@ tetap akan kami bersihkan.
 
 **Hasil uji robot, 17 Desember** · Mararevi Subagyo · 0:30
 
-Tadi pagi robotnya kami uji lagi. Sepuluh kali jalan, sepuluh kali sampai finish: lima dengan senter, lima tanpa senter. Persimpangan kami uji
-tiga kali, dua benar dan satu salah, jadi belum memenuhi target 95 persen. Waktu berhenti saat garis hilang terbaca sekitar sebelas per
+Tadi pagi robotnya kami uji lagi. Sepuluh kali jalan, sepuluh kali sampai finish: lima dengan senter, lima tanpa senter. Kalibrasinya
+kami lakukan dengan senter, karena sebelumnya tanpa senter robot sering keluar jalur. Batas putih dan hitamnya tersimpan di robot, jadi tetap dipakai
+setelah senter dilepas. Persimpangan kami uji tiga kali, dua benar dan satu salah, jadi belum memenuhi target 95 persen. Waktu berhenti saat garis hilang terbaca sekitar sebelas per
 seratus detik, tetapi angka ini masih kami periksa ulang karena tidak cocok dengan batas satu detik di firmware.
 
 **Angka kunci:** 10 dari 10 jalan sampai finish, 2 dari 3 simpang benar.
 
 **Asal angka:**
 - 10 dari 10: "Dihitung langsung saat uji. Catatannya di Tabel 2.24 laporan."
+- 1.545 sampai 2.574: "Nilai hitam dikurangi putih tiap sensor di halaman kalibrasi. Batas OK di firmware 1.000."
 - 67 persen: "Dua dibagi tiga. Ulangannya masih sedikit, targetnya minimal 40 simpang."
 - 0,11 detik: "Rata-rata 0,10, 0,12, dan 0,11 detik, dibaca dari video HP."
 - PWM 65: "Skalanya 0 sampai 255. Kami pakai pelan dulu supaya aman; kecepatannya belum kami ukur."

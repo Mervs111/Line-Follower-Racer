@@ -1,0 +1,12 @@
+# Data uji robot
+
+Data mentah dari robot, dirujuk laporan (bagian S dan Lampiran E).
+
+## 2026-12-17
+
+| Berkas | Isi |
+|---|---|
+| `rekam-sensor-2026-12-16T195456.csv` | Rekaman 12 sensor dari halaman web robot, 17/12/2026 pukul 02.54.56 WIB, 33 baris |
+| `rekam-sensor-2026-12-16T195517.csv` | Sama, pukul 02.55.17 WIB, 33 baris |
+
+Jam di nama berkas memakai UTC (WIB = UTC + 7). Pemakaian senter saat rekaman ini tidak dicatat.
