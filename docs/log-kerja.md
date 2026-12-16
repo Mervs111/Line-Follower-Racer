@@ -11,6 +11,9 @@ Entri terbaru di atas.
   https://claude.ai/artifact/7Y9KnTvGNTexvYtJM7ifk1. Dicek di model: 0 tabrakan, cahaya ke-12 LED tidak terhalang, STL
   tertutup. Robot jadi 218,6 mm, tambahan ±14 g (perkiraan). Belum dirakit/diuji; langkah pertama = cek +5V di J1 dan LED
   IR QRE, lalu coba satu LED.
+- **Visualisasi 3D lampu di robot** (permintaan user): panduan yang sama sekarang dibuka dengan model 3D robot + lampu
+  (`gen_model_3d.py`, `tampilan-3d.js`): tombol sudut pandang, lampu nyala/mati, angkat lampu, dan tampilan tembus pandang
+  untuk melihat cahayanya. Jalur kabel ke J1 dicek tidak menabrak PCB, dudukan, dan sensor; kawat plus–minus ≥ 0,86 mm.
 - **Sensor: penerangan tambahan menolong** (info user, dicoba 15/12 malam): dengan senter menghadap lantai semua sensor
   membaca garis dengan baik. Jalur baca ke-12 kanal berarti bekerja, dugaan bergeser dari MUX_S3 / via +3V3 ke cahaya
   yang kurang (LED IR QRE, solder, atau tinggi sensor), belum dibuktikan. Dicek dari PCB rev D: +5V ke 12 LED IR satu

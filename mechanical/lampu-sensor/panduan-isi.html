@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lampu sensor garis</title>
-<meta name="claude:search" content="Panduan memasang 12 LED putih sebagai penerang permanen untuk sensor garis robot line follower: rangkaian, posisi, titik solder, urutan kerja, dan cara cek hasilnya. Gambar berskala tampak samping, tampak atas, dan sisi bawah PCB.">
+<meta name="claude:search" content="Panduan memasang 12 LED putih sebagai penerang permanen untuk sensor garis robot line follower: rangkaian, posisi, titik solder, urutan kerja, dan cara cek hasilnya. Model 3D robot dengan lampu terpasang yang bisa diputar, plus gambar berskala tampak samping, tampak atas, dan sisi bawah PCB.">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#14161a);--ink:light-dark(#15181c,#eceef0);--halus:light-dark(#565d66,#a9b0b8);--garis:light-dark(#d5d8dc,#3a3f47);
@@ -27,9 +27,22 @@ figure{margin:0}figcaption{color:var(--halus);font-size:14.5px;margin-top:8px;ma
 ol,ul{margin:0;padding-left:1.35em;max-width:70ch}li{margin-bottom:9px}
 table{border-collapse:collapse;width:100%;max-width:760px}th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--garis);vertical-align:top}th{font-weight:600}
 @media(max-width:600px){table{font-size:14px}}
-</style></head><body>
+.tiga{padding-top:0;border:0;background:linear-gradient(var(--terang) 120px,var(--bg) 120px)}.tiga p{color:var(--halus);font-size:14.5px;margin:10px 0 0}
+#stage{position:relative;height:clamp(330px,min(62vh,80vw),600px);background:#23272d;border-radius:10px;overflow:hidden;color:#fff}#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#muat{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center}#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lbl{position:absolute;left:0;top:0;width:0;height:0;font:600 14px/1 "Red Hat Text",system-ui,sans-serif}.lbl[hidden]{display:none}
+.lbl span{position:absolute;bottom:27px;transform:translateX(-50%);white-space:nowrap;padding:5px 8px;border-radius:6px;background:rgba(20,22,26,.82)}.lbl.bw span{bottom:auto;top:27px}
+.lbl::before{content:"";position:absolute;width:2px;height:27px;background:#fff;left:-1px;bottom:0}.lbl.bw::before{bottom:auto;top:0}.lbl::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#fff;left:-4px;top:-4px}
+.tombol{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;margin-top:12px}.tombol>div{display:flex;flex-wrap:wrap;gap:6px}
+.tombol button{font:600 16px "Red Hat Text",system-ui,sans-serif;min-height:44px;padding:0 14px;border:1.5px solid var(--garis);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+.tombol button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#nyala[aria-pressed=true]{background:var(--terang);border-color:var(--terang);color:#15181c}.tombol button:focus-visible{outline:3px solid var(--biru);outline-offset:2px}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script></head><body>
 <section class="atas"><div><h1>Lampu permanen untuk 12 sensor garis</h1>
 <p>12 LED putih 3 mm, satu di depan tiap sensor, menyorot lantai tepat di bawah sensornya. Dayanya dari +5V dan GND di konektor J1 PCB sensor. Program robot tidak perlu diubah, cukup kalibrasi ulang.</p></div></section>
+<section class="tiga"><div><div id="stage" role="img" aria-label="Model 3D robot dengan lampu terpasang di depan PCB sensor, bisa diputar"><div id="muat">Memuat model 3D…</div><div id="labels" aria-hidden="true"></div></div>
+<div class="tombol"><div role="group" aria-label="Sudut pandang"><button data-v="dekat">Dekat</button><button data-v="cahaya">Cahaya</button><button data-v="atas">Atas</button><button data-v="bawah">Bawah</button><button data-v="utuh">Robot utuh</button></div><div><button id="nyala">Lampu nyala</button><button id="angkat">Angkat lampu</button></div></div>
+<p>Seret untuk memutar, cubit atau scroll untuk zoom. Yang jingga itu bagian baru. Tombol Cahaya membuat dudukan dan PCB tembus pandang. Terang cahayanya hanya ilustrasi; OLED dan board interface tidak digambar karena sudah dilepas.</p></div></section>
 <section><div class="dua"><figure><div class="scroll">{{SAMPING}}</div><figcaption>Potongan samping, sesuai skala. Ujung LED berjarak 11 mm dari titik lantai di bawah sensor. Dudukan paling rendah 4,8 mm dari lantai, sama dengan sisi bawah PCB.</figcaption></figure>
 <div><h2>Cek ini dulu sebelum beli apa pun</h2>
 <p>Sensor QRE sudah punya LED inframerah sendiri. Kalau LED itu ternyata mati, yang perlu dibetulkan adalah catunya, dan lampu ini mungkin tidak dibutuhkan.</p>
@@ -37,13 +50,13 @@ table{border-collapse:collapse;width:100%;max-width:760px}th,td{text-align:left;
 <li>Lihat sisi bawah sensor lewat kamera HP. LED yang hidup terlihat sebagai titik ungu atau putih samar. Coba kamera depan kalau kamera belakang tidak menangkapnya.</li></ol>
 <p><b>Kalau J1 terbaca 0 V:</b> cek kabel sensor nomor 1 dan solderan J1. Lampu ini memakai jalur yang sama, jadi tidak akan menyala sebelum jalur itu beres.</p></div></div></section>
 <section><div><h2>Rangkaian</h2><figure><div class="scroll">{{RANGKAIAN}}</div><figcaption>Satu resistor untuk satu LED, jangan satu resistor untuk semuanya. Kaki LED yang panjang adalah plus. Arus hitungan ±7 mA per LED, ±85 mA untuk 12 LED.</figcaption></figure></div></section>
-<section><div class="dua"><figure><h2>Posisi dari atas</h2><div class="scroll">{{ATAS}}</div><figcaption>Enam kaki dudukan (jingga tua) berdiri di antara resistor PCB. Resistor LED direbahkan di atas dudukan.</figcaption></figure>
+<section><div class="dua"><figure><h2>Posisi dari atas</h2><div class="scroll">{{ATAS}}</div><figcaption>Enam kaki dudukan (jingga tua) berdiri di antara resistor PCB. Resistor LED direbahkan di atas dudukan. Kabel turun lewat ceruk di samping leher PCB, lalu masuk ke J1 dari sisi bawah.</figcaption></figure>
 <figure><h2>Titik solder, dilihat dari bawah</h2><div class="scroll">{{BAWAH}}</div><figcaption>Robot dibalik, deret sensor di atas. +5V adalah pin paling kiri, GND pin ketiga dari kiri. Pin kedua itu +3V3, jangan sampai tersambung. Pastikan lagi dengan multimeter sebelum menyolder.</figcaption></figure></div></section>
 <section><div class="dua"><div><h2>Urutan kerja</h2><ol>
 <li><b>Coba satu LED dulu.</b> Solder 1 LED + 220 Ω, sambungkan ke pin VIN dan GND ESP32, lalu arahkan dari depan ke S10. Lanjutkan kalau selisih angka hitam dan putihnya membesar.</li>
 <li><b>Cetak dudukan</b> <code>x1_lampu_sensor.stl</code>: PLA atau PETG, lapisan 0,2 mm, 4 dinding, tanpa support, posisi sudah benar.</li>
 <li><b>Masukkan 12 LED dari depan</b> sampai bibirnya mentok. Semua kaki panjang di sisi kiri (dilihat dari atas, depan robot menjauh darimu), lalu tekuk kedua kaki ke atas lewat alurnya.</li>
-<li><b>Solder di atas dudukan:</b> kaki panjang → resistor → kabel +5V bersama. Semua kaki pendek → kabel GND bersama.</li>
+<li><b>Solder di atas dudukan:</b> kaki panjang ditekuk ke belakang → resistor → kabel +5V bersama. Kaki pendek ditekuk ke depan → kabel GND bersama. Jadi kaki plus dan kabel GND tidak bersilangan.</li>
 <li><b>Cek sebelum dipasang:</b> hambatan +5V ke GND lampu tidak boleh mendekati 0 Ω.</li>
 <li><b>Tempel di PCB sensor</b> dengan lem tembak di pinggir keenam kaki. Bibir kecil di kaki menempel ke tepi depan PCB.</li>
 <li><b>Matikan robot, cabut baterai dan USB,</b> lalu solder dua kabel ke J1. Bungkus sambungan terbuka dengan heat shrink.</li></ol></div>
@@ -54,4 +67,5 @@ table{border-collapse:collapse;width:100%;max-width:760px}th,td{text-align:left;
 <h2 style="margin-top:28px">Belanja</h2><ul><li>12 LED putih 3 mm bening (superbright), lebihkan 2</li><li>12 resistor 220 Ω ¼ W</li><li>Kabel halus merah dan biru atau hitam, heat shrink, lem tembak</li></ul></div></div></section>
 <section><div><h2>Yang berubah di robot</h2><p>Panjang robot 206,6 → 218,6 mm, masih di bawah batas 250 mm. Dudukan, LED, resistor, dan kabel menambah berat sekitar 14 g di ujung depan (perkiraan), jadi timbang lagi robotnya. Batasnya 350 g.</p>
 <p>Yang sudah dicek baru model 3D-nya: tidak menabrak PCB dan komponen, dan cahaya tiap LED tidak terhalang. Terang LED yang pas untuk sensor ini belum diketahui, makanya langkah pertama adalah mencoba satu LED.</p></div></section>
+<script type="module" src="tampilan-3d.js"></script>
 </body></html>

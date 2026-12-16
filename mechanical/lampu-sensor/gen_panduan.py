@@ -1,7 +1,7 @@
-"""Membuat panduan.html (gambar berskala dari pcb-sensor.json + ukuran.json). Jalankan sesudah gen_lampu_sensor.py."""
+"""Membuat panduan.html (gambar berskala dari pcb-sensor.json + ukuran.json). Jalankan sesudah gen_lampu_sensor.py dan gen_model_3d.py (kabel.json)."""
 import json, math, os
 H = os.path.dirname(os.path.abspath(__file__))
-d = json.load(open(os.path.join(H, "pcb-sensor.json"))); u = json.load(open(os.path.join(H, "ukuran.json")))
+d = json.load(open(os.path.join(H, "pcb-sensor.json"))); u = json.load(open(os.path.join(H, "ukuran.json"))); kb = json.load(open(os.path.join(H, "kabel.json")))
 EL, DIST = u["EL"], u["DIST"]; CE, SE = math.cos(math.radians(EL)), math.sin(math.radians(EL))
 P = lambda pts: " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
 def T(x, y, s, a="start", c="t", extra=""): return f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{a}" class="{c}" {extra}>{s}</text>'
@@ -44,13 +44,12 @@ bus5, busg = [], []
 for i, (r, x, y, _) in enumerate(S):
     tx, ty, _z = tips[i]; n = math.hypot(tx - x, ty - y); nx, ny = (tx - x) / n, (ty - y) / n
     at = lambda o, s=0: ax(x + nx * o - ny * s, y + ny * o + nx * s)
-    b5 = at(-1.2, 1.27); bg = at(13.6, -1.27); bus5.append(b5); busg.append(bg)
-    seg.append(f'<polyline points="{P([at(13.2,1.27), at(9.2,1.27)])}" class="kawat"/><polygon points="{P([at(9.2,.35), at(9.2,2.2), at(2.8,2.2), at(2.8,.35)])}" class="res"/><polyline points="{P([at(2.8,1.27), b5])}" class="kawat"/>')
-    seg.append(f'<polygon points="{P([at(9.0,-1.5) if False else at(9.0,-1.5), at(14.0,-1.5), at(14.0,1.5), at(9.0,1.5)])}" class="led" opacity=".85"/>')
-    lx, ly = at(18.6); seg.append(T(lx, ly + 5, f"{i+1}", "middle", "k"))
+    b5 = at(-1.2, 1.27); bg = at(16.2, -1.27); bus5.append(b5); busg.append(bg)
+    seg.append(f'<polyline points="{P([at(14.2,1.27), at(9.2,1.27)])}" class="kawat"/><polygon points="{P([at(9.2,.35), at(9.2,2.2), at(2.8,2.2), at(2.8,.35)])}" class="res"/><polyline points="{P([at(2.8,1.27), b5])}" class="kawat"/>')
+    seg.append(f'<polygon points="{P([at(9.0,-1.5) if False else at(9.0,-1.5), at(14.0,-1.5), at(14.0,1.5), at(9.0,1.5)])}" class="led" opacity=".85"/><polyline points="{P([at(14.2,-1.27), bg])}" class="kawat"/>')
+    lx, ly = at(20); seg.append(T(lx, ly + 5, f"{i+1}", "middle", "k"))
 j1 = {p[1]: ax(p[3], p[4]) for p in d["pad"] if p[0] == "J1"}
-luar5 = [bus5[-1], ax(47.5, 104.5), ax(17, 92.5), j1["1"]]
-luarg = [busg[-1], ax(56.5, 119), ax(52, 99), ax(20, 88.8), ax(3.75, 91.5), j1["3"]]
+luar5 = [bus5[-1]] + [ax(*p[:2]) for p in kb["plus"]]; luarg = [busg[-1]] + [ax(*p[:2]) for p in kb["min"]]
 atas = f'''<svg viewBox="0 0 760 462" role="img" aria-label="Tampak atas: dudukan mengikuti lengkung depan PCB sensor, 12 LED masing-masing di depan satu sensor, dua kabel ke J1">
 <polygon points="{P([ax(*p) for p in d["tepi"]])}" class="pcb"/>
 <polygon points="{P([ax(*p) for p in u["atap"]])}" class="dudukan tembus"/>
@@ -59,7 +58,7 @@ atas = f'''<svg viewBox="0 0 760 462" role="img" aria-label="Tampak atas: duduka
 <polyline points="{P(bus5)}" class="kplus"/><polyline points="{P(busg)}" class="kmin"/>
 <polyline points="{P(luar5)}" class="kplus"/><polyline points="{P(luarg)}" class="kmin"/>
 {"".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" class="{"plus" if k=="1" else "min" if k=="3" else "pin"}"/>' for k,(x,y) in j1.items())}
-{T(ax(16.5,0)[0], ax(0,98.6)[1], "+5V")}{T(ax(38,0)[0], ax(0,91.2)[1], "GND")}
+{T(ax(14,0)[0], ax(0,106.6)[1], "+5V")}{T(ax(22,0)[0], ax(0,95.8)[1], "GND")}
 {T(ax(-15,0)[0], ax(0,97)[1], "J1 PCB sensor", "end")}{T(ax(0,0)[0], ax(0,108.6)[1], "PCB sensor", "middle")}
 </svg>'''
 
