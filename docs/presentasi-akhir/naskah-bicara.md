@@ -1,6 +1,6 @@
 # Naskah bicara presentasi akhir LFM X1 (17/12/2026)
 
-Pegangan untuk 23 slide + lampiran A–C, target **±14 menit**, lalu tanya jawab (`tanya-jawab.md`). Tiap slide berisi:
+Pegangan untuk 26 slide + lampiran A–C, target **±15 menit**, lalu tanya jawab (`tanya-jawab.md`). Tiap slide berisi:
 kalimat yang diucapkan, satu angka kunci, dan **asal angka** (dibaca kalau dosen bertanya "angka ini dari mana?", tidak
 ikut waktu bicara). Kalimat boleh diganti gaya sendiri, asal angkanya tetap. **[...]** = aksi pembicara atau isian.
 
@@ -16,8 +16,8 @@ Dibagi blok berurutan supaya pergantian hanya tiga kali. Waktu dihitung dari jum
 | 1 | 1–6 | Achmad Iqbal Adiputra | Pembuka, latar belakang, reverse engineering, arsitektur | 3:05 |
 | 2 | 7–11 | Fernandy Raditya Wardhana | Kendali, diagram alir, PCB, mekanik, kecepatan dan torsi | 3:10 |
 | 3 | 12–16 | Adhityanoval Dewa Mahendra | Daya dan baterai, firmware, blok, simulasi, uji per bagian | 3:05 |
-| 4 | 17–23 | Mararevi Subagyo | Kendala sensor, status, anggaran, risiko, penutup | 4:20 |
-| | | | **Total** | **13:40** |
+| 4 | 17–26 | Mararevi Subagyo | Kendala sensor, status, anggaran, risiko, penutup | 5:15 |
+| | | | **Total** | **14:35** |
 
 Kalau Mararevi ingin membuka sebagai project manager: Mararevi membawakan slide 1–2, Iqbal mulai dari slide 3.
 
@@ -25,7 +25,7 @@ Kalau Mararevi ingin membuka sebagai project manager: Mararevi membawakan slide 
 
 - [ ] Slide 2: peran tiap anggota belum diisi di laporan (Lampiran A). Sepakati dulu, lalu sebutkan.
 - [ ] Slide 15: video `simulasi/hasil/coppeliasim_slide.mp4` tersimpan di laptop, jangan bergantung internet.
-- [ ] Slide 17: bawa multimeter. Ukur **hambatan kaki 14–15 dalam ohm** dengan robot mati; baru "berbunyi" yang tercatat,
+- [ ] Slide 18: bawa multimeter. Ukur **hambatan kaki 14–15 dalam ohm** dengan robot mati; baru "berbunyi" yang tercatat,
       nilai ohmnya belum. Ukur juga dengan kabel J1 dilepas, supaya pasti hubung singkatnya ada di papan sensor.
 - [ ] Buka `simulasi/simulator-web/simulator.html` di laptop, siap diserahkan ke penguji.
 - [ ] Jangan menyalakan robot lama-lama: GPIO33 tersambung ke ground lewat hubung singkat itu.
@@ -289,25 +289,41 @@ Mararevi.
 
 ## Slide 17
 
-**Kendala sensor: gejala dan penyebab** · Mararevi Subagyo · 1:00
+**Uji awal di robot** · Mararevi Subagyo · 0:45
 
-Bagian ini kami sampaikan apa adanya. Robot belum bisa kami uji di lintasan, karena ada kendala di papan sensor. Gejalanya,
-bacaan sensor tidak stabil, padahal kalibrasinya tampak berhasil. Awalnya kami mengira yang rusak sensor sebelah kanan. Lalu
-kami bandingkan angkanya satu per satu, dan ternyata ada yang berpasangan. Di permukaan putih, S1 membaca 621 dan S5 membaca
-629. S7 membaca 832 dan S11 membaca 838. Kami cek dengan multimeter, dan benar: kaki 14 multiplexer, jalur MUX_S2, terhubung
-singkat ke kaki 15, yaitu ground. Akibatnya, dari dua belas sensor, hanya enam yang benar-benar terbaca.
+Kemarin malam robotnya kami uji. Kalibrasi berhasil setelah diulang, dan robot berhenti sendiri satu detik setelah garis
+hilang. Tetapi waktu kami jalankan rute uji simpang tiga kali, rutenya selesai hanya sekitar satu detik. Ternyata simpang sudah
+terbaca lima milidetik setelah mulai, padahal itu simpang palsu. Lihat gambarnya: S7 melihat garis, dan S11 ikut membaca angka
+yang sama, padahal jaraknya 32 milimeter dan garisnya cuma 20 milimeter.
 
-**Angka kunci:** 6 dari 12 sensor yang benar-benar terbaca.
+**Angka kunci:** simpang palsu terbaca 5 ms setelah mulai.
 
 **Asal angka:**
-- 621/629, 42/50, 832/838, 658/656: "Nilai mentah dari ESP32, skalanya 0 sampai 4.095. Dua pasang pertama dari bacaan 14–15
-  Desember, dua pasang berikutnya dari tabel kalibrasi 16 Desember."
-- 4.095: "ADC ESP32 12 bit, jadi dua pangkat dua belas, dikurangi satu."
-- Kaki 14 dan 15: "Nomor kaki IC multiplexer CD74HC4067. Multimeter berbunyi di antara keduanya, padahal seharusnya tidak."
-- 6 sensor: "Kalau bit S2 selalu nol, S5 menjadi S1, S6 menjadi S2, S11 menjadi S7, S12 menjadi S8, dan S3 serta S4 kosong.
-  Sisanya S1, S2, S7, S8, S9, dan S10."
+- 1,04, 0,99, dan 0,99 detik: "Dicatat robot sendiri, muncul di halaman web setiap rute selesai."
+- 5 milidetik: "Dari log konsol robot pada percobaan pertama."
+- 1 detik: "Pesan robot 'stop, garis hilang 1 detik'. Batasnya memang 1.000 milidetik di firmware, sasarannya 500."
+- 32 milimeter: "S7 ke S11 ada empat jarak, masing-masing 8 milimeter."
+- 0 sampai 1000: "Nilai sesudah kalibrasi. Nol berarti putih, seribu berarti hitam."
 
 ## Slide 18
+
+**Kendala sensor: penyebab** · Mararevi Subagyo · 0:35
+
+Lalu kami uji kanal multiplexer satu per satu dari halaman web. Ada delapan pasang kanal yang hanya berbeda di satu bit, yaitu
+bit S2. Ternyata delapan-delapannya membaca angka yang hampir sama. Kanal 8 membaca 2581, kanal 12 membaca 2578. Bahkan kanal 14
+yang kosong membaca angka yang sama dengan S9. Berarti bit S2 selalu nol. Kami cek dengan multimeter, dan benar: kaki 14, jalur
+MUX_S2, terhubung singkat ke kaki 15, yaitu ground. Akibatnya, hanya enam dari dua belas sensor yang terbaca di kanalnya sendiri.
+
+**Angka kunci:** 8 dari 8 pasang kanal bernilai sama, 6 dari 12 sensor terbaca benar.
+
+**Asal angka:**
+- 8 pasang: "Multiplexer punya 16 kanal dan 4 bit pemilih. Kalau satu bit mati, 16 kanal tinggal 8 pasang."
+- 2581 dan 2578: "Nilai mentah dari ESP32, skalanya 0 sampai 4.095, dari uji kanal 16 Desember."
+- 4.095: "ADC ESP32 12 bit, jadi dua pangkat dua belas, dikurangi satu."
+- Bit S2 bernilai 4: "Bit pemilih bernilai 1, 2, 4, dan 8. Jadi kanal 12 tanpa bit 4 menjadi kanal 8."
+- 6 sensor: "S1, S2, S7, S8, S9, dan S10. S5, S6, S11, dan S12 hanya salinan, S3 dan S4 membaca kanal kosong."
+
+## Slide 19
 
 **Kendala sensor: solusi dan rencana penerapan** · Mararevi Subagyo · 0:45
 
@@ -325,12 +341,12 @@ kalau multimeter tidak berbunyi lagi, dan tiap sensor bereaksi sendiri saat gari
 - Papan pengganti: "Namanya PCB sensor THT revisi A. Pemeriksaan desainnya 0 error, dan hanya butuh 8 via."
 - Tanggal selesai: "[Sepakati dulu. Belum ditetapkan kelompok.]"
 
-## Slide 19
+## Slide 20
 
 **Status sasaran** · Mararevi Subagyo · 0:25
 
 Dari sepuluh sasaran, baru satu yang lulus, yaitu biaya, dan itu berdasarkan rencana anggaran. Delapan sasaran kinerja belum
-terbukti, karena belum diuji di robot. Dokumentasi masih kami lengkapi. Kami sengaja menulis "belum terbukti", karena simulasi
+terbukti. Ujinya sudah kami mulai, tetapi hasilnya belum bagus karena kendala sensor. Dokumentasi masih kami lengkapi. Kami sengaja menulis "belum terbukti", karena simulasi
 dan perhitungan tidak bisa menggantikan pengujian robot.
 
 **Angka kunci:** 1 dari 10 sasaran lulus.
@@ -341,13 +357,38 @@ dan perhitungan tidak bisa menggantikan pengujian robot.
   hilang, dan baterai lemah."
 - Angka pendukung: "Semua angka simulasi di tabel ini hanya pendukung, bukan hasil ukur."
 
-## Slide 20
+## Slide 21
+
+**WBS (1/2)** · Mararevi Subagyo · 0:15
+
+Ini pembagian kerja kami dari WBS. Tahap persiapan dan perancangan sudah selesai semua, dari studi literatur sampai desain PCB
+dan mekanik.
+
+**Angka kunci:** 100% untuk persiapan dan perancangan.
+
+**Asal angka:**
+- 100%: "Rata-rata sub-pekerjaan di WBS. Semua sub-pekerjaan di dua tahap itu sudah selesai."
+
+## Slide 22
+
+**WBS (2/2)** · Mararevi Subagyo · 0:20
+
+Implementasi sudah 92 persen. Pengujian sudah dimulai, tetapi hasilnya belum bagus karena kendala sensor tadi, jadi baru
+separuh. Laporan, manual, dan arsip desain masih kami lengkapi.
+
+**Angka kunci:** implementasi 92%, uji sasaran 50%.
+
+**Asal angka:**
+- 92%: "Rata-rata lima kelompok pekerjaan implementasi: 100, 93, 82, 95, dan 92 persen."
+- 50%: "Isian kemajuan kelompok. Ujinya sudah dimulai, tetapi belum ada yang memenuhi target dan harus diulang."
+
+## Slide 23
 
 **Anggaran dan jadwal (WBS)** · Mararevi Subagyo · 0:40
 
 Rencana anggaran kami Rp937.390, jadi masih tersisa Rp62.610 dari batas satu juta. Setelah itu ada perubahan, misalnya PCB
 dicetak ulang dan BMS diganti. Karena itu realisasi dari nota masih kami rekap, dan angkanya belum kami klaim. Untuk jadwal,
-delapan dari enam belas paket kerja sudah selesai. Yang terpenting dan belum dikerjakan adalah pengujian seluruh sasaran.
+yang tersisa paling besar adalah mengulang pengujian sasaran setelah sensor diperbaiki.
 
 **Angka kunci:** Rp937.390, sisa Rp62.610.
 
@@ -355,11 +396,10 @@ delapan dari enam belas paket kerja sudah selesai. Yang terpenting dan belum dik
 - Rp937.390: "Elektrikal Rp862.390, mekanik Rp50.000, timah dan flux Rp25.000. Harganya dicek di toko online 27 Oktober, tetapi
   beberapa, seperti cetak PCB, masih perkiraan."
 - Rp62.610: "Satu juta dikurangi Rp937.390, sekitar 6,3 persen."
-- 8 dari 16 paket: "Dihitung dari tabel WBS di laporan, yang statusnya selesai."
 - Persen di WBS (kalau tampil di slide): "Persen itu isian kemajuan dari kelompok, bukan hasil uji sasaran."
 - Nomor pekan: "Di laporan, pekan satu dihitung dari 31 Agustus. Di spreadsheet WBS, minggu satu dihitung dari 21 September."
 
-## Slide 21
+## Slide 24
 
 **Analisis bahaya** · Mararevi Subagyo · 0:35
 
@@ -376,7 +416,7 @@ terjadi pada kami. Sebagian pencegahan sudah terpasang, tetapi untuk ketiganya b
 - Skor 1 sampai 10: "Skornya penilaian kami dari kejadian selama pengerjaan. Sepuluh berarti paling parah, paling sering, atau
   paling sulit dideteksi."
 
-## Slide 22
+## Slide 25
 
 **Kesimpulan dan langkah berikutnya** · Mararevi Subagyo · 0:35
 
@@ -390,7 +430,7 @@ sensor, lalu menjalankan robot tiga kali berturut-turut. Setelah itu robot kami 
 - 3 kali: "Syarat butir 5 di pedoman PjBL, harus berturut-turut tanpa perbaikan di antaranya."
 - 9 dan 10 Januari 2027: "Jadwal lomba IARC Smart Robotics tingkat SD."
 
-## Slide 23
+## Slide 26
 
 **Terima kasih** · Mararevi Subagyo · 0:20
 

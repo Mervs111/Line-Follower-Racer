@@ -184,14 +184,21 @@ table(s, [['Tanggal', 'Bagian', 'Temuan', 'Tindak lanjut'], ['04/12', 'ESP32, OL
 s.addText('Foto saat perakitan, sebelum OLED dilepas pada 13/12.', { x: 3.8, y: 5.56, w: 8.9, h: 0.28, fontSize: 12, italic: true, color: SO, margin: 0 });
 
 // 17
-s = S('KENDALA SENSOR: GEJALA DAN PENYEBAB', 'Nilai putih = angka mentah ADC ESP32, skala 0–4095 (12 bit), dibaca dari robot 14–16/12. Hubung singkat dicek memakai multimeter.');
-img(s, 'korslet.png', 0.6, 1.5, 4.75, 4.35);
-card(s, 5.6, 1.52, 7.1, 0.98, 'Gejala', 'Sebagian sensor salah membaca garis, dan bertambah setelah papan disentuh.', { bs: 14.5, hh: 0.3 });
-table(s, [['Sensor', 'Kanal seharusnya', 'Kanal terbaca', 'Nilai putih'], ['S5 = S1', '6', '2', '629 dan 621'], ['S6 = S2', '7', '3', '50 dan 42'], ['S11 = S7', '12', '8', '838 dan 832'], ['S12 = S8', '13', '9', '656 dan 658']],
-  { x: 5.6, y: 2.62, w: 7.1, cw: [1.6, 2.0, 1.6, 1.9], rh: 0.35, fs: 14, b0: true });
-card(s, 5.6, 4.5, 7.1, 1.37, 'Penyebab: kaki 14 (MUX_S2) terhubung ke kaki 15 (GND)', 'Bit pemilih kanal yang bernilai 4 jadi selalu nol: kanal 6 terbaca sebagai 2, kanal 12 sebagai 8. Karena itu nilainya kembar. S3 dan S4 membaca kanal kosong.', { bs: 14, hc: WA, hh: 0.3 });
+s = S('UJI AWAL DI ROBOT, 16 DESEMBER 2026', 'Waktu dan nilai sensor dari rekaman layar halaman web robot, 16/12 pukul 18.47–18.59. Nilai 0–1000 = sesudah kalibrasi (0 putih, 1000 hitam). 32 mm = 4 jarak sensor × 8 mm.');
+img(s, 'ujisensor.png', 0.6, 1.5, 7.2, 2.1);
+table(s, [['Yang diuji', 'Hasil', 'Nilai'], ['Kalibrasi putih 12 sensor', 'Berhasil setelah diulang', { t: 'Bekerja', c: OK, b: 1 }], ['Garis hilang', 'Robot berhenti sendiri setelah 1 detik', { t: 'Bekerja', c: OK, b: 1 }], ['Rute uji simpang, 3 kali', 'Selesai 1,04 s, 0,99 s, dan 0,99 s', { t: 'Terlalu cepat', c: WA, b: 1 }], ['Deteksi simpang', 'Terbaca 5 ms setelah mulai', { t: 'Simpang palsu', c: WA, b: 1 }]],
+  { x: 0.6, y: 3.78, w: 7.2, cw: [2.5, 3.1, 1.6], rh: 0.41, fs: 14, b0: true });
+card(s, 8.05, 1.52, 4.65, 2.1, 'S11 meniru S7', 'S7 dan S11 sama-sama 1000, padahal S9 dan S10 di antaranya 0. Jarak keduanya 32 mm, sedangkan lebar garis hanya 20 mm.', { bs: 15, hs: 17, hc: WA });
+card(s, 8.05, 3.78, 4.65, 2.08, 'Akibatnya', 'S11 ada di ujung kanan, jadi robot mengira ada cabang kanan. Rute langsung selesai sebelum robot sampai di simpang.', { bs: 15, hs: 17, hc: WA });
 
 // 18
+s = S('KENDALA SENSOR: PENYEBAB', 'Nilai = angka mentah ADC ESP32, skala 0–4095 (12 bit), dari uji kanal di halaman web, 16/12 pukul 18.49. Kanal kosong angkanya naik turun. Hubung singkat dicek memakai multimeter.');
+img(s, 'korslet.png', 0.6, 1.5, 4.75, 4.35);
+table(s, [['Pasangan kanal', 'Sensor', 'Nilai terbaca'], ['0 dan 4', 'kosong, S3', '592 dan 614'], ['1 dan 5', 'kosong, S4', '999 dan 991'], ['2 dan 6', 'S1, S5', '113 dan 132'], ['3 dan 7', 'S2, S6', '108 dan 82'], ['8 dan 12', 'S7, S11', '2581 dan 2578'], ['9 dan 13', 'S8, S12', '2402 dan 2406'], ['10 dan 14', 'S9, kosong', '1520 dan 1517'], ['11 dan 15', 'S10, kosong', '1386 dan 1391']],
+  { x: 5.6, y: 1.5, w: 7.1, cw: [2.2, 2.5, 2.4], rh: 0.305, fs: 14, b0: true });
+card(s, 5.6, 4.37, 7.1, 1.5, 'Kaki 14 (MUX_S2) terhubung ke kaki 15 (GND)', 'Tiap pasang hanya berbeda di bit S2, yang bernilai 4. Delapan pasang nilainya hampir sama, jadi bit itu selalu nol. Hanya 6 dari 12 sensor yang terbaca di kanalnya sendiri.', { bs: 14.5, hc: WA, hh: 0.32 });
+
+// 19
 s = S('SOLUSI SENSOR: SUDAH ADA, BELUM DITERAPKAN', '60 = 6 rute × 10 ulangan di simulator web. 0,02% = peluang satu bacaan sensor diberi lonjakan palsu ke nilai terendah atau tertinggi.');
 card(s, 0.6, 1.55, 5.95, 2.08, '1. Perbaikan utama', bl(['Pisahkan kaki 14 dan 15, atau angkat kaki 14 dan sambung langsung ke konektor.', 'Ukur sampai tidak terhubung, lalu kalibrasi ulang 12 sensor.', 'Pembersihan solder pertama sudah dicoba, masih terhubung.']), { bs: 14.5, hs: 17 });
 card(s, 0.6, 3.75, 5.95, 2.12, '2. Cadangan kalau IC atau papannya rusak', 'PCB sensor baru sudah dirancang, belum dicetak. Memakai LED putih dan fototransistor yang mudah disolder.', { bs: 14.5, hs: 17 });
@@ -205,17 +212,32 @@ s.addText('3. Saringan noise (firmware, lulus di simulator)', { x: 6.95, y: 1.66
 }
 card(s, 6.75, 4.6, 5.95, 1.27, 'Kenapa belum diterapkan', 'Penyebabnya baru ditemukan 16/12, sehari sebelum presentasi. Uji di lintasan dilanjutkan setelah sensor diperbaiki.', { bs: 14.5, hc: WA, fill: '3A2F22', hh: 0.3 });
 
-// 19
-s = S('STATUS SASARAN', 'Target dari Project Charter. −Rp62.610 = Rp937.390 − Rp1.000.000. Hasil simulasi hanya bukti pendukung, bukan pengganti uji di robot.');
-const B = { t: 'Belum diuji', c: WA, b: 1 };
-table(s, [['Sasaran', 'Target', 'Bukti sampai sekarang', 'Status'], ['Akurasi posisi garis', '≤ 2 mm', 'Menunggu perbaikan sensor', B], ['Kecepatan rata-rata', '≥ 0,5 m/s', 'Hitungan maks. 0,94 m/s; uji 2D stabil 0,3–0,7 m/s', B],
- ['Keterulangan waktu', 'Simpangan ≤ 5%', 'Perlu 10 putaran di lintasan', B], ['Deteksi persimpangan', '≥ 95%', 'Simulasi: semua simpang pada 2 rute terdeteksi', B], ['Path planning', '10 dari 10', 'CoppeliaSim 2 dari 2, uji 2D 25 dari 25', B],
- ['Ketepatan berhenti', '≤ 30 mm', 'CoppeliaSim 12,6 mm dan 11,2 mm', B], ['Berhenti saat garis hilang', '≤ 500 ms', 'Firmware masih 1.000 ms, perlu diturunkan', B], ['Baterai lemah', '< 3,2 V per sel', 'Peringatan 3,4 V per sel, pemutusan oleh BMS', B],
- ['Total biaya', '≤ Rp1.000.000', 'RAB Rp937.390, selisih −Rp62.610', { t: 'Tercapai (RAB)', c: OK, b: 1 }],
- ['Dokumentasi', 'Lengkap', 'Laporan, logbook, dan manual masih dilengkapi', { t: 'Berjalan', c: WA, b: 1 }]], { x: 0.6, y: 1.52, w: 12.1, cw: [2.9, 1.9, 5.3, 2.0], rh: 0.392, fs: 14, b0: true });
-
 // 20
-s = S('ANGGARAN DAN JADWAL', 'RAB dari harga toko online, dicek 27/10/2026. Persen = rata-rata isian pekerjaan tiap tahap di WBS per 16/12/2026. Uji sasaran di lintasan belum dijalankan.');
+s = S('STATUS SASARAN', 'Target dari Project Charter. −Rp62.610 = Rp937.390 − Rp1.000.000. Uji di robot diulang setelah sensor diperbaiki; simulasi hanya bukti pendukung.');
+const B = { t: 'Mulai diuji, belum lulus', c: WA, b: 1 };
+table(s, [['Sasaran', 'Target', 'Bukti sampai sekarang', 'Status'], ['Akurasi posisi garis', '≤ 2 mm', 'Hasil awal belum bagus karena kendala sensor', B], ['Kecepatan rata-rata', '≥ 0,5 m/s', 'Hitungan maks. 0,94 m/s; uji 2D stabil 0,3–0,7 m/s', B],
+ ['Keterulangan waktu', 'Simpangan ≤ 5%', 'Perlu 10 putaran setelah sensor diperbaiki', B], ['Deteksi persimpangan', '≥ 95%', 'Uji awal: simpang palsu 5 ms setelah mulai', B], ['Path planning', '10 dari 10', 'CoppeliaSim 2 dari 2, uji 2D 25 dari 25', B],
+ ['Ketepatan berhenti', '≤ 30 mm', 'CoppeliaSim 12,6 mm dan 11,2 mm', B], ['Berhenti saat garis hilang', '≤ 500 ms', 'Uji awal: berhenti otomatis pada 1.000 ms', B], ['Baterai lemah', '< 3,2 V per sel', 'Peringatan 3,4 V per sel, pemutusan oleh BMS', B],
+ ['Total biaya', '≤ Rp1.000.000', 'RAB Rp937.390, selisih −Rp62.610', { t: 'Tercapai (RAB)', c: OK, b: 1 }],
+ ['Dokumentasi', 'Lengkap', 'Laporan, logbook, dan manual masih dilengkapi', { t: 'Berjalan', c: WA, b: 1 }]], { x: 0.6, y: 1.52, w: 12.1, cw: [2.75, 1.75, 5.0, 2.6], rh: 0.392, fs: 14, b0: true });
+
+// 21, 22: WBS (Google Sheet kelompok, 16/12/2026)
+const wb = (judul, rows, src, rh, fs) => {
+  s = S(judul, src);
+  table(s, [['No', 'Pekerjaan', 'Penanggung jawab', 'Jadwal', 'Kemajuan'], ...rows.map(r => r.length === 5 && r[0].length === 1 ? r.map((v, i) => ({ t: v, b: 1, c: i === 4 && v === '100%' ? OK : HI })) : r)],
+    { x: 0.6, y: 1.5, w: 12.1, cw: [0.7, 5.6, 2.6, 1.8, 1.4], rh, fs, al: ['left', 'left', 'left', 'center', 'right'] });
+};
+wb('WORK BREAKDOWN STRUCTURE (1/2)', [['1', 'Persiapan', '', '21/09–20/11', '100%'], ['1.1', 'Studi literatur', 'Semua anggota', '21/09–16/10', '100%'], ['1.2', 'Pembuatan proposal (charter, WBS, RAB, pitching)', 'Semua anggota', '28/09–20/11', '100%'], ['1.3', 'Reverse engineering kit Ichiduino Pro', 'Mararevi', '05/10–23/10', '100%'],
+ ['2', 'Perancangan sistem', '', '26/10–20/11', '100%'], ['2.1', 'Arsitektur sistem', 'Fernandy', '26/10–06/11', '100%'], ['2.2', 'Blok diagram', 'Mararevi', '26/10–06/11', '100%'], ['2.3', 'Flowchart cara kerja sistem', 'Adhityanoval', '26/10–06/11', '100%'], ['2.4', 'Wiring diagram', 'Fernandy', '26/10–06/11', '100%'],
+ ['2.5', 'Algoritma kontrol dan path planning', 'Mararevi', '02/11–13/11', '100%'], ['2.6', 'Simulasi path planning', 'Fernandy, Mararevi', '09/11–20/11', '100%'], ['2.7', 'Perancangan PCB', 'Mararevi', '02/11–20/11', '100%'], ['2.8', 'Perancangan mekanik', 'Mararevi', '02/11–20/11', '100%']],
+ 'Semua dari WBS kelompok per 16/12/2026. Jadwal = tanggal mulai sampai target selesai. Kemajuan = rata-rata sub-pekerjaannya.', 0.312, 13);
+wb('WORK BREAKDOWN STRUCTURE (2/2)', [['3', 'Implementasi', '', '16/11–11/12', '92%'], ['3.1', 'Pengadaan komponen', 'Semua anggota', '16/11–27/11', '100%'], ['3.2', 'Uji motor, sensor, dan catu daya', 'Fernandy, Mararevi', '16/11–27/11', '93%'], ['3.3', 'Firmware ESP32', 'Fernandy, Mararevi', '16/11–11/12', '82%'], ['3.4', 'Platform pemrograman blok', 'Adhityanoval', '23/11–11/12', '95%'], ['3.5', 'Perakitan PCB dan integrasi sistem', 'Fernandy, Mararevi', '30/11–11/12', '92%'],
+ ['4', 'Pengujian', '', '07/12–25/12', '63%'], ['4.1', 'Uji 8 sasaran kinerja (dimulai, terkendala sensor)', 'Fernandy, Mararevi', '07/12–25/12', '50%'], ['4.2', 'Pengambilan dan analisis data', 'Semua anggota', '07/12–25/12', '50%'], ['4.3', 'Uji coba oleh pengguna', 'Fernandy, Mararevi', '21/12–25/12', '50%'],
+ ['5', 'Penyelesaian', '', '21/12–15/01', '78%'], ['5.1', 'Laporan, manual, dan arsip desain', 'Semua anggota', '21/12–01/01', '78%'], ['5.2', 'Persiapan presentasi akhir', 'Semua anggota', '28/12–08/01', '80%'], ['5.3', 'Evaluasi dan presentasi akhir', 'Semua anggota', '04/01–15/01', '75%']],
+ 'Semua dari WBS kelompok per 16/12/2026. Kemajuan = rata-rata sub-pekerjaannya, contoh 3.5: (100 + 100 + 100 + 80 + 80) ÷ 5 = 92%.', 0.292, 13);
+
+// 23
+s = S('ANGGARAN DAN JADWAL', 'RAB dari harga toko online, dicek 27/10/2026. Persen = rata-rata isian pekerjaan tiap tahap di WBS per 16/12/2026. Uji sasaran sudah dimulai, tetapi hasilnya terkendala sensor.');
 table(s, [['Kelompok', 'Isi', 'RAB'], ['Elektrikal', 'ESP32, 12 sensor, driver, motor, baterai, PCB', 'Rp862.390'], ['Mekanik', 'Roda, baut, spacer, tumpuan depan', 'Rp50.000'], ['Lain-lain', 'Timah solder dan flux', 'Rp25.000'],
  [{ t: 'Total', c: OK }, 'Jumlah tiga baris di atas', { t: 'Rp937.390', b: 1, c: OK }], ['Sisa', 'Rp1.000.000 − Rp937.390', 'Rp62.610']], { x: 0.6, y: 1.6, w: 6.2, cw: [1.3, 3.5, 1.4], rh: 0.46, fs: 14, b0: true, al: ['left', 'left', 'right'] });
 card(s, 0.6, 4.55, 6.2, 1.32, 'Belanja sebenarnya masih direkap', 'Ada yang berubah setelah RAB: cetak ulang PCB, BMS diganti, dan ban silikon. Nota sedang dikumpulkan.', { bs: 14.5 });
@@ -224,7 +246,7 @@ s.addText('Kemajuan tiap tahap (WBS)', { x: 7.2, y: 1.7, w: 5.3, h: 0.34, fontSi
 s.addChart(p.charts.BAR, [{ name: 'Selesai', labels: WBS.map(x => x[0]).reverse(), values: WBS.map(x => x[1]).reverse() }],
   { x: 7.05, y: 2.05, w: 5.55, h: 3.72, barDir: 'bar', barGapWidthPct: 45, chartColors: ['7FB2DE'], showTitle: false, showLegend: false, showValue: true, dataLabelFormatCode: '0%', dataLabelColor: W, dataLabelFontSize: 14, catAxisLabelColor: W, catAxisLabelFontSize: 14, valAxisHidden: true, valAxisMinVal: 0, valAxisMaxVal: 1.15, valGridLine: { style: 'none' }, catGridLine: { style: 'none' } });
 
-// 21
+// 24
 s = S('ANALISIS BAHAYA', 'S, O, dan D masing-masing dinilai 1–10 (10 = paling buruk), masih usulan kelompok. RPN = S × O × D, makin besar makin didahulukan.');
 table(s, [['Bahaya', 'S', 'O', 'D', 'RPN', 'Pencegahan', 'Keadaan'], ['Sensor membaca salah', '7', '8', '4', { t: '224', b: 1, c: BA }, 'Pisahkan kaki 14–15, kalibrasi ulang, PCB cadangan', { t: 'Belum diterapkan', c: WA }],
  ['Baterai terkuras berlebih', '9', '4', '5', { t: '180', b: 1, c: BA }, 'BMS 2S, peringatan 6,8 V, pemutusan di firmware', { t: 'Sebagian', c: WA }], ['Velg lepas dari as motor', '6', '7', '4', { t: '168', b: 1, c: BA }, 'Lubang as 3,3 mm dengan 3 rusuk penjepit', { t: 'Belum dicetak', c: WA }],
@@ -233,12 +255,12 @@ table(s, [['Bahaya', 'S', 'O', 'D', 'RPN', 'Pencegahan', 'Keadaan'], ['Sensor me
 s.addText([{ text: 'S', options: { bold: true, color: HI } }, { text: ' = seberapa parah akibatnya      ' }, { text: 'O', options: { bold: true, color: HI } }, { text: ' = seberapa sering terjadi      ' }, { text: 'D', options: { bold: true, color: HI } }, { text: ' = seberapa sulit diketahui', options: { breakLine: true } },
  { text: 'Contoh: sensor membaca salah = 7 × 8 × 4 = 224, jadi didahulukan. Kejadian ini memang muncul saat pengerjaan.' }], { x: 0.6, y: 4.85, w: 12.1, h: 0.95, fontSize: 16, color: W, margin: 0, valign: 'top', paraSpaceAfter: 6 });
 
-// 22
+// 25
 s = S('KESIMPULAN DAN LANGKAH BERIKUTNYA', 'Rp937.390 dari RAB, 47% dari harga kit, 0,94 m/s dan 4,3 jam dari perhitungan, 11,2–12,6 mm dari simulasi CoppeliaSim.');
 card(s, 0.6, 1.55, 5.95, 4.32, 'Yang sudah tercapai', bl(['Robot dirancang dari nol dengan RAB Rp937.390, 47% harga kit.', 'Ketiga PCB sudah dicetak dan robot sudah dirakit.', 'Firmware, halaman kontrol web, 29 blok, dan simulator web selesai ditulis.', 'Hitungan memenuhi target: maks. 0,94 m/s, baterai minimal 4,3 jam.', 'Path planning lulus di simulasi, berhenti 11,2–12,6 mm dari tujuan.']), { bs: 17, hs: 20, hc: OK, hh: 0.45 });
-card(s, 6.75, 1.55, 5.95, 4.32, 'Langkah berikutnya', bl(['Hilangkan hubung singkat di multiplexer, lalu kalibrasi ulang 12 sensor.', 'Jalan tiga kali berturut-turut di lintasan tanpa perbaikan.', 'Ukur kecepatan, akurasi, dan ketepatan berhenti sesuai sasaran.', 'Turunkan waktu berhenti saat garis hilang menjadi 500 ms.', 'Siapkan rute arena untuk lomba IARC, 9–10 Januari 2027.']), { bs: 17, hs: 20, hc: WA, hh: 0.45 });
+card(s, 6.75, 1.55, 5.95, 4.32, 'Langkah berikutnya', bl(['Hilangkan hubung singkat di multiplexer, lalu kalibrasi ulang 12 sensor.', 'Jalan tiga kali berturut-turut di lintasan tanpa perbaikan.', 'Ulangi uji kecepatan, akurasi, dan ketepatan berhenti.', 'Turunkan waktu berhenti saat garis hilang menjadi 500 ms.', 'Siapkan rute arena untuk lomba IARC, 9–10 Januari 2027.']), { bs: 17, hs: 20, hc: WA, hh: 0.45 });
 
-// 23
+// 26
 s = p.addSlide({ masterName: 'TUTUP' }); no.n++; note(s);
 s.addShape(p.ShapeType.rect, { x: 1.3, y: 1.9, w: 0.06, h: 2.35, fill: { color: W } });
 s.addText('TERIMA\nKASIH', { x: 1.6, y: 1.8, w: 7, h: 2.55, fontSize: 80, bold: true, color: W, margin: 0, valign: 'middle', lineSpacingMultiple: 0.85 });

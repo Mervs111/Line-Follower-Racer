@@ -39,15 +39,18 @@ Laporan ditulis per 15/12. Kalau penguji membaca bagian ini, pakai kolom kanan.
 ### 1. Kenapa robotnya belum bisa jalan di lintasan?
 
 Karena dari 12 sensor, hanya 6 yang benar-benar terbaca: S1, S2, S7, S8, S9, dan S10. S5 dan S6 menyalin S1 dan S2, S11 dan S12
-menyalin S7 dan S8, lalu S3 dan S4 membaca kanal kosong. Posisi garis yang dihitung jadi salah, jadi uji lintasan kami tahan dulu.
+menyalin S7 dan S8, lalu S3 dan S4 membaca kanal kosong. Posisi garis yang dihitung jadi salah, jadi hasil
+uji lintasan yang sudah kami mulai belum bagus dan harus diulang.
 Motor dan halaman kontrolnya sudah berfungsi, robot sudah bisa dikemudikan dari laptop.
 
 **Berkas bukti:** `docs/log-kerja.md` (16/12/2026), `hardware/sensor-garis/cek-mux-s2.png`, Tabel 2.7.
 
 ### 2. Bagaimana kalian yakin penyebabnya hubung singkat, bukan sensor yang rusak?
 
-Ada dua bukti yang cocok. Pertama, angkanya berpasangan di permukaan putih: S1/S5 621/629, S2/S6 42/50, S7/S11 832/838, dan
-S8/S12 658/656, dari skala 0–4.095. Pola itu persis seperti kalau bit S2 selalu nol. Kedua, multimeter berbunyi di antara kaki 14
+Ada tiga bukti yang cocok. Pertama, uji kanal dari halaman web (16/12 pukul 18.49): delapan pasang kanal yang hanya berbeda di bit S2
+semuanya bernilai hampir sama, misalnya kanal 8 dan 12 (2581 dan 2578), 9 dan 13 (2402 dan 2406). Kanal 14 dan 15 yang kosong pun
+membaca nilai S9 dan S10 (1520/1517 dan 1386/1391). Kedua, angkanya juga berpasangan di permukaan putih: S1/S5 621/629, S2/S6 42/50,
+S7/S11 832/838, dan S8/S12 658/656, dari skala 0–4.095. Pola itu persis seperti kalau bit S2 selalu nol. Ketiga, multimeter berbunyi di antara kaki 14
 dan 15, padahal di rancangan keduanya tidak tersambung. Nilai hambatannya dalam ohm belum kami catat.
 
 Kalau diminta menjelaskan polanya di papan tulis:
@@ -235,8 +238,8 @@ ada, dan blok Mind+ belum dicoba di aplikasinya.
 
 ### 23. Berapa sasaran yang tercapai?
 
-Satu dari sepuluh, yaitu biaya, dan itu berdasarkan RAB. Delapan sasaran kinerja belum terbukti karena belum diuji di robot, dan dokumentasi
-masih dilengkapi. Kami tidak menulis gagal, karena ujinya memang belum dijalankan. Dua hal di firmware juga harus diubah dulu: berhenti saat
+Satu dari sepuluh, yaitu biaya, dan itu berdasarkan RAB. Delapan sasaran kinerja belum terbukti: ujinya sudah dimulai, tetapi
+hasilnya belum bagus karena sensor salah baca, jadi harus diulang setelah diperbaiki. Dokumentasi masih dilengkapi. Dua hal di firmware juga harus diubah dulu: berhenti saat
 garis hilang masih 1.000–1.500 ms dari sasaran 500 ms, dan motor belum diputus di bawah 3,2 V per sel.
 
 **Berkas bukti:** Tabel 2.1, Tabel 2.10, `docs/checklist-uji-data.md` (27 data, 34 uji).
@@ -287,7 +290,7 @@ velg dengan rusuk penjepit belum terpasang. Skornya usulan kami, dan sebab risik
 
 Percepatannya kami batasi 0,8 m/s² di firmware, sedangkan hidung mulai terangkat di 2,5 m/s² kalau empat pemberat terpasang. Motor berhenti kalau
 garis hilang 1.000–1.500 ms, atau kalau STOP ditekan. Tegangan motor 6 V dijaga dengan membatasi PWM, yaitu 71% saat baterai penuh 8,4 V. Saat
-ESP32 baru menyala, driver motor dalam keadaan mati. Semua batas ini dari rancangan, dan pengujiannya di robot belum dilakukan.
+ESP32 baru menyala, driver motor dalam keadaan mati. Semua batas ini dari rancangan, dan pengujiannya di robot belum selesai.
 
 **Berkas bukti:** `firmware/lib/LineFollower/src/RobotConfig.h`, `docs/laporan/rincian-perhitungan.md` Tabel 2.5 dan 2.9, Tabel 2.15.
 
@@ -330,7 +333,7 @@ Penguji menunjuk satu anggota secara acak. Tiap orang menguasai bloknya sendiri 
 | Achmad Iqbal Adiputra | Slide 1–6 | 1–5, 18, 19 |
 | Fernandy Raditya Wardhana | Slide 7–11 | 1–5, 21, 22, 25 |
 | Adhityanoval Dewa Mahendra | Slide 12–16 | 1–5, 6, 8, 17 |
-| Mararevi Subagyo | Slide 17–23 | 14, 18, 22, 30 |
+| Mararevi Subagyo | Slide 17–26 | 14, 18, 22, 30 |
 
 ## Data yang belum ada: jawab "belum diukur", jangan menebak
 

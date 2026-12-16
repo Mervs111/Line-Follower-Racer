@@ -6,16 +6,25 @@ Entri terbaru di atas.
 
 ## 16/12/2026
 
-- **Bahan presentasi akhir 17/12** (`docs/presentasi-akhir/`): PPT baru 23 slide + lampiran RAB A–C, gaya template Canva
+- **Uji awal di robot (rekaman layar user 18.47–18.59)**: bukti langsung MUX_S2 selalu 0 dari uji kanal halaman web, 8 dari 8
+  pasang kanal yang hanya beda di bit S2 bernilai hampir sama: 0/4 498–625 dan 614, 1/5 999/991, 2/6 113/132, 3/7 108/82,
+  8/12 2581/2578, 9/13 2402/2406, 10/14 1520/1517, 11/15 1386/1391. Putih hasil kalibrasi juga kembar: S1/S5 153/154, S2/S6
+  214/214, S7/S11 359/358, S8/S12 1170/1170. Rute "Uji simpang" 3 kali: 1,04 s, 0,99 s, 0,99 s; percobaan pertama simpang sudah
+  terpicu di 5 ms karena cabang kanan (S11/S12 meniru S7/S8) menyala sebelum jalan. "Ikuti garis" 1 kali: berhenti sendiri, garis
+  hilang 1 s. Kalibrasi putih S1–S6 dua kali gagal (loncat-loncat) lalu berhasil. Baterai terbaca 7,3–7,8 V.
+- **PPT jadi 26 slide**: ditambah slide 17 "Uji awal di robot", slide 18 memakai tabel uji kanal, slide 21–22 isi WBS; status sasaran jadi
+  "mulai diuji, belum lulus" (info user: uji baris 62–70 WBS sudah dimulai, hasilnya terkendala sensor, jadi 50% benar). PPTX tidak
+  bisa masuk Canva lewat konektor (format ditolak), harus diunggah manual.
+- **Laporan Google Doc sedang diisi anggota lain (info user, malam): jangan diubah dulu.**
+- **Bahan presentasi akhir 17/12** (`docs/presentasi-akhir/`): PPT baru 26 slide + lampiran RAB A–C, gaya template Canva
   kelompok, semua teks/tabel/diagram bisa diedit, dan tiap slide punya baris "Asal angka" (arahan dosen: semua angka harus ada
-  penjelasannya). Perhitungan kecepatan/torsi di slide 11, daya/baterai di slide 12. Kendala sensor di slide 17–18 sesuai saran
+  penjelasannya). Perhitungan kecepatan/torsi di slide 11, daya/baterai di slide 12. Kendala sensor di slide 17–19 sesuai saran
   dosen: solusi sudah ditemukan, belum diterapkan. Generator `generator/build.js` + `bantu.js` (`npm i pptxgenjs`, lalu
   `node build.js <keluaran.pptx> ../naskah-bicara.md`); .pptx dan foto perakitan tidak masuk repo publik. Tampilan dicek lewat
-  PowerPoint, belum dibuka di Canva. Naskah bicara ±13:40 (`naskah-bicara.md`) dan 30 tanya jawab (`tanya-jawab.md`).
+  PowerPoint, belum dibuka di Canva. Naskah bicara ±14:35 (`naskah-bicara.md`) dan 30 tanya jawab (`tanya-jawab.md`).
 - **WBS kelompok (Google Sheet) diperbarui**: tanggal Actual, % Work, catatan, salah ketik, dua rumus induk yang tadinya angka
-  mati. Persiapan 100%, perancangan 100%, implementasi 92,4%, pengujian 62,5%, penyelesaian 77,5%. Belum diubah: uji sasaran
-  baris 62–70 tertulis 50% (tadi malam masih 40%, diubah orang lain) dan evaluasi baris 72 100%, padahal laporan menulis
-  belum terbukti.
+  mati. Persiapan 100%, perancangan 100%, implementasi 92,4%, pengujian 62,5%, penyelesaian 77,5%. Belum diubah: evaluasi
+  baris 72 tertulis 100% padahal baru dijadwalkan 21/12.
 - **Laporan (Google Doc) ditambah** bagian "Q. Kendala sensor dan solusinya" + Tabel 2.18, uji saringan noise Tabel 2.19, status
   per 16/12. Koreksi: kendali PD (bukan PID), rute terpendek Dijkstra (bukan BFS), realisasi biaya "belum direkap". Salinan di
   Claude Docs belum ikut; daftar isi perlu diperbarui manual di Google Docs.

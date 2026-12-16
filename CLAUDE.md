@@ -254,9 +254,10 @@ odejs` ke PATH.
   hitungan daya dari datasheet** (Tabel 2.4, nomor tabel sesudahnya bergeser satu): 2,53–4,67 W, 3.000 mAh tahan 4,3–7,9 jam. Versi terbaru = Google Doc itu dan Claude Doc
   https://claude.ai/artifact/XeqLrKohAxSagsoDYoNi93 (isi sama); `gen_laporan.py` dan .docx masih versi lama, jangan dipakai
   untuk mengisi ulang.
-- **Presentasi akhir 17/12** (`docs/presentasi-akhir/`, 16/12): generator PPT 23 slide + lampiran (`generator/build.js`), naskah
+- **Presentasi akhir 17/12** (`docs/presentasi-akhir/`, 16/12): generator PPT 26 slide + lampiran (`generator/build.js`), naskah
   bicara, 30 tanya jawab. Arahan dosen: **semua angka yang tampil di slide wajib ada penjelasan asalnya**; kendala sensor
-  disampaikan sebagai "solusi sudah ditemukan, belum diterapkan". .pptx tidak masuk repo.
+  disampaikan sebagai "solusi sudah ditemukan, belum diterapkan". .pptx tidak masuk repo. **Laporan Google Doc: jangan diubah dulu
+  (info user 16/12 malam, anggota lain sedang menambah isinya); tanya user sebelum menyentuhnya lagi.**
 - Belum ikut rancangan terkini: `docs/skematik-v1.md`, `docs/minsys-v1.md`, `docs/gen_rab_pemeliharaan.py`,
   generator `hardware/tools/`.
 
