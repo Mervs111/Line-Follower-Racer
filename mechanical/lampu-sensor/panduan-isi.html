@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lampu sensor garis</title>
+<meta name="claude:search" content="Panduan memasang 12 LED putih sebagai penerang permanen untuk sensor garis robot line follower: rangkaian, posisi, titik solder, urutan kerja, dan cara cek hasilnya. Gambar berskala tampak samping, tampak atas, dan sisi bawah PCB.">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14161a);--ink:light-dark(#15181c,#eceef0);--halus:light-dark(#565d66,#a9b0b8);--garis:light-dark(#d5d8dc,#3a3f47);
+--terang:light-dark(#ffd43b,#e8b90c);--jingga:light-dark(#f08c2e,#e07b1c);--pcb:light-dark(#e3e8e4,#39423d);--merah:light-dark(#d6262b,#ff6b6b);--biru:light-dark(#2459c4,#7aa7ff);--lantai:light-dark(#f1ede4,#2a2823)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(23px,3vw,30px);margin-bottom:12px}
+p{margin:0 0 12px;max-width:68ch}
+section{padding:clamp(26px,4vw,52px) max(16px,5vw);border-top:1px solid var(--garis)}section>div{max-width:1100px;margin:auto}
+.atas{border:0;background:var(--terang);color:#15181c}.atas p{font-size:17px;margin:14px 0 0}
+.dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px 40px;align-items:start}
+figure{margin:0}figcaption{color:var(--halus);font-size:14.5px;margin-top:8px;max-width:68ch}
+.scroll{overflow-x:auto}svg{display:block;width:100%;min-width:460px;height:auto}svg.pas{min-width:0}
+.t{font:600 20px "Red Hat Text",system-ui,sans-serif;fill:var(--ink)}.k{font:600 18px "Red Hat Text",system-ui,sans-serif;fill:var(--halus)}.besar{font:700 34px sans-serif;fill:var(--halus)}
+.lantai{fill:var(--lantai)}.cahaya{fill:var(--terang);opacity:.5}.pcb{fill:var(--pcb);stroke:var(--halus)}.gelap{fill:light-dark(#2b2f35,#0b0c0e)}
+.dudukan{fill:var(--jingga)}.tembus{opacity:.45}.kaki,.kaki2{fill:var(--jingga);opacity:.5}.kaki2{opacity:.9}.led{fill:light-dark(#fff8d6,#fff3b8);stroke:var(--ink);stroke-width:1.5}
+.res{fill:light-dark(#d9b98a,#a98556);stroke:var(--ink);stroke-width:1}.kawat{fill:none;stroke:var(--halus);stroke-width:2.5}
+.sinar{stroke:light-dark(#b07d00,#ffe27a);stroke-width:2.5;stroke-dasharray:7 5}.isisinar{fill:light-dark(#b07d00,#ffe27a)}.sinar2{fill:none;stroke:light-dark(#b07d00,#ffe27a);stroke-width:2}
+.kplus{fill:none;stroke:var(--merah);stroke-width:3.5}.kmin{fill:none;stroke:var(--biru);stroke-width:3.5}.plus{fill:var(--merah)}.min{fill:var(--biru)}.pin{fill:var(--halus)}
+.lubang{fill:var(--bg);stroke:var(--halus)}.kotak{fill:none;stroke:var(--ink);stroke-width:1.5}
+ol,ul{margin:0;padding-left:1.35em;max-width:70ch}li{margin-bottom:9px}
+table{border-collapse:collapse;width:100%;max-width:760px}th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--garis);vertical-align:top}th{font-weight:600}
+@media(max-width:600px){table{font-size:14px}}
+</style></head><body>
+<section class="atas"><div><h1>Lampu permanen untuk 12 sensor garis</h1>
+<p>12 LED putih 3 mm, satu di depan tiap sensor, menyorot lantai tepat di bawah sensornya. Dayanya dari +5V dan GND di konektor J1 PCB sensor. Program robot tidak perlu diubah, cukup kalibrasi ulang.</p></div></section>
+<section><div class="dua"><figure><div class="scroll">{{SAMPING}}</div><figcaption>Potongan samping, sesuai skala. Ujung LED berjarak 11 mm dari titik lantai di bawah sensor. Dudukan paling rendah 4,8 mm dari lantai, sama dengan sisi bawah PCB.</figcaption></figure>
+<div><h2>Cek ini dulu sebelum beli apa pun</h2>
+<p>Sensor QRE sudah punya LED inframerah sendiri. Kalau LED itu ternyata mati, yang perlu dibetulkan adalah catunya, dan lampu ini mungkin tidak dibutuhkan.</p>
+<ol><li>Nyalakan robot dari baterai. Ukur J1 pin 1 ke pin 3: harus sekitar 4,5–5 V.</li>
+<li>Lihat sisi bawah sensor lewat kamera HP. LED yang hidup terlihat sebagai titik ungu atau putih samar. Coba kamera depan kalau kamera belakang tidak menangkapnya.</li></ol>
+<p><b>Kalau J1 terbaca 0 V:</b> cek kabel sensor nomor 1 dan solderan J1. Lampu ini memakai jalur yang sama, jadi tidak akan menyala sebelum jalur itu beres.</p></div></div></section>
+<section><div><h2>Rangkaian</h2><figure><div class="scroll">{{RANGKAIAN}}</div><figcaption>Satu resistor untuk satu LED, jangan satu resistor untuk semuanya. Kaki LED yang panjang adalah plus. Arus hitungan ±7 mA per LED, ±85 mA untuk 12 LED.</figcaption></figure></div></section>
+<section><div class="dua"><figure><h2>Posisi dari atas</h2><div class="scroll">{{ATAS}}</div><figcaption>Enam kaki dudukan (jingga tua) berdiri di antara resistor PCB. Resistor LED direbahkan di atas dudukan.</figcaption></figure>
+<figure><h2>Titik solder, dilihat dari bawah</h2><div class="scroll">{{BAWAH}}</div><figcaption>Robot dibalik, deret sensor di atas. +5V adalah pin paling kiri, GND pin ketiga dari kiri. Pin kedua itu +3V3, jangan sampai tersambung. Pastikan lagi dengan multimeter sebelum menyolder.</figcaption></figure></div></section>
+<section><div class="dua"><div><h2>Urutan kerja</h2><ol>
+<li><b>Coba satu LED dulu.</b> Solder 1 LED + 220 Ω, sambungkan ke pin VIN dan GND ESP32, lalu arahkan dari depan ke S10. Lanjutkan kalau selisih angka hitam dan putihnya membesar.</li>
+<li><b>Cetak dudukan</b> <code>x1_lampu_sensor.stl</code>: PLA atau PETG, lapisan 0,2 mm, 4 dinding, tanpa support, posisi sudah benar.</li>
+<li><b>Masukkan 12 LED dari depan</b> sampai bibirnya mentok. Semua kaki panjang di sisi kiri (dilihat dari atas, depan robot menjauh darimu), lalu tekuk kedua kaki ke atas lewat alurnya.</li>
+<li><b>Solder di atas dudukan:</b> kaki panjang → resistor → kabel +5V bersama. Semua kaki pendek → kabel GND bersama.</li>
+<li><b>Cek sebelum dipasang:</b> hambatan +5V ke GND lampu tidak boleh mendekati 0 Ω.</li>
+<li><b>Tempel di PCB sensor</b> dengan lem tembak di pinggir keenam kaki. Bibir kecil di kaki menempel ke tepi depan PCB.</li>
+<li><b>Matikan robot, cabut baterai dan USB,</b> lalu solder dua kabel ke J1. Bungkus sambungan terbuka dengan heat shrink.</li></ol></div>
+<div><h2>Sesudah terpasang</h2><ul>
+<li>Nyalakan dari baterai, lalu pakai <b>kalibrasi geser</b> dengan lampu menyala. Jangan kalibrasi putih dulu, karena angka hitamnya bisa berubah.</li>
+<li>Rekam 10 detik di putih dan di garis hitam. Patokannya: putih di bawah 700 dan hitam di atas 3.000.</li></ul>
+<div style="margin-top:18px"><table><tr><th>Hasil</th><th>Ganti resistor</th></tr><tr><td>Putih masih tinggi, cahaya kurang</td><td>150 Ω (±10 mA per LED)</td></tr><tr><td>Garis hitam ikut turun, terlalu terang</td><td>470 Ω (±3 mA per LED)</td></tr></table></div>
+<h2 style="margin-top:28px">Belanja</h2><ul><li>12 LED putih 3 mm bening (superbright), lebihkan 2</li><li>12 resistor 220 Ω ¼ W</li><li>Kabel halus merah dan biru atau hitam, heat shrink, lem tembak</li></ul></div></div></section>
+<section><div><h2>Yang berubah di robot</h2><p>Panjang robot 206,6 → 218,6 mm, masih di bawah batas 250 mm. Dudukan, LED, resistor, dan kabel menambah berat sekitar 14 g di ujung depan (perkiraan), jadi timbang lagi robotnya. Batasnya 350 g.</p>
+<p>Yang sudah dicek baru model 3D-nya: tidak menabrak PCB dan komponen, dan cahaya tiap LED tidak terhalang. Terang LED yang pas untuk sensor ini belum diketahui, makanya langkah pertama adalah mencoba satu LED.</p></div></section>
+</body></html>

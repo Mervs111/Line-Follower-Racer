@@ -6,6 +6,11 @@ Entri terbaru di atas.
 
 ## 16/12/2026
 
+- **Lampu permanen sensor garis dirancang** (permintaan user): 12 LED putih 3 mm + R 220 Ω dari +5V/GND J1 PCB sensor,
+  dudukan cetak 3D di depan PCB sensor rev D (`mechanical/lampu-sensor/`), panduan bergambar
+  https://claude.ai/artifact/7Y9KnTvGNTexvYtJM7ifk1. Dicek di model: 0 tabrakan, cahaya ke-12 LED tidak terhalang, STL
+  tertutup. Robot jadi 218,6 mm, tambahan ±14 g (perkiraan). Belum dirakit/diuji; langkah pertama = cek +5V di J1 dan LED
+  IR QRE, lalu coba satu LED.
 - **Sensor: penerangan tambahan menolong** (info user, dicoba 15/12 malam): dengan senter menghadap lantai semua sensor
   membaca garis dengan baik. Jalur baca ke-12 kanal berarti bekerja, dugaan bergeser dari MUX_S3 / via +3V3 ke cahaya
   yang kurang (LED IR QRE, solder, atau tinggi sensor), belum dibuktikan. Dicek dari PCB rev D: +5V ke 12 LED IR satu
