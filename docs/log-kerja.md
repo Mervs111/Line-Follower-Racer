@@ -6,6 +6,10 @@ Entri terbaru di atas.
 
 ## 16/12/2026
 
+- **Firmware kalibrasi dibagi dua sudah di robot** (upload USB oleh user, dicek lewat `help` di COM7). Tombolnya sempat tidak
+  muncul karena halaman web belum dimuat ulang sesudah upload. **Kalibrasi geser 30 s berhasil di ke-12 sensor** (`calshow`):
+  putih 126 165 218 182 141 173 832 658 69 98 838 656, hitam 2720 3409 2535 2467 2065 3409 3602 3781 3536 3874 3608 3770;
+  beda terkecil 1.924 (S5), jadi S10 yang dulu lemah sekarang baik. Penerangan waktu kalibrasi belum ditanyakan; uji jalan belum.
 - **VS Code "cannot open source file freertos/FreeRTOS.h"**: bukan error kode. Build `x1_terbaru` menimpa paket inti ESP32
   (2.0.17 → 4.0.0) yang dirujuk IntelliSense; dikembalikan dengan `pio run -e x1`. Aturannya dicatat di `CLAUDE.md`.
 - **Kalibrasi dibagi dua: S1–S6 lalu S7–S12** (usul user): dulu setiap kalibrasi menilai ke-12 sensor, jadi kalibrasi

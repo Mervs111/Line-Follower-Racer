@@ -30,7 +30,8 @@ Pesan pembuka yang disarankan:
 
 - **Kalibrasi dibagi dua (16/12, usul user)**: tombol "Kalibrasi S1–S6" / "Kalibrasi S7–S12" (dan "Putih S1–S6" / "Putih
   S7–S12") di menu Kalibrasi, atau `cal 1-6 [ms]`, `cal 7-12 [ms]`, `cal putih 1-6 [ms] [hitam]`. Hasil sensor di luar
-  bagian itu tetap. Lolos uji di laptop, belum di-flash ke robot.
+  bagian itu tetap. Sudah di-flash 16/12 sore; kalibrasi geser 30 s semua sensor berhasil (angka di log 16/12). Sesudah
+  upload, halaman web harus dimuat ulang (Ctrl+F5). Tombol bagian S1–S6 / S7–S12 dan uji jalan belum dicoba.
 
 - **Lomba IARC XII SD 9–10/01/2027.** Robot X1 sudah dirakit dari PCB tercetak (PCB sensor rev D ber-PTH, PCB utama
   tanpa PTH dari ELMECH), ban silikon Ø36 dipotong 19 mm di velg cetak, badan cetak lama.
