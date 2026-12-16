@@ -92,26 +92,13 @@ card(s, 0.6, 4.35, 7.55, 1.5, 'u = Kp × e + Kd × (e − e sebelumnya)', [{ tex
 img(s, 'rute_iarc.png', 8.4, 1.5, 4.3, 2.75, true, 'Rute per indeks di arena IARC, dari simulator web');
 card(s, 8.4, 4.35, 4.3, 1.5, 'Rute per indeks di arena IARC', '1 dan 2: lewati cabang kanan. 3: belok kanan. 4: garis habis, berhenti di hexagon 50 poin. Belok diukur encoder.', { bs: 14 });
 
-// 8
-s = S('DIAGRAM ALIR PROGRAM', '1 ms = siklus tetap di firmware. 1.000 ms = batas garis hilang di firmware saat ini (1.500 ms saat menjalankan rute). Targetnya 500 ms, jadi masih perlu diturunkan.');
+// 8 (simbol flowchart standar, tata letak di alir.js)
+s = S('DIAGRAM ALIR PROGRAM', '1 ms = siklus tetap di firmware. Garis dianggap hilang setelah 1.000 ms (1.500 ms saat menjalankan rute), angka dari firmware. Targetnya 500\u00a0ms, jadi masih perlu diturunkan.');
 box(s, 0.6, 1.5, 12.1, 4.4, '12263F');
-path(s, [[2.1, 2.1], [2.5, 2.1]]); path(s, [[5.9, 2.1], [6.4, 2.1]]); path(s, [[9.1, 2.1], [9.75, 2.1]]); lab(s, 9.14, 1.78, 0.65, 'mulai');
-path(s, [[7.0, 2.5], [7.0, 2.8], [4.2, 2.8], [4.2, 3.15]], { both: true }); lab(s, 4.9, 2.5, 1.9, 'perintah kalibrasi');
-path(s, [[11.1, 2.5], [11.1, 2.9]]); path(s, [[9.75, 3.5], [9.1, 3.5]]); lab(s, 9.3, 3.18, 0.4, 'ya'); path(s, [[8.3, 3.1], [8.3, 2.5]]);
-path(s, [[11.1, 4.1], [11.1, 4.45]]); lab(s, 11.16, 4.12, 0.7, 'tidak'); path(s, [[9.75, 5.0], [9.1, 5.0]]); lab(s, 9.3, 4.68, 0.4, 'ya'); path(s, [[6.4, 5.0], [5.9, 5.0]]);
-path(s, [[11.1, 5.55], [11.1, 5.75], [4.2, 5.75], [4.2, 5.4]]); lab(s, 10.4, 5.47, 0.65, 'tidak'); path(s, [[2.5, 5.0], [1.65, 5.0]]);
-node(s, 0.8, 1.75, 1.3, 0.7, 'Mulai', '', ST, 'ellipse');
-node(s, 2.5, 1.7, 3.4, 0.8, 'Inisialisasi', 'motor mati, muat kalibrasi, nyalakan Wi-Fi');
-node(s, 6.4, 1.7, 2.7, 0.8, 'Tunggu perintah', 'dari halaman web');
-node(s, 9.75, 1.7, 2.7, 0.8, 'Baca 12 sensor', 'hitung letak garis', ST);
-node(s, 12.02, 1.55, 0.42, 0.42, 'A', '', OK, 'ellipse');
-node(s, 2.5, 3.15, 3.4, 0.75, 'Kalibrasi sensor', 'simpan batas putih dan hitam');
-node(s, 6.4, 3.1, 2.7, 0.8, 'Motor berhenti', 'kembali menunggu');
-node(s, 9.75, 2.9, 2.7, 1.2, 'Garis hilang 1.000 ms', 'atau STOP?', ST, 'diamond');
-node(s, 9.75, 4.45, 2.7, 1.1, 'Ada simpang', 'di rute?', ST, 'diamond');
-node(s, 6.4, 4.6, 2.7, 0.8, 'Jalankan indeks', 'belok atau maju, diukur encoder');
-node(s, 2.5, 4.6, 3.4, 0.8, 'Kendali PD', 'atur kecepatan motor kiri dan kanan', ST);
-node(s, 1.2, 4.78, 0.45, 0.45, 'A', '', OK, 'ellipse'); lab(s, 0.72, 5.28, 1.6, 'ulang tiap 1 ms');
+const alir = require('./alir.js');
+const SIMBOL = { terminator: 'flowChartTerminator', preparation: 'flowChartPreparation', io: 'flowChartInputOutput', decision: 'flowChartDecision', process: 'flowChartProcess', predefined: 'flowChartPredefinedProcess', connector: 'flowChartConnector' };
+alir.G.forEach(g => path(s, g)); alir.L.forEach(l => lab(s, ...l));
+alir.N.forEach(n => node(s, n.x, n.y, n.w, n.h, n.baris ? n.baris.join('\n') : n.t, n.s || '', K[n.c || 'NA'], SIMBOL[n.k], n.f));
 
 // 9
 s = S('RANCANGAN PCB', 'Ukuran, jumlah via, dan hasil DRC dibaca dari file KiCad. Lebar garis 20 mm dari guidebook lomba. 20 mm ÷ 8 mm = 2,5, jadi 2–3 sensor mengenai garis.');

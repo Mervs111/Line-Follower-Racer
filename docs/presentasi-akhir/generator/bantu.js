@@ -75,10 +75,10 @@ function table(s, rows, o) {
 }
 const bl = a => a.map((t, i) => ({ text: t, options: { bullet: { indent: 14 }, breakLine: i < a.length - 1 } }));
 // Diagram: node = kotak bernama, path = garis siku berpanah di ujung (both: dua arah), lab = tulisan kecil di garis
-function node(s, x, y, w, h, t, sub, c = K.NA, shape = 'roundRect') {
-  const a = [{ text: t, options: { bold: true, fontSize: 14, breakLine: !!sub } }];
+function node(s, x, y, w, h, t, sub, c = K.NA, shape = 'roundRect', fs1 = 14) {
+  const a = [{ text: t, options: { bold: true, fontSize: fs1, breakLine: !!sub } }];
   if (sub) a.push({ text: sub, options: { fontSize: 12 } });
-  s.addText(a, { shape: p.ShapeType[shape], ...(shape === 'roundRect' ? { rectRadius: 0.06 } : {}), x, y, w, h, fill: { color: c }, line: { color: K.HI, width: 1 }, color: c === K.OK ? '0D1C33' : K.W, align: 'center', valign: 'middle', margin: 0 });
+  s.addText(a, { shape: p.ShapeType[shape], ...(shape === 'roundRect' ? { rectRadius: 0.06 } : {}), x, y, w, h, fill: { color: c }, line: { color: K.HI, width: 1 }, color: c === K.OK || c === K.WA ? '0D1C33' : K.W, align: 'center', valign: 'middle', margin: 0 });
 }
 function path(s, pts, o = {}) {
   for (let i = 0; i < pts.length - 1; i++) {

@@ -4,6 +4,14 @@ Catatan apa yang dikerjakan tiap hari di repo (oleh user dan Claude Code), diran
 logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi kegiatan tim yang benar-benar terjadi.
 Entri terbaru di atas.
 
+## 17/12/2026
+
+- **Flowchart slide 8 memakai simbol standar (dini hari, permintaan user, tabel simbol dari user)**, baru di PPT: terminator (Mulai),
+  preparation (Inisialisasi), input/output (Tunggu perintah, Baca 12 sensor), decision (Perintah?, rute selesai / garis hilang / STOP,
+  ada simpang), process (Kendali PD, Motor berhenti), predefined process (Kalibrasi sensor, Jalankan indeks), on-page connector A dan B.
+  Tata letak di `generator/alir.js`; naskah slide 8 ikut diubah. **Slide 8 di Canva tidak diubah**: sudah diisi anggota tim dengan gambar
+  "Flowchart Line Tracer" Diagram 1 dan 2, menunggu pilihan user. Isi gambar itu masih rancangan lama (OLED, push button, PID).
+
 ## 16/12/2026
 
 - **Uji awal di robot (rekaman layar user 18.47–18.59)**: bukti langsung MUX_S2 selalu 0 dari uji kanal halaman web, 8 dari 8

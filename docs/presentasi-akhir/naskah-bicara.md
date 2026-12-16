@@ -141,8 +141,9 @@ satu dan dua melewati cabang, indeks tiga belok kanan, dan indeks empat berhenti
 **Diagram alir program** · Fernandy Raditya Wardhana · 0:30
 
 Begitu dinyalakan, motor dimatikan dulu supaya aman. Lalu ESP32 memuat data kalibrasi, menyalakan Wi-Fi, dan menunggu
-perintah dari laptop. Selama rute berjalan, ada tiga kemungkinan. Kalau garis hilang atau STOP ditekan, motor berhenti.
-Kalau persimpangan yang ditunggu terlihat, robot menjalankan aksinya; selain itu, robot terus mengikuti garis.
+perintah dari laptop: kalibrasi atau mulai. Selama rute berjalan, ada tiga kemungkinan. Kalau rute selesai, garis hilang,
+atau STOP ditekan, motor berhenti dan robot kembali menunggu perintah. Kalau persimpangan yang ditunggu terlihat, robot
+menjalankan aksinya; selain itu, robot terus mengikuti garis.
 
 **Angka kunci:** garis hilang 1.000 ms (mode ikut garis) atau 1.500 ms (mode rute), motor berhenti.
 
