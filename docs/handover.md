@@ -33,6 +33,9 @@ Pesan pembuka yang disarankan:
   bagian itu tetap. Sudah di-flash 16/12 sore; kalibrasi geser 30 s semua sensor berhasil (angka di log 16/12). Sesudah
   upload, halaman web harus dimuat ulang (Ctrl+F5). Tombol bagian S1–S6 / S7–S12 dan uji jalan belum dicoba.
 
+- **Cek dulu `MUX_S2` (16/12)**: U13 pin 14 diduga nyambung ke pin 15 (GND) di PCB sensor, sehingga S5 = S1, S6 = S2, S11 = S7,
+  S12 = S8 dan S3/S4 kosong. Rincian di `docs/log-kerja.md` 16/12. Kalibrasi yang tersimpan tidak bisa dipercaya sampai beres.
+
 - **Saringan noise sensor (16/12, disetujui user)**: nilai tengah 3 bacaan + cabang dikonfirmasi 3 bacaan berturut-turut. Di
   simulator dengan lonjakan 0,02–0,5% per bacaan: kode lama lulus 10–20 dari 60, kode baru 60 dari 60. Belum di-flash
   ke robot; noise robot asli belum diukur.
