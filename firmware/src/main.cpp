@@ -82,6 +82,22 @@ void setSensorOrder(bool reversed, bool save) {
   p.end();
 }
 
+// Melambat di cabang (17/12), kunci "rem" terpisah dari blob "cfg"
+void setCornerSlow(int pwm) {
+  robot.setCornerSlow(pwm);
+  Preferences p;
+  if (!p.begin("lfm_app", false)) return;
+  if (p.getUChar("rem", 0xFF) != robot.cornerSlow() || !p.isKey("rem")) p.putUChar("rem", (uint8_t)robot.cornerSlow());
+  p.end();
+}
+
+static void loadCornerSlow() {
+  Preferences p;
+  if (!p.begin("lfm_app", true)) return;
+  if (p.isKey("rem")) robot.setCornerSlow(p.getUChar("rem", Config::CORNER_PWM));
+  p.end();
+}
+
 static void loadSensorOrder() {
   Preferences p;
   if (!p.begin("lfm_app", true)) return;
@@ -311,7 +327,7 @@ static void stepRoute() {
 }
 
 static void stepFollow() {
-  robot.follow(cfgSpeedPwm(), cfgKp(), cfgKd());
+  robot.followCorner(cfgSpeedPwm(), cfgKp(), cfgKd());
   if (robot.lineDetected()) {
     lostSince = 0;
   } else if (lostSince == 0) {
@@ -349,6 +365,7 @@ void setup() {
   loadSettings();
   applySettings();
   loadSensorOrder();
+  loadCornerSlow();
   robot.setButtonsEnabled(loadButtonsSetting());
   robot.setAbortCheck(webAbortCheck);  // STOP di halaman web membatalkan maju/putar/belok/indeks
   uiBegin();

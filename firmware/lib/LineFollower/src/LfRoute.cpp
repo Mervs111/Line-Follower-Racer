@@ -60,11 +60,28 @@ bool LineFollower::reached(float targetMm, int pwm) {
   return fabsf(phaseMm()) >= targetMm || el >= ex * 4 + 500;  // dengan encoder (+ batas pengaman)
 }
 
+int LineFollower::approachPwm() const {
+  // rem cabang nyala: jangan lebih cepat dari jalan biasa (dulu selalu APPROACH_PWM, jadi rute pelan malah ngebut di
+  // persimpangan)
+  if (cornerOn_) return slowPwm_;
+  return cornerPwm_ > 0 && curSpeed_ > 0 && curSpeed_ < Config::APPROACH_PWM ? curSpeed_ : Config::APPROACH_PWM;
+}
+
 void LineFollower::straight() {
   // lurus dengan menahan arah dari encoder (miring ke kiri -> roda kiri dipercepat)
   float c = Config::HEADING_KP * phaseDeg();
   c = constrain(c, -60.0f, 60.0f);
-  driveBase(Config::APPROACH_PWM, (int)c);
+  int base = cornerOn_ ? cornerBase() : approachPwm();
+  if (base == 0) {
+    motor(0, 0);  // mengerem: kedua roda dihubung singkat, tanpa koreksi arah
+    return;
+  }
+  driveBase(base, (int)c);
+}
+
+bool LineFollower::matches(uint8_t trigger) const {
+  return trigger == TRIG_JUNCTION || (trigger == TRIG_LEFT && brL_) || (trigger == TRIG_RIGHT && brR_) ||
+         (trigger == TRIG_BOTH && brL_ && brR_);
 }
 
 void LineFollower::routeFail(const char* msg) {
@@ -92,6 +109,7 @@ void LineFollower::routeStart(const LfStep* steps, uint8_t count, bool chain) {
   ignoreMm_ = 0;
   endPending_ = false;
   lostSinceMs_ = 0;
+  cornerOn_ = false;
   routeTickUs_ = micros() - 1000;
   routeState_ = ROUTE_RUNNING;
   resetFollow();
@@ -128,6 +146,7 @@ void LineFollower::beginAction() {
     return;
   }
   if (toCenterMm_ > 0) {
+    if (cornerPwm_ > 0 && !cornerOn_) cornerBegin(curSpeed_);  // cabang pemicu baru terlihat di akhir PH_CHECK
     phase_ = PH_APPROACH;
     return;
   }
@@ -140,7 +159,7 @@ void LineFollower::beginAction() {
     return;
   }
   stop();
-  phaseBegin(PH_TURN);
+  phaseBegin(cornerPwm_ > 0 ? PH_SETTLE : PH_TURN);
 }
 
 void LineFollower::startPost() {
@@ -148,6 +167,7 @@ void LineFollower::startPost() {
   setLineColor(!st.whiteLine);
   curSpeed_ = st.speed;
   lostSinceMs_ = 0;
+  cornerOn_ = false;
   resetFollow();
   phaseBegin(PH_POST);
 }
@@ -163,6 +183,7 @@ void LineFollower::finishStep() {
   }
   ignoreMm_ = 0;
   endPending_ = false;
+  cornerOn_ = false;
   phaseBegin(PH_WATCH);
 }
 
@@ -178,7 +199,10 @@ LfRouteState LineFollower::routeUpdate() {
 
   // ikut garis + cek garis hilang (dipakai WATCH dan POST)
   auto followLine = [&]() {
-    follow(curSpeed_, kp_, kd_);
+    // "ikuti garis sejauh ..." (tanpa pemicu) melambat di tikungan tajam seperti followMs(); di rute cabang sudah
+    // ditangani fase CHECK/APPROACH
+    if (phase_ == PH_POST && st.trigger == TRIG_DIRECT && st.action == ACT_FORWARD) followCorner(curSpeed_, kp_, kd_);
+    else follow(curSpeed_, kp_, kd_);
     if (lineSeen_) {
       lostSinceMs_ = 0;
     } else if (lostSinceMs_ == 0) {
@@ -212,7 +236,7 @@ LfRouteState LineFollower::routeUpdate() {
           endPending_ = true;
           phaseBegin(PH_WATCH);
         }
-        if (reached(Config::END_CONFIRM_MM, Config::APPROACH_PWM)) {
+        if (reached(Config::END_CONFIRM_MM, approachPwm())) {
           toCenterMm_ = 0;
           beginAction();
         } else {
@@ -233,6 +257,9 @@ LfRouteState LineFollower::routeUpdate() {
         brL_ = left;
         brR_ = right;
         phaseBegin(PH_CHECK);
+        // mengerem sejak awal hanya kalau cabang ini memang pemicu belok / berhenti
+        cornerOn_ = false;
+        if (cornerPwm_ > 0 && st.action != ACT_FORWARD && matches(st.trigger)) cornerBegin(curSpeed_);
         straight();
         break;
       }
@@ -244,15 +271,14 @@ LfRouteState LineFollower::routeUpdate() {
       // lurus tanpa PID (garis melintang mengacaukan posisi) sambil mengumpulkan cabang
       brL_ |= branchL_;
       brR_ |= branchR_;
-      if (!reached(Config::CHECK_MM, Config::APPROACH_PWM)) {
+      if (!reached(Config::CHECK_MM, approachPwm())) {
         straight();
         break;
       }
-      bool match = st.trigger == TRIG_JUNCTION || (st.trigger == TRIG_LEFT && brL_) ||
-                   (st.trigger == TRIG_RIGHT && brR_) || (st.trigger == TRIG_BOTH && brL_ && brR_);
-      if (match) {
+      if (matches(st.trigger)) {
         beginAction();
       } else {
+        cornerOn_ = false;
         phase_ = PH_SKIP;  // bukan pemicu indeks ini: lewati
         straight();
       }
@@ -261,7 +287,7 @@ LfRouteState LineFollower::routeUpdate() {
 
     case PH_SKIP:
     case PH_CROSS:
-      if (!reached(Config::CROSS_MM, Config::APPROACH_PWM)) {
+      if (!reached(Config::CROSS_MM, approachPwm())) {
         straight();
         break;
       }
@@ -275,7 +301,7 @@ LfRouteState LineFollower::routeUpdate() {
       break;
 
     case PH_APPROACH:
-      if (!reached(toCenterMm_, Config::APPROACH_PWM)) {
+      if (!reached(toCenterMm_, approachPwm())) {
         straight();
         break;
       }
@@ -285,8 +311,16 @@ LfRouteState LineFollower::routeUpdate() {
         routeMsg_ = "Selesai: berhenti di tujuan";
         break;
       }
-      phaseBegin(PH_TURN);
+      phaseBegin(cornerPwm_ > 0 ? PH_SETTLE : PH_TURN);
       break;
+
+    case PH_SETTLE: {
+      // tunggu robot benar-benar berhenti, supaya titik putar tidak bergeser karena laju sisa
+      uint32_t el = millis() - phMs_;
+      float v = wheelSpeed();
+      if (el >= Config::SETTLE_MAX_MS || (el >= 25 && v >= 0.0f && v <= Config::SETTLE_MM_S)) phaseBegin(PH_TURN);
+      break;
+    }
 
     case PH_TURN: {
       bool uturn = st.action == ACT_UTURN;
@@ -313,7 +347,19 @@ LfRouteState LineFollower::routeUpdate() {
         routeFail("Gagal: garis tidak ketemu saat belok");
         break;
       }
-      int pwm = angleOk ? Config::TURN_PWM * 6 / 10 : Config::TURN_PWM;  // melambat saat mencari garis
+      int pwm = Config::TURN_PWM;
+      if (cornerPwm_ > 0) {
+        pwm = constrain(curSpeed_, (int)Config::TURN_MIN_PWM, (int)Config::TURN_PWM);
+        // roda diam sejak mulai berputar: PWM pelan tidak kuat, kembali ke TURN_PWM sampai putaran ini selesai
+        if (el < 50) stalled_ = false;
+        const float slowest = pwm * (Config::MOTOR_MAX_MM_S / 255.0f) * Config::STALL_RATIO;
+        if (el < 50 || wheelSpeed() > slowest) movedMs_ = millis();
+        else if (millis() - movedMs_ >= Config::STALL_MS) stalled_ = true;
+        if (stalled_) pwm = Config::TURN_PWM;
+      }
+      if (angleOk) {  // melambat saat mencari garis
+        pwm = cornerPwm_ > 0 && stalled_ ? Config::TURN_MIN_PWM : Config::TURN_PWM * 6 / 10;
+      }
       int s = (st.action == ACT_RIGHT) ? -1 : 1;                          // kiri & putar balik: CCW
       motor(-s * pwm, s * pwm);
       break;
@@ -456,7 +502,7 @@ bool LineFollower::followMs(int speed, uint32_t ms) {
   speed = constrain(speed, 0, 255);
   uint32_t t0 = millis(), lost = 0;
   while (millis() - t0 < ms) {
-    follow(speed, kp_, kd_);
+    followCorner(speed, kp_, kd_);
     if (lineSeen_) {
       lost = 0;
     } else if (lost == 0) {

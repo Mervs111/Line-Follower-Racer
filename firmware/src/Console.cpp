@@ -61,6 +61,8 @@ static void printCalibration() {
 static void printPid() {
   Out.printf("kp %.3f  kd %.1f  spd %d  acc %d mm/s2 (simpan = tulis ke NVS)\n", cfgKp(), cfgKd(), cfgSpeedPwm(),
              cfg.accel);
+  if (robot.cornerSlow()) Out.printf("rem cabang: pelan PWM %d\n", robot.cornerSlow());
+  else Out.println(F("rem cabang: mati"));
 }
 
 static void printHelp() {
@@ -84,6 +86,7 @@ static void printHelp() {
   Out.println(F("--- ikut garis"));
   Out.println(F("  kp <v> | kd <v> | spd <pwm>   atur PID dan kecepatan (tanpa angka = tampilkan)"));
   Out.println(F("  acc <mm/s2>        batas percepatan maju supaya hidung tidak terangkat (0 = mati)"));
+  Out.println(F("  rem <pwm>|off      mengerem lalu pelan sebesar ini di cabang / sebelum belok (bawaan 70, diingat)"));
   Out.println(F("  simpan             simpan kp/kd/spd/acc/warna/rute ke NVS"));
   Out.println(F("  jalan              ikuti garis sampai stop (berhenti sendiri kalau garis hilang 1 s)"));
   Out.println(F("--- gerak terukur & path planning (tombol apa pun = batal)"));
@@ -253,6 +256,9 @@ static void handle(int argc, char** argv) {
   } else if (!strcmp(c, "acc")) {
     if (argc > 1) cfg.accel = (int16_t)constrain(atoi(argv[1]), 0, 9990);
     applySettings();
+    printPid();
+  } else if (!strcmp(c, "rem")) {
+    if (argc > 1) setCornerSlow(constrain(atoi(argv[1]), 0, 255));  // "off" = 0
     printPid();
   } else if (!strcmp(c, "simpan")) {
     saveSettings();

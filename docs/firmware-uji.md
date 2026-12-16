@@ -70,6 +70,14 @@ kecepatan paling cepat `acc` mm/s² (default 800). Rem, belok, dan perintah `m` 
    tembak) lalu ulangi. Perkiraan: kosong ±1,6 m/s², berpemberat ±4,3 m/s².
 4. `acc 0` = tanpa batas (hanya untuk membandingkan).
 
+**Rem di cabang (`rem`, 17/12).** Begitu cabang pemicu belok / berhenti terlihat, robot mengerem aktif (maks. 120 ms),
+jalan pelan ke tengah persimpangan, berhenti sebentar (maks. 150 ms), baru berputar. "Ikuti garis saja" juga mengerem dan
+melambat selama cabang atau tikungan tajam terlihat. PWM pelan = 80% kecepatan jalan, paling besar `rem` (default 70).
+Roda macet atau terlalu lambat 120 ms → PWM dinaikkan sendiri. `rem off` = perilaku lama. Langsung tersimpan (NVS `rem`).
+
+1. Rute "Uji simpang" 5 kali dengan `rem 70`, lalu 5 kali dengan `rem off`: catat benar/salah dan jarak berhenti.
+2. Robot tersendat saat pelan → naikkan `rem` atau `spd`.
+
 ## 5. Encoder, tombol, baterai (M5)
 
 | Perintah | Harus terjadi | Kalau tidak |
@@ -214,4 +222,5 @@ tersimpan (`kp`, `kd`, `acc`) dipakai lagi. Uji dan data yang dibandingkan denga
 | `VBAT_TRIM` | 1,0 | bagian 5 |
 | `CAL_SWING_MS` | 150 | bagian 3 |
 | `APPROACH_OFFSET_MM`, `TURN_PWM`, `APPROACH_PWM` | 0 / 90 / 90 | bagian 6 |
+| `CORNER_PWM` | 70 | bagian 4 (`rem`; nilai di NVS menimpa default) |
 | `ACCEL_MAX_MM_S2` | 800 | bagian 4 (`acc`; nilai di NVS menimpa default) |

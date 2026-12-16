@@ -6,6 +6,22 @@ Entri terbaru di atas.
 
 ## 17/12/2026
 
+- **Firmware: robot mengerem dan melambat di cabang sebelum belok** (permintaan user), perintah `rem <pwm>|off` + isian "Pelan di
+  cabang" di menu Atur PID web (NVS `rem`, default 70, langsung tersimpan). Rute: rem aktif saat cabang pemicu terlihat (maks. 120 ms)
+  → pelan ke tengah simpang → berhenti (maks. 150 ms) → putar. "Ikuti garis saja" (`followCorner()`) juga mengerem dan melambat selama
+  cabang / tikungan tajam terlihat. PWM pelan = 80% kecepatan jalan, maks. `rem`; roda macet / terlalu lambat → PWM dinaikkan sendiri.
+  - **Temuan:** user jalan di PWM 65, sedangkan maju lurus di persimpangan selalu PWM 90, jadi robot malah lebih cepat di cabang.
+    Sekarang tidak pernah lebih cepat dari kecepatan rutenya.
+  - Simulator (10 rute grid, tiap kombinasi 10/10 sampai): melenceng di belokan 9,2 → 3,3 mm (PWM 65) dan 9,5 → 4,1 mm (PWM 120), waktu
+    tempuh +39% dan +16%. Gesekan motor besar (1,3 V): versi lama 0/10 ("garis tidak ketemu saat belok"), versi baru 10/10. `rem off`
+    memberi hasil sama persis dengan versi lama. Build core 2.0.17 dan 4.0.0 tanpa warning. **Belum dites di robot.**
+  - Angka simulator di laporan (Tabel 2.1, Tabel 2.20) memakai firmware sebelum perubahan ini (commit `5c219a2`).
+- **Data uji robot dari user (17/12 pagi):** OLED dan semua sensor sudah bekerja. Kp 0,07 / Kd 3,5 / PWM 65, baterai 7,4 V. Ikut garis
+  sampai finish 5/5 dengan senter dan 5/5 tanpa senter; simpang 2 dari 3 benar (percobaan 1 salah). Masuk Tabel 2.1 baris 2 dan 4.
+  Belum ada: panjang lintasan dan waktu tiap jalan. Garis hilang 0,10 / 0,12 / 0,11 s **belum dimasukkan**: semua versi firmware di repo
+  baru berhenti sesudah garis hilang 1.000 ms, jadi cara mengukurnya perlu dipastikan dulu.
+- **Encoder kiri hanya 0 / 1 / −1** (laporan user): dugaan satu kanal (GPIO13 atau GPIO14) tidak tersambung, kemungkinan via tanpa PTH di
+  bawah ESP32. Belum ada kabar sudah diperbaiki; belok dan rute bergantung padanya.
 - **Laporan Google Doc: Tabel 2.1 (sasaran terukur) dan bagian baru "R. Optimasi trip dua rute (mobile robot)"** (permintaan user:
   "selesaikan dong laporanku bagian tabel keberhasilan" + foto tugas Track 2 Mobile robot). Hanya dua tempat itu yang diubah, dicek
   dengan membandingkan isi sebelum/sesudah.

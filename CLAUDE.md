@@ -388,6 +388,9 @@ odejs` ke PATH.
   berturut-turut. Jangan pakai `pattern_` langsung untuk mendeteksi simpang: pakai `branchL_` / `branchR_`.
 - `follow()` jalan di rate tetap (mis. 1 kHz, cek pakai `micros()`). Kalau dipanggil lebih cepat, langsung return.
   Nggak boleh ada `delay()`.
+- **Rem di cabang (17/12, permintaan user)**: `setCornerSlow()` / serial + web `rem <pwm>|off` (NVS `rem`, default 70). Rute mengerem,
+  pelan (80% kecepatan jalan), berhenti, baru berputar (`PH_SETTLE`); `followCorner()` dipakai "Ikuti garis saja" dan `followMs()`.
+  `rem off` = perilaku lama persis. Belum dites di robot.
 - Nggak pakai `String` dan alokasi dinamis di loop.
 - Semua dokumentasi dan komentar dalam Bahasa Indonesia, nama kode tetap bahasa Inggris.
 - `platformio.ini` (28/11): env `x1` (default, espressif32@^6.9.0 = Arduino core 2.0.17) dan `x1_terbaru`

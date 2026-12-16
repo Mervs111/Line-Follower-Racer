@@ -230,6 +230,8 @@ zig-zag.</small></label>
 ikut garis.</small></label>
 <label>Batas percepatan (mm/s²)<input type="number" id="acc" step="100" min="0" max="9990"><small>Supaya hidung
 tidak terangkat saat start. 0 = mati.</small></label>
+<label>Pelan di cabang (PWM)<input type="number" id="rem" step="5" min="0" max="255"><small>Robot mengerem lalu
+sepelan ini di cabang dan sebelum belok. 0 = mati. Langsung disimpan.</small></label>
 </div>
 <div class="row"><button class="pri" id="apply">Terapkan</button><button id="save">Simpan ke robot</button>
 <span class="mut" id="formmsg"></span></div>
@@ -389,7 +391,7 @@ const w=j.wf;if(w){$('ap').textContent=w.ap+' · '+w.apip+' · '+w.apn+' perangk
 $('sta').textContent=w.ssid?w.ssid+': '+w.st+(w.ip!=='-'?' · '+w.ip+' · '+w.rssi+' dBm':''):'tidak dipakai'}
 const fa=document.activeElement;
 if(!dirty&&!(fa&&fa.closest&&fa.closest('.form'))){$('kp').value=j.kp.toFixed(3);$('kd').value=j.kd.toFixed(1);
-$('spd').value=j.spd;$('acc').value=j.acc}}
+$('spd').value=j.spd;$('acc').value=j.acc;$('rem').value=j.rem}}
 function renderCal(j){const rows={min:[],max:[],beda:[],status:[]},none=!j.cal&&j.cmin.every(x=>x===0)&&j.cmax.every(x=>x===4095);
 for(let i=0;i<N;i++){const mn=j.cmin[i],mx=j.cmax[i],d=mx-mn,def=none;
 const s=def?'belum':d<100?'gagal':d<1000?'lemah':'OK';
@@ -448,8 +450,8 @@ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>cmd('m '+b.datase
 $('btnt').onclick=()=>cmd('tombol '+(st.btn?'off':'on'));
 $('wfoff').onclick=()=>{if(confirm('Matikan Wi-Fi robot? Halaman ini akan terputus.\nNyalakan lagi lewat kabel USB: perintah serial "wifi on".'))cmd('wifi off')};
 $('wh').onclick=()=>cmd('warna hitam\nsimpan');$('wp').onclick=()=>cmd('warna putih\nsimpan');
-['kp','kd','spd','acc'].forEach(k=>$(k).addEventListener('input',()=>{dirty=true;$('formmsg').textContent='Belum diterapkan.'}));
-async function apply(){const q=['kp '+$('kp').value,'kd '+$('kd').value,'spd '+$('spd').value,'acc '+$('acc').value].join('\n');
+['kp','kd','spd','acc','rem'].forEach(k=>$(k).addEventListener('input',()=>{dirty=true;$('formmsg').textContent='Belum diterapkan.'}));
+async function apply(){const q=['kp '+$('kp').value,'kd '+$('kd').value,'spd '+$('spd').value,'acc '+$('acc').value,'rem '+$('rem').value].join('\n');
 if(await cmd(q)){dirty=false;$('formmsg').textContent='Diterapkan (belum disimpan).';return true}}
 $('apply').onclick=apply;
 $('save').onclick=async()=>{if(dirty&&!await apply())return;if(await cmd('simpan'))$('formmsg').textContent='Disimpan ke robot.'};

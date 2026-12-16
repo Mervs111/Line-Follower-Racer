@@ -158,6 +158,12 @@ class LineFollower {
   void follow(int speed, float kp, float kd);
   // Lupakan error sebelumnya (suku D mulai dari nol). follow() melakukannya sendiri sesudah jeda > 20 ms.
   void resetFollow() { followStarted_ = false; }
+  // follow() yang mengerem lalu melambat ke cornerSlow() selama cabang / tikungan tajam terlihat atau garis hilang,
+  // dan kembali ke speed CORNER_HOLD_MS sesudahnya. cornerSlow() 0 = sama dengan follow().
+  void followCorner(int speed, float kp, float kd);
+  // PWM pelan di cabang dan sebelum belok di rute (0 = mati). Default Config::CORNER_PWM.
+  void setCornerSlow(int pwm) { cornerPwm_ = pwm > 0 ? (pwm < 255 ? pwm : 255) : 0; }
+  int cornerSlow() const { return cornerPwm_; }
   // Koreksi PID terakhir (selisih PWM kiri-kanan / 2), untuk tampilan/log.
   int lastCorrection() const { return lastCorrection_; }
 
@@ -251,11 +257,14 @@ class LineFollower {
   void driveRaw(int left, int right);
   void driveBase(int base, int corr);  // motor(base + corr, base - corr) dengan batas percepatan pada base
   void refreshSensors();
+  float wheelSpeed();    // mm/s roda tercepat dari encoder, jendela 10 ms (-1 = belum ada data)
+  void cornerBegin(int cruise);  // mulai mengerem untuk cabang / belok; cruise = PWM jalan biasa
+  int cornerBase();      // PWM dasar selama melambat: 0 = masih mengerem, lalu PWM pelan
   void updateButtons();
   void updateBattery(bool force = false);
 
   // path planning (LfRoute.cpp)
-  enum Phase : uint8_t { PH_WATCH, PH_CHECK, PH_SKIP, PH_CROSS, PH_APPROACH, PH_TURN, PH_POST };
+  enum Phase : uint8_t { PH_WATCH, PH_CHECK, PH_SKIP, PH_CROSS, PH_APPROACH, PH_SETTLE, PH_TURN, PH_POST };
   void routeStart(const LfStep* steps, uint8_t count, bool chain);
   void phaseBegin(Phase p);
   void beginAction();
@@ -263,6 +272,8 @@ class LineFollower {
   void finishStep();
   void routeFail(const char* msg);
   void straight();
+  int approachPwm() const;  // PWM maju lurus di persimpangan
+  bool matches(uint8_t trigger) const;  // cabang yang sudah terlihat (brL_/brR_) cocok dengan pemicu
   float phaseMm();
   float phaseDeg();
   bool reached(float targetMm, int pwm);
@@ -349,6 +360,14 @@ class LineFollower {
 
   bool motorsEnabled_ = false;
   int lastLeft_ = 0, lastRight_ = 0;
+  // melambat di cabang
+  int cornerPwm_ = Config::CORNER_PWM;
+  int slowPwm_ = 0, cruisePwm_ = 0;  // PWM pelan cabang ini dan PWM jalan biasanya
+  bool cornerOn_ = false, braking_ = false, stalled_ = false;
+  uint32_t brakeMs_ = 0, cornerMs_ = 0, movedMs_ = 0;
+  int32_t spL_ = 0, spR_ = 0;
+  uint32_t spUs_ = 0;
+  float spMmS_ = -1.0f;
   float accelMmS2_ = Config::ACCEL_MAX_MM_S2;
   float basePwm_ = 0;     // rata-rata PWM kiri-kanan terakhir (dengan pecahan, untuk batas percepatan)
   uint32_t baseUs_ = 0;   // waktu motor() terakhir

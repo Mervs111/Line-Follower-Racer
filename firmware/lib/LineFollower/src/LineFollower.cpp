@@ -591,6 +591,67 @@ void LineFollower::follow(int speed, float kp, float kd) {
   driveBase(speed, corr);  // garis di kanan (err > 0) -> roda kiri lebih cepat -> belok kanan
 }
 
+// ==================================================================== melambat di cabang
+float LineFollower::wheelSpeed() {
+  uint32_t now = micros(), dt = now - spUs_;
+  if (dt >= 10000) {
+    int32_t l, r;
+    LfEncoders::read(l, r);
+    int32_t dl = abs(l - spL_), dr = abs(r - spR_);
+    // roda tercepat, bukan rata-rata: satu encoder rusak tidak membuat robot dikira sudah pelan
+    spMmS_ = dt < 100000 ? (float)(dl > dr ? dl : dr) * Config::MM_PER_COUNT * 1e6f / (float)dt : -1.0f;
+    spL_ = l;
+    spR_ = r;
+    spUs_ = now;
+  }
+  return spMmS_;
+}
+
+void LineFollower::cornerBegin(int cruise) {
+  cruisePwm_ = cruise;
+  slowPwm_ = cruise * 4 / 5;  // robot yang sudah jalan pelan tetap melambat di cabang
+  if (slowPwm_ > cornerPwm_) slowPwm_ = cornerPwm_;
+  cornerOn_ = braking_ = true;
+  stalled_ = false;
+  brakeMs_ = millis();
+  wheelSpeed();
+}
+
+int LineFollower::cornerBase() {
+  uint32_t now = millis();
+  float v = wheelSpeed();
+  if (braking_) {
+    float target = (float)slowPwm_ * (Config::MOTOR_MAX_MM_S / 255.0f);
+    uint32_t el = now - brakeMs_;
+    if (el < 15 || (el < Config::BRAKE_MAX_MS && (v < 0.0f || v > target))) return 0;
+    braking_ = false;
+    movedMs_ = now;
+    basePwm_ = (float)slowPwm_;  // langsung PWM pelan: batas percepatan tidak memulai lagi dari nol
+    baseUs_ = micros();
+  }
+  if (v < 0.0f || v > slowPwm_ * (Config::MOTOR_MAX_MM_S / 255.0f) * Config::STALL_RATIO) movedMs_ = now;
+  if (now - movedMs_ >= Config::STALL_MS) stalled_ = true;
+  if (!stalled_) return slowPwm_;
+  return cruisePwm_ < Config::APPROACH_PWM ? cruisePwm_ : Config::APPROACH_PWM;  // macet: PWM yang terbukti jalan
+}
+
+void LineFollower::followCorner(int speed, float kp, float kd) {
+  if (cornerPwm_ == 0) {
+    cornerOn_ = false;
+    follow(speed, kp, kd);
+    return;
+  }
+  // memakai hasil bacaan follow() sebelumnya (±1 ms lalu), jadi hitungan BRANCH_CONFIRM tidak berubah
+  uint32_t now = millis();
+  if (branchL_ || branchR_ || !lineSeen_) {
+    if (!cornerOn_) cornerBegin(speed);
+    cornerMs_ = now;
+  } else if (cornerOn_ && now - cornerMs_ >= Config::CORNER_HOLD_MS) {
+    cornerOn_ = false;
+  }
+  follow(cornerOn_ ? cornerBase() : speed, kp, kd);
+}
+
 // ==================================================================== begin
 void LineFollower::begin() {
   // Motor mati dulu: STBY LOW, arah LOW, PWM 0

@@ -30,7 +30,7 @@ lock = threading.Lock()
 t0 = time.time()
 log = []  # potongan teks
 log_total = 0
-s = dict(mode="idle", cal=1, kp=0.070, kd=3.5, spd=120, acc=800, blk=1, rt=0, btn=0, enc=[0.0, 0.0],
+s = dict(mode="idle", cal=1, kp=0.070, kd=3.5, spd=120, acc=800, rem=70, blk=1, rt=0, btn=0, enc=[0.0, 0.0],
          drive=(0, 0), drive_until=0.0, mode_t=0.0, cal_dur=3.0, route_n=6, res=None)
 
 
@@ -119,7 +119,7 @@ def status(q):
     d = {"m": s["mode"], "up": int(t * 1000), "bat": 7620, "low": 0, "cal": s["cal"], "s": v, "pos": pos,
          "line": int(line), "bl": int(bl), "br": int(br), "el": int(s["enc"][0]), "er": int(s["enc"][1]),
          "mm": round(mm, 1), "deg": round((s["enc"][1] - s["enc"][0]) * 0.0785 / 98 * 57.3, 1),
-         "kp": s["kp"], "kd": s["kd"], "spd": s["spd"], "acc": s["acc"], "blk": s["blk"], "rt": s["rt"],
+         "kp": s["kp"], "kd": s["kd"], "spd": s["spd"], "acc": s["acc"], "rem": s["rem"], "blk": s["blk"], "rt": s["rt"],
          "wf": {"st": "Hotspot", "ap": "LFM-X1", "apip": "192.168.4.1", "apn": 1, "ssid": "", "ip": "-", "rssi": 0},
          "btn": s["btn"], "oled": 0}
     if s["mode"] == "calib":
@@ -177,7 +177,7 @@ def command(line):
     elif c == "jalan":
         out(f"kp {s['kp']:.3f}  kd {s['kd']:.1f}  spd {s['spd']}  acc {s['acc']} mm/s2\n")
         s.update(mode="follow", mode_t=now())
-    elif c in ("kp", "kd", "spd", "acc") and len(w) > 1:
+    elif c in ("kp", "kd", "spd", "acc", "rem") and len(w) > 1:
         s[c] = float(w[1]) if c in ("kp", "kd") else int(float(w[1]))
         out(f"kp {s['kp']:.3f}  kd {s['kd']:.1f}  spd {s['spd']}  acc {s['acc']} mm/s2 (simpan = tulis ke NVS)\n")
     elif c == "warna" and len(w) > 1:

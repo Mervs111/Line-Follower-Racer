@@ -81,6 +81,16 @@ constexpr float UTURN_MIN_DEG = 150.0f;
 constexpr float TURN_MAX_DEG = 200.0f;      // lebih dari ini garis dianggap tidak ketemu
 constexpr float UTURN_MAX_DEG = 300.0f;
 constexpr uint16_t LOST_FAIL_MS = 1500;     // garis hilang selama ini saat ikut garis = rute gagal
+// Melambat di cabang / tikungan tajam (17/12, permintaan user): rem aktif sampai kecepatan CORNER_PWM, jalan pelan, dan
+// di rute berhenti dulu sebelum berputar. Diatur lewat serial / web "rem <pwm>|off" (0 = mati, perilaku lama).
+constexpr uint8_t CORNER_PWM = 70;          // PWM pelan paling besar; robot yang jalan pelan memakai 80% kecepatannya
+constexpr uint8_t TURN_MIN_PWM = 70;        // putar di tempat paling pelan (kecepatan rute 70..90 = PWM putar)
+constexpr uint16_t BRAKE_MAX_MS = 120;      // rem aktif paling lama sebelum jalan pelan
+constexpr uint16_t SETTLE_MAX_MS = 150;     // tunggu berhenti paling lama sebelum berputar
+constexpr float SETTLE_MM_S = 30.0f;        // di bawah ini roda dianggap sudah berhenti
+constexpr uint16_t CORNER_HOLD_MS = 250;    // ikut garis: tetap pelan selama ini sesudah cabang tidak terlihat lagi
+constexpr uint16_t STALL_MS = 120;          // roda macet / terlalu lambat selama ini -> PWM dinaikkan
+constexpr float STALL_RATIO = 0.35f;        // terlalu lambat = di bawah 35% kecepatan teori PWM itu
 constexpr float HEADING_KP = 4.0f;          // forwardMm(): koreksi PWM per derajat beda arah
 
 // ---------------------------------------------------------------- baterai (Li-ion 2S)

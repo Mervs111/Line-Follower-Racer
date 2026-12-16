@@ -231,8 +231,8 @@ void handleStatus(const char* q) {
   }
   add(",\"el\":%ld,\"er\":%ld,\"mm\":%.1f,\"deg\":%.1f", robot.encoderLeft(), robot.encoderRight(),
       (double)robot.distanceMm(), (double)robot.headingDeg());
-  add(",\"kp\":%.3f,\"kd\":%.1f,\"spd\":%d,\"acc\":%d,\"blk\":%d,\"rt\":%u", (double)cfgKp(), (double)cfgKd(),
-      cfgSpeedPwm(), (int)cfg.accel, cfg.blackLine ? 1 : 0, (unsigned)cfg.route);
+  add(",\"kp\":%.3f,\"kd\":%.1f,\"spd\":%d,\"acc\":%d,\"rem\":%d,\"blk\":%d,\"rt\":%u", (double)cfgKp(), (double)cfgKd(),
+      cfgSpeedPwm(), (int)cfg.accel, robot.cornerSlow(), cfg.blackLine ? 1 : 0, (unsigned)cfg.route);
   if (mode == MODE_ROUTE)
     add(",\"ri\":%u,\"rn\":%u,\"rms\":%lu", (unsigned)robot.routeIndex(), (unsigned)robot.routeCount(),
         (unsigned long)(now - runStartMs));
