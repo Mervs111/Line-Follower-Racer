@@ -9,10 +9,13 @@ Entri terbaru di atas.
 - **Tersangka kuat: `MUX_S2` tertahan LOW (IC mux U13 pin 14 nyambung ke pin 15 = GND)**. User mengukur pin 2 dan 3 sisi kanan
   IC nyambung; di PCB pin 13 = MUX_S3, 14 = MUX_S2, 15 = GND, tidak ada yang seharusnya nyambung. Kalau S2 selalu LOW, kanal
   4–7 terbaca sebagai 0–3 dan 12–13 sebagai 8–9, jadi S5 = S1, S6 = S2, S11 = S7, S12 = S8, dan S3/S4 membaca kanal kosong.
-  Data lama cocok: mentah putih 14/12 S1/S5 = 621/629, S2/S6 = 42/50, S7/S11 = 64/75, S8/S12 = 50/42; `calshow` hari ini putih
+  Data lama cocok: mentah putih (dari user, 14–15/12) S1/S5 = 621/629, S2/S6 = 42/50, S7/S11 = 64/75, S8/S12 = 50/42; `calshow` hari ini putih
   S7/S11 = 832/838, S8/S12 = 658/656, hitam S2/S6 = 3409/3409. **Koreksi: "ke-12 sensor berhasil dikalibrasi" di bawah
   keliru**, kemungkinan hanya S1, S2, S7–S10 yang benar-benar dibaca. Belum dipastikan (hitungan pin user + ukur ulang dengan
   kabel J1 dilepas); sesudah diperbaiki semua sensor wajib dikalibrasi ulang.
+  **Malam (info user): pin 14–15 bunyi di multimeter, dan masih bunyi sesudah disapu solder.** Dari file PCB rev D, jalur MUX_S2
+  hanya di F.Cu tanpa via, jarak ke GND paling dekat ±0,75 mm: sela pad 14/15 (sisi dalam di bawah badan IC), pour GND di
+  bawah IC, dan solderan J1 pin 5 (atas + bawah papan). Gambar titik cek: `hardware/sensor-garis/cek-mux-s2.png`.
 - **Saringan noise sensor di library** (disetujui user): dulu tiap sensor dibaca sekali tanpa saringan, jadi satu lonjakan
   di S1–S3 / S10–S12 langsung dianggap persimpangan, dan lonjakan saat kalibrasi geser tercatat sebagai putih/hitam.
   Sekarang (1) nilai tengah 3 bacaan terakhir tiap sensor (juga saat kalibrasi; stream `raw` tetap asli), (2) cabang harus
