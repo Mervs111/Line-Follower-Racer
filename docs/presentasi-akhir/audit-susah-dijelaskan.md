@@ -117,21 +117,22 @@ sensor jarak. Kalau angka 3,3 V yang dulu tertulis di baris 8 memang hasil ukur,
 | Tempat | Masalah | Saran |
 |---|---|---|
 | Laporan Gambar 1.3 dan penjelasannya | Masih memakai tombol dan OLED | Tambah satu kalimat: rancangan alur awal, program sekarang di Gambar 2.1 |
-| Slide 25, baterai terkuras | Menulis "pemutusan di firmware", padahal belum ada | Sebut sebagai rencana; yang ada peringatan 6,8 V dan BMS |
 | Slide 23, uji coba oleh pengguna 50% | Jadwalnya 21–25/12 dan belum ada hasil uji tertulis | Sepakati satu contoh kegiatan yang sudah dilakukan |
 | Slide 14, 29 blok Mind+ | Belum pernah dicoba di aplikasi Mind+ | Katakan apa adanya; tunjukkan simulator web |
 | Laporan, kantong pemberat "wajib diisi" | Belum ada catatan 4 mur M8 sudah dipasang | Cek robotnya sebelum tampil |
 
-**Isian laporan yang masih kosong:** NIP dosen, peran Achmad Iqbal Adiputra (Lampiran A), dasar angka sasaran 3 dan 4 (Tabel 1.2), tanda [cek] di baris 6, status
-lintasan uji dan laporan mingguan (Tabel 2.2), [folder data] dan [folder Drive], Tabel 2.12 (nota belanja), Tabel 2.16 (tiga jalan berturut-turut), dan berita
-acara.
+Slide 25 juga sudah dibetulkan: baris baterai terkuras sekarang menulis "rencana pemutusan firmware".
+
+**Isian laporan:** semua tanda kuning sudah hilang (17/12). Yang masih menunggu kelompok: NIP dosen pembimbing (disediakan titik-titik), realisasi belanja dari
+nota (Tabel 2.12 tertulis "Belum direkap"), dan berita acara yang sudah ditandatangani. Tabel 2.16 dan uji SOP oleh orang luar tertulis apa adanya: belum
+dilakukan.
 
 ## D. Yang paling berguna dikerjakan sebelum tampil
 
-1. Hafalkan jawaban nomor 1, 3, dan 6. Uji ulang robot sudah tidak sempat, jadi kecepatan dan Tabel 2.16 tetap kosong.
+1. Hafalkan jawaban nomor 1, 3, dan 6. Uji ulang robot sudah tidak sempat, jadi kecepatan dan Tabel 2.16 tetap "Belum diuji".
 2. Kalau robot sempat dinyalakan, cek encoder kiri lewat Tes motor.
 3. Kalau sempat, rekam video robot sampai finish sebagai cadangan kalau sensornya kambuh saat demo.
-4. Samakan peran anggota di slide 2 dengan Lampiran A laporan, dan isi peran Achmad Iqbal Adiputra yang masih "-".
+4. Achmad Iqbal Adiputra tertulis "Anggota" di slide 2 dan Lampiran A. Siapkan satu kalimat tentang bagian yang dikerjakan, karena bisa ditanya.
 
 ## E. Siapa belajar yang mana
 

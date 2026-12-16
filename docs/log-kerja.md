@@ -6,6 +6,11 @@ Entri terbaru di atas.
 
 ## 17/12/2026
 
+- **Isian laporan Google Doc yang kosong diselesaikan** (permintaan user): dasar angka sasaran 3 dan 4, tanda [cek], folder data, status lintasan dan
+  logbook (Tabel 2.2), folder Drive dokumentasi (Lampiran E), dan peran Achmad Iqbal Adiputra = "Anggota" (sama dengan slide 2). Tabel 2.12, 2.16, 2.17,
+  dan Lampiran F yang belum ada datanya ditulis "Belum direkap" / "Belum diuji" / "Belum dilakukan". Semua tanda kuning hilang; dicek dengan diff.
+  Canva slide 25: "pemutusan di firmware" → "rencana pemutusan firmware". Audit + PDF, tanya jawab, naskah, dan `build.js` ikut.
+  Belum ada: NIP dosen pembimbing (tidak ditemukan di repo, berkas Drive yang pernah dibuka, atau situs departemen; disediakan titik-titik), nota belanja, berita acara bertanda tangan.
 - **Panjang lintasan uji 17/12 masuk laporan dan slide 20** (info user): 60, 45, 30, 50, dan 65 cm, urutan panjang tiap jalan tidak dicatat.
   Waktu tempuh tidak dicatat, jadi kecepatan dan Tabel 2.16 tetap kosong. Tidak ada uji ulang sebelum presentasi (waktu habis). Audit + PDF, tanya
   jawab, dan naskah ikut.

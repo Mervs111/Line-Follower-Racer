@@ -23,7 +23,7 @@ Kalau Mararevi ingin membuka sebagai project manager: Mararevi membawakan slide 
 
 ## Sebelum tampil
 
-- [ ] Slide 2: peran tiap anggota belum diisi di laporan (Lampiran A). Sepakati dulu, lalu sebutkan.
+- [ ] Slide 2: peran tiap anggota ada di Lampiran A laporan (Achmad Iqbal Adiputra tertulis "Anggota"). Sebutkan bagian yang dikerjakan masing-masing.
 - [ ] Slide 15: video `simulasi/hasil/coppeliasim_slide.mp4` tersimpan di laptop, jangan bergantung internet.
 - [ ] Slide 18: bawa multimeter. Ukur **hambatan kaki 14–15 dalam ohm** dengan robot mati; baru "berbunyi" yang tercatat,
       nilai ohmnya belum. Ukur juga dengan kabel J1 dilepas, supaya pasti hubung singkatnya ada di papan sensor.

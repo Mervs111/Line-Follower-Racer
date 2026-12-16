@@ -35,7 +35,7 @@ Laporan sudah diperbarui per 17/12. Dua bagian di bawah ini sengaja menceritakan
 | Bagian S: 12 sensor dan OLED bekerja | Artinya lolos kalibrasi dan robot bisa jalan. Rekaman 02.54 masih menunjukkan nilai kembar, jadi hubung singkatnya tetap akan dibersihkan |
 | Kendali PID di tujuan dan kata kunci | Yang dipakai PD: suku integral tidak dipakai (Bab II) |
 | Rute terpendek disebut Dijkstra dan BFS | Firmware memakai Dijkstra; di grid yang ruasnya sama panjang, panjang rutenya sama dengan BFS |
-| Biaya Rp937.390 LULUS | Itu angka RAB. Realisasi dari nota belum direkap (Tabel 2.12 masih kosong) |
+| Biaya Rp937.390 LULUS | Itu angka RAB. Realisasi dari nota belum direkap (Tabel 2.12 tertulis "Belum direkap") |
 
 ## A. Kendala sensor
 
@@ -275,7 +275,7 @@ Rencananya Rp937.390, dengan sisa Rp62.610 dari batas satu juta. Realisasinya be
 sebut. Setelah RAB disusun ada perubahan: PCB sensor dan PCB utama dicetak ulang, BMS 3S diganti 2S, dan ban silikon dibeli jadi. Kalau total
 notanya lewat satu juta, status sasaran biaya akan kami ubah.
 
-**Berkas bukti:** Tabel 2.9, Tabel 2.12 (kolom realisasi masih kosong), `docs/charter.md` bagian 8. Nota: **[bawa; belum ada di repo]**.
+**Berkas bukti:** Tabel 2.9, Tabel 2.12 (kolom realisasi "Belum direkap"), `docs/charter.md` bagian 8. Nota: **[bawa; belum ada di repo]**.
 
 ### 26. Apa bedanya dengan kit Ichiduino Pro?
 
