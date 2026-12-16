@@ -6,6 +6,16 @@ Entri terbaru di atas.
 
 ## 17/12/2026
 
+- **Laporan Google Doc: Tabel 2.1 (sasaran terukur) dan bagian baru "R. Optimasi trip dua rute (mobile robot)"** (permintaan user:
+  "selesaikan dong laporanku bagian tabel keberhasilan" + foto tugas Track 2 Mobile robot). Hanya dua tempat itu yang diubah, dicek
+  dengan membandingkan isi sebelum/sesudah.
+  - Sel kuning baris 1–7 dan 10 terisi. Baris 1–6 dari **simulator web (firmware asli)**, alat uji baru `simulasi/uji-sasaran/`:
+    posisi maks. 0,43 mm, oval 4,9 m PWM 200 0,58 m/s (simpangan baku 0,07%), 53 dari 53 simpang, 10 dari 10 rute, berhenti maks. 3,4 mm.
+    Baris 7 dari rekaman robot 16/12 (1.000 ms, 1 kali). Status tetap BELUM TERBUKTI. Baris 10: 13 dari 16 logbook (pekan 1–3 kosong).
+  - Bagian R: energi minimum dua rute arena IARC, 15 trip rute 1 + 5 trip rute 2 = 317 mWh/hari, dengan dual dan sensitivitas (dicek SciPy).
+    **Target 400 poin dan 20 kubus per hari = asumsi Claude** (5 match × 80 poin, 4 kubus), belum dikonfirmasi user.
+  - Baris 8 (baterai lemah) diisi anggota tim "3.3 V, Lulus", tidak diubah, tetapi **tidak cocok dengan firmware**: hanya ada
+    peringatan 3,4 V per sel, belum ada pemutus motor. Perlu ditanyakan ke pengisinya.
 - **Flowchart slide 8 memakai simbol standar (dini hari, permintaan user, tabel simbol dari user)**, baru di PPT: terminator (Mulai),
   preparation (Inisialisasi), input/output (Tunggu perintah, Baca 12 sensor), decision (Perintah?, rute selesai / garis hilang / STOP,
   ada simpang), process (Kendali PD, Motor berhenti), predefined process (Kalibrasi sensor, Jalankan indeks), on-page connector A dan B.

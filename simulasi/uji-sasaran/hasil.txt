@@ -1,0 +1,21 @@
+posisi maks 0.43 rata 0.19
+-20:20.0 -15:14.6 -10:10.4 -5:5.0 0:0.0 5:-5.0 10:-10.4 15:-14.6 20:-20.0
+oval 120 n 10 t 14.902 sb 0.0007 0.005% v 0.327
+oval 150 n 10 t 11.463 sb 0.0005 0.004% v 0.426
+oval 170 n 10 t 9.987 sb 0.0003 0.003% v 0.489
+oval 200 n 10 t 8.427 sb 0.0061 0.073% v 0.579
+1 (0,0)h0->(3,3) ruas 6 bfs 6 selesai 7.19 err 2.5 true
+2 (0,0)h1->(3,3) ruas 6 bfs 6 selesai 7.19 err 2.3 true
+3 (3,0)h1->(0,3) ruas 6 bfs 6 selesai 7.19 err 2.6 true
+4 (0,3)h0->(3,0) ruas 6 bfs 6 selesai 7.19 err 2.4 true
+5 (3,3)h2->(0,0) ruas 6 bfs 6 selesai 7.19 err 2.3 true
+6 (1,0)h1->(3,2) ruas 4 bfs 4 selesai 5.23 err 1.6 true
+7 (0,1)h0->(3,3) ruas 5 bfs 5 selesai 6.21 err 3.4 true
+8 (2,0)h2->(0,3) ruas 5 bfs 5 selesai 6.21 err 3.0 true
+9 (3,1)h1->(0,2) ruas 4 bfs 4 selesai 5.22 err 1.4 true
+10 (0,0)h0->(2,3) ruas 5 bfs 5 selesai 6.20 err 1.4 true
+simpang benar 53 err rata 2.3 maks 3.4
+maju 1500 200 selesai 2.97 s 0.504 m/s, jarak 1495.4
+maju 1500 230 selesai 2.69 s 0.554 m/s, jarak 1492.0
+iarc 0 Start merah ke lingkaran 10 poin t 4.610 sb 0.002 d 0.940 [ 'lingkaran 10 poin (merah)' ]
+iarc 1 Start merah ke hexagon 50 poin t 10.553 sb 0.002 d 2.871 [ 'hexagon 50 poin' ]
