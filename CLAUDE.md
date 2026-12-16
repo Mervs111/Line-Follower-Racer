@@ -256,7 +256,8 @@ odejs` ke PATH.
   untuk mengisi ulang.
 - **Presentasi akhir 17/12** (`docs/presentasi-akhir/`, 16/12): generator PPT 26 slide + lampiran (`generator/build.js`), naskah
   bicara, 30 tanya jawab. Arahan dosen: **semua angka yang tampil di slide wajib ada penjelasan asalnya**; kendala sensor
-  disampaikan sebagai "solusi sudah ditemukan, belum diterapkan". .pptx tidak masuk repo. **Laporan Google Doc: jangan diubah dulu
+  disampaikan sebagai "solusi sudah ditemukan, belum diterapkan". .pptx tidak masuk repo. **Versi Canva yang bisa diedit:**
+  https://www.canva.com/design/DAHd57qvFCQ/edit (DAHd5-pMMCk = cadangan berupa gambar). **Laporan Google Doc: jangan diubah dulu
   (info user 16/12 malam, anggota lain sedang menambah isinya); tanya user sebelum menyentuhnya lagi.**
 - Belum ikut rancangan terkini: `docs/skematik-v1.md`, `docs/minsys-v1.md`, `docs/gen_rab_pemeliharaan.py`,
   generator `hardware/tools/`.
