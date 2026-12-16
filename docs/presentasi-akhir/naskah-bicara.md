@@ -353,7 +353,8 @@ dan 15 tetap akan kami perbaiki.
 
 **Hasil uji robot, 17 Desember** · Mararevi Subagyo · 0:30
 
-Tadi pagi robotnya kami uji lagi. Sepuluh kali jalan, sepuluh kali sampai finish: lima dengan senter, lima tanpa senter. Kalibrasinya
+Tadi pagi robotnya kami uji lagi. Sepuluh kali jalan, sepuluh kali sampai finish: lima dengan senter, lima tanpa senter. Lintasannya
+masih pendek, 30 sampai 65 sentimeter. Kalibrasinya
 kami lakukan dengan senter, karena sebelumnya tanpa senter robot sering keluar jalur. Batas putih dan hitamnya tersimpan di robot, jadi tetap dipakai
 setelah senter dilepas. Persimpangan kami uji tiga kali, dua benar dan satu salah, jadi belum memenuhi target 95 persen. Waktu berhenti saat garis hilang terbaca sekitar sebelas per
 seratus detik, tetapi angka ini masih kami periksa ulang karena tidak cocok dengan batas satu detik di firmware.
@@ -363,6 +364,7 @@ seratus detik, tetapi angka ini masih kami periksa ulang karena tidak cocok deng
 **Asal angka:**
 - 10 dari 10: "Dihitung langsung saat uji. Catatannya di Tabel 2.24 laporan."
 - 1.545 sampai 2.574: "Nilai hitam dikurangi putih tiap sensor di halaman kalibrasi. Batas OK di firmware 1.000."
+- 30 sampai 65 sentimeter: "Panjang lintasan ujinya 60, 45, 30, 50, dan 65. Waktunya tidak kami catat, jadi kecepatannya belum ada."
 - 67 persen: "Dua dibagi tiga. Ulangannya masih sedikit, targetnya minimal 40 simpang."
 - 0,11 detik: "Rata-rata 0,10, 0,12, dan 0,11 detik, dibaca dari video HP."
 - PWM 65: "Skalanya 0 sampai 255. Kami pakai pelan dulu supaya aman; kecepatannya belum kami ukur."

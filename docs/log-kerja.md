@@ -6,6 +6,9 @@ Entri terbaru di atas.
 
 ## 17/12/2026
 
+- **Panjang lintasan uji 17/12 masuk laporan dan slide 20** (info user): 60, 45, 30, 50, dan 65 cm, urutan panjang tiap jalan tidak dicatat.
+  Waktu tempuh tidak dicatat, jadi kecepatan dan Tabel 2.16 tetap kosong. Tidak ada uji ulang sebelum presentasi (waktu habis). Audit + PDF, tanya
+  jawab, dan naskah ikut.
 - **Penjelasan senter dan kalibrasi masuk laporan dan PPT** (permintaan user). Laporan Google Doc bagian S: paragraf "Pengaruh senter dan
   kalibrasi", Tabel 2.25 (putih / hitam / beda 12 sensor, kalibrasi dengan senter, beda 1.545–2.574), "Mutu kalibrasi", dan "Batasan data";
   Lampiran E menunjuk `docs/data-uji`. Canva `DAHd57qvFCQ` slide 19 dan 20 disesuaikan. Audit + PDF, tanya jawab, dan naskah ikut. Yang bertahan

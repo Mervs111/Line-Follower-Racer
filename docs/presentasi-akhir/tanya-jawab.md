@@ -22,7 +22,7 @@ lain hanya mendapat skor 1 dari 4 (unsur D4).
 | 8 | Simulasi **8,30 s / 12,6 mm** dan **5,69 s / 11,2 mm**, batas 30 mm | CoppeliaSim, 26/10/2026 |
 | 9 | 16/12: kaki **14 (MUX_S2) dan 15 (GND)** terhubung singkat, **6 dari 12** sensor terbaca. 17/12: **12 dari 12** lolos kalibrasi, tetapi S6, S11, S12 masih kembar dengan S2, S7, S8 di rekaman 02.54 | Multimeter + angka berpasangan, misalnya S1/S5 = 621/629; rekaman 17/12 di `docs/data-uji/` (66 baris, beda rata-rata paling besar 13 dari 4.095) |
 | 10 | **1 dari 10** sasaran lulus (biaya); risiko tertinggi **224** | Tabel 2.1; 7 × 8 × 4 |
-| 11 | Uji robot 17/12: **10 dari 10** jalan sampai finish, simpang **2 dari 3** (67%) | Tabel 2.23 dan 2.24: 5 jalan dengan senter + 5 tanpa senter, Kp 0,07, Kd 3,5, PWM 65 |
+| 11 | Uji robot 17/12: **10 dari 10** jalan sampai finish, simpang **2 dari 3** (67%) | Tabel 2.23 dan 2.24: 5 jalan dengan senter + 5 tanpa senter, Kp 0,07, Kd 3,5, PWM 65, lintasan 30–65 cm |
 | 12 | Kalibrasi dengan senter: beda hitam − putih **1.545–2.574**, batas OK **1.000** | Tabel 2.25, dari halaman kalibrasi robot |
 
 ## Laporan dan keadaan terbaru: jangan sampai berbeda jawaban
@@ -42,8 +42,8 @@ Laporan sudah diperbarui per 17/12. Dua bagian di bawah ini sengaja menceritakan
 ### 1. Robotnya sudah bisa jalan di lintasan?
 
 Sudah. Pada 17 Desember pagi robot sampai finish 10 dari 10 jalan, lima dengan senter dan lima tanpa senter, memakai Kp 0,07, Kd 3,5, dan
-PWM 65. Yang belum memenuhi target adalah persimpangan, baru 2 dari 3 yang benar. Kecepatannya belum bisa kami sebut karena panjang lintasan
-dan waktunya belum dicatat. Sehari sebelumnya hanya 6 dari 12 sensor yang terbaca, jadi hasil 16 Desember memang belum bagus.
+PWM 65. Yang belum memenuhi target adalah persimpangan, baru 2 dari 3 yang benar. Lintasannya masih pendek,
+60, 45, 30, 50, dan 65 cm, dan kecepatannya belum bisa kami sebut karena waktunya tidak dicatat. Sehari sebelumnya hanya 6 dari 12 sensor yang terbaca, jadi hasil 16 Desember memang belum bagus.
 
 **Berkas bukti:** Tabel 2.23 dan 2.24, `docs/log-kerja.md` (16 dan 17/12/2026).
 

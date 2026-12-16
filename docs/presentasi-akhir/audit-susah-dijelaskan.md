@@ -23,13 +23,15 @@ mengukurnya.
 - **Jangan bilang:** "sudah lulus, 0,11 di bawah 0,5".
 - **Bukti:** slide 20 dan 21, Tabel 2.1 baris 7, Tabel 2.23.
 
-### 3. Kecepatannya berapa? Katanya target 0,5 m/s
+### 3. Kecepatannya berapa, dan lintasannya sepanjang apa?
 
-- **Kenapa susah:** robot sampai finish 10 dari 10, tetapi panjang lintasan dan waktunya tidak dicatat. PWM 65 juga pelan.
+- **Kenapa susah:** robot sampai finish 10 dari 10, tetapi lintasannya cuma 30–65 cm dan waktunya tidak dicatat. PWM 65 juga pelan.
 - **Jawab:** "Belum kami ukur. Uji tadi pagi memakai PWM 65 dari 255 supaya aman; di simulator itu sekitar 0,14 m/s, jadi belum mencapai target. Maksimum
   teoritisnya 0,94 m/s, dan PWM akan kami naikkan bertahap."
-- **Jangan bilang:** 0,58 m/s sebagai kecepatan robot. Itu simulator dengan PWM 200.
-- **Bukti:** slide 11, 20, 21; Tabel 2.1 baris 2. **Cara menutup celahnya:** ukur lintasan dengan meteran, catat waktu 3 jalan.
+- **Kalau ditanya panjang lintasan:** "Masih pendek: 60, 45, 30, 50, dan 65 sentimeter. Ini uji awal untuk membuktikan robot mengikuti garis. Uji di
+  lintasan panjang langkah berikutnya."
+- **Jangan bilang:** 0,58 m/s sebagai kecepatan robot (itu simulator dengan PWM 200), atau "10 dari 10" tanpa siap ditanya panjangnya.
+- **Bukti:** slide 11, 20, 21; Tabel 2.1 baris 2. **Cara menutup celahnya:** uji ulang di satu lintasan yang lebih panjang dan catat waktunya.
 
 ### 4. Simpang cuma 2 dari 3
 
@@ -126,9 +128,9 @@ acara.
 
 ## D. Yang paling berguna dikerjakan sebelum tampil
 
-1. Ukur panjang lintasan, lalu catat waktu tiga jalan berturut-turut. Ini sekaligus mengisi kecepatan dan Tabel 2.16.
-2. Cek encoder kiri lewat Tes motor.
-3. Rekam video robot sampai finish sebagai cadangan kalau sensornya kambuh saat demo.
+1. Hafalkan jawaban nomor 1, 3, dan 6. Uji ulang robot sudah tidak sempat, jadi kecepatan dan Tabel 2.16 tetap kosong.
+2. Kalau robot sempat dinyalakan, cek encoder kiri lewat Tes motor.
+3. Kalau sempat, rekam video robot sampai finish sebagai cadangan kalau sensornya kambuh saat demo.
 4. Samakan peran anggota di slide 2 dengan Lampiran A laporan, dan isi peran Achmad Iqbal Adiputra yang masih "-".
 
 ## E. Siapa belajar yang mana
