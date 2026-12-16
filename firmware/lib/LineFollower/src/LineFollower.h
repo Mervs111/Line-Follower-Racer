@@ -99,7 +99,7 @@ class LineFollower {
   // true = garis hitam di lantai putih (default), false = garis putih di lantai hitam.
   void setLineColor(bool blackOnWhite);
   bool lineIsBlack() const { return blackLine_; }
-  // Baca ulang ke-12 sensor dan hitung posisi. Fungsi di bawah memanggilnya sendiri kalau bacaan terakhir
+  // Baca ulang ke-12 sensor (disaring: nilai tengah 3 bacaan terakhir) dan hitung posisi. Fungsi di bawah memanggilnya sendiri kalau bacaan terakhir
   // lebih tua dari 0,5 ms, jadi biasanya tidak perlu dipanggil manual.
   void readSensors();
   // Nilai sensor ternormalisasi 0-1000 (1000 = tepat di atas garis). n = 1..12 (S1 paling kiri).
@@ -117,7 +117,8 @@ class LineFollower {
 
   // ---------------------------------------------------------------- persimpangan
   // Cabang kiri / kanan: sensor lengan (S1-S3 / S10-S12, |x| >= 28 mm) melihat garis. Di garis lurus garis 2 cm
-  // tidak sampai ke sensor ini kecuali robot melenceng > ±16 mm.
+  // tidak sampai ke sensor ini kecuali robot melenceng > ±16 mm. Harus terlihat Config::BRANCH_CONFIRM bacaan
+  // berturut-turut, supaya satu bacaan yang loncat tidak dianggap persimpangan.
   bool branchLeft();
   bool branchRight();
   // Ada persimpangan: cabang kiri atau kanan terlihat (simpang T, simpang 4, ujung garis melintang).
@@ -315,7 +316,10 @@ class LineFollower {
   int lastCorrection_ = 0;
 
   // sensor & kalibrasi
-  uint16_t raw_[SENSOR_COUNT] = {};
+  uint16_t raw_[SENSOR_COUNT] = {};        // mentah sesudah disaring (nilai tengah 3 bacaan terakhir)
+  uint16_t hist_[3][SENSOR_COUNT] = {};    // 3 bacaan mentah terakhir, histPos_ = yang terbaru
+  uint8_t histPos_ = 0;
+  bool sampleSensors();    // baca + saring ke raw_; true = riwayat baru diisi ulang (bacaan sebelumnya basi)
   uint16_t val_[SENSOR_COUNT] = {};
   uint16_t calMin_[SENSOR_COUNT];
   uint16_t calMax_[SENSOR_COUNT];
@@ -337,6 +341,8 @@ class LineFollower {
   bool haveRead_ = false;
   uint32_t lastReadUs_ = 0;
   uint16_t pattern_ = 0;
+  uint8_t armCount_[2] = {};               // cabang kiri, kanan: sudah berapa bacaan berturut-turut terlihat
+  bool branchL_ = false, branchR_ = false;
   int position_ = 0;
   int lastSeenPos_ = 0;
   bool lineSeen_ = false;

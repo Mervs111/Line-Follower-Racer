@@ -378,6 +378,9 @@ odejs` ke PATH.
 - Posisi pakai weighted average dari nilai ternormalisasi 0–1000. Kalau garis hilang, return nilai ujung sesuai sisi
   terakhir. Rentang posisi **−1000..+1000 (+ = garis di kanan robot)** dari rata-rata berbobot koordinat x busur
   rev B (`SENSOR_X_CMM` di `RobotConfig.h`); dipilih Claude 28/11, belum dikonfirmasi user.
+- **Saringan noise (16/12, disetujui user)**: `sampleSensors()` memakai nilai tengah 3 bacaan terakhir tiap sensor (juga saat
+  kalibrasi; `readRaw()` dan stream `raw` tetap asli), cabang kiri/kanan harus terlihat `BRANCH_CONFIRM` 3 bacaan
+  berturut-turut. Jangan pakai `pattern_` langsung untuk mendeteksi simpang: pakai `branchL_` / `branchR_`.
 - `follow()` jalan di rate tetap (mis. 1 kHz, cek pakai `micros()`). Kalau dipanggil lebih cepat, langsung return.
   Nggak boleh ada `delay()`.
 - Nggak pakai `String` dan alokasi dinamis di loop.
@@ -385,7 +388,9 @@ odejs` ke PATH.
 - `platformio.ini` (28/11): env `x1` (default, espressif32@^6.9.0 = Arduino core 2.0.17) dan `x1_terbaru`
   (pioarduino stable, core 4.0.0; jalankan dari **PowerShell**, Git Bash ditolak; build pertama kadang gagal
   "TypeError ... NoneType", ulangi). **Sesudah `x1_terbaru` selalu tutup dengan `pio run -e x1`**: keduanya berbagi folder
-  paket `framework-arduinoespressif32`, jadi IntelliSense VS Code user rusak (FreeRTOS.h tidak ketemu, 16/12). Keduanya wajib lolos tanpa warning. `build_src_flags` tidak mencakup library:
+  paket `framework-arduinoespressif32`, jadi IntelliSense VS Code user rusak (FreeRTOS.h tidak ketemu, 16/12).
+  Lebih aman: build `x1_terbaru` dengan `$env:PLATFORMIO_PACKAGES_DIR="$env:USERPROFILE\.platformio\packages-core4"`
+  (folder paket terpisah, tidak menyentuh milik user). Keduanya wajib lolos tanpa warning. `build_src_flags` tidak mencakup library:
   cek warning library dengan `PLATFORMIO_BUILD_FLAGS="-Wall -Wextra"` sesudah menghapus `.pio/build/x1/lib*`.
 
 ### API library

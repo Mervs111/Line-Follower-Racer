@@ -47,6 +47,7 @@ Ketik `help` untuk daftar perintah. Untuk tes pertama **angkat robot** (roda tid
 | `cal 3000 putar` | robot berayun kiri-kanan sendiri, lalu berhasil | ayunan terlalu kecil/besar: ubah `CAL_SWING_MS` |
 | `pos` | nilai 0–1000 per sensor, `pos` ≈ 0 saat garis di tengah, + saat garis di kanan robot | tanda terbalik = urutan sensor terbalik (lihat di atas) |
 | letakkan di persimpangan | `<KIRI` / `KANAN>` muncul | |
+| bandingkan `raw` dan `pos` saat robot diam (saringan noise, 16/12) | lonjakan sesaat masih terlihat di `raw`, tidak lagi di `pos` | masih terlihat di `pos` = lonjakan lebih dari 1 bacaan berturut-turut: cari kontak/solderan |
 
 ## 4. Ikut garis (M4)
 

@@ -6,6 +6,14 @@ Entri terbaru di atas.
 
 ## 16/12/2026
 
+- **Saringan noise sensor di library** (disetujui user): dulu tiap sensor dibaca sekali tanpa saringan, jadi satu lonjakan
+  di S1–S3 / S10–S12 langsung dianggap persimpangan, dan lonjakan saat kalibrasi geser tercatat sebagai putih/hitam.
+  Sekarang (1) nilai tengah 3 bacaan terakhir tiap sensor (juga saat kalibrasi; stream `raw` tetap asli), (2) cabang harus
+  terlihat 3 bacaan berturut-turut (`BRANCH_CONFIRM`). Telat total ±3 ms (±1,5 mm di 0,5 m/s). Uji simulator (library asli,
+  6 rute × 10 ulangan, lonjakan acak ke 0/4095): tanpa lonjakan 60/60 lama dan baru; 0,02% per bacaan **20/60 → 60/60**;
+  0,1% **15/60 → 60/60**; 0,5% **10/60 → 60/60**. Uji saringan 8/8, kalibrasi 20/20, contoh simulator 10/10. Lonjakan
+  2 bacaan atau lebih berturut-turut di satu sensor masih bisa lolos ke posisi. Build `x1` (core 2.0.17) lolos tanpa
+  warning; `x1_terbaru` (core 4.0.0) belum dibangun ulang. **Belum dites di robot.**
 - **Firmware kalibrasi dibagi dua sudah di robot** (upload USB oleh user, dicek lewat `help` di COM7). Tombolnya sempat tidak
   muncul karena halaman web belum dimuat ulang sesudah upload. **Kalibrasi geser 30 s berhasil di ke-12 sensor** (`calshow`):
   putih 126 165 218 182 141 173 832 658 69 98 838 656, hitam 2720 3409 2535 2467 2065 3409 3602 3781 3536 3874 3608 3770;

@@ -40,6 +40,10 @@ constexpr uint16_t SENSOR_CACHE_US = 500;   // bacaan sensor dipakai ulang kalau
 constexpr uint16_t LINE_THRESHOLD = 500;    // nilai ternormalisasi (0-1000) yang dianggap "lihat garis"
 constexpr uint16_t NOISE_FLOOR = 150;       // nilai di bawah ini tidak ikut rata-rata posisi
 constexpr uint16_t LOST_SUM = 300;          // jumlah nilai di atas NOISE_FLOOR di bawah ini = garis hilang
+// Penyaring noise (16/12): tiap sensor memakai nilai tengah 3 bacaan terakhir (satu lonjakan terbuang, telat 1 bacaan),
+// dan cabang kiri/kanan baru diakui sesudah terlihat sekian bacaan berturut-turut (1 bacaan = 1 ms di follow()/rute).
+constexpr uint8_t BRANCH_CONFIRM = 3;
+constexpr uint32_t SENSOR_STALE_US = 5000;  // bacaan lebih tua dari ini tidak dipakai menyaring: baca 3x baru
 constexpr uint16_t MIN_CAL_RANGE = 100;     // selisih max-min mentah minimal supaya sensor dianggap terkalibrasi
 // Kalibrasi putih (robot diam di atas putih, 15/12): nilai hitam tidak diukur, jadi dipakai angka ini. Hitam S1..S6
 // robot asli terbaca 3233-4094 (14/12); S7..S12 dan hitam arena belum diukur. (UKUR)

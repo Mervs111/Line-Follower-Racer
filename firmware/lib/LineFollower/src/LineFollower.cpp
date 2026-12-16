@@ -56,6 +56,7 @@ uint16_t LineFollower::readMuxChannel(uint8_t ch) {
 static const char* const NVS_NAMESPACE = "lfm";
 
 void LineFollower::calibrationStart(uint16_t mask) {
+  haveRead_ = false;  // saringan mulai dari bacaan baru
   calMask_ = (mask & CAL_ALL) ? (mask & CAL_ALL) : CAL_ALL;
   for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
     workMin_[i] = 4095;
@@ -66,13 +67,38 @@ void LineFollower::calibrationStart(uint16_t mask) {
   workCount_ = 0;
 }
 
+static uint16_t median3(uint16_t a, uint16_t b, uint16_t c) {
+  if (a > b) {
+    const uint16_t t = a;
+    a = b;
+    b = t;
+  }
+  return c <= a ? a : (c >= b ? b : c);
+}
+
+// Nilai tengah 3 bacaan terakhir: satu lonjakan terbuang tanpa menumpulkan tepi garis (beda dengan rata-rata).
+bool LineFollower::sampleSensors() {
+  const bool stale = !haveRead_ || (uint32_t)(micros() - lastReadUs_) > Config::SENSOR_STALE_US;
+  for (uint8_t n = stale ? 3 : 1; n > 0; n--) {
+    histPos_ = (uint8_t)((histPos_ + 1) % 3);
+    readRaw(hist_[histPos_]);
+  }
+  for (uint8_t i = 0; i < SENSOR_COUNT; i++) raw_[i] = median3(hist_[0][i], hist_[1][i], hist_[2][i]);
+  lastReadUs_ = micros();
+  haveRead_ = true;
+  return stale;
+}
+
 void LineFollower::calibrationUpdate() {
-  readRaw(raw_);
+  // min/max dari bacaan tersaring supaya satu lonjakan tidak tercatat sebagai putih / hitam; jumlah kuadrat dari
+  // bacaan asli supaya kalibrasi putih tetap mengenali sensor yang loncat-loncat.
+  sampleSensors();
+  const uint16_t* now = hist_[histPos_];
   for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
     if (raw_[i] < workMin_[i]) workMin_[i] = raw_[i];
     if (raw_[i] > workMax_[i]) workMax_[i] = raw_[i];
-    workSum_[i] += raw_[i];
-    workSumSq_[i] += (uint32_t)raw_[i] * raw_[i];
+    workSum_[i] += now[i];
+    workSumSq_[i] += (uint32_t)now[i] * now[i];
   }
   workCount_++;
   // tampilan bar tetap hidup selama kalibrasi: normalisasi dengan rentang yang sedang dikumpulkan
@@ -235,10 +261,11 @@ void LineFollower::setLineColor(bool blackOnWhite) {
   haveRead_ = false;
 }
 
+static constexpr uint16_t ARM_LEFT_MASK = 0x0007;   // S1..S3
+static constexpr uint16_t ARM_RIGHT_MASK = 0x0E00;  // S10..S12
+
 void LineFollower::readSensors() {
-  readRaw(raw_);
-  lastReadUs_ = micros();
-  haveRead_ = true;
+  const bool refilled = sampleSensors();
 
   int32_t num = 0;  // jumlah nilai x posisi x (0,01 mm)
   int32_t den = 0;
@@ -257,6 +284,16 @@ void LineFollower::readSensors() {
     }
   }
   pattern_ = pattern;
+
+  // Cabang: harus terlihat BRANCH_CONFIRM bacaan berturut-turut. Sesudah jeda lama, 3 bacaan baru tadi sudah cukup.
+  const bool arm[2] = {(pattern & ARM_LEFT_MASK) != 0, (pattern & ARM_RIGHT_MASK) != 0};
+  for (uint8_t s = 0; s < 2; s++) {
+    if (!arm[s]) armCount_[s] = 0;
+    else if (refilled) armCount_[s] = Config::BRANCH_CONFIRM;
+    else if (armCount_[s] < Config::BRANCH_CONFIRM) armCount_[s]++;
+  }
+  branchL_ = armCount_[0] >= Config::BRANCH_CONFIRM;
+  branchR_ = armCount_[1] >= Config::BRANCH_CONFIRM;
 
   if (den < Config::LOST_SUM) {
     lineSeen_ = false;
@@ -301,22 +338,19 @@ uint8_t LineFollower::sensorsOnLine() {
 }
 
 // ==================================================================== persimpangan
-static constexpr uint16_t ARM_LEFT_MASK = 0x0007;   // S1..S3
-static constexpr uint16_t ARM_RIGHT_MASK = 0x0E00;  // S10..S12
-
 bool LineFollower::branchLeft() {
   refreshSensors();
-  return (pattern_ & ARM_LEFT_MASK) != 0;
+  return branchL_;
 }
 
 bool LineFollower::branchRight() {
   refreshSensors();
-  return (pattern_ & ARM_RIGHT_MASK) != 0;
+  return branchR_;
 }
 
 bool LineFollower::junction() {
   refreshSensors();
-  return (pattern_ & (ARM_LEFT_MASK | ARM_RIGHT_MASK)) != 0;
+  return branchL_ || branchR_;
 }
 
 // ==================================================================== encoder

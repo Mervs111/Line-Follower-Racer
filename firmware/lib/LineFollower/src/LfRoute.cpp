@@ -220,7 +220,7 @@ LfRouteState LineFollower::routeUpdate() {
         }
         break;
       }
-      bool left = (pattern_ & 0x0007) != 0, right = (pattern_ & 0x0E00) != 0;
+      bool left = branchL_, right = branchR_;  // sudah dikonfirmasi beberapa bacaan (BRANCH_CONFIRM)
       if (left || right) {
         // tengah persimpangan = y sensor lengan terdepan yang melihat + setengah lebar garis, di depan poros
         float y = 0;
@@ -242,8 +242,8 @@ LfRouteState LineFollower::routeUpdate() {
 
     case PH_CHECK: {
       // lurus tanpa PID (garis melintang mengacaukan posisi) sambil mengumpulkan cabang
-      brL_ |= (pattern_ & 0x0007) != 0;
-      brR_ |= (pattern_ & 0x0E00) != 0;
+      brL_ |= branchL_;
+      brR_ |= branchR_;
       if (!reached(Config::CHECK_MM, Config::APPROACH_PWM)) {
         straight();
         break;

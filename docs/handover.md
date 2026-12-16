@@ -33,6 +33,10 @@ Pesan pembuka yang disarankan:
   bagian itu tetap. Sudah di-flash 16/12 sore; kalibrasi geser 30 s semua sensor berhasil (angka di log 16/12). Sesudah
   upload, halaman web harus dimuat ulang (Ctrl+F5). Tombol bagian S1–S6 / S7–S12 dan uji jalan belum dicoba.
 
+- **Saringan noise sensor (16/12, disetujui user)**: nilai tengah 3 bacaan + cabang dikonfirmasi 3 bacaan berturut-turut. Di
+  simulator dengan lonjakan 0,02–0,5% per bacaan: kode lama lulus 10–20 dari 60, kode baru 60 dari 60. Belum di-flash
+  ke robot; noise robot asli belum diukur.
+
 - **Lomba IARC XII SD 9–10/01/2027.** Robot X1 sudah dirakit dari PCB tercetak (PCB sensor rev D ber-PTH, PCB utama
   tanpa PTH dari ELMECH), ban silikon Ø36 dipotong 19 mm di velg cetak, badan cetak lama.
 - **13/12 sore: OLED + board interface dibuang** (tombol ATAS terbaca terus, penyebab tidak dicari lagi). Robot
