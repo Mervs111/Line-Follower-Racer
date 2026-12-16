@@ -6,6 +6,11 @@ Entri terbaru di atas.
 
 ## 17/12/2026
 
+- **Hasil uji robot 17/12 masuk laporan dan PPT** (permintaan user). Laporan Google Doc: bagian baru "S. Hasil uji robot 17/12/2026" +
+  Tabel 2.23, Tabel 2.1 baris 7 ditambah bacaan video. Canva `DAHd57qvFCQ`: slide baru 20 "Hasil uji robot, 17 Desember 2026", slide 21
+  (status sasaran) baris kecepatan, simpang, dan garis hilang diperbarui, satu butir di kesimpulan, nomor slide sesudahnya digeser satu
+  (sekarang 30 slide). Garis hilang 0,10 / 0,12 / 0,11 s (video HP) ditulis dengan catatan "perlu diperiksa ulang" karena firmware baru
+  mematikan motor sesudah 1.000 ms. Slide 19 ("belum diterapkan") dan isi bagian Q laporan tidak diubah.
 - **Firmware: robot mengerem dan melambat di cabang sebelum belok** (permintaan user), perintah `rem <pwm>|off` + isian "Pelan di
   cabang" di menu Atur PID web (NVS `rem`, default 70, langsung tersimpan). Rute: rem aktif saat cabang pemicu terlihat (maks. 120 ms)
   → pelan ke tengah simpang → berhenti (maks. 150 ms) → putar. "Ikuti garis saja" (`followCorner()`) juga mengerem dan melambat selama
