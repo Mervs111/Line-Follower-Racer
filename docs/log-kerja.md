@@ -6,6 +6,13 @@ Entri terbaru di atas.
 
 ## 17/12/2026
 
+- **Semua sensor terbaca lagi, penyebab menurut user: GND jelek** (kabel GND di konektor 8 pin PCB sensor putus, sudah disambung). Bukti ukur: kaki 12
+  (GND) IC mux 3,4 V dan kaki 24 3,3 V, jadi IC tidak mendapat listrik. Kaki 14-15 juga sudah tidak nyambung sesudah heat blower, jadi
+  **dua hal berubah sekaligus**; rekaman pasangan sensor (2/6, 7/11, 8/12) sesudah perbaikan belum ada. Kalibrasi ulang dan rekaman CSV menyusul.
+- **OLED: garis ambang (threshold) di bar sensor** (permintaan user): garis putus-putus di 500 pada semua bar (layar utama, kalibrasi, Lihat sensor) dan
+  halaman ketiga di Lihat sensor = ambang tiap sensor dalam ADC, (putih + hitam) / 2 dari kalibrasi. Build `x1` lolos tanpa warning, tampilan dicek
+  di pratinjau OLED (galeri 28 layar; skenario kalibrasi disesuaikan ke 10 detik). Belum di-flash. Artifact pratinjau OLED belum diterbitkan ulang (tidak
+  terbuka dari akun yang dipakai sekarang).
 - **IC mux PCB sensor dipanasi heat blower oleh user** untuk melepas hubungan kaki 14-15; hasil ukurnya belum ada. Dibuat dua gambar titik ukur:
   `hardware/sensor-garis/cek-1-tanpa-listrik.png` (mode bunyi) dan `cek-2-menyala.png` (tegangan konektor PCB utama dan kaki IC).
 - **Sesudah presentasi: hasil belum diterima dosen, sensor harus dibetulkan supaya ada datanya** (info user). Disiapkan

@@ -96,7 +96,7 @@ static uint8_t routeLens[16];
 
 static CalibView calView = CAL_IDLE;
 static bool calOk = false;
-static uint8_t sensorPage = 0;
+static uint8_t sensorPage = 0;  // 0 = bar, 1 = angka 0-1000, 2 = ambang mentah tiap sensor
 
 static const char* const PID_LABELS[] = {"Kp", "Kd", "Kecepatan"};
 static uint8_t pidSel = 0;
@@ -225,7 +225,7 @@ static void handleInput(uint8_t b, uint32_t now) {
       break;
 
     case SCR_SENSOR:
-      if (b == BTN_UP || b == BTN_DOWN || b == BTN_NEXT) sensorPage ^= 1;
+      if (b == BTN_UP || b == BTN_DOWN || b == BTN_NEXT) sensorPage = (sensorPage + 1) % 3;
       if (b == BTN_BACK || b == BTN_OK) goTo(SCR_MENU, now);
       break;
 
@@ -391,6 +391,12 @@ static void drawSensorBars(int16_t yBottom, int16_t maxH) {
     if (h > 0) oled.drawBox(x, yBottom - h, 8, h);
   }
   oled.drawHLine(4, yBottom + 1, 120);
+  // Garis ambang putus-putus: bar yang melewatinya = sensor melihat garis. Warna 2 (XOR) supaya tetap terlihat di
+  // atas bar yang penuh. Ambang tiap sensor sudah disamakan oleh kalibrasi, jadi garisnya lurus.
+  const int16_t yTh = yBottom - (int32_t)Config::LINE_THRESHOLD * maxH / 1000;
+  oled.setDrawColor(2);
+  for (int16_t x = 1; x < 127; x += 4) oled.drawHLine(x, yTh, 2);
+  oled.setDrawColor(1);
 }
 
 static void drawHome(uint32_t now) {
@@ -486,18 +492,23 @@ static void drawSensor(uint32_t now) {
     oled.drawStr(3, 47, "S1");
     oled.drawStr(110, 47, "S12");
   } else {
+    const uint16_t* mn = robot.calibrationMin();
+    const uint16_t* mx = robot.calibrationMax();
     font(u8g2_font_5x7_tr);
     for (uint8_t i = 0; i < LineFollower::SENSOR_COUNT; i++) {
-      snprintf(buf, sizeof(buf), "%u:%u", i + 1, v[i]);
+      // halaman ambang: nilai ADC di antara putih dan hitam hasil kalibrasi, (putih + hitam) / 2
+      const uint32_t th = mn[i] + ((int32_t)mx[i] - mn[i]) * (int32_t)Config::LINE_THRESHOLD / 1000;
+      snprintf(buf, sizeof(buf), "%u:%u", i + 1, (unsigned)(sensorPage == 1 ? v[i] : th));
       oled.drawStr((i % 3) * 43, 13 + (i / 3) * 10, buf);
     }
   }
   font(u8g2_font_6x10_tr);
   int pos = robot.position();
-  if (robot.lineDetected()) snprintf(buf, sizeof(buf), "Pos %d", pos);
+  if (sensorPage == 2) snprintf(buf, sizeof(buf), robot.isCalibrated() ? "Ambang ADC" : "Belum kal.");
+  else if (robot.lineDetected()) snprintf(buf, sizeof(buf), "Pos %d", pos);
   else snprintf(buf, sizeof(buf), "Hilang %s", pos < 0 ? "<" : ">");
   oled.drawStr(0, 54, buf);
-  textRight(127, 54, sensorPage == 0 ? "^v:angka" : "^v:bar");
+  textRight(127, 54, sensorPage == 0 ? "^v:angka" : sensorPage == 1 ? "^v:ambang" : "^v:bar");
 }
 
 static void drawPid(uint32_t now) {

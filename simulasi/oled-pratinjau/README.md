@@ -6,8 +6,8 @@ yang sama dengan PlatformIO) dikompilasi ke WebAssembly dan dijalankan di browse
 
 - Halaman: https://claude.ai/artifact/5214jvQaMXbjTbSZEzdqfG (atau buka `oled-pratinjau.html` langsung di
   Chrome/Edge). 5 tombol bisa diklik / pakai keyboard, panel robot tiruan (baterai, kalibrasi, posisi garis, layar
-  gagal), pilihan warna modul OLED, dan galeri 27 layar (5 layar Wi-Fi / OTA ditambahkan 13/12).
-- `gambar/*.png`: 27 layar yang sama (128 × 64 diperbesar 4×), untuk dokumen.
+  gagal), pilihan warna modul OLED, dan galeri 28 layar (5 layar Wi-Fi / OTA ditambahkan 13/12).
+- `gambar/*.png`: 28 layar yang sama (128 × 64 diperbesar 4×), untuk dokumen.
 
 ## Isi
 

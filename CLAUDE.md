@@ -214,6 +214,8 @@ dan lepas) → Ø3,3 / sisi rata 1,0 + 3 rusuk penjepit** ujung r 1,40, blok uji
   https://claude.ai/artifact/PNojYiuq8fW5ogUY8qWuLw. Beda dari v18: klem jadi alur terbuka + tutup berbaut, ekor
   sasis −47,5 (celah strap), **skid cetak di bawah H1/H2 PCB sensor sebagai tumpuan depan selama ball caster belum
   punya ukuran** (belum dikonfirmasi user). Ukuran motor/pack dari model/listing: cetak uji dulu.
+- **17/12 (info user): sensor ngawur karena GND kabel 8 pin PCB sensor putus, sudah disambung, semua sensor terbaca**; kaki 14-15 mux juga sudah
+  lepas. Kalau sensor ngawur lagi, ukur GND dulu (kaki 12 IC mux harus 0 V; gambar `hardware/sensor-garis/cek-*.png`).
 - **Lampu sensor garis** (`mechanical/lampu-sensor/`, 16/12, permintaan user; belum dirakit): 12 LED putih 3 mm + R 220 Ω
   dari J1 pin 1/3 PCB sensor rev D, dudukan cetak dilem di depan PCB (robot 218,6 mm, ±14 g). Alasannya: 15/12 malam semua
   sensor membaca garis dengan baik saat disinari senter. Panduan https://claude.ai/artifact/7Y9KnTvGNTexvYtJM7ifk1.
