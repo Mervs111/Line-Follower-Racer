@@ -6,6 +6,11 @@ Entri terbaru di atas.
 
 ## 17/12/2026
 
+- **Dua slide baru di Canva `DAHd57qvFCQ` sesudah rancangan mekanik** (permintaan user): slide 11 "Spesifikasi lengkap robot" (dimensi, berat,
+  roda, ESP32, sensor, motor, driver, baterai) dan slide 13 "Perhitungan PWM motor" (duty 65/255 = 25,5%, 1,53 V; koreksi PD contoh 72/58;
+  kompensasi baterai 7,4 V → PWM 52; 0,5 m/s ≈ PWM 136 teori). Angka dari `RobotConfig.h`, `LineFollower.cpp`, dan laporan. Deck jadi 32 slide:
+  kecepatan dan torsi pindah ke slide 12, slide 12–30 lama menjadi 14–32. Naskah, audit + PDF, tanya jawab, dan pemetaan catatan di
+  `generator/bantu.js` ikut. Generator PPT dan laporan tidak ditambah.
 - **Isian laporan Google Doc yang kosong diselesaikan** (permintaan user): dasar angka sasaran 3 dan 4, tanda [cek], folder data, status lintasan dan
   logbook (Tabel 2.2), folder Drive dokumentasi (Lampiran E), dan peran Achmad Iqbal Adiputra = "Anggota" (sama dengan slide 2). Tabel 2.12, 2.16, 2.17,
   dan Lampiran F yang belum ada datanya ditulis "Belum direkap" / "Belum diuji" / "Belum dilakukan". Semua tanda kuning hilang; dicek dengan diff.

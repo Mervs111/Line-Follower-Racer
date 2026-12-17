@@ -9,11 +9,11 @@ mengukurnya.
 
 ### 1. Sensor rusak 16/12, tiba-tiba bisa 17/12
 
-- **Kenapa susah:** slide 18 bilang hubung singkat, slide 20 bilang robot sampai finish 10 dari 10, padahal tidak ada perbaikan solder yang berhasil.
+- **Kenapa susah:** slide 20 bilang hubung singkat, slide 22 bilang robot sampai finish 10 dari 10, padahal tidak ada perbaikan solder yang berhasil.
 - **Jawab:** "Ke-12 sensor lolos kalibrasi dan robot sampai finish 10 dari 10. Tetapi di rekaman pukul 02.54, nilai S6, S11, dan S12 masih kembar dengan
   S2, S7, dan S8, jadi hubung singkat di kaki 14 dan 15 belum bisa kami nyatakan hilang. Perbaikannya tetap kami lakukan."
 - **Jangan bilang:** "sudah kami perbaiki" atau "12 sensor sudah normal".
-- **Bukti:** slide 18–20, laporan bagian Q dan S (paragraf "Batasan data"), rekaman di `docs/data-uji/2026-12-17/`.
+- **Bukti:** slide 20–22, laporan bagian Q dan S (paragraf "Batasan data"), rekaman di `docs/data-uji/2026-12-17/`.
 
 ### 2. Garis hilang 0,11 detik, padahal batas di firmware 1 detik
 
@@ -21,7 +21,7 @@ mengukurnya.
 - **Jawab:** "Angka 0,11 detik dibaca dari video HP dan belum cocok dengan batas di firmware, jadi belum kami nyatakan lulus. Ujinya kami ulang, dan batas
   di firmware akan kami turunkan ke 500 milidetik."
 - **Jangan bilang:** "sudah lulus, 0,11 di bawah 0,5".
-- **Bukti:** slide 20 dan 21, Tabel 2.1 baris 7, Tabel 2.23.
+- **Bukti:** slide 22 dan 23, Tabel 2.1 baris 7, Tabel 2.23.
 
 ### 3. Kecepatannya berapa, dan lintasannya sepanjang apa?
 
@@ -31,7 +31,7 @@ mengukurnya.
 - **Kalau ditanya panjang lintasan:** "Masih pendek: 60, 45, 30, 50, dan 65 sentimeter. Ini uji awal untuk membuktikan robot mengikuti garis. Uji di
   lintasan panjang langkah berikutnya."
 - **Jangan bilang:** 0,58 m/s sebagai kecepatan robot (itu simulator dengan PWM 200), atau "10 dari 10" tanpa siap ditanya panjangnya.
-- **Bukti:** slide 11, 20, 21; Tabel 2.1 baris 2. **Cara menutup celahnya:** uji ulang di satu lintasan yang lebih panjang dan catat waktunya.
+- **Bukti:** slide 12, 22, 23; Tabel 2.1 baris 2. **Cara menutup celahnya:** uji ulang di satu lintasan yang lebih panjang dan catat waktunya.
 
 ### 4. Simpang cuma 2 dari 3
 
@@ -48,7 +48,7 @@ mengukurnya.
 - **Jawab:** "Belum terbukti di robot. Di CoppeliaSim dua rute lulus, berhenti 11 sampai 13 milimeter dari tujuan. Di robot rutenya menunggu encoder dan
   deteksi simpang beres."
 - **Yang harus dicek dulu:** buka Tes motor di halaman web, putar roda kiri dengan tangan, lihat angkanya naik banyak atau tidak.
-- **Bukti:** slide 7 dan 15, Tabel 2.1 baris 5, Tabel 2.8.
+- **Bukti:** slide 7 dan 17, Tabel 2.1 baris 5, Tabel 2.8.
 
 ### 6. Kenapa pakai senter, lalu kenapa tanpa senter juga bisa?
 
@@ -59,11 +59,11 @@ mengukurnya.
 - **Jangan bilang:** "sensornya jadi terlatih" atau "sensornya terbiasa". Sensor IR tidak punya memori. Yang tersimpan adalah angka kalibrasinya.
 - **Angka:** beda hitam dikurangi putih 1.545 (S5) sampai 2.574 (S9), batas OK di firmware 1.000.
 - **Kalau ditanya "jadi lampu wajib?":** "Belum terbukti. Kalibrasi tanpa senter belum kami bandingkan. LED kami siapkan sebagai cadangan."
-- **Bukti:** Tabel 2.24 dan 2.25, slide 20, `mechanical/lampu-sensor/`.
+- **Bukti:** Tabel 2.24 dan 2.25, slide 22, `mechanical/lampu-sensor/`.
 
 ### 7. OLED: dilepas atau dipakai?
 
-- **Kenapa susah:** laporan dan slide 5, 10, 16 menulis OLED dilepas 13/12, sedangkan laporan bagian S menulis OLED bekerja.
+- **Kenapa susah:** laporan dan slide 5, 10, 18 menulis OLED dilepas 13/12, sedangkan laporan bagian S menulis OLED bekerja.
 - **Jawab:** "OLED sudah berfungsi lagi pada 17/12, tetapi kontrol utamanya tetap halaman web."
 - **Awas:** tinggi ±37 mm dan massa ±315 g dihitung **tanpa** OLED dan board interface. Kalau keduanya terpasang, perkiraannya 52,4 mm dan ±336 g, dan
   dengan empat pemberat ±357 g, lewat batas lomba 350 g. **Timbang robotnya** kalau ada timbangan.
@@ -91,15 +91,16 @@ mengukurnya.
 - **Jawab:** "Biaya lulus berdasarkan RAB Rp937.390. Belanja sebenarnya masih kami rekap dari nota. Kalau lewat Rp1.000.000, statusnya kami ubah. Sasaran kinerja
   belum kami sebut lulus karena pedoman meminta bukti ukur di robot."
 - **Jangan bilang:** "total belanja kami Rp937.390".
-- **Bukti:** slide 21 dan 24, Tabel 2.1, Tabel 2.12.
+- **Bukti:** slide 23 dan 26, Tabel 2.1, Tabel 2.12.
 
 ## B. Angka yang sering membuat bingung
 
 | Angka | Jawaban satu kalimat |
 |---|---|
 | Baterai lemah 3,2 V dan 3,4 V per sel | 3,2 adalah target motor mati, belum diuji; 3,4 (6,8 V total) adalah peringatan yang sudah ada di firmware |
-| Percepatan 1,8 m/s² (slide 11) dan 0,8 m/s² (slide 25) | 1,8 dipakai untuk memilih motor supaya ada cadangan; 0,8 batas di firmware supaya hidung robot tidak terangkat |
+| Percepatan 1,8 m/s² (slide 12) dan 0,8 m/s² (slide 27) | 1,8 dipakai untuk memilih motor supaya ada cadangan; 0,8 batas di firmware supaya hidung robot tidak terangkat |
 | Daya 4,67 W, lama pakai 4,3 jam | Hitungan dari arus di datasheet, belum diukur di robot |
+| PWM 65 = 25,5% = ±1,53 V (slide 13) | 65 ÷ 255 × 6 V; hitungan, belum diukur. Angka 100 di contoh koreksi belok hanya contoh, bukan hasil ukur |
 | Torsi 0,125 kgf·cm | Kebutuhan tiap roda, sudah dikali faktor keamanan 2; motor mampu 0,20 menurut penjual |
 | Massa ±315 g | Jumlah perkiraan tiap komponen, belum ditimbang |
 | 47% harga kit | RAB bahan dibanding harga jual kit; tenaga kerja tidak termasuk |
@@ -117,11 +118,11 @@ sensor jarak. Kalau angka 3,3 V yang dulu tertulis di baris 8 memang hasil ukur,
 | Tempat | Masalah | Saran |
 |---|---|---|
 | Laporan Gambar 1.3 dan penjelasannya | Masih memakai tombol dan OLED | Tambah satu kalimat: rancangan alur awal, program sekarang di Gambar 2.1 |
-| Slide 23, uji coba oleh pengguna 50% | Jadwalnya 21–25/12 dan belum ada hasil uji tertulis | Sepakati satu contoh kegiatan yang sudah dilakukan |
-| Slide 14, 29 blok Mind+ | Belum pernah dicoba di aplikasi Mind+ | Katakan apa adanya; tunjukkan simulator web |
+| Slide 25, uji coba oleh pengguna 50% | Jadwalnya 21–25/12 dan belum ada hasil uji tertulis | Sepakati satu contoh kegiatan yang sudah dilakukan |
+| Slide 16, 29 blok Mind+ | Belum pernah dicoba di aplikasi Mind+ | Katakan apa adanya; tunjukkan simulator web |
 | Laporan, kantong pemberat "wajib diisi" | Belum ada catatan 4 mur M8 sudah dipasang | Cek robotnya sebelum tampil |
 
-Slide 25 juga sudah dibetulkan: baris baterai terkuras sekarang menulis "rencana pemutusan firmware".
+Slide 27 juga sudah dibetulkan: baris baterai terkuras sekarang menulis "rencana pemutusan firmware".
 
 **Isian laporan:** semua tanda kuning sudah hilang (17/12). Yang masih menunggu kelompok: NIP dosen pembimbing (disediakan titik-titik), realisasi belanja dari
 nota (Tabel 2.12 tertulis "Belum direkap"), dan berita acara yang sudah ditandatangani. Tabel 2.16 dan uji SOP oleh orang luar tertulis apa adanya: belum
@@ -139,7 +140,7 @@ dilakukan.
 | Anggota | Nomor di bagian A (sesuai pembagian slide usulan) |
 |---|---|
 | Achmad Iqbal Adiputra | 7, 10, dan tabel B baris massa serta 47% |
-| Fernandy Raditya Wardhana | 8, 9, 3, dan tabel B baris percepatan serta torsi |
+| Fernandy Raditya Wardhana | 8, 9, 3, dan tabel B baris percepatan, torsi, serta PWM |
 | Adhityanoval Dewa Mahendra | 9, 5, 6, dan tabel B baris daya serta saringan noise |
 | Mararevi Subagyo | 1–5 dan 10 |
 | **Semua** | **1, 2, dan 3** |

@@ -348,9 +348,9 @@ Penguji menunjuk satu anggota secara acak. Tiap orang menguasai bloknya sendiri 
 | Anggota | Blok sendiri (usulan) | Nomor yang dilatih juga |
 |---|---|---|
 | Achmad Iqbal Adiputra | Slide 1–6 | 1–5, 18, 19 |
-| Fernandy Raditya Wardhana | Slide 7–11 | 1–5, 21, 22, 25 |
-| Adhityanoval Dewa Mahendra | Slide 12–16 | 1–5, 6, 8, 17 |
-| Mararevi Subagyo | Slide 17–27 | 14, 18, 22, 30 |
+| Fernandy Raditya Wardhana | Slide 7–13 | 1–5, 21, 22, 25 |
+| Adhityanoval Dewa Mahendra | Slide 14–18 | 1–5, 6, 8, 17 |
+| Mararevi Subagyo | Slide 19–29 | 14, 18, 22, 30 |
 
 ## Data yang belum ada: jawab "belum diukur", jangan menebak
 

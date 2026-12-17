@@ -1,6 +1,6 @@
 # Naskah bicara presentasi akhir LFM X1 (17/12/2026)
 
-Pegangan untuk 27 slide + lampiran A–C, target **±15 menit**, lalu tanya jawab (`tanya-jawab.md`). Tiap slide berisi:
+Pegangan untuk 29 slide + lampiran A–C, target **±16 menit**, lalu tanya jawab (`tanya-jawab.md`). Tiap slide berisi:
 kalimat yang diucapkan, satu angka kunci, dan **asal angka** (dibaca kalau dosen bertanya "angka ini dari mana?", tidak
 ikut waktu bicara). Kalimat boleh diganti gaya sendiri, asal angkanya tetap. **[...]** = aksi pembicara atau isian.
 
@@ -14,18 +14,18 @@ Dibagi blok berurutan supaya pergantian hanya tiga kali. Waktu dihitung dari jum
 | Blok | Slide | Pembicara | Isi | Waktu |
 |---|---|---|---|---|
 | 1 | 1–6 | Achmad Iqbal Adiputra | Pembuka, latar belakang, reverse engineering, arsitektur | 3:05 |
-| 2 | 7–11 | Fernandy Raditya Wardhana | Kendali, diagram alir, PCB, mekanik, kecepatan dan torsi | 3:10 |
-| 3 | 12–16 | Adhityanoval Dewa Mahendra | Daya dan baterai, firmware, blok, simulasi, uji per bagian | 3:05 |
-| 4 | 17–27 | Mararevi Subagyo | Kendala sensor, uji robot, status, anggaran, risiko, penutup | 5:45 |
-| | | | **Total** | **15:05** |
+| 2 | 7–13 | Fernandy Raditya Wardhana | Kendali, diagram alir, PCB, mekanik, spesifikasi, kecepatan, torsi, PWM | 4:20 |
+| 3 | 14–18 | Adhityanoval Dewa Mahendra | Daya dan baterai, firmware, blok, simulasi, uji per bagian | 3:05 |
+| 4 | 19–29 | Mararevi Subagyo | Kendala sensor, uji robot, status, anggaran, risiko, penutup | 5:45 |
+| | | | **Total** | **16:15** |
 
 Kalau Mararevi ingin membuka sebagai project manager: Mararevi membawakan slide 1–2, Iqbal mulai dari slide 3.
 
 ## Sebelum tampil
 
 - [ ] Slide 2: peran tiap anggota ada di Lampiran A laporan (Achmad Iqbal Adiputra tertulis "Anggota"). Sebutkan bagian yang dikerjakan masing-masing.
-- [ ] Slide 15: video `simulasi/hasil/coppeliasim_slide.mp4` tersimpan di laptop, jangan bergantung internet.
-- [ ] Slide 18: bawa multimeter. Ukur **hambatan kaki 14–15 dalam ohm** dengan robot mati; baru "berbunyi" yang tercatat,
+- [ ] Slide 17: video `simulasi/hasil/coppeliasim_slide.mp4` tersimpan di laptop, jangan bergantung internet.
+- [ ] Slide 20: bawa multimeter. Ukur **hambatan kaki 14–15 dalam ohm** dengan robot mati; baru "berbunyi" yang tercatat,
       nilai ohmnya belum. Ukur juga dengan kabel J1 dilepas, supaya pasti hubung singkatnya ada di papan sensor.
 - [ ] Buka `simulasi/simulator-web/simulator.html` di laptop, siap diserahkan ke penguji.
 - [ ] Ukur kaki 14–15 sebelum robot dinyalakan. Kalau masih terhubung, jangan menyalakan robot lama-lama: GPIO33 tersambung ke ground.
@@ -188,12 +188,32 @@ dengan pemberat di hidung, dari batas 350 gram. Angka massa ini dari perhitungan
 
 ## Slide 11
 
+**Spesifikasi lengkap robot** · Fernandy Raditya Wardhana · 0:30
+
+Ini ringkasan spesifikasinya. Robot kami panjangnya 20,7 sentimeter, lebarnya 11,7, dan beratnya sekitar 315 gram tanpa
+pemberat. Rodanya berdiameter 36 milimeter. Otaknya ESP32, matanya dua belas sensor garis, penggeraknya dua motor N20 500 RPM, dan sumber
+dayanya dua baterai 18650 yang dirangkai seri, 7,4 volt 3.000 miliampere-jam.
+
+**Angka kunci:** 206,6 × 117 × ±37 mm, ±315 g.
+
+**Asal angka:**
+- Dimensi dan berat: "Sama dengan slide 10. Dimensi dari model 3D, berat dari jumlah perkiraan tiap komponen, belum ditimbang."
+- Lebar 117 milimeter: "Jarak tengah roda 98 ditambah lebar satu ban 19."
+- Keliling roda 113 milimeter: "3,14 dikali diameter 36. Jadi satu putaran roda memajukan robot 11,3 sentimeter."
+- 240 MHz, 2 inti, ADC 12 bit: "Dari datasheet ESP32. Dua belas bit artinya 2 pangkat 12 = 4.096 tingkat, jadi 0 sampai 4.095."
+- 500 RPM, 30 : 1, 0,20 kgf·cm: "Data penjual motor."
+- 1,2 ampere: "Arus terus-menerus tiap kanal menurut datasheet TB6612FNG."
+- 8,4 volt dan 22,2 watt-jam: "Dua sel kali 4,2 volt saat penuh. Energinya 7,4 volt dikali 3 ampere-jam; yang dipakai 90 persen, jadi 20 watt-jam
+  di slide 14."
+
+## Slide 12
+
 **Perhitungan kecepatan dan torsi** · Fernandy Raditya Wardhana · 0:45
 
 Perhitungan ini memastikan motornya cukup. Kecepatan maksimum adalah keliling roda dikali putaran motor, hasilnya 0,94
 meter per detik. Untuk sasaran 0,5 meter per detik, motor cukup berputar 265 RPM, atau 53 persen, jadi masih ada cadangan
 untuk koreksi. Torsi yang dibutuhkan tiap roda 0,125 kilogram-gaya sentimeter, sudah termasuk faktor keamanan dua. Motornya
-sanggup 0,20, jadi 1,6 kali kebutuhan. Berikutnya Adhityanoval akan menjelaskan daya dan baterainya.
+sanggup 0,20, jadi 1,6 kali kebutuhan.
 
 **Angka kunci:** 0,94 m/s dan torsi 1,6 kali kebutuhan.
 
@@ -208,7 +228,29 @@ sanggup 0,20, jadi 1,6 kali kebutuhan. Berikutnya Adhityanoval akan menjelaskan 
 - 0,20 kgf·cm dan 1,6 kali: "0,20 torsi rated dari penjual. 0,20 dibagi 0,125 sama dengan 1,6."
 - Asumsi: "Hambatan gulir 0,02 masih asumsi, dan massa 0,34 kilogram dibulatkan dari 335 gram."
 
-## Slide 12
+## Slide 13
+
+**Perhitungan PWM motor** · Fernandy Raditya Wardhana · 0:40
+
+Kecepatan motor diatur dengan PWM, yaitu menyalakan dan mematikan motor 20.000 kali per detik. Nilainya 0 sampai 255. Waktu
+uji kami memakai 65, artinya motor menyala 25,5 persen dari waktu, setara 1,53 volt. Untuk belok, koreksi PD ditambahkan ke
+roda kiri dan dikurangkan dari roda kanan. Contohnya, garis ada di kanan dengan nilai 100, koreksinya 7, jadi roda kiri 72 dan
+roda kanan 58, dan robot belok ke kanan. Berikutnya Adhityanoval akan menjelaskan daya dan baterainya.
+
+**Angka kunci:** PWM 65 = 25,5% = ±1,53 V.
+
+**Asal angka:**
+- 255: "Nilai terbesar 8 bit, 2 pangkat 8 dikurangi 1."
+- 65, Kp 0,07, dan Kd 3,5: "Pengaturan yang dipakai saat uji robot 17 Desember."
+- 25,5 persen dan 1,53 volt: "65 dibagi 255, lalu dikali 6 volt, tegangan nominal motor. Ini hitungan, belum diukur dengan multimeter."
+- 50 mikrodetik: "Satu detik dibagi 20.000."
+- 52: "Baterai saat uji 7,4 volt, lebih tinggi dari 6 volt. Jadi firmware mengirim 65 dikali 6 dibagi 7,4 = 52,7, pecahannya dibuang. 52 dibagi 255
+  dikali 7,4 volt = 1,51 volt, hampir sama dengan 1,53."
+- 100 dan 0: "Angka contoh supaya mudah dihitung, bukan hasil ukur."
+- 136: "0,5 dibagi 0,94 dikali 255. Ini teori tanpa beban, jadi PWM di robot bisa perlu lebih besar. Kecepatan robot belum terukur."
+- Kalau ditanya kenapa 20 kHz: "Di atas batas pendengaran manusia, jadi motor tidak berdenging."
+
+## Slide 14
 
 **Perhitungan daya dan baterai** · Adhityanoval Dewa Mahendra · 0:40
 
@@ -227,7 +269,7 @@ jam. Kapasitas 3.000 miliampere-jam kami pilih karena untuk tiga jam beban berat
 - 2.100 mAh: "4,67 watt dikali 3 jam, dibagi 7,4 volt kali 0,9. Cadangannya 1,4 kali, dan masih di bawah batas lomba 4.000."
 - Yang belum diukur: "Arus robot dan kapasitas asli sel belum kami ukur."
 
-## Slide 13
+## Slide 15
 
 **Firmware dan halaman kontrol web** · Adhityanoval Dewa Mahendra · 0:35
 
@@ -244,7 +286,7 @@ saringan ini belum diuji di robot.
 - 3 bacaan: "Saringannya mengambil nilai tengah dari tiga bacaan, dan persimpangan baru diakui setelah tiga bacaan berturut-turut."
 - 192.168.4.1: "Alamat halaman web robot di hotspot-nya sendiri."
 
-## Slide 14
+## Slide 16
 
 **Pemrograman blok dan simulator web** · Adhityanoval Dewa Mahendra · 0:35
 
@@ -258,7 +300,7 @@ tiruan. Blok Mind+ dan pengiriman program blok ke robot belum kami uji langsung.
 - 29 dan 18 blok: "Jumlah blok yang kami buat. Daftarnya ada di panduan blok dan di halaman simulator."
 - 10 contoh program: "Sepuluh contoh di simulator kami jalankan lagi 16 Desember, semuanya lulus."
 
-## Slide 15
+## Slide 17
 
 **Hasil simulasi** · Adhityanoval Dewa Mahendra · 0:40
 
@@ -275,7 +317,7 @@ tetapi belum membuktikan kinerja robot aslinya.
 - 30 milimeter: "Sasaran keenam kami. Lebih kecil dari kubus lomba 40 milimeter, supaya kubus tetap di depan robot."
 - 25 dari 25: "Uji 2D, lima kecepatan dari 0,3 sampai 0,7 meter per detik, masing-masing lima kali dengan gangguan acak berbeda."
 
-## Slide 16
+## Slide 18
 
 **Realisasi robot dan uji per bagian** · Adhityanoval Dewa Mahendra · 0:35
 
@@ -292,7 +334,7 @@ Mararevi.
   firmware menjadi 110 banding 10."
 - Velg: "Lubang as 3,25 milimeter masih longgar. Versi berikutnya 3,3 milimeter dengan tiga rusuk penjepit, belum dicetak."
 
-## Slide 17
+## Slide 19
 
 **Uji awal di robot** · Mararevi Subagyo · 0:45
 
@@ -310,7 +352,7 @@ yang sama, padahal jaraknya 32 milimeter dan garisnya cuma 20 milimeter.
 - 32 milimeter: "S7 ke S11 ada empat jarak, masing-masing 8 milimeter."
 - 0 sampai 1000: "Nilai sesudah kalibrasi. Nol berarti putih, seribu berarti hitam."
 
-## Slide 18
+## Slide 20
 
 **Kendala sensor: penyebab** · Mararevi Subagyo · 0:35
 
@@ -328,7 +370,7 @@ MUX_S2, terhubung singkat ke kaki 15, yaitu ground. Akibatnya, hanya enam dari d
 - Bit S2 bernilai 4: "Bit pemilih bernilai 1, 2, 4, dan 8. Jadi kanal 12 tanpa bit 4 menjadi kanal 8."
 - 6 sensor: "S1, S2, S7, S8, S9, dan S10. S5, S6, S11, dan S12 hanya salinan, S3 dan S4 membaca kanal kosong."
 
-## Slide 19
+## Slide 21
 
 **Kendala sensor: solusi dan rencana penerapan** · Mararevi Subagyo · 0:45
 
@@ -349,7 +391,7 @@ dan 15 tetap akan kami perbaiki.
 - Papan pengganti: "Namanya PCB sensor THT revisi A. Pemeriksaan desainnya 0 error, dan hanya butuh 8 via."
 - Tanggal selesai: "[Sepakati dulu. Belum ditetapkan kelompok.]"
 
-## Slide 20
+## Slide 22
 
 **Hasil uji robot, 17 Desember** · Mararevi Subagyo · 0:30
 
@@ -369,7 +411,7 @@ seratus detik, tetapi angka ini masih kami periksa ulang karena tidak cocok deng
 - 0,11 detik: "Rata-rata 0,10, 0,12, dan 0,11 detik, dibaca dari video HP."
 - PWM 65: "Skalanya 0 sampai 255. Kami pakai pelan dulu supaya aman; kecepatannya belum kami ukur."
 
-## Slide 21
+## Slide 23
 
 **Status sasaran** · Mararevi Subagyo · 0:25
 
@@ -385,7 +427,7 @@ dan perhitungan tidak bisa menggantikan pengujian robot.
   hilang, dan baterai lemah."
 - Angka pendukung: "Semua angka simulasi di tabel ini hanya pendukung, bukan hasil ukur."
 
-## Slide 22
+## Slide 24
 
 **WBS (1/2)** · Mararevi Subagyo · 0:15
 
@@ -397,7 +439,7 @@ dan mekanik.
 **Asal angka:**
 - 100%: "Rata-rata sub-pekerjaan di WBS. Semua sub-pekerjaan di dua tahap itu sudah selesai."
 
-## Slide 23
+## Slide 25
 
 **WBS (2/2)** · Mararevi Subagyo · 0:20
 
@@ -410,7 +452,7 @@ separuh. Laporan, manual, dan arsip desain masih kami lengkapi.
 - 92%: "Rata-rata lima kelompok pekerjaan implementasi: 100, 93, 82, 95, dan 92 persen."
 - 50%: "Isian kemajuan kelompok. Ujinya sudah dimulai, tetapi belum ada yang memenuhi target dan harus diulang."
 
-## Slide 24
+## Slide 26
 
 **Anggaran dan jadwal (WBS)** · Mararevi Subagyo · 0:40
 
@@ -427,7 +469,7 @@ yang tersisa paling besar adalah mengulang pengujian sasaran setelah sensor dipe
 - Persen di WBS (kalau tampil di slide): "Persen itu isian kemajuan dari kelompok, bukan hasil uji sasaran."
 - Nomor pekan: "Di laporan, pekan satu dihitung dari 31 Agustus. Di spreadsheet WBS, minggu satu dihitung dari 21 September."
 
-## Slide 25
+## Slide 27
 
 **Analisis bahaya** · Mararevi Subagyo · 0:35
 
@@ -444,7 +486,7 @@ terjadi pada kami. Sebagian pencegahan sudah terpasang, tetapi untuk ketiganya b
 - Skor 1 sampai 10: "Skornya penilaian kami dari kejadian selama pengerjaan. Sepuluh berarti paling parah, paling sering, atau
   paling sulit dideteksi."
 
-## Slide 26
+## Slide 28
 
 **Kesimpulan dan langkah berikutnya** · Mararevi Subagyo · 0:35
 
@@ -458,7 +500,7 @@ sensor, lalu menjalankan robot tiga kali berturut-turut. Setelah itu robot kami 
 - 3 kali: "Syarat butir 5 di pedoman PjBL, harus berturut-turut tanpa perbaikan di antaranya."
 - 9 dan 10 Januari 2027: "Jadwal lomba IARC Smart Robotics tingkat SD."
 
-## Slide 27
+## Slide 29
 
 **Terima kasih** · Mararevi Subagyo · 0:20
 
