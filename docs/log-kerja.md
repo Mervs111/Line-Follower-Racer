@@ -6,6 +6,8 @@ Entri terbaru di atas.
 
 ## 17/12/2026
 
+- **IC mux PCB sensor dipanasi heat blower oleh user** untuk melepas hubungan kaki 14-15; hasil ukurnya belum ada. Dibuat dua gambar titik ukur:
+  `hardware/sensor-garis/cek-1-tanpa-listrik.png` (mode bunyi) dan `cek-2-menyala.png` (tegangan konektor PCB utama dan kaki IC).
 - **Sesudah presentasi: hasil belum diterima dosen, sensor harus dibetulkan supaya ada datanya** (info user). Disiapkan
   `docs/data-uji/panduan-uji-perbaikan.md` (rekam sebelum/sesudah, bereskan kaki 14-15 mux, uji resistor LED di satu sensor, uji jalan) dan
   `docs/data-uji/olah_rekam.py` (CSV rekaman web menjadi tabel + grafik, mendeteksi sensor yang hanya menyalin sensor lain). Dicoba pada rekaman
