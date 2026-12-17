@@ -6,6 +6,11 @@ Entri terbaru di atas.
 
 ## 17/12/2026
 
+- **Sesudah presentasi: hasil belum diterima dosen, sensor harus dibetulkan supaya ada datanya** (info user). Disiapkan
+  `docs/data-uji/panduan-uji-perbaikan.md` (rekam sebelum/sesudah, bereskan kaki 14-15 mux, uji resistor LED di satu sensor, uji jalan) dan
+  `docs/data-uji/olah_rekam.py` (CSV rekaman web menjadi tabel + grafik, mendeteksi sensor yang hanya menyalin sensor lain). Dicoba pada rekaman
+  17/12: S6 = S2, S11 = S7, S12 = S8, jadi **6 dari 12 sensor** yang benar-benar dibaca. Usul teman user (resistor LED di bawah 100 ohm) belum
+  diuji: 68 ohm = 56 mA, melewati batas 50 mA; saran 150 atau 110 ohm (tumpuk 470 / 220 ohm di atas 220 ohm), dan hanya sesudah mux beres.
 - **Slide kendala baru di Canva `DAHd57qvFCQ`** (permintaan user): slide 19 "Kendala jadwal dan perencanaan", sesudah realisasi robot. Kiri: PCB utama
   dicetak ulang karena tempat cetak tidak menyediakan PTH, perakitan mundur ±1 minggu (01/12 ke 08/12, dari logbook). Kanan: PCB sensor dirancang
   tanpa LED yang menyinari lantai, hanya LED inframerah bawaan QRE1113GR; gantinya (12 LED putih) sudah dirancang, belum dicetak. Deck jadi 33 slide,

@@ -1,6 +1,7 @@
 # Data uji robot
 
-Data mentah dari robot, dirujuk laporan (bagian S dan Lampiran E).
+Data mentah dari robot, dirujuk laporan (bagian S dan Lampiran E). Cara mengambil data baru: `panduan-uji-perbaikan.md`; mengolahnya menjadi
+tabel dan grafik: `olah_rekam.py`.
 
 ## 2026-12-17
 
