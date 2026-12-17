@@ -258,7 +258,7 @@ odejs` ke PATH.
   bicara, 30 tanya jawab. Arahan dosen: **semua angka yang tampil di slide wajib ada penjelasan asalnya**; kendala sensor
   disampaikan sebagai "solusi sudah ditemukan, belum diterapkan". .pptx tidak masuk repo. **Versi Canva yang bisa diedit:**
   https://www.canva.com/design/DAHd57qvFCQ/edit (DAHd5-pMMCk = cadangan berupa gambar; sejak 17/12 Canva
-  32 slide, slide 11 spesifikasi dan 13 perhitungan PWM hanya ada di Canva, nomor di naskah/audit mengikuti Canva). **Laporan Google Doc: jangan diubah dulu
+  33 slide, slide 11 spesifikasi, 13 perhitungan PWM, dan 19 kendala jadwal + perencanaan hanya ada di Canva, nomor di naskah/audit mengikuti Canva). **Laporan Google Doc: jangan diubah dulu
   (info user 16/12 malam, anggota lain sedang menambah isinya); tanya user sebelum menyentuhnya lagi.**
 - Belum ikut rancangan terkini: `docs/skematik-v1.md`, `docs/minsys-v1.md`, `docs/gen_rab_pemeliharaan.py`,
   generator `hardware/tools/`.

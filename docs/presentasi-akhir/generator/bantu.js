@@ -26,8 +26,8 @@ try {
     notes[parseInt(x)] = x.split('\n').slice(1).join('\n').replace(/[*_`#|]/g, '').trim();
   });
 } catch (e) { /* tanpa catatan */ }
-// Nomor di naskah mengikuti Canva: slide 11 (spesifikasi) dan 13 (PWM) hanya ada di sana, jadi nomor deck ini digeser.
-const noNaskah = n => n <= 10 ? n : n === 11 ? 12 : n + 2;
+// Nomor di naskah mengikuti Canva: slide 11 (spesifikasi), 13 (PWM), dan 19 (kendala jadwal) hanya ada di sana, jadi nomor deck ini digeser.
+const noNaskah = n => n <= 10 ? n : n === 11 ? 12 : n <= 16 ? n + 2 : n + 3;
 const note = s => { const t = notes[noNaskah(no.n)]; if (t) s.addNotes(t); };
 
 // Slide isi; src = baris "Asal angka" (arahan dosen: semua angka yang tampil harus ada penjelasannya)

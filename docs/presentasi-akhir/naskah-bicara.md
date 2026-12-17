@@ -1,6 +1,6 @@
 # Naskah bicara presentasi akhir LFM X1 (17/12/2026)
 
-Pegangan untuk 29 slide + lampiran A–C, target **±16 menit**, lalu tanya jawab (`tanya-jawab.md`). Tiap slide berisi:
+Pegangan untuk 30 slide + lampiran A–C, target **±17 menit**, lalu tanya jawab (`tanya-jawab.md`). Tiap slide berisi:
 kalimat yang diucapkan, satu angka kunci, dan **asal angka** (dibaca kalau dosen bertanya "angka ini dari mana?", tidak
 ikut waktu bicara). Kalimat boleh diganti gaya sendiri, asal angkanya tetap. **[...]** = aksi pembicara atau isian.
 
@@ -16,8 +16,8 @@ Dibagi blok berurutan supaya pergantian hanya tiga kali. Waktu dihitung dari jum
 | 1 | 1–6 | Achmad Iqbal Adiputra | Pembuka, latar belakang, reverse engineering, arsitektur | 3:05 |
 | 2 | 7–13 | Fernandy Raditya Wardhana | Kendali, diagram alir, PCB, mekanik, spesifikasi, kecepatan, torsi, PWM | 4:20 |
 | 3 | 14–18 | Adhityanoval Dewa Mahendra | Daya dan baterai, firmware, blok, simulasi, uji per bagian | 3:05 |
-| 4 | 19–29 | Mararevi Subagyo | Kendala sensor, uji robot, status, anggaran, risiko, penutup | 5:45 |
-| | | | **Total** | **16:15** |
+| 4 | 19–30 | Mararevi Subagyo | Kendala jadwal dan sensor, uji robot, status, anggaran, risiko, penutup | 6:30 |
+| | | | **Total** | **17:00** |
 
 Kalau Mararevi ingin membuka sebagai project manager: Mararevi membawakan slide 1–2, Iqbal mulai dari slide 3.
 
@@ -25,7 +25,7 @@ Kalau Mararevi ingin membuka sebagai project manager: Mararevi membawakan slide 
 
 - [ ] Slide 2: peran tiap anggota ada di Lampiran A laporan (Achmad Iqbal Adiputra tertulis "Anggota"). Sebutkan bagian yang dikerjakan masing-masing.
 - [ ] Slide 17: video `simulasi/hasil/coppeliasim_slide.mp4` tersimpan di laptop, jangan bergantung internet.
-- [ ] Slide 20: bawa multimeter. Ukur **hambatan kaki 14–15 dalam ohm** dengan robot mati; baru "berbunyi" yang tercatat,
+- [ ] Slide 21: bawa multimeter. Ukur **hambatan kaki 14–15 dalam ohm** dengan robot mati; baru "berbunyi" yang tercatat,
       nilai ohmnya belum. Ukur juga dengan kabel J1 dilepas, supaya pasti hubung singkatnya ada di papan sensor.
 - [ ] Buka `simulasi/simulator-web/simulator.html` di laptop, siap diserahkan ke penguji.
 - [ ] Ukur kaki 14–15 sebelum robot dinyalakan. Kalau masih terhubung, jangan menyalakan robot lama-lama: GPIO33 tersambung ke ground.
@@ -323,7 +323,7 @@ tetapi belum membuktikan kinerja robot aslinya.
 
 Ini robot yang sudah kami rakit. Kami mengujinya per bagian sejak 4 Desember. ESP32 menyala, kedua motor berputar, dan robot
 sudah bisa dikemudikan dari halaman web. Kami menemukan lima masalah yang sudah diatasi, misalnya motor kiri yang berputar
-terbalik. Yang belum selesai ada dua: velg yang masih longgar di as motor, dan papan sensor. Bagian sensor akan dijelaskan
+terbalik. Yang belum selesai ada dua: velg yang masih longgar di as motor, dan papan sensor. Kendalanya akan dijelaskan
 Mararevi.
 
 **Angka kunci:** 5 masalah sudah diatasi, 2 belum.
@@ -335,6 +335,27 @@ Mararevi.
 - Velg: "Lubang as 3,25 milimeter masih longgar. Versi berikutnya 3,3 milimeter dengan tiga rusuk penjepit, belum dicetak."
 
 ## Slide 19
+
+**Kendala jadwal dan perencanaan** · Mararevi Subagyo · 0:45
+
+Ada dua kendala besar selama pengerjaan. Pertama, jadwal kami mundur karena PCB utama harus dicetak ulang. Rancangan awal kami memakai PTH,
+yaitu lubang yang dindingnya berlapis tembaga, sedangkan tempat cetaknya tidak menyediakan itu. Papannya kami rancang ulang tanpa PTH, dan
+perakitannya mundur sekitar satu minggu. Kedua, kami salah merencanakan komponen di PCB sensor: tidak ada LED yang menyinari lantai.
+Akibatnya garis sulit terbaca, dan kalibrasinya harus dibantu senter. Gantinya sudah kami rancang dengan dua belas LED menghadap ke
+bawah, tetapi belum dicetak.
+
+**Angka kunci:** perakitan mundur ±1 minggu.
+
+**Asal angka:**
+- ±1 minggu: "Mulai menyolder PCB pertama 1 Desember, PCB utama pengganti baru kami ambil 8 Desember. Tanggalnya dari logbook."
+- 51 via: "Jumlah lubang penghubung sisi atas dan bawah di berkas PCB utama. Karena tidak berlapis tembaga, masing-masing diisi kawat dan disolder di
+  dua sisi."
+- 12 LED: "Satu LED untuk tiap sensor."
+- Kalau ditanya "QRE1113 kan sudah punya LED?": "Betul, ada LED inframerah kecil di dalamnya. Di robot kami itu belum cukup: garis baru terbaca
+  jelas setelah disinari senter."
+- Kalau ditanya "tanpa senter kok tetap sampai finish?": "Karena batas putih dan hitamnya sudah disimpan saat kalibrasi dengan senter."
+
+## Slide 20
 
 **Uji awal di robot** · Mararevi Subagyo · 0:45
 
@@ -352,7 +373,7 @@ yang sama, padahal jaraknya 32 milimeter dan garisnya cuma 20 milimeter.
 - 32 milimeter: "S7 ke S11 ada empat jarak, masing-masing 8 milimeter."
 - 0 sampai 1000: "Nilai sesudah kalibrasi. Nol berarti putih, seribu berarti hitam."
 
-## Slide 20
+## Slide 21
 
 **Kendala sensor: penyebab** · Mararevi Subagyo · 0:35
 
@@ -370,7 +391,7 @@ MUX_S2, terhubung singkat ke kaki 15, yaitu ground. Akibatnya, hanya enam dari d
 - Bit S2 bernilai 4: "Bit pemilih bernilai 1, 2, 4, dan 8. Jadi kanal 12 tanpa bit 4 menjadi kanal 8."
 - 6 sensor: "S1, S2, S7, S8, S9, dan S10. S5, S6, S11, dan S12 hanya salinan, S3 dan S4 membaca kanal kosong."
 
-## Slide 21
+## Slide 22
 
 **Kendala sensor: solusi dan rencana penerapan** · Mararevi Subagyo · 0:45
 
@@ -391,7 +412,7 @@ dan 15 tetap akan kami perbaiki.
 - Papan pengganti: "Namanya PCB sensor THT revisi A. Pemeriksaan desainnya 0 error, dan hanya butuh 8 via."
 - Tanggal selesai: "[Sepakati dulu. Belum ditetapkan kelompok.]"
 
-## Slide 22
+## Slide 23
 
 **Hasil uji robot, 17 Desember** · Mararevi Subagyo · 0:30
 
@@ -411,7 +432,7 @@ seratus detik, tetapi angka ini masih kami periksa ulang karena tidak cocok deng
 - 0,11 detik: "Rata-rata 0,10, 0,12, dan 0,11 detik, dibaca dari video HP."
 - PWM 65: "Skalanya 0 sampai 255. Kami pakai pelan dulu supaya aman; kecepatannya belum kami ukur."
 
-## Slide 23
+## Slide 24
 
 **Status sasaran** · Mararevi Subagyo · 0:25
 
@@ -427,7 +448,7 @@ dan perhitungan tidak bisa menggantikan pengujian robot.
   hilang, dan baterai lemah."
 - Angka pendukung: "Semua angka simulasi di tabel ini hanya pendukung, bukan hasil ukur."
 
-## Slide 24
+## Slide 25
 
 **WBS (1/2)** · Mararevi Subagyo · 0:15
 
@@ -439,7 +460,7 @@ dan mekanik.
 **Asal angka:**
 - 100%: "Rata-rata sub-pekerjaan di WBS. Semua sub-pekerjaan di dua tahap itu sudah selesai."
 
-## Slide 25
+## Slide 26
 
 **WBS (2/2)** · Mararevi Subagyo · 0:20
 
@@ -452,7 +473,7 @@ separuh. Laporan, manual, dan arsip desain masih kami lengkapi.
 - 92%: "Rata-rata lima kelompok pekerjaan implementasi: 100, 93, 82, 95, dan 92 persen."
 - 50%: "Isian kemajuan kelompok. Ujinya sudah dimulai, tetapi belum ada yang memenuhi target dan harus diulang."
 
-## Slide 26
+## Slide 27
 
 **Anggaran dan jadwal (WBS)** · Mararevi Subagyo · 0:40
 
@@ -469,7 +490,7 @@ yang tersisa paling besar adalah mengulang pengujian sasaran setelah sensor dipe
 - Persen di WBS (kalau tampil di slide): "Persen itu isian kemajuan dari kelompok, bukan hasil uji sasaran."
 - Nomor pekan: "Di laporan, pekan satu dihitung dari 31 Agustus. Di spreadsheet WBS, minggu satu dihitung dari 21 September."
 
-## Slide 27
+## Slide 28
 
 **Analisis bahaya** · Mararevi Subagyo · 0:35
 
@@ -486,7 +507,7 @@ terjadi pada kami. Sebagian pencegahan sudah terpasang, tetapi untuk ketiganya b
 - Skor 1 sampai 10: "Skornya penilaian kami dari kejadian selama pengerjaan. Sepuluh berarti paling parah, paling sering, atau
   paling sulit dideteksi."
 
-## Slide 28
+## Slide 29
 
 **Kesimpulan dan langkah berikutnya** · Mararevi Subagyo · 0:35
 
@@ -500,7 +521,7 @@ sensor, lalu menjalankan robot tiga kali berturut-turut. Setelah itu robot kami 
 - 3 kali: "Syarat butir 5 di pedoman PjBL, harus berturut-turut tanpa perbaikan di antaranya."
 - 9 dan 10 Januari 2027: "Jadwal lomba IARC Smart Robotics tingkat SD."
 
-## Slide 29
+## Slide 30
 
 **Terima kasih** · Mararevi Subagyo · 0:20
 
