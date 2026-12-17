@@ -92,7 +92,7 @@ Robot tetap bisa mengikuti garis karena S2 dan S7–S10 masih membaca kanalnya s
 dalam kaki, dan kalau masih terhubung, kaki 14 diangkat dan disambung langsung ke konektor pin 5, lalu 12 sensor dikalibrasi ulang. Cadangannya
 PCB sensor THT rev A, sudah dirancang dengan DRC 0 error, tetapi belum dicetak.
 
-**Berkas bukti:** `docs/data-uji/2026-12-17/`, `hardware/sensor-tht/README.md`, `docs/log-kerja.md` (16 dan 17/12/2026), laporan bagian Q dan S.
+**Berkas bukti:** `docs/data-uji/2026-12-17/`, `hardware/sensor-tht/README.md`, `docs/log-kerja.md` (16 dan 17/12/2026), laporan bagian 2.2.17 dan 2.2.19.
 
 ### 5a. Senternya buat apa, kalau tanpa senter juga bisa?
 

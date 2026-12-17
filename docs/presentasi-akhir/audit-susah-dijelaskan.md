@@ -13,7 +13,7 @@ mengukurnya.
 - **Jawab:** "Ke-12 sensor lolos kalibrasi dan robot sampai finish 10 dari 10. Tetapi di rekaman pukul 02.54, nilai S6, S11, dan S12 masih kembar dengan
   S2, S7, dan S8, jadi hubung singkat di kaki 14 dan 15 belum bisa kami nyatakan hilang. Perbaikannya tetap kami lakukan."
 - **Jangan bilang:** "sudah kami perbaiki" atau "12 sensor sudah normal".
-- **Bukti:** slide 21–23, laporan bagian Q dan S (paragraf "Batasan data"), rekaman di `docs/data-uji/2026-12-17/`.
+- **Bukti:** slide 21–23, laporan bagian 2.2.17 dan 2.2.19 (paragraf "Batasan data"), rekaman di `docs/data-uji/2026-12-17/`.
 
 ### 2. Garis hilang 0,11 detik, padahal batas di firmware 1 detik
 
@@ -63,7 +63,7 @@ mengukurnya.
 
 ### 7. OLED: dilepas atau dipakai?
 
-- **Kenapa susah:** laporan dan slide 5, 10, 18 menulis OLED dilepas 13/12, sedangkan laporan bagian S menulis OLED bekerja.
+- **Kenapa susah:** laporan dan slide 5, 10, 18 menulis OLED dilepas 13/12, sedangkan laporan bagian 2.2.19 menulis OLED bekerja.
 - **Jawab:** "OLED sudah berfungsi lagi pada 17/12, tetapi kontrol utamanya tetap halaman web."
 - **Awas:** tinggi ±37 mm dan massa ±315 g dihitung **tanpa** OLED dan board interface. Kalau keduanya terpasang, perkiraannya 52,4 mm dan ±336 g, dan
   dengan empat pemberat ±357 g, lewat batas lomba 350 g. **Timbang robotnya** kalau ada timbangan.
@@ -100,7 +100,7 @@ mengukurnya.
   perencanaan, karena kami tidak menguji satu sensor dulu sebelum mencetak PCB. Hubung singkat di kaki multiplexer itu masalah lain."
 - **Kalau ditanya "mundurnya berapa lama?":** "Sekitar satu minggu. PCB pertama mulai kami solder 1 Desember, PCB utama pengganti kami ambil 8 Desember."
 - **Jangan bilang:** "QRE1113 tidak punya LED" atau "LED putihnya sudah dipasang".
-- **Bukti:** slide 19, 21, 22; logbook pekan 14 dan 15; `hardware/sensor-tht/`.
+- **Bukti:** slide 19, 21, 22; laporan bagian 2.2.17 (dua paragraf terakhir); logbook pekan 14 dan 15; `hardware/sensor-tht/`.
 
 ## B. Angka yang sering membuat bingung
 

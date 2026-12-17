@@ -9,7 +9,10 @@ Entri terbaru di atas.
 - **Slide kendala baru di Canva `DAHd57qvFCQ`** (permintaan user): slide 19 "Kendala jadwal dan perencanaan", sesudah realisasi robot. Kiri: PCB utama
   dicetak ulang karena tempat cetak tidak menyediakan PTH, perakitan mundur ±1 minggu (01/12 ke 08/12, dari logbook). Kanan: PCB sensor dirancang
   tanpa LED yang menyinari lantai, hanya LED inframerah bawaan QRE1113GR; gantinya (12 LED putih) sudah dirancang, belum dicetak. Deck jadi 33 slide,
-  slide 19–32 lama menjadi 20–33. Naskah, audit (butir 11) + PDF, tanya jawab, dan pemetaan catatan di `generator/bantu.js` ikut. Laporan tidak diubah.
+  slide 19–32 lama menjadi 20–33. Naskah, audit (butir 11) + PDF, tanya jawab, dan pemetaan catatan di `generator/bantu.js` ikut.
+- **Laporan Google Doc: dua kendala yang sama ditambahkan** (disetujui user) sebagai dua paragraf di akhir bagian 2.2.17 "Kendala sensor dan solusinya":
+  "Kendala jadwal" dan "Kendala perencanaan komponen". Isi lain dicek sama persis dengan sebelum diubah. Anggota lain sudah menomori ulang judul
+  (bagian Q lama = 2.2.17, S = 2.2.19); rujukan di audit ikut, tetapi teks laporan masih menyebut "bagian C/G/Q/S".
 - **Dua slide baru di Canva `DAHd57qvFCQ` sesudah rancangan mekanik** (permintaan user): slide 11 "Spesifikasi lengkap robot" (dimensi, berat,
   roda, ESP32, sensor, motor, driver, baterai) dan slide 13 "Perhitungan PWM motor" (duty 65/255 = 25,5%, 1,53 V; koreksi PD contoh 72/58;
   kompensasi baterai 7,4 V → PWM 52; 0,5 m/s ≈ PWM 136 teori). Angka dari `RobotConfig.h`, `LineFollower.cpp`, dan laporan. Deck jadi 32 slide:
