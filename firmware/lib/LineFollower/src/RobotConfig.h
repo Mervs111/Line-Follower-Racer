@@ -21,7 +21,7 @@ constexpr bool MOTOR_L_INVERT = true;          // 14/12 diuji user: "m 100 0" me
 constexpr bool MOTOR_R_INVERT = false;
 // Sesudah motor benar, "enc" saat maju harus naik di kedua roda; kalau turun, balik flag encodernya.
 constexpr bool ENC_L_INVERT = false;
-constexpr bool ENC_R_INVERT = true;         // motor kanan terpasang cermin terhadap kiri (UKUR)
+constexpr bool ENC_R_INVERT = false;        // 18/12 diuji user: dengan true, roda kanan maju terbaca minus
 // "raw" sambil menggeser garis dari kiri ke kanan: S1 harus bereaksi duluan. Kalau terbalik, set true.
 constexpr bool SENSOR_REVERSED = false;
 

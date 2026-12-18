@@ -228,14 +228,14 @@ static void physics(chip_t *c, float dt) {
 }
 
 // satu langkah kuadratur per roda per tick. Urutan naik (A mendahului B): 00 -> 10 -> 11 -> 01.
-// Roda kanan terpasang cermin (ENC_R_INVERT = true): maju = hitungan mentah turun.
+// Seperti robot asli (18/12): maju = hitungan mentah naik di kedua roda (ENC_L_INVERT = ENC_R_INVERT = false).
 static void emit_encoders(chip_t *c) {
   for (int w = 0; w < 2; w++) {
     int32_t target = (int32_t)floor(c->count_target[w]);
     int step = target > c->count_out[w] ? 1 : (target < c->count_out[w] ? -1 : 0);
     if (step == 0) continue;
     c->count_out[w] += step;
-    int q = (int)c->quad[w] + (w == 0 ? step : -step);
+    int q = (int)c->quad[w] + step;
     c->quad[w] = (uint8_t)(q & 3);
     pin_write(c->enc_a[w], (c->quad[w] == 1 || c->quad[w] == 2) ? HIGH : LOW);
     pin_write(c->enc_b[w], (c->quad[w] == 2 || c->quad[w] == 3) ? HIGH : LOW);

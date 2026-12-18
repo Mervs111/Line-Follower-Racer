@@ -6,6 +6,11 @@ Entri terbaru di atas.
 
 ## 18/12/2026
 
+- **Encoder: hasil cek user.** Ada kabel encoder yang kurang bagus (penyebab angka −1, 0, 1), dan **encoder kanan terbalik** (roda maju, angkanya
+  minus). Bawaan `ENC_R_INVERT` diganti `true` → `false`; robot tiruan Wokwi ikut. Dengan arah lama, jarak dan sudut dari dua encoder sehat saling
+  menghapus, jadi `maju`, `putar`, dan belok di simpang berhenti hanya karena batas waktu; "ikuti garis" tidak terpengaruh. Koreksi entri di
+  bawah: dengan encoder kanan terbalik, `maju` tidak membelok ke kanan, tetapi ke kiri. Build core 2.0.17 dan 4.0.0 lolos, uji simulator web lulus
+  semua. **Belum di-flash.**
 - **Uji encoder + kalibrasi motor dan sensor lewat web / konsol** (lanjutan sesi cloud yang berhenti kena batas pemakaian; hasil sesi itu tidak
   ter-push, ditulis ulang di sini). Perintah baru, disimpan di NVS, modul `firmware/src/Diag.cpp`: `enc pin` (kanal A/B mana yang mati),
   `ukur roda`, `cpr`, `roda`, `jarakban`, `trim`, `balik motor|enc kiri|kanan`, `motor`, `cek sensor` (beda putih-hitam + sensor kembar), `ambang`,

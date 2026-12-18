@@ -12,6 +12,12 @@ Kalibrasi lama yang tersimpan dibuat waktu GND masih putus, jadi **wajib diulang
 
 ## 1. Encoder kiri (angkanya cuma −1, 0, 1)
 
+> **Hasil cek 18/12 (user):** ada kabel encoder yang kurang bagus, jadi penyebabnya kabel. Encoder kanan juga **terbalik**
+> (roda maju, angkanya turun); bawaan firmware sudah dibetulkan. Sesudah upload, putar kedua roda ke depan dengan tangan:
+> **dua-duanya harus naik**. Kalau kanan masih turun, robot masih memakai setelan lama: tekan **Balik encoder kanan** sekali.
+> Jangan mencoba `maju`, `putar`, atau simpang sebelum ini benar. Encoder sehat tetapi satu arahnya terbalik membuat
+> jarak dan sudut saling menghapus, jadi robot jalan terus sampai kena batas waktu.
+
 Angka yang bolak-balik 0 dan ±1 berarti hanya **satu** dari dua kanal encoder (A atau B) yang sampai ke ESP32: satu tepi
 menambah, tepi berikutnya mengurangi. Ini masalah sambungan, bukan masalah kalibrasi.
 
@@ -21,7 +27,7 @@ Yang terganggu selama ini belum beres:
 |---|---|
 | Ikuti garis saja | tidak terpengaruh (PID hanya memakai sensor) |
 | Belok di simpang, `putar` | sudut yang terbaca hanya setengah, robot berputar ±2× terlalu jauh |
-| Maju lurus di simpang, `maju` | robot dikira miring ke kiri, lalu dibelokkan ke kanan; jarak terbaca setengah |
+| Maju lurus di simpang, `maju` | robot dikira miring, lalu dibelokkan ke satu sisi; jarak terbaca setengah |
 
 Jadi data "ikuti garis" boleh diambil sekarang, data simpang dan rute **sesudah** encoder beres.
 
