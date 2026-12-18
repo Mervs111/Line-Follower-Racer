@@ -31,7 +31,8 @@ t0 = time.time()
 log = []  # potongan teks
 log_total = 0
 s = dict(mode="idle", cal=1, kp=0.070, kd=3.5, spd=120, acc=800, rem=70, blk=1, rt=0, btn=0, enc=[0.0, 0.0],
-         drive=(0, 0), drive_until=0.0, mode_t=0.0, cal_dur=3.0, route_n=6, res=None)
+         drive=(0, 0), drive_until=0.0, mode_t=0.0, cal_dur=3.0, route_n=6, res=None, th=500, nf=150, cpr=840, roda=36.0, jarakban=98.0, trim=0.0,
+         inv=[1, 0, 0, 1], et=None, cek=None)
 
 
 def page():
@@ -90,6 +91,13 @@ def step():
             s["mode"] = "idle"
             s["res"] = dict(t=ms, i=s["route_n"], n=s["route_n"], msg="Selesai")
             out(f"Selesai, {ms / 1000:.2f} s, indeks {s['route_n']}/{s['route_n']}\n")
+    if s["cek"] and t >= s["cek"]:  # hasil tiruan: S1 = S5 dan S2 = S6 seperti jalur MUX_S2 mati
+        s["cek"] = None
+        for i in range(N):
+            b = CMAX0[i] - CMIN0[i]
+            out(f"  S{i + 1:<2d} putih {CMIN0[i]:4d}  hitam {CMAX0[i]:4d}  beda {b:4d}  {'OK' if b >= 1000 else 'LEMAH'}\n")
+        out("  KEMBAR: S1 = S5, S2 = S6. Cek GND kabel sensor (kaki 12 IC mux harus 0 V), lalu jalur MUX_S2 "
+            "(kaki 14 IC mux)\ncek sensor selesai: ADA MASALAH\n")
     if s["mode"] == "motor" and t > s["drive_until"]:
         s["mode"], s["drive"] = "idle", (0, 0)
     if s["mode"] in ("motor", "route", "follow"):
@@ -139,12 +147,32 @@ def status(q):
     if q.get("cal") == ["1"]:
         ada = s["cal"] or s.get("have")
         d.update(cmin=CMIN if ada else [0] * N, cmax=CMAX if ada else [4095] * N)
+    d.update(th=s["th"], nf=s["nf"])
+    if q.get("enc") == ["1"]:
+        d["et"] = enc_test()
+        d["mc"] = {"cpr": s["cpr"], "d": s["roda"], "tr": s["jarakban"], "tm": s["trim"],
+                   "k": round(math.pi * s["roda"] / s["cpr"], 4), "inv": s["inv"]}
     text = "".join(log).encode("utf-8")
     n = int(q.get("n", ["-1"])[0])
     start = 0 if n < 0 or n > log_total else n
     chunk = text[start:start + 2000]
     d.update(lg=chunk.decode("utf-8", "ignore"), ln=start + len(chunk), more=int(start + len(chunk) < log_total))
     return d
+
+
+def enc_test():
+    """Uji encoder tiruan: roda berputar sendiri, encoder KIRI sengaja hanya kanal A yang hidup."""
+    n = int((now() - s["et"]) * 40) if s["et"] is not None else 0
+    w = [dict(n=n % 2, a=n % 2, b=1, ga=n, gb=0, v=3, t="kanal B mati (GPIO14): cek solder/via/kabel"),
+         dict(n=n * 2, a=n % 2, b=(n + 1) // 2 % 2, ga=n, gb=n - n // 40, v=1, t="baik")]
+    if n <= 4:
+        for x in w:
+            x.update(v=0, t="belum ada pulsa. Kalau roda sudah diputar: cek daya encoder (VCC/GND), kabel, magnet")
+    return {"on": int(s["et"] is not None), "w": w}
+
+
+def print_motor():
+    out(f"cpr {s['cpr']} | roda {s['roda']:.2f} mm | jarakban {s['jarakban']:.2f} mm\n")
 
 
 def command(line):
@@ -155,7 +183,27 @@ def command(line):
         part = next((x for x in w[1:] if re.fullmatch(r"\d+-\d+", x)), None)
         s["part"] = tuple(int(x) for x in part.split("-")) if part else None
         w = [x for x in w if x != part]
-    if c == "help":
+    if c == "enc" and w[1:2] == ["pin"]:
+        sub = w[2] if len(w) > 2 else ""
+        s["et"] = None if sub == "off" or (sub == "" and s["et"] is not None) else now()
+    elif c in ("ambang", "derau"):
+        if len(w) > 1:
+            s["th" if c == "ambang" else "nf"] = int(w[1])
+        out(f"ambang {s['th']} | derau {s['nf']}\n")
+    elif c in ("cpr", "roda", "jarakban", "trim"):
+        if len(w) > 1:
+            s[c] = int(w[1]) if c == "cpr" else float(w[1])
+        print_motor()
+    elif c == "motor":
+        print_motor()
+    elif c == "balik" and len(w) > 2:
+        k = (2 if w[1] == "enc" else 0) + (w[2] == "kanan")
+        s["inv"][k] ^= 1
+        print_motor()
+    elif c == "cek":
+        s["cek"] = now() + (float(w[2]) if len(w) > 2 else 8)
+        out("cek sensor 8 detik: garis searah robot, geser robot kiri-kanan sampai S1..S12 semua lewat garis...\n")
+    elif c == "help":
         out("--- (pratinjau) perintah sama dengan serial: info, m, stop, cal, kp, kd, spd, acc, simpan, jalan, rute ...\n")
     elif c == "cal" and len(w) > 1 and w[1] == "putih":
         s.update(mode="calib", mode_t=now(), cal_dur=int(w[2]) / 1000 if len(w) > 2 else 2.0, cw=1,

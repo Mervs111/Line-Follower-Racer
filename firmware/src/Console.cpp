@@ -71,11 +71,21 @@ static void printHelp() {
   Out.println(F("  m <ki> <ka> [ms]   motor -255..255 (+ maju), berhenti sendiri sesudah ms (default 1500, 0 = terus)"));
   Out.println(F("  stop | lepas       rem / lepas motor (juga menghentikan rute dan ikut garis)"));
   Out.println(F("  enc [0]            stream encoder, jarak, sudut; enc 0 = reset"));
+  Out.println(F("  enc pin            uji kabel encoder: putar roda dengan tangan, kanal A/B yang mati ketahuan"));
   Out.println(F("  btn                stream tombol board interface (mV di GPIO34)"));
   Out.println(F("  tombol on|off      pakai / abaikan 5 tombol board interface (bawaan off, diingat)"));
   Out.println(F("  sensor balik       balik urutan S1..S12 kalau garis kiri terbaca kanan (diingat)"));
   Out.println(F("  mux <0-15>|off     uji mux: tahan satu kanal + baca (S1 = kanal 2), ukur pin S0..S3"));
+  Out.println(F("--- kalibrasi motor (langsung disimpan; langkahnya di docs/panduan-kalibrasi.md)"));
+  Out.println(F("  motor [bawaan]     tampilkan semua nilai | kembalikan ke bawaan"));
+  Out.println(F("  ukur roda          hitung encoder sambil roda diputar 10 kali, hasilnya angka untuk cpr"));
+  Out.println(F("  cpr <n> | roda <mm> | jarakban <mm>   hitungan per putaran, diameter ban, jarak tengah ban"));
+  Out.println(F("  trim <persen>      + = motor kanan diperlambat, - = kiri (-30..30)"));
+  Out.println(F("  balik motor|enc kiri|kanan   balik arah motor / hitungan encoder"));
   Out.println(F("--- sensor"));
+  Out.println(F("  cek sensor [detik] geser robot melintasi garis: beda putih-hitam tiap sensor + sensor kembar"));
+  Out.println(F("  ambang <100-900>   mulai angka ini sensor dianggap melihat garis (bawaan 500)"));
+  Out.println(F("  derau <0-850>      sampai angka ini diabaikan saat menghitung posisi (bawaan 150)"));
   Out.println(F("  raw                stream 12 nilai mentah S1..S12 (0-4095, gelap = besar)"));
   Out.println(F("  cal [ms] [putar]   kalibrasi (default 10000 ms, 1000-60000; geser tangan; putar = robot berayun)"));
   Out.println(F("  cal putih [ms] [hitam]   robot diam, 12 sensor di atas putih (default 2000 ms, hitam dianggap 3200)"));
@@ -193,6 +203,7 @@ static void handleCal(int argc, char** argv) {
 
 static void handle(int argc, char** argv) {
   const char* c = argv[0];
+  if (diagCommand(argc, argv)) return;  // enc pin, ukur roda, cek sensor, cpr, roda, jarakban, trim, balik, ambang, derau
   if (!strcmp(c, "help") || !strcmp(c, "?")) {
     printHelp();
   } else if (!strcmp(c, "info")) {

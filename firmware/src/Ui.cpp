@@ -393,7 +393,7 @@ static void drawSensorBars(int16_t yBottom, int16_t maxH) {
   oled.drawHLine(4, yBottom + 1, 120);
   // Garis ambang putus-putus: bar yang melewatinya = sensor melihat garis. Warna 2 (XOR) supaya tetap terlihat di
   // atas bar yang penuh. Ambang tiap sensor sudah disamakan oleh kalibrasi, jadi garisnya lurus.
-  const int16_t yTh = yBottom - (int32_t)Config::LINE_THRESHOLD * maxH / 1000;
+  const int16_t yTh = yBottom - (int32_t)robot.lineThreshold() * maxH / 1000;
   oled.setDrawColor(2);
   for (int16_t x = 1; x < 127; x += 4) oled.drawHLine(x, yTh, 2);
   oled.setDrawColor(1);
@@ -496,8 +496,8 @@ static void drawSensor(uint32_t now) {
     const uint16_t* mx = robot.calibrationMax();
     font(u8g2_font_5x7_tr);
     for (uint8_t i = 0; i < LineFollower::SENSOR_COUNT; i++) {
-      // halaman ambang: nilai ADC di antara putih dan hitam hasil kalibrasi, (putih + hitam) / 2
-      const uint32_t th = mn[i] + ((int32_t)mx[i] - mn[i]) * (int32_t)Config::LINE_THRESHOLD / 1000;
+      // halaman ambang: nilai ADC di antara putih dan hitam hasil kalibrasi (ambang 500 = tepat di tengah)
+      const uint32_t th = mn[i] + ((int32_t)mx[i] - mn[i]) * robot.lineThreshold() / 1000;
       snprintf(buf, sizeof(buf), "%u:%u", i + 1, (unsigned)(sensorPage == 1 ? v[i] : th));
       oled.drawStr((i % 3) * 43, 13 + (i / 3) * 10, buf);
     }

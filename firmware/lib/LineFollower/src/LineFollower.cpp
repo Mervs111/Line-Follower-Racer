@@ -277,8 +277,8 @@ void LineFollower::readSensors() {
     if (!blackLine_) v = 1000 - v;  // garis putih: yang terang jadi 1000
     if (calBadMask_ & (1u << i)) v = 0;  // sensor mati (gagal kalibrasi): tidak ikut posisi / pola
     val_[i] = (uint16_t)v;
-    if (v >= Config::LINE_THRESHOLD) pattern |= (uint16_t)(1u << i);
-    if (v > Config::NOISE_FLOOR) {
+    if (v >= threshold_) pattern |= (uint16_t)(1u << i);
+    if (v > noiseFloor_) {
       num += v * Config::SENSOR_X_CMM[i];
       den += v;
     }
@@ -368,16 +368,32 @@ long LineFollower::encoderRight() {
 
 void LineFollower::resetEncoders() { LfEncoders::reset(); }
 
+void LineFollower::setWheelCal(int cpr, float diameterMm, float trackMm) {
+  if (cpr >= 100 && cpr <= 5000) cpr_ = cpr;
+  if (diameterMm >= 20.0f && diameterMm <= 80.0f) wheelMm_ = diameterMm;
+  if (trackMm >= 50.0f && trackMm <= 200.0f) trackMm_ = trackMm;
+  mmPerCount_ = 3.14159265f * wheelMm_ / (float)cpr_;
+}
+
+void LineFollower::setEncoderInvert(bool left, bool right) {
+  encInvL_ = left;
+  encInvR_ = right;
+  LfEncoders::setInvert(left, right);
+  LfEncoders::reset();
+}
+
+uint8_t LineFollower::encoderPins(bool right) { return LfEncoders::pinLevels(right ? 1 : 0); }
+
 float LineFollower::distanceMm() {
   int32_t l, r;
   LfEncoders::read(l, r);
-  return (float)(l + r) * 0.5f * Config::MM_PER_COUNT;
+  return (float)(l + r) * 0.5f * mmPerCount_;
 }
 
 float LineFollower::headingDeg() {
   int32_t l, r;
   LfEncoders::read(l, r);
-  return (float)(r - l) * Config::MM_PER_COUNT / Config::WHEEL_TRACK_MM * 57.29578f;
+  return (float)(r - l) * mmPerCount_ / trackMm_ * 57.29578f;
 }
 
 // ==================================================================== tombol (tangga resistor)
@@ -485,10 +501,12 @@ static void driveChannel(uint8_t in1, uint8_t in2, uint8_t pwmPin, uint8_t ch, i
 }
 
 void LineFollower::driveRaw(int left, int right) {
-  if (Config::MOTOR_L_INVERT) left = -left;
-  if (Config::MOTOR_R_INVERT) right = -right;
+  if (motInvL_) left = -left;
+  if (motInvR_) right = -right;
   left = constrain(left, -255, 255);
   right = constrain(right, -255, 255);
+  if (trim_ > 0.0f) right = (int)lroundf((float)right * (1.0f - trim_ / 100.0f));  // sesudah dibatasi 255
+  if (trim_ < 0.0f) left = (int)lroundf((float)left * (1.0f + trim_ / 100.0f));
   driveChannel(Pins::MOTOR_AIN1, Pins::MOTOR_AIN2, Pins::MOTOR_PWMA, PWM_CH_LEFT, left);
   driveChannel(Pins::MOTOR_BIN1, Pins::MOTOR_BIN2, Pins::MOTOR_PWMB, PWM_CH_RIGHT, right);
   if (!motorsEnabled_) {
@@ -599,7 +617,7 @@ float LineFollower::wheelSpeed() {
     LfEncoders::read(l, r);
     int32_t dl = abs(l - spL_), dr = abs(r - spR_);
     // roda tercepat, bukan rata-rata: satu encoder rusak tidak membuat robot dikira sudah pelan
-    spMmS_ = dt < 100000 ? (float)(dl > dr ? dl : dr) * Config::MM_PER_COUNT * 1e6f / (float)dt : -1.0f;
+    spMmS_ = dt < 100000 ? (float)(dl > dr ? dl : dr) * mmPerCount_ * 1e6f / (float)dt : -1.0f;
     spL_ = l;
     spR_ = r;
     spUs_ = now;

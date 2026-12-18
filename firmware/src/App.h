@@ -65,6 +65,22 @@ void consoleRun(const char* line);  // jalankan satu baris perintah (sama dengan
 // Program blok (Program.cpp): teks dari simulator web, disimpan di NVS "lfm_prog", dijalankan LfProgram.
 void programBegin();
 void programCommand(const char* sub, const char* rest);  // perintah konsol "prog <sub> <rest>"
+// Uji + kalibrasi motor, encoder, dan setelan sensor (Diag.cpp)
+void diagBegin();  // setup(): muat setelan dari NVS
+void diagPoll();   // loop(): pencacah uji encoder, ukur roda, cek sensor
+void diagStop();   // STOP: hentikan uji yang sedang berjalan
+bool diagCommand(int argc, char** argv);  // false = bukan perintah modul ini
+struct EncTestInfo {
+  bool on;
+  struct {
+    long count;
+    uint32_t changesA, changesB;
+    uint8_t a, b;
+    uint8_t verdict;  // 0 belum ada pulsa, 1 baik, lainnya bermasalah
+    const char* text;
+  } w[2];
+};
+void encTestInfo(EncTestInfo& out);  // untuk halaman web
 void uiBegin();
 void uiUpdate();         // tombol + gambar layar (tidak menggambar saat robot berjalan)
 void uiRouteFinished();  // dipanggil saat rute selesai / gagal / dihentikan

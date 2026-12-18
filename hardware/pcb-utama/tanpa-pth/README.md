@@ -1,5 +1,9 @@
 # PCB utama tanpa PTH (04–05/12/2026)
 
+**Encoder kiri cuma terbaca −1, 0, 1 (18/12):** jalur A (J2.3 → GPIO13) lewat via V1 (179,45; 129,46) dan V2 (182,75; 123,86),
+jalur B (J2.4 → GPIO14) lewat V3 (184,55; 132,06) dan V4 (189,25; 124,56). Semua di bawah ESP32, V3 tertutup TB6612. Titik
+ukur dan jumper: `cek-encoder-kiri-bawah.png`, letak via: `cek-encoder-kiri-atas.png`. Langkah di `docs/panduan-kalibrasi.md`.
+
 ## Hasil: `jadi/` (05/12, siap cetak)
 
 **Tersambung semua: DRC 0 error / 0 unconnected, ERC 0, 51 via** (via 1,8 / 0,8 = kawat disolder atas-bawah). Kunci

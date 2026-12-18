@@ -4,6 +4,21 @@ Catatan apa yang dikerjakan tiap hari di repo (oleh user dan Claude Code), diran
 logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi kegiatan tim yang benar-benar terjadi.
 Entri terbaru di atas.
 
+## 18/12/2026
+
+- **Uji encoder + kalibrasi motor dan sensor lewat web / konsol** (lanjutan sesi cloud yang berhenti kena batas pemakaian; hasil sesi itu tidak
+  ter-push, ditulis ulang di sini). Perintah baru, disimpan di NVS, modul `firmware/src/Diag.cpp`: `enc pin` (kanal A/B mana yang mati),
+  `ukur roda`, `cpr`, `roda`, `jarakban`, `trim`, `balik motor|enc kiri|kanan`, `motor`, `cek sensor` (beda putih-hitam + sensor kembar), `ambang`,
+  `derau`. Halaman web: bagian Uji encoder + Kalibrasi motor di Tes motor, Ambang/derau + Cek sensor di Lihat sensor, garis ambang di bar.
+  Bawaannya sama dengan `RobotConfig.h`, jadi robot yang belum disetel berperilaku sama. Build core 2.0.17 dan 4.0.0 lolos tanpa warning (flash 73%
+  dan 94%), logika dicek dengan robot tiruan di laptop (encoder sehat / B mati / A mati / korslet, sensor sehat / MUX_S2 mati), halaman dicek di
+  1366 dan 400 px. **Belum di-flash dan belum dites di robot.**
+- **Encoder kiri cuma −1, 0, 1: jalurnya dilacak di PCB utama tanpa PTH.** Kedua kanal lewat 4 via kawat di bawah ESP32 (satu tertutup TB6612),
+  sedangkan kanal A kanan tanpa via. Dibuat gambar titik ukur + jumper dari sisi bawah. Dari kode: selama encoder kiri mati, belok dan `putar`
+  berputar ±2x terlalu jauh dan `maju` membelok ke kanan, jadi data simpang diambil sesudah encoder beres; "ikuti garis" tidak terpengaruh.
+- **`docs/panduan-kalibrasi.md`**: urutan encoder, sensor, motor, PID, dan kenapa robot terasa "super sensitif" (Kp 0,07 × 1000 = 70 PWM, lebih besar
+  dari kecepatan 65). Titik awal PID yang disarankan (0,035 / 2,5) belum diuji.
+
 ## 17/12/2026
 
 - **Semua sensor terbaca lagi, penyebab menurut user: GND jelek** (kabel GND di konektor 8 pin PCB sensor putus, sudah disambung). Bukti ukur: kaki 12

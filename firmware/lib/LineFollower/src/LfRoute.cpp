@@ -23,7 +23,7 @@ static uint32_t expectMs(float mm, int pwm) {
 }
 
 // Busur tiap roda (mm) saat putar di tempat sejauh deg derajat.
-static float arcMm(float deg) { return deg / RAD2DEG * Config::WHEEL_TRACK_MM * 0.5f; }
+float LineFollower::arcMm(float deg) const { return deg / RAD2DEG * trackMm_ * 0.5f; }
 
 // ==================================================================== bantu
 void LineFollower::phaseBegin(Phase p) {
@@ -35,13 +35,13 @@ void LineFollower::phaseBegin(Phase p) {
 float LineFollower::phaseMm() {
   int32_t l, r;
   LfEncoders::read(l, r);
-  return (float)((l - phEncL_) + (r - phEncR_)) * 0.5f * Config::MM_PER_COUNT;
+  return (float)((l - phEncL_) + (r - phEncR_)) * 0.5f * mmPerCount_;
 }
 
 float LineFollower::phaseDeg() {
   int32_t l, r;
   LfEncoders::read(l, r);
-  return (float)((r - phEncR_) - (l - phEncL_)) * Config::MM_PER_COUNT / Config::WHEEL_TRACK_MM * RAD2DEG;
+  return (float)((r - phEncR_) - (l - phEncL_)) * mmPerCount_ / trackMm_ * RAD2DEG;
 }
 
 void LineFollower::checkEncoderAlive() {
@@ -249,9 +249,9 @@ LfRouteState LineFollower::routeUpdate() {
         // tengah persimpangan = y sensor lengan terdepan yang melihat + setengah lebar garis, di depan poros
         float y = 0;
         for (uint8_t i = 0; i < 3; i++) {
-          if (left && val_[i] >= Config::LINE_THRESHOLD) y = fmaxf(y, Config::SENSOR_Y_MM[i]);
+          if (left && val_[i] >= threshold_) y = fmaxf(y, Config::SENSOR_Y_MM[i]);
           uint8_t j = SENSOR_COUNT - 1 - i;
-          if (right && val_[j] >= Config::LINE_THRESHOLD) y = fmaxf(y, Config::SENSOR_Y_MM[j]);
+          if (right && val_[j] >= threshold_) y = fmaxf(y, Config::SENSOR_Y_MM[j]);
         }
         toCenterMm_ = y + Config::LINE_WIDTH_MM * 0.5f + Config::APPROACH_OFFSET_MM;
         brL_ = left;
@@ -337,7 +337,7 @@ LfRouteState LineFollower::routeUpdate() {
         angleOk = ang >= need;
         tooFar = ang >= maxDeg || el >= expectMs(arcMm(maxDeg), Config::TURN_PWM) * 4 + 1000;
       }
-      bool centerSees = val_[5] >= Config::LINE_THRESHOLD || val_[6] >= Config::LINE_THRESHOLD;
+      bool centerSees = val_[5] >= threshold_ || val_[6] >= threshold_;
       if (angleOk && centerSees) {
         stop();
         startPost();
@@ -482,7 +482,7 @@ bool LineFollower::turnToLine(bool left, int speed) {
     bool tooFar = encDead_ ? el >= expectMs(arcMm(Config::TURN_MAX_DEG), speed) * 13 / 10 + 300
                            : (fabsf(phaseDeg()) >= Config::TURN_MAX_DEG ||
                               el >= expectMs(arcMm(Config::TURN_MAX_DEG), speed) * 4 + 1000);
-    if (angleOk && (val_[5] >= Config::LINE_THRESHOLD || val_[6] >= Config::LINE_THRESHOLD)) break;
+    if (angleOk && (val_[5] >= threshold_ || val_[6] >= threshold_)) break;
     if (tooFar) {
       stop();
       return false;

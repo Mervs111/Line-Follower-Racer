@@ -115,6 +115,17 @@ class LineFollower {
   // Jumlah sensor yang melihat garis.
   uint8_t sensorsOnLine();
 
+  // Ambang garis: nilai ternormalisasi (0-1000) mulai sensor dianggap melihat garis (pola sensor, cabang, kunci belok).
+  // Derau: nilai sampai sebesar ini tidak ikut menghitung posisi. Derau selalu di bawah ambang. Bawaan
+  // Config::LINE_THRESHOLD dan Config::NOISE_FLOOR.
+  void setLineThreshold(int v) {
+    threshold_ = constrain(v, 100, 900);
+    setNoiseFloor(noiseFloor_);
+  }
+  int lineThreshold() const { return threshold_; }
+  void setNoiseFloor(int v) { noiseFloor_ = constrain(v, 0, threshold_ - 50); }
+  int noiseFloor() const { return noiseFloor_; }
+
   // ---------------------------------------------------------------- persimpangan
   // Cabang kiri / kanan: sensor lengan (S1-S3 / S10-S12, |x| >= 28 mm) melihat garis. Di garis lurus garis 2 cm
   // tidak sampai ke sensor ini kecuali robot melenceng > ±16 mm. Harus terlihat Config::BRANCH_CONFIRM bacaan
@@ -139,9 +150,18 @@ class LineFollower {
   // Default Config::ACCEL_MAX_MM_S2.
   void setAccelLimit(float mmPerS2) { accelMmS2_ = mmPerS2 > 0.0f ? mmPerS2 : 0.0f; }
   float accelLimit() const { return accelMmS2_; }
+  // Balik arah motor (bawaan Config::MOTOR_L_INVERT / MOTOR_R_INVERT).
+  void setMotorInvert(bool left, bool right) {
+    motInvL_ = left;
+    motInvR_ = right;
+  }
+  bool motorInverted(bool right) const { return right ? motInvR_ : motInvL_; }
+  // Penyeimbang motor (persen, -30..30): + = motor kanan diperlambat, - = motor kiri. Berlaku untuk semua gerakan.
+  void setMotorTrim(float percent) { trim_ = constrain(percent, -30.0f, 30.0f); }
+  float motorTrim() const { return trim_; }
 
   // ---------------------------------------------------------------- encoder
-  // Hitungan encoder sejak begin()/resetEncoders() (+ = maju). 840 hitungan per putaran roda (RobotConfig.h).
+  // Hitungan encoder sejak begin()/resetEncoders() (+ = maju). Bawaan 840 hitungan per putaran roda (RobotConfig.h).
   long encoderLeft();
   long encoderRight();
   void resetEncoders();
@@ -149,6 +169,18 @@ class LineFollower {
   float distanceMm();
   // Sudut putar robot sejak reset (derajat, + = berlawanan jarum jam / ke kiri), dari selisih encoder.
   float headingDeg();
+  // Ukuran roda hasil ukur: hitungan per putaran roda (100..5000), diameter ban (20..80 mm), jarak tengah ban kiri-kanan
+  // (50..200 mm). Nilai di luar rentang diabaikan (yang lama tetap). Bawaan dari RobotConfig.h.
+  void setWheelCal(int cpr, float diameterMm, float trackMm);
+  int encoderCpr() const { return cpr_; }
+  float wheelDiameterMm() const { return wheelMm_; }
+  float wheelTrackMm() const { return trackMm_; }
+  float mmPerCount() const { return mmPerCount_; }
+  // Balik arah hitungan encoder (bawaan Config::ENC_L_INVERT / ENC_R_INVERT); hitungan mulai lagi dari 0.
+  void setEncoderInvert(bool left, bool right);
+  bool encoderInverted(bool right) const { return right ? encInvR_ : encInvL_; }
+  // Level pin encoder sekarang (bit 0 = A, bit 1 = B), untuk uji kabel.
+  static uint8_t encoderPins(bool right);
 
   // ---------------------------------------------------------------- PID ikut garis
   // Satu langkah PID ikut garis pada laju tetap 1 kHz; kalau dipanggil lebih cepat langsung return.
@@ -276,6 +308,7 @@ class LineFollower {
   bool matches(uint8_t trigger) const;  // cabang yang sudah terlihat (brL_/brR_) cocok dengan pemicu
   float phaseMm();
   float phaseDeg();
+  float arcMm(float deg) const;  // busur tiap roda saat putar di tempat sejauh deg
   bool reached(float targetMm, int pwm);
   void checkEncoderAlive();
   bool waitAbort();
@@ -357,6 +390,17 @@ class LineFollower {
   int position_ = 0;
   int lastSeenPos_ = 0;
   bool lineSeen_ = false;
+
+  // hasil ukur robot (bawaan RobotConfig.h)
+  int threshold_ = Config::LINE_THRESHOLD;
+  int noiseFloor_ = Config::NOISE_FLOOR;
+  int cpr_ = (int)Config::ENCODER_CPR;
+  float wheelMm_ = Config::WHEEL_DIAMETER_MM;
+  float trackMm_ = Config::WHEEL_TRACK_MM;
+  float mmPerCount_ = Config::MM_PER_COUNT;
+  float trim_ = 0.0f;
+  bool motInvL_ = Config::MOTOR_L_INVERT, motInvR_ = Config::MOTOR_R_INVERT;
+  bool encInvL_ = Config::ENC_L_INVERT, encInvR_ = Config::ENC_R_INVERT;
 
   bool motorsEnabled_ = false;
   int lastLeft_ = 0, lastRight_ = 0;

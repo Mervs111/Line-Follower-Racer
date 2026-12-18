@@ -13,8 +13,8 @@
 // Alamat (semua GET, jawaban JSON kecuali halaman):
 //   /           halaman kontrol
 //   /i          versi, nama hotspot, daftar rute
-//   /s?n=&raw=&cal=  status robot + log sejak posisi n (raw=1: 12 nilai mentah, hanya saat diam; cal=1: min/max
-//               kalibrasi)
+//   /s?n=&raw=&cal=&enc=  status robot + log sejak posisi n (raw=1: 12 nilai mentah, hanya saat diam; cal=1: min/max
+//               kalibrasi; enc=1: uji encoder + kalibrasi motor)
 //   /c?q=       antrekan perintah konsol (beberapa baris dipisah \n), dijalankan di loop() sesudah jawaban dikirim
 //   /d?l=&r=    kemudi manual PWM -255..255; berhenti sendiri 400 ms sesudah perintah terakhir
 //   /x          STOP sekarang (juga membatalkan perintah yang menunggu dan antrean perintah)
@@ -231,6 +231,23 @@ void handleStatus(const char* q) {
   }
   add(",\"el\":%ld,\"er\":%ld,\"mm\":%.1f,\"deg\":%.1f", robot.encoderLeft(), robot.encoderRight(),
       (double)robot.distanceMm(), (double)robot.headingDeg());
+  if (getLong(q, "enc", 0)) {  // menu Tes motor
+    EncTestInfo e;
+    encTestInfo(e);
+    add(",\"et\":{\"on\":%d,\"w\":[", e.on ? 1 : 0);
+    for (uint8_t i = 0; i < 2; i++) {
+      add("%s{\"n\":%ld,\"a\":%u,\"b\":%u,\"ga\":%lu,\"gb\":%lu,\"v\":%u,\"t\":", i ? "," : "", e.w[i].count,
+          (unsigned)e.w[i].a, (unsigned)e.w[i].b, (unsigned long)e.w[i].changesA, (unsigned long)e.w[i].changesB,
+          (unsigned)e.w[i].verdict);
+      addStr(e.w[i].text);
+      add("}");
+    }
+    add("]},\"mc\":{\"cpr\":%d,\"d\":%.2f,\"tr\":%.2f,\"tm\":%.1f,\"k\":%.4f,\"inv\":[%d,%d,%d,%d]}", robot.encoderCpr(),
+        (double)robot.wheelDiameterMm(), (double)robot.wheelTrackMm(), (double)robot.motorTrim(),
+        (double)robot.mmPerCount(), robot.motorInverted(false) ? 1 : 0, robot.motorInverted(true) ? 1 : 0,
+        robot.encoderInverted(false) ? 1 : 0, robot.encoderInverted(true) ? 1 : 0);
+  }
+  add(",\"th\":%d,\"nf\":%d", robot.lineThreshold(), robot.noiseFloor());
   add(",\"kp\":%.3f,\"kd\":%.1f,\"spd\":%d,\"acc\":%d,\"rem\":%d,\"blk\":%d,\"rt\":%u", (double)cfgKp(), (double)cfgKd(),
       cfgSpeedPwm(), (int)cfg.accel, robot.cornerSlow(), cfg.blackLine ? 1 : 0, (unsigned)cfg.route);
   if (mode == MODE_ROUTE)

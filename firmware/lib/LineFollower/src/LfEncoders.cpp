@@ -26,6 +26,7 @@ static portMUX_TYPE lock = portMUX_INITIALIZER_UNLOCKED;
 static int32_t total[2] = {0, 0};
 static int16_t last[2] = {0, 0};
 static bool ready = false;
+static bool invL = Config::ENC_L_INVERT, invR = Config::ENC_R_INVERT;
 static esp_timer_handle_t pollTimer = nullptr;
 
 #if LF_CORE3
@@ -159,8 +160,18 @@ void read(int32_t& left, int32_t& right) {
   left = total[0];
   right = total[1];
   portEXIT_CRITICAL(&lock);
-  if (Config::ENC_L_INVERT) left = -left;
-  if (Config::ENC_R_INVERT) right = -right;
+  if (invL) left = -left;
+  if (invR) right = -right;
+}
+
+void setInvert(bool left, bool right) {
+  invL = left;
+  invR = right;
+}
+
+uint8_t pinLevels(uint8_t wheel) {
+  const uint8_t a = wheel == 0 ? Pins::ENC_L_A : Pins::ENC_R_A, b = wheel == 0 ? Pins::ENC_L_B : Pins::ENC_R_B;
+  return (uint8_t)((gpio_get_level((gpio_num_t)a) ? 1 : 0) | (gpio_get_level((gpio_num_t)b) ? 2 : 0));
 }
 
 void reset() {

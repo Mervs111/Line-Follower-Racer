@@ -303,7 +303,10 @@ void stopAll(const char* why) {
     uiRouteFinished();
   }
   robot.stop();
-  if (why) Out.printf("stop (%s)\n", why);
+  if (why) {
+    diagStop();
+    Out.printf("stop (%s)\n", why);
+  }
 }
 
 // ---------------------------------------------------------------- langkah tiap mode
@@ -367,6 +370,7 @@ void setup() {
   loadSensorOrder();
   loadCornerSlow();
   robot.setButtonsEnabled(loadButtonsSetting());
+  diagBegin();  // ukuran roda, trim, arah motor/encoder, ambang sensor
   robot.setAbortCheck(webAbortCheck);  // STOP di halaman web membatalkan maju/putar/belok/indeks
   uiBegin();
   consoleBegin();
@@ -386,6 +390,7 @@ void loop() {
     case MODE_MOTOR: stepMotor(); break;
     default: break;
   }
+  diagPoll();
   uiUpdate();
   wifiPoll();
   webPoll();

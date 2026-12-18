@@ -108,6 +108,10 @@ th{color:var(--mut);font-weight:500}td:first-child,th:first-child{text-align:lef
 .form label{display:flex;flex-direction:column;gap:4px;font-weight:600}
 .form small{font-weight:400;color:var(--mut)}
 @media(max-width:820px){.form{grid-template-columns:1fr}}
+#sb .b{overflow:visible}
+#sb .b u{position:absolute;left:-3px;right:-2px;border-top:2px dashed var(--warn);bottom:50%}
+#ckout{white-space:pre-wrap;font:12.5px/1.5 var(--mono);margin:10px 0 0;overflow-x:auto}
+#ett td{text-align:left;font-size:14px}#ett{max-width:640px}#ett td:first-child{color:var(--mut);width:9em}
 #log{height:380px;overflow:auto;margin:0;padding:10px;border-radius:8px;background:#0d1014;color:#d5dae0;
 font:12.5px/1.4 var(--mono);white-space:pre-wrap;word-break:break-word}
 #cin{flex:1;min-width:220px;font-family:var(--mono)}
@@ -205,6 +209,16 @@ Biru OK, oranye lemah (beda &lt; 1000), merah gagal atau belum dikalibrasi (beda
 tertulis "garis di kiri". Kalau malah kanan, urutan sensor terbalik dan robot akan membelok menjauhi garis: tekan
 tombol ini sekali (diingat), lalu cek lagi.</p>
 <button id="srev">Balik urutan sensor</button>
+<h3>Ambang dan derau</h3>
+<p class="lead">Garis putus-putus = ambang: bar yang melewatinya dianggap melihat garis. Derau: bar sampai angka ini diabaikan.
+Sensor terlalu peka (bar kecil di putih ikut dihitung) = naikkan derau dulu, baru ambang. Skala 0–1000, langsung disimpan.</p>
+<div class="row"><label class="mut">Ambang <input type="number" id="amb" min="100" max="900" step="25" style="width:6em"></label>
+<label class="mut">Derau <input type="number" id="der" min="0" max="850" step="25" style="width:6em"></label>
+<button id="ambs">Simpan</button><button id="amb0">Bawaan (500 / 150)</button></div>
+<h3>Cek sensor</h3>
+<p class="lead">Taruh garis searah robot, tekan tombol, lalu selama 8 detik geser robot kiri-kanan sampai S1–S12 semua melewati garis.
+Hasilnya: beda putih–hitam tiap sensor, dan sensor "kembar" (tanda jalur mux / ground bermasalah lagi).</p>
+<button id="ck">Cek sensor (8 detik)</button><pre id="ckout"></pre>
 <h3>Rekam bacaan</h3>
 <p class="lead">Simpan nilai mentah S1–S12 + posisi tiap ±0,25 s ke file CSV (buka di Excel). Geser robot selama merekam.</p>
 <div class="row"><label class="mut">Lama <select id="recd"><option value="5">5 detik</option><option value="10" selected>10 detik</option><option value="30">30 detik</option><option value="60">60 detik</option></select></label>
@@ -256,6 +270,32 @@ sepelan ini di cabang dan sebelum belok. 0 = mati. Langsung disimpan.</small></l
 <div class="kv num"><span>Kiri</span><b id="el">–</b><span>Kanan</span><b id="er">–</b><span>Jarak</span><b id="mm">–</b>
 <span>Sudut</span><b id="deg">–</b></div>
 <p class="mut" style="font-size:13px">Saat roda maju, angka kiri dan kanan harus naik.</p>
+<h3>Uji encoder</h3>
+<p class="lead">Angkat robot, tekan Mulai, putar roda pelan dengan tangan satu per satu. Ganti A dan ganti B harus naik bersama.</p>
+<div class="row" style="margin-top:0"><button class="pri" id="et1">Mulai</button><button id="et0">Berhenti</button><button id="etr">Reset</button>
+<span class="mut" id="ets"></span></div>
+<table id="ett" style="margin-top:10px"><thead><tr><th></th><th style="text-align:left">Roda kiri</th><th style="text-align:left">Roda kanan</th></tr></thead>
+<tbody></tbody></table>
+<h3>Kalibrasi motor</h3>
+<p class="lead">Kerjakan berurutan, <b>sesudah uji encoder kedua roda baik</b>. Langsung disimpan di robot.</p>
+<ol class="mut" style="margin:0;padding-left:20px">
+<li><b>CPR</b>: di Uji encoder tekan Reset, putar satu roda tepat 10 kali. CPR = hitungan / 10.</li>
+<li><b>Diameter</b>: tekan Maju 500 mm di lantai, ukur jarak sebenarnya. Diameter baru = diameter lama × jarak sebenarnya / 500.</li>
+<li><b>Jarak ban</b>: tekan Putar 360°, ukur sudut sebenarnya. Jarak ban baru = jarak ban lama × 360 / sudut sebenarnya.</li>
+<li><b>Trim</b>: tekan Lurus 2 detik. Belok ke kiri = isi angka +, belok ke kanan = isi angka −, mulai dari 3.</li></ol>
+<div class="form" style="margin-top:14px">
+<label>CPR (hitungan per putaran)<input type="number" id="mcC" min="100" max="5000" step="1"></label>
+<label>Diameter ban (mm)<input type="number" id="mcD" min="20" max="80" step="0.01"></label>
+<label>Jarak tengah ban (mm)<input type="number" id="mcT" min="50" max="200" step="0.01"></label>
+<label>Trim (%)<input type="number" id="mcM" min="-30" max="30" step="0.5"></label>
+<label>Jarak sebenarnya dari Maju 500 (mm)<input type="number" id="mxD" min="100" max="2000" step="1" placeholder="hasil ukur"><small>Diisi = diameter dihitung otomatis.</small></label>
+<label>Sudut sebenarnya dari Putar 360 (°)<input type="number" id="mxT" min="90" max="1080" step="1" placeholder="hasil ukur"><small>Diisi = jarak ban dihitung otomatis.</small></label>
+</div>
+<div class="row"><button class="pri" id="mcs">Simpan kalibrasi</button><button data-c="maju 500">Maju 500 mm</button>
+<button data-c="putar 360">Putar 360°</button><button data-c="m 120 120 2000">Lurus 2 detik</button></div>
+<div class="row"><button data-c="balik motor kiri">Balik motor kiri</button><button data-c="balik motor kanan">Balik motor kanan</button>
+<button data-c="balik enc kiri">Balik encoder kiri</button><button data-c="balik enc kanan">Balik encoder kanan</button></div>
+<p class="mut" id="mci" style="font-size:13px"></p>
 <h3>Kemudi manual</h3>
 <div class="row" style="align-items:flex-start;gap:24px"><div id="pad"><span></span><button data-k="w">▲</button><span></span>
 <button data-k="a">◀</button><button data-k="s">▼</button><button data-k="d">▶</button></div>
@@ -319,7 +359,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function mkBars(id,vid,lid){const b=$(id);for(let i=0;i<N;i++){b.insertAdjacentHTML('beforeend','<div class="b"><i></i></div>');
 if(vid)$(vid).insertAdjacentHTML('beforeend','<span>–</span>');if(lid)$(lid).insertAdjacentHTML('beforeend','<span>S'+(i+1)+'</span>')}
 return[...b.children]}
-const sb=mkBars('sb','sv','sl'),sv=[...$('sv').children],mb=mkBars('mb');
+const sb=mkBars('sb','sv','sl');sb.forEach(b=>b.insertAdjacentHTML('beforeend','<u></u>'));const sv=[...$('sv').children],mb=mkBars('mb');
 for(let i=0;i<N;i++){$('calg').insertAdjacentHTML('beforeend','<div class="c"><i></i><u></u></div>');
 $('calgl').insertAdjacentHTML('beforeend','<span>S'+(i+1)+'</span>')}
 const cg=[...$('calg').children];
@@ -329,7 +369,7 @@ let lastLine='';
 function logAdd(s){const L=$('log'),end=L.scrollTop+L.clientHeight>=L.scrollHeight-24;L.textContent+=s;
 if(L.textContent.length>80000)L.textContent=L.textContent.slice(-50000);if(end)L.scrollTop=L.scrollHeight;
 const ls=s.split('\n').map(x=>x.trim()).filter(x=>x);if(ls.length){lastLine=ls[ls.length-1];$('last').textContent=lastLine}
-progLog(s);calLog(s)}
+progLog(s);calLog(s);ckLog(s)}
 async function cmd(q){for(let k=0;k<30;k++){try{const j=await get('/c?q='+encodeURIComponent(q));if(j.ok)return true;
 if(j.err!=='sibuk'){logAdd('! '+j.err+'\n');return false}}catch(e){}await sleep(120)}
 logAdd('! robot tidak menjawab\n');return false}
@@ -350,7 +390,7 @@ esc(n)+'</span><span class="mut">'+(info.rlen?info.rlen[k]+' indeks':'')+(k===cu
 $('rlist').querySelectorAll('button').forEach(b=>b.onclick=()=>cmd('rute pilih '+b.dataset.r));
 $('rsel').textContent=(cur+1)+'. '+(info.routes[cur]||'?')+(info.rlen?' ('+info.rlen[cur]+' indeks)':'')}
 function bars(els,v,mx,hit){for(let i=0;i<N;i++){els[i].firstChild.style.height=Math.min(100,100*v[i]/mx)+'%';
-els[i].classList.toggle('hit',hit[i]>=500)}}
+els[i].classList.toggle('hit',hit[i]>=(st.th||500))}}
 function posText(j){return j.m==='calib'?'kalibrasi…':j.line?'posisi '+j.pos+(j.pos<-100?' (garis di kiri)':j.pos>100?
 ' (garis di kanan)':' (tengah)'):'garis tidak terlihat'}
 function render(j){
@@ -369,7 +409,9 @@ $('res').textContent=j.res?'Terakhir: '+j.res.msg+', '+(j.res.t/1000).toFixed(2)
 bars(mb,j.s,1000,j.s);$('mpos').textContent=posText(j);
 if(curRt!==j.rt||!$('rlist').children.length){curRt=j.rt;renderRoutes()}
 // Lihat sensor
-const useRaw=raw&&j.r,v=useRaw?j.r:j.s;bars(sb,v,useRaw?4095:1000,j.s);for(let i=0;i<N;i++)sv[i].textContent=v[i];
+const useRaw=raw&&j.r,v=useRaw?j.r:j.s;bars(sb,v,useRaw?4095:1000,j.s);for(let i=0;i<N;i++){sv[i].textContent=v[i];
+sb[i].lastChild.style.display=useRaw?'none':'';sb[i].lastChild.style.bottom=(j.th||500)/10+'%'}
+if(!['amb','der'].includes(document.activeElement.id)&&!ambDirty){$('amb').value=j.th;$('der').value=j.nf}
 $('trk').firstChild.style.left=(50+j.pos/20)+'%';$('trk').classList.toggle('lost',!j.line);$('pos').textContent=posText(j);
 $('fl').classList.toggle('lit',!!j.bl);$('fr').classList.toggle('lit',!!j.br);
 // Kalibrasi
@@ -403,11 +445,11 @@ rows.status.push('<span class="'+(s==='OK'?'ok':s==='lemah'?'warn':'bad')+'">'+s
 $('calt').innerHTML=[['Putih (min)',rows.min],['Hitam (max)',rows.max],['Beda',rows.beda],['Status',rows.status]]
 .map(([k,a])=>'<tr><td>'+k+'</td>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}
 async function poll(){let d=250;
-const wantRaw=(page==='sensor'&&(raw||rec))||page==='kalibrasi',wantCal=page==='kalibrasi';
-try{const j=await get('/s?n='+logN+(wantRaw?'&raw=1':'')+(wantCal?'&cal=1':''));setOnline(true);
+const wantRaw=(page==='sensor'&&(raw||rec))||page==='kalibrasi',wantCal=page==='kalibrasi',wantEnc=page==='motor';
+try{const j=await get('/s?n='+logN+(wantRaw?'&raw=1':'')+(wantCal?'&cal=1':'')+(wantEnc?'&enc=1':''));setOnline(true);
 if(st.up!==undefined&&j.up<st.up){logAdd('\n--- robot menyala ulang ---\n');logN=-1}
 else{if(j.rst)logAdd('\n--- robot menyala ulang ---\n');if(j.lg)logAdd(j.lg);logN=j.ln}
-st=j;render(j);recAdd(j);mxRender(j);if(j.more)d=20;else if(j.m==='route'||j.m==='follow'||j.m==='busy')d=400}
+st=j;render(j);recAdd(j);mxRender(j);etRender(j);if(j.more)d=20;else if(j.m==='route'||j.m==='follow'||j.m==='busy')d=400}
 catch(e){setOnline(false);d=800}setTimeout(poll,d)}
 function cdCancel(){if(cdT){clearInterval(cdT);cdT=null}$('cd').classList.remove('show')}
 function countdown(q){if(cdT)return;let n=3;$('cdn').textContent=n;$('cd').classList.add('show');cmd('beep 60');
@@ -480,6 +522,30 @@ setInterval(async()=>{const f=(keys.w?1:0)-(keys.s?1:0),t=(keys.d?1:0)-(keys.a?1
 if(f){l=r=v*f;if(t>0)r=Math.round(r*.35);if(t<0)l=Math.round(l*.35)}else if(t){l=Math.round(v*.6*t);r=-l}
 if((!l&&!r&&!driving)||dBusy)return;driving=!!(l||r);dBusy=true;try{await get('/d?l='+l+'&r='+r,500)}catch(e){}
 dBusy=false},100);
+let ambDirty=false;['amb','der'].forEach(k=>$(k).oninput=()=>ambDirty=true);
+const ambSend=async(a,d)=>{if(await cmd('ambang '+a+'\nderau '+d))setTimeout(()=>ambDirty=false,600)};
+$('ambs').onclick=()=>ambSend($('amb').value,$('der').value);$('amb0').onclick=()=>{ambDirty=true;ambSend(500,150)};
+let ckBuf=null;$('ck').onclick=()=>{ckBuf='';$('ckout').textContent='Geser robot sekarang…';$('ck').disabled=true;
+setTimeout(()=>{if(ckBuf!==null){ckBuf=null;$('ck').disabled=false;$('ckout').textContent='Tidak ada hasil. Lihat menu Konsol.'}},14000);cmd('cek sensor 8')};
+function ckLog(s){if(ckBuf===null)return;ckBuf+=s;const m=ckBuf.match(/cek sensor (selesai[^\n]*|dibatalkan)\n/);if(!m)return;
+$('ckout').textContent=ckBuf.split('\n').filter(l=>/^ {2}\S|^cek sensor (selesai|dibatalkan)/.test(l)).join('\n');
+ckBuf=null;$('ck').disabled=false}
+const ETR=[['Hitungan','n'],['Pin A','a'],['Pin B','b'],['Ganti A','ga'],['Ganti B','gb'],['Kesimpulan','t']];
+$('ett').tBodies[0].innerHTML=ETR.map(r=>'<tr><td>'+r[0]+'</td><td>–</td><td>–</td></tr>').join('');
+let mcDirty=false,mc0=null;
+$('et1').onclick=()=>cmd('enc pin web');$('et0').onclick=()=>cmd('enc pin off');$('etr').onclick=()=>cmd('enc pin 0');
+function etRender(j){const e=j.et,m=j.mc;if(!e||!m)return;
+$('ets').textContent=e.on?'berjalan, putar roda':'';$('et1').disabled=!!e.on;$('et0').disabled=$('etr').disabled=!e.on;
+if(e.on)[...$('ett').tBodies[0].rows].forEach((row,i)=>e.w.forEach((w,k)=>{const c=row.cells[k+1],f=ETR[i][1];c.textContent=w[f];
+if(f==='t')c.className=w.v===1?'ok':w.v?'bad':'mut'}));
+mc0=m;if(!mcDirty){$('mcC').value=m.cpr;$('mcD').value=m.d.toFixed(2);$('mcT').value=m.tr.toFixed(2);$('mcM').value=m.tm.toFixed(1)}
+const d=x=>x?'terbalik':'normal';$('mci').textContent='1 hitungan = '+m.k+' mm · motor kiri '+d(m.inv[0])+', kanan '+d(m.inv[1])+
+' · encoder kiri '+d(m.inv[2])+', kanan '+d(m.inv[3])}
+['mcC','mcD','mcT','mcM'].forEach(k=>$(k).oninput=()=>mcDirty=true);
+$('mxD').oninput=()=>{const v=+$('mxD').value;if(mc0&&v>=100){mcDirty=true;$('mcD').value=(mc0.d*v/500).toFixed(2)}};
+$('mxT').oninput=()=>{const v=+$('mxT').value;if(mc0&&v>=90){mcDirty=true;$('mcT').value=(mc0.tr*360/v).toFixed(2)}};
+$('mcs').onclick=async()=>{if(await cmd('cpr '+$('mcC').value+'\nroda '+$('mcD').value+'\njarakban '+$('mcT').value+'\ntrim '+$('mcM').value)){
+$('mxD').value=$('mxT').value='';setTimeout(()=>mcDirty=false,600)}};
 let progWait=null;
 async function progSave(){const t=$('ptxt').value.replace(/\r/g,'');if(!t.trim()){$('pmsg').textContent='Program kosong.';return false}
 if(t.length>2000){$('pmsg').textContent='Terlalu panjang untuk robot (maks 2000 huruf).';return false}

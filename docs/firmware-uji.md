@@ -80,11 +80,14 @@ Roda macet atau terlalu lambat 120 ms → PWM dinaikkan sendiri. `rem off` = per
 
 ## 5. Encoder, tombol, baterai (M5)
 
+Sejak 18/12 ukuran roda, trim, dan arah motor/encoder diatur lewat konsol / web tanpa build ulang (`enc pin`, `ukur roda`,
+`cpr`, `roda`, `jarakban`, `trim`, `balik`): langkahnya di [panduan-kalibrasi.md](panduan-kalibrasi.md).
+
 | Perintah | Harus terjadi | Kalau tidak |
 |---|---|---|
-| `enc` lalu `m 100 100` | kedua angka **naik** | turun: balik `ENC_L_INVERT` / `ENC_R_INVERT`; diam: cek kabel encoder (A/B ke GPIO 13/14 dan 23/19) |
-| `enc 0`, dorong robot lurus 500 mm dengan tangan | jarak ≈ 500 mm | ukur hitungan per putaran roda → `ENCODER_PPR` (PPR belum diketahui, perkiraan 7) atau `WHEEL_DIAMETER_MM` |
-| `enc 0`, putar robot 90° dengan tangan di tempat | sudut ≈ +90 (ke kiri) | ubah `WHEEL_TRACK_MM` |
+| `enc` lalu `m 100 100` | kedua angka **naik** | turun: `balik enc kiri` / `balik enc kanan`; diam atau cuma −1, 0, 1: `enc pin`, cek kabel encoder (A/B ke GPIO 13/14 dan 23/19) |
+| `enc 0`, dorong robot lurus 500 mm dengan tangan | jarak ≈ 500 mm | `ukur roda` → `cpr` (bawaan 840, pulsa per putaran belum pernah diukur), lalu `roda` |
+| `enc 0`, putar robot 90° dengan tangan di tempat | sudut ≈ +90 (ke kiri) | `jarakban` |
 | `tombol on`, `btn`, tekan tombol satu per satu | nama tombol benar | lihat mV yang tercetak, sesuaikan `BTN_EDGE_*_MV` |
 | `bat` | sama dengan multimeter ± 0,1 V | `VBAT_TRIM` = V multimeter / V terbaca |
 

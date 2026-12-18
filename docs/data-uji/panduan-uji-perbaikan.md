@@ -17,6 +17,9 @@ Lampu ruangan sama untuk semua tahap. Jangan pakai senter, dan catat kalau terpa
 
 ## Tahap 1: cek keadaan sekarang
 
+18/12: GND sudah disambung. Kalibrasi dulu menurut [panduan kalibrasi](../panduan-kalibrasi.md), baru rekam; data simpang
+sesudah encoder kiri beres.
+
 Rekam dulu sebelum menyentuh solder, karena sensor sempat pulih sendiri 17/12 pagi. Lalu menu yang sama, **Uji kanal mux**: catat ADC di
 kanal 2, 6, 3, 7, 8, 12, 9, 13 tanpa menggeser robot. Pasangan 2/6, 3/7, 8/12, 9/13 yang hampir sama = masih nyambung.
 
