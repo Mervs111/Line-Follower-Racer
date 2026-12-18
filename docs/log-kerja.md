@@ -6,6 +6,13 @@ Entri terbaru di atas.
 
 ## 18/12/2026
 
+- **Tampilan sensor di web tidak lagi tersendat** (user: "gimana caranya ngurangin lag dan delay bagi sensornya"). Penyebab: halaman meminta data
+  lagi 250 ms sesudah jawaban terakhir (400 ms saat robot jalan), dengan koneksi baru tiap kali; kendali robot sendiri tetap membaca tiap 1 ms. Sekarang robot
+  menyiarkan bacaan lewat satu koneksi terbuka (`/e`, Server-Sent Events): 33 kali per detik saat diam, 20 kali saat jalan, dikirim tanpa menunggu supaya
+  PID tidak tertahan; kalau siaran gagal, halaman kembali ke cara lama. Rekaman CSV ikut laju itu (5 detik = ±165 baris, dulu ±21) dengan waktu dari
+  robot. Halaman menampilkan laju siaran dan lama membaca 12 sensor. Stream serial `raw` / `pos` 10 → 20 kali per detik. Build core 2.0.17 dan 4.0.0
+  (flash 94,6%) tanpa warning, uji simulator 10/10, halaman dicek dengan robot tiruan (rekam, kalibrasi, uji mux, jalan, putus lalu sambung lagi).
+  **Belum di-flash**, jadi laju lewat Wi-Fi robot dan lama baca sebenarnya belum diketahui.
 - **Encoder: hasil cek user.** Ada kabel encoder yang kurang bagus (penyebab angka −1, 0, 1), dan **encoder kanan terbalik** (roda maju, angkanya
   minus). Bawaan `ENC_R_INVERT` diganti `true` → `false`; robot tiruan Wokwi ikut. Dengan arah lama, jarak dan sudut dari dua encoder sehat saling
   menghapus, jadi `maju`, `putar`, dan belok di simpang berhenti hanya karena batas waktu; "ikuti garis" tidak terpengaruh. Koreksi entri di

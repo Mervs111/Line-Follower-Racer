@@ -368,7 +368,7 @@ void consolePoll() {
   char** argv;
   if (serialCmd.poll(Serial, argc, argv)) handle(argc, argv);
   static uint32_t lastStream = 0;
-  if (streamMode != STREAM_NONE && mode == MODE_IDLE && millis() - lastStream >= 100) {
+  if (streamMode != STREAM_NONE && mode == MODE_IDLE && millis() - lastStream >= 50) {
     lastStream = millis();
     printStream();
   }

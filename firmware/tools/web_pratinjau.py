@@ -1,6 +1,6 @@
 """Pratinjau halaman kontrol robot (firmware/src/WebPage.h) TANPA robot: server tiruan di laptop.
 
-Halaman yang dikirim sama persis dengan yang ada di firmware (diambil dari WebPage.h). Alamat /i /s /c /d /x dijawab
+Halaman yang dikirim sama persis dengan yang ada di firmware (diambil dari WebPage.h). Alamat /i /s /e /c /d /x dijawab
 robot tiruan sederhana: sensor bergerak, kalibrasi 3 s, rute 6 indeks (1,4 s per indeks), ikut garis sampai STOP,
 kemudi manual, PID/kecepatan, log konsol. Bentuk JSON-nya mengikuti WebUi.cpp; kalau WebUi.cpp berubah, samakan.
 
@@ -264,9 +264,36 @@ class H(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def live(self):
+        """Siaran sensor seperti /e di WebUi.cpp: 12 mentah, 12 nilai, posisi, tanda, ms, us per baca."""
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream")
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(b"retry: 500\n\n")
+        try:
+            while True:
+                with lock:
+                    step()
+                    t = now()
+                    v, raw, pos, line, bl, br = sensors(t)
+                    diam = s.get("mux", -1) >= 0
+                    if s["mode"] == "calib":
+                        pos, line, bl, br = 0, False, False, False
+                    jeda = 0.05 if s["mode"] in ("route", "follow") else 0.03
+                if not diam:
+                    isi = raw + v + [pos, line + 2 * bl + 4 * br, int(t * 1000), 800]
+                    self.wfile.write(("data:" + ",".join(str(int(x)) for x in isi) + "\n\n").encode())
+                    self.wfile.flush()
+                time.sleep(jeda)
+        except OSError:
+            pass  # halaman ditutup
+
     def do_GET(self):
         u = urllib.parse.urlparse(self.path)
         q = urllib.parse.parse_qs(u.query)
+        if u.path == "/e":
+            return self.live()
         with lock:
             if u.path == "/":
                 return self.send(page(), "text/html; charset=utf-8")

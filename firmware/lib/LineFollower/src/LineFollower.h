@@ -106,6 +106,17 @@ class LineFollower {
   uint16_t sensorValue(uint8_t n);
   // Array 12 nilai ternormalisasi dari bacaan terakhir (tanpa membaca ulang).
   const uint16_t* sensorValues() const { return val_; }
+  // Bacaan terakhir apa adanya, tanpa membaca ulang dan tanpa mengubah hitungan cabang (siaran ke halaman web).
+  struct SensorFrame {
+    const uint16_t* raw;  // mentah asli, belum disaring
+    const uint16_t* val;  // 0-1000
+    int pos;
+    bool line, left, right;
+  };
+  SensorFrame lastFrame() const { return {hist_[histPos_], val_, position_, lineSeen_, branchL_, branchR_}; }
+  uint32_t sensorAgeUs() const { return micros() - lastReadUs_; }
+  // Lama membaca ke-12 sensor satu kali (us), diukur di bacaan terakhir.
+  uint16_t scanUs() const { return scanUs_; }
   // Bit i = 1 kalau sensor S(i+1) melihat garis (nilai >= 500).
   uint16_t sensorPattern();
   // Posisi garis -1000..1000: 0 = tengah, + = garis di kanan robot, -1000/1000 = di bawah S1/S12.
@@ -363,6 +374,7 @@ class LineFollower {
   uint16_t raw_[SENSOR_COUNT] = {};        // mentah sesudah disaring (nilai tengah 3 bacaan terakhir)
   uint16_t hist_[3][SENSOR_COUNT] = {};    // 3 bacaan mentah terakhir, histPos_ = yang terbaru
   uint8_t histPos_ = 0;
+  uint16_t scanUs_ = 0;
   bool sampleSensors();    // baca + saring ke raw_; true = riwayat baru diisi ulang (bacaan sebelumnya basi)
   uint16_t val_[SENSOR_COUNT] = {};
   uint16_t calMin_[SENSOR_COUNT];

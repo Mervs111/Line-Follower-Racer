@@ -79,10 +79,13 @@ static uint16_t median3(uint16_t a, uint16_t b, uint16_t c) {
 // Nilai tengah 3 bacaan terakhir: satu lonjakan terbuang tanpa menumpulkan tepi garis (beda dengan rata-rata).
 bool LineFollower::sampleSensors() {
   const bool stale = !haveRead_ || (uint32_t)(micros() - lastReadUs_) > Config::SENSOR_STALE_US;
-  for (uint8_t n = stale ? 3 : 1; n > 0; n--) {
+  const uint8_t scans = stale ? 3 : 1;
+  const uint32_t t0 = micros();
+  for (uint8_t n = scans; n > 0; n--) {
     histPos_ = (uint8_t)((histPos_ + 1) % 3);
     readRaw(hist_[histPos_]);
   }
+  scanUs_ = (uint16_t)((micros() - t0) / scans);
   for (uint8_t i = 0; i < SENSOR_COUNT; i++) raw_[i] = median3(hist_[0][i], hist_[1][i], hist_[2][i]);
   lastReadUs_ = micros();
   haveRead_ = true;

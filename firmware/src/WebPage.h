@@ -204,6 +204,7 @@ Biru OK, oranye lemah (beda &lt; 1000), merah gagal atau belum dikalibrasi (beda
 <div class="track" id="trk"><i></i></div>
 <div class="row"><span class="flag" id="fl">◀ cabang kiri</span><span class="num pos" id="pos">–</span>
 <span class="flag" id="fr">cabang kanan ▶</span></div>
+<div class="mut" id="lvs"></div>
 <h3>Cek arah sensor</h3>
 <p class="lead">Lihat dari belakang robot, taruh garis di bawah sisi <b>kiri</b> sensor: bar kiri harus penuh dan
 tertulis "garis di kiri". Kalau malah kanan, urutan sensor terbalik dan robot akan membelok menjauhi garis: tekan
@@ -220,7 +221,7 @@ Sensor terlalu peka (bar kecil di putih ikut dihitung) = naikkan derau dulu, bar
 Hasilnya: beda putih–hitam tiap sensor, dan sensor "kembar" (tanda jalur mux / ground bermasalah lagi).</p>
 <button id="ck">Cek sensor (8 detik)</button><pre id="ckout"></pre>
 <h3>Rekam bacaan</h3>
-<p class="lead">Simpan nilai mentah S1–S12 + posisi tiap ±0,25 s ke file CSV (buka di Excel). Geser robot selama merekam.</p>
+<p class="lead">Simpan nilai mentah S1–S12 + posisi ±30 kali per detik ke file CSV (buka di Excel). Geser robot selama merekam.</p>
 <div class="row"><label class="mut">Lama <select id="recd"><option value="5">5 detik</option><option value="10" selected>10 detik</option><option value="30">30 detik</option><option value="60">60 detik</option></select></label>
 <button id="rec">Rekam</button><span class="mut" id="recs"></span></div>
 <h3>Uji kanal mux (− / +)</h3>
@@ -379,7 +380,7 @@ $('conn').textContent=o?'tersambung':'terputus'}
 function show(p){if(!PAGES.includes(p))p='mulai';page=p;
 PAGES.forEach(x=>$('p-'+x).classList.toggle('cur',x===p));
 document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+p));
-if(p==='konsol'){const L=$('log');L.scrollTop=L.scrollHeight}}
+if(p==='konsol'){const L=$('log');L.scrollTop=L.scrollHeight}liveSet()}
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 $('msg').onclick=()=>{location.hash='konsol'};
 async function loadInfo(){try{info=await get('/i');$('ver').textContent=info.v+' ('+info.host+')';renderRoutes()}
@@ -393,6 +394,26 @@ function bars(els,v,mx,hit){for(let i=0;i<N;i++){els[i].firstChild.style.height=
 els[i].classList.toggle('hit',hit[i]>=(st.th||500))}}
 function posText(j){return j.m==='calib'?'kalibrasi…':j.line?'posisi '+j.pos+(j.pos<-100?' (garis di kiri)':j.pos>100?
 ' (garis di kanan)':' (tengah)'):'garis tidak terlihat'}
+// Siaran sensor /e: robot mengirim sendiri ±30x per detik. Kalau tidak jalan, bar kembali diisi /s.
+let es=null,lv=null,lvT=0,lvN=0,lvQ=false,lvOff=0,lvS=Date.now();
+const liveOk=()=>lv&&Date.now()-lvT<600;
+function liveSet(){const w=(['mulai','sensor','kalibrasi'].includes(page)||rec)&&!document.hidden&&online;
+if(w&&!es&&window.EventSource&&Date.now()>lvOff){es=new EventSource('/e');es.onmessage=liveMsg;
+es.onerror=()=>{if(es&&es.readyState===2){es=null;lvOff=Date.now()+10000}}}
+else if(!w&&es){es.close();es=lv=null}}
+function liveMsg(e){const a=e.data.split(',').map(Number),f=a[25];if(a.length<28)return;
+lv={r:a.slice(0,12),s:a.slice(12,24),pos:a[24],line:f&1,bl:f&2,br:f&4,up:a[26],us:a[27]};lvT=Date.now();lvN++;recAdd(lv);
+if(!lvQ){lvQ=true;requestAnimationFrame(()=>{lvQ=false;if(st.m&&lv)renderLive(Object.assign({},st,lv))})}}
+function liveInfo(){const d=Date.now()-lvS;if(d<1000)return;
+$('lvs').textContent=liveOk()?'Siaran '+Math.round(lvN*1000/d)+' kali/detik · baca 12 sensor '+(lv.us/1000).toFixed(2)+' ms':'Siaran langsung tidak jalan, bar diperbarui ±4 kali/detik';
+lvN=0;lvS=Date.now()}
+document.addEventListener('visibilitychange',()=>liveSet());
+function renderLive(j){bars(mb,j.s,1000,j.s);$('mpos').textContent=posText(j);
+const useRaw=raw&&j.r,v=useRaw?j.r:j.s;bars(sb,v,useRaw?4095:1000,j.s);for(let i=0;i<N;i++){sv[i].textContent=v[i];
+sb[i].lastChild.style.display=useRaw?'none':'';sb[i].lastChild.style.bottom=(j.th||500)/10+'%';
+cg[i].lastChild.style.display=j.r?'':'none';if(j.r)cg[i].lastChild.style.bottom=100*j.r[i]/4095+'%'}
+$('trk').firstChild.style.left=(50+j.pos/20)+'%';$('trk').classList.toggle('lost',!j.line);$('pos').textContent=posText(j);
+$('fl').classList.toggle('lit',!!j.bl);$('fr').classList.toggle('lit',!!j.br)}
 function render(j){
 const bt=j.bat?(j.bat/1000).toFixed(2)+' V'+(j.low?' LEMAH':''):'USB / tanpa baterai';
 $('bat').textContent=bt;$('bat').className=j.bat?(j.low?'bad':''):'warn';$('bat2').textContent=bt;
@@ -406,14 +427,10 @@ if(j.m==='route'){run.textContent='Indeks '+j.ri+'/'+j.rn+' · '+(j.rms/1000).to
 rp.firstChild.style.width=(100*(j.ri-1)/Math.max(1,j.rn))+'%'}
 else run.textContent=j.m==='follow'?'Ikut garis…':j.m==='busy'?'Gerak terukur…':j.m==='motor'?'Motor jalan':'Siap';
 $('res').textContent=j.res?'Terakhir: '+j.res.msg+', '+(j.res.t/1000).toFixed(2)+' s, indeks '+j.res.i+'/'+j.res.n:'';
-bars(mb,j.s,1000,j.s);$('mpos').textContent=posText(j);
+if(!liveOk())renderLive(j);liveInfo();
 if(curRt!==j.rt||!$('rlist').children.length){curRt=j.rt;renderRoutes()}
 // Lihat sensor
-const useRaw=raw&&j.r,v=useRaw?j.r:j.s;bars(sb,v,useRaw?4095:1000,j.s);for(let i=0;i<N;i++){sv[i].textContent=v[i];
-sb[i].lastChild.style.display=useRaw?'none':'';sb[i].lastChild.style.bottom=(j.th||500)/10+'%'}
 if(!['amb','der'].includes(document.activeElement.id)&&!ambDirty){$('amb').value=j.th;$('der').value=j.nf}
-$('trk').firstChild.style.left=(50+j.pos/20)+'%';$('trk').classList.toggle('lost',!j.line);$('pos').textContent=posText(j);
-$('fl').classList.toggle('lit',!!j.bl);$('fr').classList.toggle('lit',!!j.br);
 // Kalibrasi
 const cal=j.m==='calib';$('calp').hidden=!cal;['calw','calw1','calw2','calh','cals','calA','calB'].forEach(k=>$(k).disabled=moving);
 if(cal){$('calp').firstChild.style.width=Math.min(100,100*j.ct/j.cd)+'%';$('calmsg').textContent=j.cw?'Mengukur putih '+calPart+'… robot jangan digeser.':'Mengkalibrasi '+calPart+'… geser robot melintasi garis.';
@@ -439,18 +456,17 @@ for(let i=0;i<N;i++){const mn=j.cmin[i],mx=j.cmax[i],d=mx-mn,def=none;
 const s=def?'belum':d<100?'gagal':d<1000?'lemah':'OK';
 const c=cg[i];c.className='c '+(s==='gagal'||s==='belum'?'gagal':s==='lemah'?'lemah':'');
 c.firstChild.style.bottom=100*mn/4095+'%';c.firstChild.style.top=100*(1-mx/4095)+'%';
-if(j.r){c.lastChild.style.display='';c.lastChild.style.bottom=100*j.r[i]/4095+'%'}else c.lastChild.style.display='none';
 rows.min.push(def?'–':mn);rows.max.push(def?'–':mx);rows.beda.push(def?'–':d);
 rows.status.push('<span class="'+(s==='OK'?'ok':s==='lemah'?'warn':'bad')+'">'+s+'</span>')}
 $('calt').innerHTML=[['Putih (min)',rows.min],['Hitam (max)',rows.max],['Beda',rows.beda],['Status',rows.status]]
 .map(([k,a])=>'<tr><td>'+k+'</td>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}
 async function poll(){let d=250;
-const wantRaw=(page==='sensor'&&(raw||rec))||page==='kalibrasi',wantCal=page==='kalibrasi',wantEnc=page==='motor';
-try{const j=await get('/s?n='+logN+(wantRaw?'&raw=1':'')+(wantCal?'&cal=1':'')+(wantEnc?'&enc=1':''));setOnline(true);
+const wantRaw=!liveOk()&&((page==='sensor'&&(raw||rec))||page==='kalibrasi'),wantCal=page==='kalibrasi',wantEnc=page==='motor';
+try{const j=await get('/s?n='+logN+(wantRaw?'&raw=1':'')+(wantCal?'&cal=1':'')+(wantEnc?'&enc=1':''));setOnline(true);liveSet();
 if(st.up!==undefined&&j.up<st.up){logAdd('\n--- robot menyala ulang ---\n');logN=-1}
 else{if(j.rst)logAdd('\n--- robot menyala ulang ---\n');if(j.lg)logAdd(j.lg);logN=j.ln}
-st=j;render(j);recAdd(j);mxRender(j);etRender(j);if(j.more)d=20;else if(j.m==='route'||j.m==='follow'||j.m==='busy')d=400}
-catch(e){setOnline(false);d=800}setTimeout(poll,d)}
+st=j;render(j);if(!liveOk())recAdd(j);mxRender(j);etRender(j);if(j.more)d=20;else if(j.m==='route'||j.m==='follow'||j.m==='busy')d=400}
+catch(e){setOnline(false);liveSet();d=800}setTimeout(poll,d)}
 function cdCancel(){if(cdT){clearInterval(cdT);cdT=null}$('cd').classList.remove('show')}
 function countdown(q){if(cdT)return;let n=3;$('cdn').textContent=n;$('cd').classList.add('show');cmd('beep 60');
 cdT=setInterval(()=>{n--;if(n>0){$('cdn').textContent=n;cmd('beep 60')}else{cdCancel();cmd(q)}},1000)}
@@ -476,7 +492,7 @@ $('raw').onchange=e=>raw=e.target.checked;
 let rec=null;
 $('rec').onclick=()=>{if(rec)return;rec={t0:Date.now(),until:Date.now()+$('recd').value*1000,rows:[]};$('rec').disabled=true};
 function recAdd(j){if(!rec)return;const t=Date.now();
-if(j.r)rec.rows.push([((t-rec.t0)/1000).toFixed(2),...j.r,j.pos,j.line]);
+if(j.r){if(rec.u0===undefined)rec.u0=j.up;rec.rows.push([((j.up-rec.u0)/1000).toFixed(2),...j.r,j.pos,j.line])}
 $('recs').textContent=' merekam… '+rec.rows.length+' sampel';
 if(t>=rec.until){const h='waktu_s,'+Array.from({length:12},(_,i)=>'S'+(i+1)).join(',')+',posisi,garis\n';
 const b=new Blob([h+rec.rows.map(r=>r.join(',')).join('\n')+'\n'],{type:'text/csv'});

@@ -429,7 +429,8 @@ Wi-Fi hotspot "LFM-X1" + router opsional + upload OTA (`WifiOta.cpp`, dari progr
 buffer log web), rute contoh (`Routes.cpp`), menu OLED (`Ui.cpp`, hanya kalau OLED terdeteksi). Tes di
 `docs/firmware-uji.md` bag. 8; pratinjau halaman tanpa robot `firmware/tools/web_pratinjau.py`. Library:
 `setButtonsEnabled()`, `setAbortCheck()` (STOP web membatalkan fungsi yang menunggu), `followMs/motorMs/waitMs`,
-`pollAbort()`. **`LfProgram`** (`LfProgram.h`, 14/12) = interpreter teks program blok, sama di robot
+`pollAbort()`. **18/12: siaran sensor `/e`** (SSE, 30 ms diam / 50 ms jalan, kirim `MSG_DONTWAIT`; bar web + rekaman CSV; di core 4 jangan `stop()` klien
+yang soketnya sudah diserahkan ke siaran). **`LfProgram`** (`LfProgram.h`, 14/12) = interpreter teks program blok, sama di robot
 (`firmware/src/Program.cpp`, perintah `prog`, NVS `lfm_prog`) dan simulator web; tiap library / `RobotConfig.h` berubah
 jalankan `simulasi/simulator-web/bangun.py` lalu publish ulang artifact simulator. Tidak ada
 `led()` (WS2812 tidak di rancangan).
