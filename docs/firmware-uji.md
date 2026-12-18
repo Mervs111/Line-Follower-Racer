@@ -163,7 +163,7 @@ S10 putih 2293 = lemah). Penyebabnya kalibrasi belum/gagal sebagian: tanpa kalib
 yang beda < 100 saat kalibrasi memakai nilai lama. Lihat tabel di menu Kalibrasi.
 
 4. Sambil halaman terbuka, jalankan rute / ikut garis beberapa kali: bandingkan dengan Wi-Fi mati (seharusnya sama;
-   saat robot berjalan halaman diperbarui 2–3× per detik, permintaan dilayani tiap 10 ms).
+   saat robot berjalan status diperbarui 2–3× per detik dan bar sensor ±20× lewat siaran `/e`, permintaan dilayani tiap 10 ms).
 5. Upload lewat Wi-Fi (laptop di hotspot LFM-X1, robot diam): `pio run -e x1_ota -t upload` (ke 192.168.4.1).
    Halaman terputus sebentar, robot restart sendiri, halaman nyambung lagi. Upload saat robot berjalan harus
    **ditolak**. Windows Firewall bisa menahan balasan robot: izinkan python saat ditanya.
