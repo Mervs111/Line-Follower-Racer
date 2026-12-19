@@ -1,5 +1,7 @@
 # Panduan ambil data untuk 10 sasaran
 
+> Untuk firmware di folder `firmware/` versi 19/12. Robot yang memakai program **LFM-X1 baru**: [panduan-uji-program-baru.md](panduan-uji-program-baru.md).
+
 Sasaran, target, dan cara uji diambil dari `docs/charter.md` bagian 6 (sama dengan Tabel 1.2 laporan). Status yang diterima
 pedoman: LULUS, GAGAL, atau BELUM TERBUKTI. **GAGAL dengan data lengkap tetap sah**, jadi catat apa adanya dan jangan hapus
 percobaan yang gagal.

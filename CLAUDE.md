@@ -381,6 +381,8 @@ odejs` ke PATH.
   mulai program tanpa laptop (usulan tombol BOOT GPIO0), batas lulus sim vs robot (usulan 15% / 30 mm).
 
 ## Aturan teknis firmware
+- **Program untuk ambil data (19/12 malam, user: "ayo ambil data pake kode baru") = program LFM-X1 baru dari user**, bukan `firmware/`: `kirim/LFM-X1-siap-data.zip` (lokal, tidak di repo),
+  panduan `docs/data-uji/panduan-uji-program-baru.md`. Nama perintah dan skalanya beda: 1.000 posisi = 44 mm, NVS `lfmx1`, tanpa OLED. Belum dites di robot.
 - **SEMENTARA (19/12 malam, permintaan user "balikin aja dulu kodenya ke versi kamis"): folder `firmware/` = versi Kamis 17/12 (`a4b1e71`).** Versi terbaru
   ada di `617ab2d`; pasang lagi **hanya kalau user minta**: `git restore --source 617ab2d --staged --worktree -- firmware`. Selama versi Kamis dipakai,
   yang bertanda 18/12 dan 19/12 di bawah (uji encoder, `saring`, `zona`, `hilang`, `bat <volt>`, `sesuai`, siaran `/e`, pemutus baterai, `ENC_R_INVERT = false`) **tidak ada di

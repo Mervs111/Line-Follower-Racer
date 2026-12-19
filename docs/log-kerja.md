@@ -6,6 +6,11 @@ Entri terbaru di atas.
 
 ## 19/12/2026
 
+- **Persiapan ambil data 10 sasaran dengan program LFM-X1 baru** (permintaan user: "ayo ambil data pake kode baru"). Dibuat versi `LFM-X1-siap-data.zip` (di `kirim/`, tidak masuk
+  repo; SHA-256 `b064e336...5502`): ditambah setelan `vkoreksi` (menyamakan bacaan baterai dengan multimeter, perlu untuk sasaran 8), batas garis hilang 400 → 300 ms, `poros` 130 → 126 mm
+  dari gambar PCB. Lolos build PlatformIO (core 2.0.17) dan Arduino IDE (3.3.12). Panduan: `docs/data-uji/panduan-uji-program-baru.md`. Semua uji dicoba di simulasi dengan bentuk
+  sensor asli dan resistor 6,8k / 12k: posisi meleset paling jauh 0,66 mm, 10 rute (53 simpang) 8 dari 8, berhenti sesudah garis hilang 456 ms (PWM 65), motor mati di
+  3,19 V per sel. **Belum ada data dari robot.**
 - **Cek program pengganti `LFM-X1.zip` dari user** (ditulis ulang dari nol, bukan turunan firmware kita; belum dipasang, folder `firmware/` tidak diubah). Pin dan
   arah motor sama dengan PCB, encoder kanan sudah benar, kendali 1 kHz di core terpisah dari Wi-Fi. **Aslinya gagal dibuild** di PlatformIO dan Arduino IDE (fungsi
   template di `.ino`); salinan yang diperbaiki lolos di keduanya (core 2.0.17 dan 3.3.12), ditambah pengaman supaya STOP tetap dilayani kalau kendali terlambat. Uji
