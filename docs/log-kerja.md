@@ -6,6 +6,16 @@ Entri terbaru di atas.
 
 ## 19/12/2026
 
+- **Bug lama ditemukan: robot bisa berhenti seketika begitu garis hilang sesaat.** Waktu mulai garis hilang dicatat dengan `millis() | 1`; pada milidetik genap
+  catatannya 1 ms di depan, selisihnya meluap, dan batas 1.000 / 1.500 ms langsung dianggap lewat. Ada sejak firmware M4 (28/11), di ikut garis, rute, dan
+  program blok. Uji simulator di garis putus 3 cm: firmware lama lewat 21 dari 40 (PWM 120 dan 200), sesudah dibetulkan 40 dari 40. PWM 65 tetap 0 dari 40 di kedua
+  versi karena robot berbelok dulu dan tidak bertemu garis lagi (bukan bug ini, belum diubah). Kemungkinan besar bug ini yang terekam di video 17/12 (berhenti
+  0,10–0,12 s padahal batasnya 1.000 ms); belum dibuktikan di robot. **Laporan belum diubah.**
+- **Sasaran 7 dan 8 sekarang bisa diuji** (user: "Ya, ubah"). Garis hilang: satu batas 350 ms untuk semua mode, perintah `hilang <ms>`. Baterai: motor mati di bawah
+  6,4 V (3,2 V per sel) selama 0,5 s, boleh jalan lagi di atas 7,0 V, pesan di konsol dan halaman web; `bat <volt multimeter>` menyamakan bacaan dan disimpan.
+  Simulator (`simulasi/uji-sasaran/uji_berhenti.mjs`, semua lulus): roda diam 409–427 ms sesudah garis habis (PWM 65–255, tiga mode), semua contoh
+  lintasan dan 3 tikungan siku sama banyak yang sampai dibanding batas lama, motor mati di 6,4 V, turun sesaat 0,3 s ke 6,0 V tidak mematikan motor.
+  Build x1 73,8% dan core 4 94,7% tanpa peringatan. Belum di-upload dan belum diuji di robot.
 - **Penghalus PID: saringan D + zona mati** (user: "Ya, pasang", sesudah membandingkan dengan kode robot teman yang jalannya lancar; kode itu tidak
   disimpan di repo). Suku D kita tadinya selisih mentah tiap 1 ms: posisi yang meloncat 0,4 mm sekali baca sudah menambah ±34 PWM. Sekarang suku D diratakan
   10 ms dan posisi ±15 (0,6 mm) di tengah garis diabaikan. Perintah `saring <ms>` dan `zona <0-200>`, juga di web Atur PID; 0 = mati, langsung disimpan.
@@ -26,7 +36,7 @@ Entri terbaru di atas.
 - **Panduan ambil data untuk 10 sasaran** (user: "cara ambil datanya gimana untuk memenuhi seluruh ketercapaian ku?"): `docs/data-uji/panduan-uji-sasaran.md`, 5 uji
   dengan tabel isian dan program siap tempel. Sasaran 4, 5, 6 digabung di 10 rute grid (53 simpang), sasaran 2 dan 3 di 10 jalan lurus. Program dibuat dan dicoba di
   simulator dengan `simulasi/uji-sasaran/program_robot.mjs` (PWM 65: 50 dari 50 jalan sampai, maks. 2,8 mm). Temuan simulator: PWM 65 hanya 0,14 m/s, sasaran 0,5 m/s
-  perlu PWM ±200 di lintasan 2 m. **Sasaran 7 dan 8 belum bisa lolos** dengan firmware sekarang (berhenti 1.000 / 1.500 ms; belum ada pemutus motor).
+  perlu PWM ±200 di lintasan 2 m. Sasaran 7 dan 8 waktu itu belum bisa lolos (berhenti 1.000 / 1.500 ms; belum ada pemutus motor), dibereskan di entri atas.
 - Saran PID di `docs/panduan-kalibrasi.md` diralat: `kp 0.035` `kd 2.5` (18/12) → tetap `kp 0.07` `kd 3.5` dengan saringan; ditambah langkah uji banding
   5 kali tanpa dan 5 kali dengan penghalus untuk data laporan.
 

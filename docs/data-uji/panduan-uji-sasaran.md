@@ -12,8 +12,8 @@ percobaan yang gagal.
 | 4 | Deteksi simpang | ≥ 95% dari ≥ 40 simpang | Uji C | ya, kedua encoder harus sudah beres |
 | 5 | Path planning | 10 dari 10 | Uji C (jalan yang sama) | ya, sama |
 | 6 | Error berhenti | ≤ 30 mm | Uji C (jalan yang sama) | ya, sama |
-| 7 | Berhenti sesudah garis hilang | ≤ 500 ms | Uji D | **firmware harus diubah dulu** (sekarang 1.000 / 1.500 ms) |
-| 8 | Motor mati saat baterai lemah | < 3,2 V per sel | Uji E | **firmware harus ditambah dulu** (sekarang hanya bunyi di 3,4 V per sel) |
+| 7 | Berhenti sesudah garis hilang | ≤ 500 ms | Uji D | ya, dengan firmware 19/12 ke atas |
+| 8 | Motor mati saat baterai lemah | < 3,2 V per sel | Uji E | ya, dengan firmware 19/12 ke atas + power supply lab |
 | 9 | Biaya | ≤ Rp1.000.000 | nota belanja | ya, tanpa robot |
 | 10 | Dokumentasi | lengkap | logbook pekan 1–3, manual, laporan | ya, tanpa robot |
 
@@ -185,20 +185,31 @@ indeks simpang berhenti 65 80
 - Robot yang gagal tidak diulang untuk mengganti angkanya. Kalau mau memperbaiki robot lalu mengulang, ulang **semua 10 rute** sebagai seri baru.
 - Simpang benar minimal 51 dari 53 untuk lolos 95% (50 dari 53 = 94,3%).
 
-## Uji D: garis hilang (sasaran 7), 3 ulangan, sesudah firmware diubah
+## Uji D: garis hilang (sasaran 7), 3 ulangan
 
 Robot berjalan di garis yang ujungnya putus (bukan T), **Ikuti garis saja**. HP mode gerak lambat 240 fps dari samping, setinggi lantai, sensor dan
 roda terlihat. Hitung gambar dari saat deret sensor melewati ujung garis sampai roda berhenti: waktu = jumlah gambar / 240. 500 ms = 120 gambar.
-Video 17/12 (0,10–0,12 s) tidak cocok dengan batas 1.000 ms di firmware, jadi jangan dipakai.
+Perkiraan simulator: 409–427 ms (batas firmware 350 ms + mengerem). Kalau di robot lebih dari 500 ms, ketik `hilang 300` di Konsol lalu
+ulangi ketiganya.
+
+Video 17/12 (0,10–0,12 s) jangan dipakai: firmware waktu itu punya bug penghitung waktu yang membuat robot sering berhenti seketika,
+kemungkinan besar itu yang terekam. Ukur ulang dengan firmware baru.
 
 | Ulangan | Jumlah gambar | Waktu (ms) |
 |---|---|---|
 | 1–3 | | |
 
-## Uji E: baterai lemah (sasaran 8), 3 ulangan, sesudah firmware ditambah
+## Uji E: baterai lemah (sasaran 8), 3 ulangan
 
-Baterai dilepas, diganti power supply lab yang disetel 8,0 V. Roda diangkat, motor berputar. Turunkan 0,1 V tiap kali, catat tegangan di multimeter
-saat motor mati. Target 2 sel: di bawah 6,4 V. Periksa polaritas sebelum menyambung.
+1. Baterai dan BMS dilepas. Power supply lab 8,0 V, batas arus 2 A, disambung ke masukan baterai **PCB utama** (BAT+ dan GND). Periksa polaritas dua
+   kali, dan jangan menyambungnya ke baterai atau BMS.
+2. Samakan bacaan robot: ukur tegangan di masukan itu dengan multimeter, ketik di Konsol `bat 7.98` (angka multimeter). Cukup sekali, disimpan.
+   Tanpa ini bacaan yang meleset 5% membuat motor mati di 6,0 atau 6,7 V (simulator).
+3. Roda diangkat, ketik `m 100 100 0` (motor berputar terus).
+4. Turunkan 0,1 V tiap 2 detik. Catat angka multimeter saat motor mati; Konsol menulis `BATERAI LEMAH ... motor dimatikan`.
+5. Ulangan berikutnya: naikkan ke 8,0 V sampai Konsol menulis `baterai cukup lagi`, lalu ulangi dari langkah 3.
+
+Batas di firmware 6,4 V (3,2 V per sel) selama 0,5 detik.
 
 | Ulangan | Tegangan saat motor mati (V) | Per sel (V) |
 |---|---|---|

@@ -43,6 +43,8 @@ void diagBegin() {
   }
   robot.setLineThreshold(p.getInt("ambang", robot.lineThreshold()));
   robot.setNoiseFloor(p.getInt("derau", robot.noiseFloor()));
+  robot.setLostStopMs(p.getInt("hilang", robot.lostStopMs()));
+  robot.setBatteryTrim(p.getFloat("vtrim", robot.batteryTrim()));
   robot.setSmoothing(p.getInt("saring", robot.dFilterMs()), p.getInt("zona", robot.deadZone()));
   p.end();
 }
@@ -419,6 +421,23 @@ bool diagCommand(int argc, char** argv) {
       putInt("derau", robot.noiseFloor());
     }
     printThreshold();
+  } else if (!strcmp(c, "hilang")) {
+    if (argc > 1 && parseNumber(argv[1], 50, 3000, v)) {
+      robot.setLostStopMs((int)lroundf(v));
+      putInt("hilang", robot.lostStopMs());
+    }
+    Out.printf("berhenti sesudah garis hilang %u ms\n", robot.lostStopMs());
+  } else if (!strcmp(c, "bat") && argc > 1) {  // "bat" saja = baca tegangan (Console.cpp)
+    if (parseNumber(argv[1], 5, 9, v)) {
+      const float before = robot.batteryVoltage();
+      if (robot.calibrateBattery(v)) {
+        putFloat("vtrim", robot.batteryTrim());
+        Out.printf("baterai: terbaca %.2f V, sekarang %.2f V (koreksi %.3f, disimpan)\n", (double)before,
+                   (double)robot.batteryVoltage(), (double)robot.batteryTrim());
+      } else {
+        Out.printf("tidak dipakai: terbaca %.2f V, beda lebih dari 25%% dari %.2f V\n", (double)before, (double)v);
+      }
+    }
   } else if (!strcmp(c, "saring") || !strcmp(c, "zona")) {
     const bool d = c[0] == 's';
     if (argc > 1 && parseNumber(argv[1], 0, d ? 100 : 200, v)) {

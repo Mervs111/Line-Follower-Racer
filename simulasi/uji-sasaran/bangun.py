@@ -6,6 +6,9 @@ s=(H/'sim.cpp').read_text(encoding='utf8')
 i=s.rindex('}  // extern "C"')
 s=s[:i]+'''
 SIM_EXPORT(sim_pos) int sim_pos() { return robot.position(); }
+SIM_EXPORT(sim_lost) void sim_lost(int ms) { robot.setLostStopMs(ms); }
+SIM_EXPORT(sim_trim) void sim_trim(float k) { robot.setBatteryTrim(k); }
+SIM_EXPORT(sim_batcal) int sim_batcal(float v) { return robot.calibrateBattery(v) ? (int)(robot.batteryTrim() * 1000) : 0; }
 SIM_EXPORT(sim_plan) int sim_plan(int c, int r, int sx, int sy, int h, int gx, int gy) {
   LfStep st[24];
   int n = LineFollower::planGridRoute(c, r, sx, sy, h, gx, gy, nullptr, 0, st, 24, 120, 80);

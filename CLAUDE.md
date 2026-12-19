@@ -395,6 +395,10 @@ odejs` ke PATH.
 - **Penghalus PID (19/12, disetujui user)**: suku D disaring orde satu `D_FILTER_MS` 10 ms + zona mati `DEAD_ZONE` ±15 posisi
   (`setSmoothing()`, serial `saring` / `zona`, web Atur PID, NVS `lfm_app`, 0 = mati). Di simulator sentakan motor turun ±15–20×, hampir
   seluruhnya dari saringan D. Belum dites di robot; uji banding di `docs/panduan-kalibrasi.md` bag. 5.
+- **Berhenti saat garis hilang + pemutus baterai (19/12, disetujui user)**: garis hilang `LOST_STOP_MS` 350 ms (`setLostStopMs()`, serial
+  `hilang`) untuk ikut garis, rute, dan blok; `batteryCut()` mematikan motor di bawah 6,4 V selama 0,5 s sampai di atas 7,0 V (`bat <volt>`
+  mengoreksi bacaan, NVS `vtrim`). Simulator: diam 409–427 ms sesudah garis habis (`simulasi/uji-sasaran/uji_berhenti.mjs`). Belum dites di robot.
+  **Jangan pakai `millis() | 1`** sebagai catatan waktu mulai (meluap di milidetik genap, robot berhenti seketika); pakai `lfStampMs()`.
 - `follow()` jalan di rate tetap (mis. 1 kHz, cek pakai `micros()`). Kalau dipanggil lebih cepat, langsung return.
   Nggak boleh ada `delay()`.
 - **Rem di cabang (17/12, permintaan user)**: `setCornerSlow()` / serial + web `rem <pwm>|off` (NVS `rem`, default 70). Rute mengerem,

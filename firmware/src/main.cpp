@@ -33,7 +33,6 @@ static uint32_t motorUntil = 0;  // 0 = tes motor jalan terus sampai stop
 static bool motorQuiet = false;  // kemudi manual web: tidak mencetak "motor berhenti" tiap tombol dilepas
 static const uint32_t MANUAL_DEADMAN_MS = 400;
 static uint32_t lostSince = 0;
-static const uint32_t FOLLOW_LOST_STOP_MS = 1000;
 
 // ---------------------------------------------------------------- pengaturan
 float cfgKp() { return cfg.kp1000 / 1000.0f; }
@@ -334,9 +333,9 @@ static void stepFollow() {
   if (robot.lineDetected()) {
     lostSince = 0;
   } else if (lostSince == 0) {
-    lostSince = millis() | 1;
-  } else if (millis() - lostSince >= FOLLOW_LOST_STOP_MS) {
-    stopAll("garis hilang 1 s");
+    lostSince = lfStampMs();
+  } else if (millis() - lostSince >= robot.lostStopMs()) {
+    stopAll("garis hilang");
     robot.beep(300);
   }
 }
@@ -381,8 +380,26 @@ void setup() {
              robot.isCalibrated() ? "ada" : "BELUM", robot.buttonsEnabled() ? "nyala" : "mati");
 }
 
+// Baterai di bawah 3,2 V per sel: library mematikan motor (rute dan fungsi yang menunggu gagal sendiri), di sini mode yang
+// berjalan terus dihentikan dan pesannya dicetak sekali.
+static void pollBatteryCut() {
+  static bool shown = false;
+  const bool cut = robot.batteryCut();
+  if (cut && (mode == MODE_FOLLOW || mode == MODE_MOTOR)) stopAll("baterai lemah");
+  if (cut == shown) return;
+  shown = cut;
+  if (!cut) {
+    Out.println(F("baterai cukup lagi, motor boleh jalan"));
+    return;
+  }
+  robot.beep(700);
+  Out.printf("BATERAI LEMAH %.2f V: motor dimatikan sampai di atas %.1f V. Multimeter beda? ketik bat <volt>\n",
+             (double)robot.batteryVoltage(), Config::VBAT_CUT_RESET_MV / 1000.0);
+}
+
 void loop() {
   consolePoll();
+  pollBatteryCut();
   switch (mode) {
     case MODE_ROUTE: stepRoute(); break;
     case MODE_FOLLOW: stepFollow(); break;

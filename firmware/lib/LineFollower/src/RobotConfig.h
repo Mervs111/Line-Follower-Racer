@@ -83,7 +83,9 @@ constexpr float TURN_MIN_DEG = 60.0f;       // belok: sensor tengah baru boleh m
 constexpr float UTURN_MIN_DEG = 150.0f;
 constexpr float TURN_MAX_DEG = 200.0f;      // lebih dari ini garis dianggap tidak ketemu
 constexpr float UTURN_MAX_DEG = 300.0f;
-constexpr uint16_t LOST_FAIL_MS = 1500;     // garis hilang selama ini saat ikut garis = rute gagal
+// Garis hilang selama ini saat ikut garis / rute = berhenti (19/12, dulu 1000 / 1500). Sasaran laporan <= 500 ms sampai
+// robot diam, sisanya untuk mengerem. Serial / web "hilang <ms>"; naikkan kalau rute harus melewati garis yang terputus.
+constexpr uint16_t LOST_STOP_MS = 350;
 // Melambat di cabang / tikungan tajam (17/12, permintaan user): rem aktif sampai kecepatan CORNER_PWM, jalan pelan, dan
 // di rute berhenti dulu sebelum berputar. Diatur lewat serial / web "rem <pwm>|off" (0 = mati, perilaku lama).
 constexpr uint8_t CORNER_PWM = 70;          // PWM pelan paling besar; robot yang jalan pelan memakai 80% kecepatannya
@@ -99,10 +101,15 @@ constexpr float HEADING_KP = 4.0f;          // forwardMm(): koreksi PWM per dera
 // ---------------------------------------------------------------- baterai (Li-ion 2S)
 constexpr float VBAT_DIVIDER = 110.0f / 10.0f;  // R1 100k / R2 10k (terpasang kode 103, dicek user 13/12; KiCad 33k)
 constexpr uint16_t VBAT_LOW_MV = 6800;          // 3,4 V per sel: peringatan
+// Pemutus motor (19/12): di bawah VBAT_CUT_MV selama VBAT_CUT_HOLD_MS motor mati, dan baru boleh jalan lagi di atas
+// VBAT_CUT_RESET_MV (tegangan naik sendiri begitu motor berhenti, tanpa jarak ini motor akan mati-nyala terus).
+constexpr uint16_t VBAT_CUT_MV = 6400;          // 3,2 V per sel (sasaran laporan)
+constexpr uint16_t VBAT_CUT_RESET_MV = 7000;    // 3,5 V per sel
+constexpr uint16_t VBAT_CUT_HOLD_MS = 500;      // turun sesaat waktu motor mulai berputar tidak dihitung
 constexpr uint16_t VBAT_FULL_MV = 8400;
 constexpr uint16_t VBAT_EMPTY_MV = 6400;
 constexpr uint16_t VBAT_PRESENT_MV = 4000;      // di bawah ini dianggap baterai tidak terpasang
-constexpr float VBAT_TRIM = 1.0f;               // koreksi pembacaan ADC (UKUR: V multimeter / V terbaca)
+constexpr float VBAT_TRIM = 1.0f;               // koreksi pembacaan ADC, bawaan; disetel dengan "bat <volt multimeter>"
 
 // ---------------------------------------------------------------- tombol (tegangan BTN, pull-up R5 10k)
 // Pull-up R5 di PCB utama 10k sesuai KiCad (13/12: 0805 12k habis untuk pull-up PCB sensor). Board interface:

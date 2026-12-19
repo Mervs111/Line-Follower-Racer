@@ -212,7 +212,7 @@ void handleStatus(const char* q) {
   uint32_t now = millis();
   respLen = 0;
   add("{\"m\":\"%s\",\"up\":%lu,\"bat\":%u,\"low\":%d,\"cal\":%d", modeCode(), (unsigned long)now,
-      (unsigned)robot.batteryMillivolts(), robot.batteryLow() ? 1 : 0, robot.isCalibrated() ? 1 : 0);
+      (unsigned)robot.batteryMillivolts(), robot.batteryCut() ? 2 : robot.batteryLow() ? 1 : 0, robot.isCalibrated() ? 1 : 0);
   if (mode == MODE_CALIB)
     add(",\"ct\":%lu,\"cd\":%u,\"cw\":%d", (unsigned long)(now - calStartMs), (unsigned)calDurationMs, calWhite ? 1 : 0);
 

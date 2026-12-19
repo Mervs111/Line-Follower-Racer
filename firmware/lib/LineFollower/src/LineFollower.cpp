@@ -440,7 +440,7 @@ void LineFollower::updateBattery(bool force) {
   uint32_t now = millis();
   if (!force && vbatHave_ && now - vbatReadMs_ < 20) return;
   vbatReadMs_ = now;
-  uint32_t mv = (uint32_t)((float)readPinMv(Pins::VBAT_SENSE) * Config::VBAT_DIVIDER * Config::VBAT_TRIM);
+  uint32_t mv = (uint32_t)((float)readPinMv(Pins::VBAT_SENSE) * Config::VBAT_DIVIDER * vbatTrim_);
   if (mv < Config::VBAT_PRESENT_MV) {
     vbatMv_ = 0;  // tidak ada baterai (hanya USB)
   } else if (!vbatHave_ || vbatMv_ == 0) {
@@ -449,6 +449,28 @@ void LineFollower::updateBattery(bool force) {
     vbatMv_ = (uint16_t)(((uint32_t)vbatMv_ * 7 + mv) / 8);  // rata-rata bergerak
   }
   vbatHave_ = true;
+
+  // pemutus motor; 0 (tidak terbaca) tidak mengubah apa pun
+  if (vbatMv_ >= Config::VBAT_CUT_RESET_MV) vbatCut_ = false;
+  if (vbatMv_ == 0 || vbatMv_ >= Config::VBAT_CUT_MV) vbatLowMs_ = 0;
+  else if (vbatLowMs_ == 0) vbatLowMs_ = now ? now : 1;
+  else if (now - vbatLowMs_ >= Config::VBAT_CUT_HOLD_MS) vbatCut_ = true;
+}
+
+bool LineFollower::batteryCut() {
+  updateBattery();
+  return vbatCut_;
+}
+
+bool LineFollower::calibrateBattery(float volt) {
+  const uint16_t mv = batteryMillivolts();
+  if (mv == 0) return false;
+  const float k = vbatTrim_ * volt * 1000.0f / (float)mv;
+  if (!(k >= 0.75f && k <= 1.25f)) return false;
+  vbatTrim_ = k;
+  vbatHave_ = false;  // rata-rata mulai lagi dengan koreksi baru
+  vbatLowMs_ = 0;
+  return true;
 }
 
 uint16_t LineFollower::batteryMillivolts() {
@@ -544,18 +566,17 @@ void LineFollower::disarmChainWatchdog() {
 
 void LineFollower::motor(int left, int right) {
   disarmChainWatchdog();
+  updateBattery();
+  if (vbatCut_) left = right = 0;  // baterai lemah: hanya boleh mengerem
   lastLeft_ = constrain(left, -255, 255);
   lastRight_ = constrain(right, -255, 255);
   basePwm_ = (float)(lastLeft_ + lastRight_) * 0.5f;
   baseUs_ = micros();
   chainBraked = false;
   int l = lastLeft_, r = lastRight_;
-  if (voltageComp_) {
-    updateBattery();
-    if (vbatMv_ >= Config::COMP_MIN_VBAT_MV) {  // hanya USB / baterai tidak terbaca: tanpa kompensasi
-      l = (int)((int32_t)l * Config::MOTOR_NOMINAL_MV / vbatMv_);
-      r = (int)((int32_t)r * Config::MOTOR_NOMINAL_MV / vbatMv_);
-    }
+  if (voltageComp_ && vbatMv_ >= Config::COMP_MIN_VBAT_MV) {  // hanya USB / baterai tidak terbaca: tanpa kompensasi
+    l = (int)((int32_t)l * Config::MOTOR_NOMINAL_MV / vbatMv_);
+    r = (int)((int32_t)r * Config::MOTOR_NOMINAL_MV / vbatMv_);
   }
   driveRaw(l, r);
 }

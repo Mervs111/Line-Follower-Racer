@@ -42,6 +42,13 @@ struct LfStep {
   bool whiteLine;     // sesudah aksi ikuti garis putih (false = hitam)
 };
 
+// Catatan waktu mulai (ms) untuk penghitung yang memakai 0 = "belum mulai". Jangan memakai millis() | 1: pada milidetik genap
+// hasilnya 1 ms di depan, selisih tak bertandanya meluap, dan batas waktu langsung dianggap lewat (ditemukan 19/12).
+inline uint32_t lfStampMs() {
+  const uint32_t t = millis();
+  return t ? t : 1;
+}
+
 class LineFollower {
  public:
   static constexpr uint8_t SENSOR_COUNT = Config::SENSOR_COUNT;
@@ -209,6 +216,9 @@ class LineFollower {
   }
   int dFilterMs() const { return dFilterMs_; }
   int deadZone() const { return deadZone_; }
+  // Garis hilang selama ini saat ikut garis / rute = berhenti (ms).
+  void setLostStopMs(int ms) { lostStopMs_ = (uint16_t)constrain(ms, 50, 3000); }
+  uint16_t lostStopMs() const { return lostStopMs_; }
   // follow() yang mengerem lalu melambat ke cornerSlow() selama cabang / tikungan tajam terlihat atau garis hilang,
   // dan kembali ke speed CORNER_HOLD_MS sesudahnya. cornerSlow() 0 = sama dengan follow().
   void followCorner(int speed, float kp, float kd);
@@ -303,6 +313,13 @@ class LineFollower {
   uint16_t batteryMillivolts();
   // true kalau baterai terpasang dan di bawah 6,8 V (3,4 V per sel): segera cas.
   bool batteryLow();
+  // true = baterai di bawah 3,2 V per sel selama 0,5 detik: motor() mengerem dan rute / fungsi yang menunggu dihentikan,
+  // sampai tegangan di atas 3,5 V per sel (dicas / diganti).
+  bool batteryCut();
+  // Koreksi pembacaan: volt = tegangan yang sama menurut multimeter. false = baterai tidak terbaca / selisih > 25%.
+  bool calibrateBattery(float volt);
+  void setBatteryTrim(float k) { vbatTrim_ = constrain(k, 0.75f, 1.25f); }
+  float batteryTrim() const { return vbatTrim_; }
 
  private:
   void driveRaw(int left, int right);
@@ -350,6 +367,7 @@ class LineFollower {
   uint32_t phMs_ = 0, routeTickUs_ = 0;
   float ignoreMm_ = 0, toCenterMm_ = 0;
   uint32_t lostSinceMs_ = 0;
+  uint16_t lostStopMs_ = Config::LOST_STOP_MS;
   bool endPending_ = false;
   bool brL_ = false, brR_ = false;
   bool encDead_ = false;
@@ -371,6 +389,9 @@ class LineFollower {
   uint16_t vbatMv_ = 0;
   uint32_t vbatReadMs_ = 0;
   bool vbatHave_ = false;
+  float vbatTrim_ = Config::VBAT_TRIM;
+  bool vbatCut_ = false;
+  uint32_t vbatLowMs_ = 0;  // sejak kapan di bawah VBAT_CUT_MV (0 = tidak)
 
   // PID
   bool followStarted_ = false;

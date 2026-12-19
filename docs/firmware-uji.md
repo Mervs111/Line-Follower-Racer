@@ -51,7 +51,7 @@ Ketik `help` untuk daftar perintah. Untuk tes pertama **angkat robot** (roda tid
 
 ## 4. Ikut garis (M4)
 
-`jalan` = ikuti garis sampai `stop` (atau berhenti sendiri kalau garis hilang 1 s). Nilai awal dari simulasi:
+`jalan` = ikuti garis sampai `stop` (atau berhenti sendiri kalau garis hilang 350 ms, diubah dengan `hilang <ms>`). Nilai awal dari simulasi:
 `kp 0.07`, `kd 3.5`, `spd 120`. Tuning:
 
 1. `spd 80`, `kd 0`, naikkan `kp` sampai robot mengikuti garis tapi berayun.
@@ -62,6 +62,10 @@ Ketik `help` untuk daftar perintah. Untuk tes pertama **angkat robot** (roda tid
 **Penghalus PID (`saring`, `zona`, 19/12).** `saring <ms>` meratakan suku D (bawaan 10), `zona <0-200>` mengabaikan posisi
 kecil di tengah garis (bawaan 15). 0 = mati, langsung disimpan. Uji: `saring 0` + `zona 0` dibanding bawaan pada lintasan dan
 PID yang sama; langkahnya di `docs/panduan-kalibrasi.md` bagian 5.
+
+**Garis hilang dan baterai lemah (19/12).** Garis hilang `hilang` ms (bawaan 350) = berhenti, sama untuk ikut garis, rute, dan program
+blok. Baterai di bawah 6,4 V selama 0,5 s = motor mati sampai di atas 7,0 V, pesan di konsol dan "MOTOR MATI" di halaman web. Samakan bacaan
+baterai dulu: `bat <volt multimeter>` (disimpan). Cara mengujinya: `docs/data-uji/panduan-uji-sasaran.md` uji D dan E.
 
 **Batas percepatan (`acc`, 04/12).** Holder 18650 + charger + BMS di ekor membuat tumpuan depan ringan: kalau robot
 dipercepat terlalu cepat, hidung (dan sensor) terangkat. `follow()`, maju lurus di rute, dan `maju` menaikkan

@@ -419,7 +419,7 @@ cg[i].lastChild.style.display=j.r?'':'none';if(j.r)cg[i].lastChild.style.bottom=
 $('trk').firstChild.style.left=(50+j.pos/20)+'%';$('trk').classList.toggle('lost',!j.line);$('pos').textContent=posText(j);
 $('fl').classList.toggle('lit',!!j.bl);$('fr').classList.toggle('lit',!!j.br)}
 function render(j){
-const bt=j.bat?(j.bat/1000).toFixed(2)+' V'+(j.low?' LEMAH':''):'USB / tanpa baterai';
+const bt=j.bat?(j.bat/1000).toFixed(2)+' V'+(j.low>1?' MOTOR MATI':j.low?' LEMAH':''):'USB / tanpa baterai';
 $('bat').textContent=bt;$('bat').className=j.bat?(j.low?'bad':''):'warn';$('bat2').textContent=bt;
 $('mode').textContent=MODES[j.m]||j.m;
 $('calst').textContent=j.cal?'sudah':'BELUM';$('calst').className=j.cal?'ok':'bad';

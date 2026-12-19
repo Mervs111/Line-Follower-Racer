@@ -84,6 +84,8 @@ bool LineFollower::matches(uint8_t trigger) const {
          (trigger == TRIG_BOTH && brL_ && brR_);
 }
 
+static const char MSG_BATTERY[] = "Gagal: baterai lemah";
+
 void LineFollower::routeFail(const char* msg) {
   stop();
   routeState_ = ROUTE_FAILED;
@@ -193,6 +195,10 @@ LfRouteState LineFollower::routeUpdate() {
   uint32_t now = micros();
   if ((uint32_t)(now - routeTickUs_) < 1000) return routeState_;
   routeTickUs_ = now;
+  if (batteryCut()) {
+    routeFail(MSG_BATTERY);
+    return routeState_;
+  }
 
   const LfStep& st = steps_[routeIdx_];
   refreshSensors();
@@ -206,8 +212,8 @@ LfRouteState LineFollower::routeUpdate() {
     if (lineSeen_) {
       lostSinceMs_ = 0;
     } else if (lostSinceMs_ == 0) {
-      lostSinceMs_ = millis() | 1;
-    } else if (millis() - lostSinceMs_ >= Config::LOST_FAIL_MS) {
+      lostSinceMs_ = lfStampMs();
+    } else if (millis() - lostSinceMs_ >= lostStopMs_) {
       routeFail("Gagal: garis hilang");
     }
   };
@@ -390,11 +396,12 @@ bool LineFollower::waitAbort() {
   lastCheck = now;
   bool byButton = buttonClicked() != BTN_NONE;
   bool byCheck = abortFn_ && abortFn_();  // selalu dipanggil: pembatal tambahan bisa perlu dilayani terus
-  if (!byButton && !byCheck) return false;
+  const bool byBattery = batteryCut();
+  if (!byButton && !byCheck && !byBattery) return false;
   stop();
   aborted_ = true;
   routeState_ = ROUTE_FAILED;
-  routeMsg_ = byButton ? "Dibatalkan tombol" : "Dibatalkan";
+  routeMsg_ = byBattery ? MSG_BATTERY : byButton ? "Dibatalkan tombol" : "Dibatalkan";
   return true;
 }
 
@@ -506,8 +513,8 @@ bool LineFollower::followMs(int speed, uint32_t ms) {
     if (lineSeen_) {
       lost = 0;
     } else if (lost == 0) {
-      lost = millis() | 1;
-    } else if (millis() - lost >= Config::LOST_FAIL_MS) {
+      lost = lfStampMs();
+    } else if (millis() - lost >= lostStopMs_) {
       stop();
       aborted_ = true;
       routeState_ = ROUTE_FAILED;
