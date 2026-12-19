@@ -19,7 +19,8 @@ percobaan yang gagal.
 
 ## Sebelum mulai
 
-1. Upload firmware terbaru, lalu kalibrasi menurut [panduan kalibrasi](../panduan-kalibrasi.md): encoder, sensor, motor.
+1. Upload firmware terbaru, lalu kalibrasi menurut [panduan kalibrasi](../panduan-kalibrasi.md): encoder, sensor, motor. Sensor cukup
+   sekali; sesudah itu robot menyesuaikan sendiri tiap kali mulai.
 2. **Cek sensor (8 detik)** harus tanpa sensor kembar. Kedua encoder harus naik saat roda didorong maju.
 3. Baterai penuh. Catat tegangannya, Kp, Kd, saringan D, dan zona mati. Jangan diubah di tengah satu uji.
 4. HP merekam semua jalan. Sebut nomor percobaannya di awal tiap video.

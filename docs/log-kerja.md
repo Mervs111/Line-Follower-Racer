@@ -6,6 +6,18 @@ Entri terbaru di atas.
 
 ## 19/12/2026
 
+- **Robot menyesuaikan sensornya sendiri tiap kali mulai** (user: "aku muak kalibrasi terus menerus capek banget", lalu "Ya, bikinin"). Sesudah hitung mundur,
+  selagi robot diam di garis, putih dan hitam dibaca ulang 0,15 s: putih dari sensor di luar garis, hitam dari sensor di garis. Berlaku untuk ikuti
+  garis, rute, dan program blok. Tidak disimpan dan tidak menumpuk. Di simpang, di luar garis, atau ada sensor gelap sendirian, robot memakai kalibrasi
+  tersimpan dan alasannya tertulis di menu Mulai. `sesuai off` mematikannya. Uji simulator (`simulasi/uji-sasaran/uji_sesuai.mjs`; perubahan cahaya = model, bukan
+  hasil ukur robot): kalibrasi lama dengan cahaya jauh lebih redup atau terang di satu sisi, lintasan kotak dan grid 0 dari 10 tanpa penyesuaian, 10 dari
+  10 dengan penyesuaian; empat kondisi lain 10 dari 10 di keduanya. Ditaruh sembarangan 630 kali (geser ±40 mm, miring ±25°): 414 disesuaikan
+  dan 216 memakai kalibrasi tersimpan. Yang disesuaikan terbaca benar semua, kecuali 11 saat garis di pinggir sensor dan cahaya miring: putih terbaca sampai
+  209 dari 1.000, masih lebih baik daripada kalibrasi tersimpan (sampai 433).
+  Build x1 74,0% dan core 4 95,0% tanpa peringatan. Belum di-upload dan belum diuji di robot.
+- **Encoder kanan 82.848, kiri 39.082** (gambar dari user): selisihnya setara robot berputar ±9,6 kali ke kiri. Kalau robot tidak berputar sebanyak itu, hitungan
+  kiri hilang ±separuh (dugaan: kabel encoder kiri, belum dicek). Di simulator, kehilangan separuh hitungan kiri tidak mengganggu "Ikuti garis saja", tetapi rute
+  grid gagal 10 dari 10.
 - **Bug lama ditemukan: robot bisa berhenti seketika begitu garis hilang sesaat.** Waktu mulai garis hilang dicatat dengan `millis() | 1`; pada milidetik genap
   catatannya 1 ms di depan, selisihnya meluap, dan batas 1.000 / 1.500 ms langsung dianggap lewat. Ada sejak firmware M4 (28/11), di ikut garis, rute, dan
   program blok. Uji simulator di garis putus 3 cm: firmware lama lewat 21 dari 40 (PWM 120 dan 200), sesudah dibetulkan 40 dari 40. PWM 65 tetap 0 dari 40 di kedua

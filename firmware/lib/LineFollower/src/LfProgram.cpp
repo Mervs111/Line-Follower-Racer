@@ -175,6 +175,7 @@ bool LfProgram::compile(const char* text) {
 
 bool LfProgram::run(LineFollower& r) {
   r.routeReset();
+  r.adaptStart();  // robot masih diam di titik awal; kalau tidak di atas garis, kalibrasi tersimpan yang dipakai
   msg_ = "";
   bool white = !r.lineIsBlack();
   int32_t left[MAX_DEPTH];  // sisa putaran tiap ulangi yang sedang jalan (-1 = selamanya)

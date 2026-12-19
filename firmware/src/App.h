@@ -64,6 +64,7 @@ void consolePoll();
 void consoleRun(const char* line);  // jalankan satu baris perintah (sama dengan serial), dipakai halaman web
 // Program blok (Program.cpp): teks dari simulator web, disimpan di NVS "lfm_prog", dijalankan LfProgram.
 void programBegin();
+const char* adaptText();  // hasil penyesuaian sensor saat mulai (main.cpp), kosong kalau belum pernah mulai
 void programCommand(const char* sub, const char* rest);  // perintah konsol "prog <sub> <rest>"
 // Uji + kalibrasi motor, encoder, dan setelan sensor (Diag.cpp)
 void diagBegin();  // setup(): muat setelan dari NVS

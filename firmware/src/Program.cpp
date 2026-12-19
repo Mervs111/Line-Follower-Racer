@@ -109,6 +109,7 @@ void programCommand(const char* sub, const char* rest) {
     robot.stop();
     Out.printf("program %s dalam %.2f s: %s\n", ok ? "selesai" : "berhenti", (millis() - t0) / 1000.0f,
                program.message());
+    Out.printf("Sensor: %s\n", adaptText());
     robot.routeReset();
     applySettings();  // kembalikan PID / warna / akselerasi tersimpan
   } else if (!strcmp(sub, "hapus")) {

@@ -144,13 +144,15 @@ background:rgba(0,0,0,.6);z-index:9;color:#fff;cursor:pointer}
 
 <section class="page" id="p-mulai">
 <h2>Mulai</h2>
-<p class="lead">Taruh robot di atas garis, lalu tekan Mulai. Hitung mundur 3 detik, berhenti: STOP / Spasi.</p>
+<p class="lead">Taruh robot lurus di atas garis (bukan di simpang), tekan Mulai, lalu lepas. Sesudah hitung mundur 3 detik robot
+menyesuaikan sensornya sendiri, baru jalan. Berhenti: STOP / Spasi.</p>
 <div class="kv"><span>Rute terpilih</span><b id="rsel">–</b></div>
 <div id="needcal" class="note bad" hidden>Sensor belum dikalibrasi. Buka menu <a href="#kalibrasi">3. Kalibrasi</a> dulu.</div>
 <div class="row"><button class="pri big" id="go">Mulai rute</button><button class="big" id="follow">Ikuti garis saja</button></div>
 <div class="prog" id="runp" hidden><i></i></div>
 <div id="run" class="runbig num">–</div>
 <div id="res" class="mut"></div>
+<div id="adt" class="mut"></div>
 <h3>Sensor sekarang</h3>
 <div class="bars mini" id="mb"></div>
 <div class="row" style="margin-top:6px"><span class="mut" id="mpos">–</span></div>
@@ -165,8 +167,8 @@ firmware/src/Routes.cpp; rute buatan sendiri lewat menu Program blok.</p>
 
 <section class="page" id="p-kalibrasi">
 <h2>Kalibrasi</h2>
-<p class="lead">Robot belajar nilai putih (lantai) dan hitam (garis) tiap sensor. Wajib sebelum ikut garis, ulangi
-kalau lantai/lampu ruangan berubah.</p>
+<p class="lead">Robot belajar nilai putih (lantai) dan hitam (garis) tiap sensor. Cukup sekali, hasilnya disimpan.
+Perubahan lampu dan lantai disesuaikan sendiri tiap kali mulai. Ulangi hanya sesudah sensor atau kabelnya dibetulkan.</p>
 <h3>Cara cepat: di putih saja</h3>
 <p class="lead">Taruh robot diam dengan <b>semua 12 sensor di atas putih</b>, lalu tekan tombol (2 detik). Sensor yang angkanya
 loncat-loncat atau terlalu gelap otomatis tidak dipakai. Nilai hitam tidak diukur, jadi dipakai angka di bawah; kalau garis
@@ -431,6 +433,7 @@ if(j.m==='route'){run.textContent='Indeks '+j.ri+'/'+j.rn+' · '+(j.rms/1000).to
 rp.firstChild.style.width=(100*(j.ri-1)/Math.max(1,j.rn))+'%'}
 else run.textContent=j.m==='follow'?'Ikut garis…':j.m==='busy'?'Gerak terukur…':j.m==='motor'?'Motor jalan':'Siap';
 $('res').textContent=j.res?'Terakhir: '+j.res.msg+', '+(j.res.t/1000).toFixed(2)+' s, indeks '+j.res.i+'/'+j.res.n:'';
+$('adt').textContent=j.adt?'Sensor: '+j.adt:'';$('adt').className=j.ad?'mut':'warn';
 if(!liveOk())renderLive(j);liveInfo();
 if(curRt!==j.rt||!$('rlist').children.length){curRt=j.rt;renderRoutes()}
 // Lihat sensor

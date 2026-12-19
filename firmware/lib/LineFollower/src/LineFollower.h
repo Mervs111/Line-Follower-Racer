@@ -102,6 +102,18 @@ class LineFollower {
   const uint16_t* calibrationMin() const { return calMin_; }
   const uint16_t* calibrationMax() const { return calMax_; }
 
+  // Penyesuaian otomatis saat mulai (19/12). Robot DIAM dengan garis di bawah sensor (bukan di persimpangan): putih dibaca
+  // ulang dari sensor di luar garis, putih sensor di garis dan tetangganya ditaksir dari situ, hitam diskalakan dari sensor
+  // di garis. Berlaku sampai penyesuaian atau kalibrasi berikutnya, tidak disimpan, dan selalu dihitung dari kalibrasi
+  // tersimpan (tidak menumpuk). Kalau bacaan meragukan, kalibrasi tersimpan dipakai apa adanya. Menunggu ±0,15 s.
+  enum Adapt : uint8_t { ADAPT_NONE, ADAPT_OK, ADAPT_OFF, ADAPT_WHITE_LINE, ADAPT_NO_CAL, ADAPT_UNSTABLE, ADAPT_NO_LINE, ADAPT_ODD };
+  Adapt adaptStart();
+  void setAutoAdapt(bool on) { adaptOn_ = on; }
+  bool autoAdapt() const { return adaptOn_; }
+  Adapt adaptResult() const { return adapt_; }
+  // Sensor yang gelap di luar garis (ADAPT_ODD) atau bacaannya goyang (ADAPT_UNSTABLE), bit i = S(i+1).
+  uint16_t adaptOddMask() const { return adaptOdd_; }
+
   // ---------------------------------------------------------------- garis
   // true = garis hitam di lantai putih (default), false = garis putih di lantai hitam.
   void setLineColor(bool blackOnWhite);
@@ -423,6 +435,13 @@ class LineFollower {
   bool calibrationEnd(bool any, bool save);
   bool sensorReversed_ = Config::SENSOR_REVERSED;
   void updateCalState();   // hitung calBadMask_ + calibrated_ dari rentang calMin_/calMax_
+  uint16_t useMin_[SENSOR_COUNT];  // yang dipakai readSensors(): calMin_/calMax_, atau hasil adaptStart()
+  uint16_t useMax_[SENSOR_COUNT];
+  void useCalibration();   // salin calMin_/calMax_ ke useMin_/useMax_
+  Adapt adaptMeasure();
+  bool adaptOn_ = true;
+  Adapt adapt_ = ADAPT_NONE;
+  uint16_t adaptOdd_ = 0;
   void reverseCal();
   bool calibrated_ = false;
   bool blackLine_ = true;

@@ -187,6 +187,111 @@ void LineFollower::updateCalState() {
   }
   const uint16_t center = (uint16_t)((1u << (SENSOR_COUNT / 2 - 1)) | (1u << (SENSOR_COUNT / 2)));
   calibrated_ = bad <= 2 && (calBadMask_ & center) == 0;
+  useCalibration();
+}
+
+void LineFollower::useCalibration() {
+  memcpy(useMin_, calMin_, sizeof(useMin_));
+  memcpy(useMax_, calMax_, sizeof(useMax_));
+}
+
+// ==================================================================== penyesuaian otomatis saat mulai
+LineFollower::Adapt LineFollower::adaptStart() {
+  useCalibration();
+  adaptOdd_ = 0;
+  adapt_ = !adaptOn_ ? ADAPT_OFF : !blackLine_ ? ADAPT_WHITE_LINE : !haveCal_ || !calibrated_ ? ADAPT_NO_CAL : adaptMeasure();
+  haveRead_ = false;
+  return adapt_;
+}
+
+LineFollower::Adapt LineFollower::adaptMeasure() {
+  const uint16_t part = calMask_;  // laporan kalibrasi terakhir jangan berubah
+  calibrationStart();
+  const uint32_t t0 = millis();
+  while (millis() - t0 < Config::ADAPT_MS) {
+    calibrationUpdate();
+    yield();
+  }
+  calMask_ = part;
+  if (workCount_ == 0) return ADAPT_UNSTABLE;
+
+  // rata-rata tiap sensor di skala kalibrasi tersimpan (0 = putih lama, 1 = hitam lama, boleh di luar itu)
+  float mean[SENSOR_COUNT], v[SENSOR_COUNT];
+  uint8_t order[SENSOR_COUNT], n = 0;
+  uint16_t live = 0;
+  for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
+    if (calBadMask_ & (1u << i)) continue;
+    mean[i] = (float)workSum_[i] / (float)workCount_;
+    const float var = (float)workSumSq_[i] / (float)workCount_ - mean[i] * mean[i];
+    if (var > (float)Config::WHITE_CAL_MAX_STD * Config::WHITE_CAL_MAX_STD) {
+      adaptOdd_ |= (uint16_t)(1u << i);
+      continue;
+    }
+    v[i] = (mean[i] - calMin_[i]) / (float)(calMax_[i] - calMin_[i]);
+    live |= (uint16_t)(1u << i);
+    uint8_t k = n++;  // urut naik
+    for (; k > 0 && v[order[k - 1]] > v[i]; k--) order[k] = order[k - 1];
+    order[k] = i;
+  }
+  if (n < 8 || __builtin_popcount(adaptOdd_) > 2) return ADAPT_UNSTABLE;
+  adaptOdd_ = 0;
+
+  // lompatan terbesar memisahkan lantai (di bawah) dari garis (di atas)
+  uint8_t cut = 1;
+  for (uint8_t k = 2; k < n; k++)
+    if (v[order[k]] - v[order[k - 1]] > v[order[cut]] - v[order[cut - 1]]) cut = k;
+  if (v[order[cut]] - v[order[cut - 1]] < Config::ADAPT_MIN_GAP / 1000.0f || n - cut > 5) return ADAPT_NO_LINE;
+  uint16_t dark = 0;
+  for (uint8_t k = cut; k < n; k++) dark |= (uint16_t)(1u << order[k]);
+
+  // garis = deret gelap terpanjang (sensor mati di antaranya dilewati); garis 20 mm selalu menutupi minimal 2 sensor
+  uint16_t line = 0;
+  for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
+    uint16_t run = 0;
+    for (; i < SENSOR_COUNT && ((dark & (1u << i)) || !(live & (1u << i))); i++) run |= (uint16_t)(1u << i);
+    if ((run & dark) && __builtin_popcount(run) > __builtin_popcount(line)) line = run;
+  }
+  if (__builtin_popcount(line) < 2 || (dark & ~line)) {
+    adaptOdd_ = __builtin_popcount(line) < 2 ? dark : (uint16_t)(dark & ~line);
+    return ADAPT_ODD;
+  }
+
+  // lantai: di luar garis dan bukan tetangganya (tetangga bisa kena tepi garis)
+  const uint16_t floorMask = (uint16_t)(live & ~(line | line << 1 | line >> 1));
+  if (__builtin_popcount(floorMask) < 4) return ADAPT_NO_LINE;
+  float white[SENSOR_COUNT];
+  for (int8_t i = 0; i < SENSOR_COUNT; i++) {
+    int8_t l = i, r = i;
+    while (l >= 0 && !(floorMask & (1u << l))) l--;
+    while (r < SENSOR_COUNT && !(floorMask & (1u << r))) r++;
+    if (l == r) white[i] = v[i];
+    else if (l < 0) white[i] = v[r];
+    else if (r >= SENSOR_COUNT) white[i] = v[l];
+    else white[i] = v[l] + (v[r] - v[l]) * (float)(i - l) / (float)(r - l);
+  }
+
+  // beda hitam-putih sekarang dibanding kalibrasi: rata-rata sensor yang sepenuhnya di garis
+  float most = 0.0f, sum = 0.0f;
+  uint8_t full = 0;
+  for (uint8_t i = 0; i < SENSOR_COUNT; i++)
+    if ((dark & (1u << i)) && v[i] - white[i] > most) most = v[i] - white[i];
+  for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
+    if (!(dark & (1u << i)) || v[i] - white[i] < 0.8f * most) continue;
+    sum += v[i] - white[i];
+    full++;
+  }
+  const float contrast = sum / (float)full;
+
+  for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
+    if (calBadMask_ & (1u << i)) continue;
+    const float range = (float)(calMax_[i] - calMin_[i]);
+    const float w = constrain((float)calMin_[i] + white[i] * range, 0.0f, 4000.0f);
+    float b = w + contrast * range;
+    if (b > 4095.0f) b = 4095.0f;
+    useMin_[i] = (uint16_t)w;
+    useMax_[i] = (uint16_t)b;
+  }
+  return ADAPT_OK;
 }
 
 void LineFollower::reverseCal() {
@@ -274,8 +379,8 @@ void LineFollower::readSensors() {
   int32_t den = 0;
   uint16_t pattern = 0;
   for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
-    int32_t range = (int32_t)calMax_[i] - calMin_[i];
-    int32_t v = range > 0 ? ((int32_t)raw_[i] - calMin_[i]) * 1000 / range : 0;
+    int32_t range = (int32_t)useMax_[i] - useMin_[i];
+    int32_t v = range > 0 ? ((int32_t)raw_[i] - useMin_[i]) * 1000 / range : 0;
     v = constrain(v, 0, 1000);
     if (!blackLine_) v = 1000 - v;  // garis putih: yang terang jadi 1000
     if (calBadMask_ & (1u << i)) v = 0;  // sensor mati (gagal kalibrasi): tidak ikut posisi / pola
@@ -729,6 +834,7 @@ void LineFollower::begin() {
     calMin_[i] = 0;
     calMax_[i] = 4095;
   }
+  useCalibration();
   haveCal_ = false;
   calibrated_ = false;
   loadCalibration();

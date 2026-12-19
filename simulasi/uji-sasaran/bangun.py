@@ -6,6 +6,10 @@ s=(H/'sim.cpp').read_text(encoding='utf8')
 i=s.rindex('}  // extern "C"')
 s=s[:i]+'''
 SIM_EXPORT(sim_pos) int sim_pos() { return robot.position(); }
+SIM_EXPORT(sim_adapt) void sim_adapt(int on) { robot.setAutoAdapt(on != 0); }
+SIM_EXPORT(sim_adapted) int sim_adapted() { return robot.adaptResult() | robot.adaptOddMask() << 8; }
+SIM_EXPORT(sim_adaptnow) int sim_adaptnow() { robot.adaptStart(); return sim_adapted(); }
+SIM_EXPORT(sim_val) int sim_val(int i) { if (!i) robot.readSensors(); return robot.sensorValues()[i]; }
 SIM_EXPORT(sim_lost) void sim_lost(int ms) { robot.setLostStopMs(ms); }
 SIM_EXPORT(sim_trim) void sim_trim(float k) { robot.setBatteryTrim(k); }
 SIM_EXPORT(sim_batcal) int sim_batcal(float v) { return robot.calibrateBattery(v) ? (int)(robot.batteryTrim() * 1000) : 0; }

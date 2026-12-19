@@ -245,6 +245,10 @@ void handleStatus(const char* q) {
     for (uint8_t i = 0; i < LineFollower::SENSOR_COUNT; i++) add(i ? ",%u" : "%u", (unsigned)mx[i]);
     add("]");
   }
+  if (robot.adaptResult() != LineFollower::ADAPT_NONE) {  // hasil penyesuaian sensor saat mulai terakhir
+    add(",\"ad\":%d,\"adt\":", robot.adaptResult() == LineFollower::ADAPT_OK ? 1 : 0);
+    addStr(adaptText());
+  }
   add(",\"el\":%ld,\"er\":%ld,\"mm\":%.1f,\"deg\":%.1f", robot.encoderLeft(), robot.encoderRight(),
       (double)robot.distanceMm(), (double)robot.headingDeg());
   if (getLong(q, "enc", 0)) {  // menu Tes motor

@@ -50,6 +50,10 @@ constexpr uint16_t MIN_CAL_RANGE = 100;     // selisih max-min mentah minimal su
 constexpr uint16_t WHITE_CAL_BLACK_RAW = 3200;
 constexpr uint16_t WHITE_CAL_MIN_RANGE = 500;  // putih lebih dekat dari ini ke nilai hitam = sensor terlalu gelap
 constexpr uint16_t WHITE_CAL_MAX_STD = 150;    // simpangan baku saat robot diam di atas ini = sensor loncat-loncat
+// Penyesuaian otomatis saat mulai (19/12): robot diam di atas garis, putih dan hitam dibaca ulang selama ini. Dipakai kalau
+// 1-5 sensor berdampingan jelas lebih gelap (beda >= ADAPT_MIN_GAP, skala 0-1000 kalibrasi tersimpan) dari sisanya.
+constexpr uint16_t ADAPT_MS = 150;             // 15 periode kedip lampu 100 Hz
+constexpr uint16_t ADAPT_MIN_GAP = 250;
 constexpr uint8_t CAL_SPIN_PWM = 70;        // kecepatan ayun saat kalibrasi otomatis
 constexpr uint16_t CAL_SWING_MS = 150;      // lama tiap seperempat ayunan (kanan, kiri, kiri, kanan) (UKUR)
 

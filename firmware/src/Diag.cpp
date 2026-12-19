@@ -45,6 +45,7 @@ void diagBegin() {
   robot.setNoiseFloor(p.getInt("derau", robot.noiseFloor()));
   robot.setLostStopMs(p.getInt("hilang", robot.lostStopMs()));
   robot.setBatteryTrim(p.getFloat("vtrim", robot.batteryTrim()));
+  robot.setAutoAdapt(p.getInt("sesuai", 1) != 0);
   robot.setSmoothing(p.getInt("saring", robot.dFilterMs()), p.getInt("zona", robot.deadZone()));
   p.end();
 }
@@ -438,6 +439,12 @@ bool diagCommand(int argc, char** argv) {
         Out.printf("tidak dipakai: terbaca %.2f V, beda lebih dari 25%% dari %.2f V\n", (double)before, (double)v);
       }
     }
+  } else if (!strcmp(c, "sesuai")) {
+    if (argc > 1 && (!strcmp(argv[1], "on") || !strcmp(argv[1], "off"))) {
+      robot.setAutoAdapt(argv[1][1] == 'n');
+      putInt(c, robot.autoAdapt() ? 1 : 0);
+    }
+    Out.printf("penyesuaian sensor saat mulai: %s\n", robot.autoAdapt() ? "on" : "off");
   } else if (!strcmp(c, "saring") || !strcmp(c, "zona")) {
     const bool d = c[0] == 's';
     if (argc > 1 && parseNumber(argv[1], 0, d ? 100 : 200, v)) {

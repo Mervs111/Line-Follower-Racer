@@ -91,6 +91,7 @@ static void printHelp() {
   Out.println(F("  cal [ms] [putar]   kalibrasi (default 10000 ms, 1000-60000; geser tangan; putar = robot berayun)"));
   Out.println(F("  cal putih [ms] [hitam]   robot diam, 12 sensor di atas putih (default 2000 ms, hitam dianggap 3200)"));
   Out.println(F("  cal 1-6 [ms] | cal 7-12 [ms] | cal putih 1-6 [ms] [hitam]   sebagian sensor, hasil sensor lain tetap"));
+  Out.println(F("  sesuai on|off      saat mulai, putih dan hitam dibaca ulang selagi robot diam di garis (bawaan on)"));
   Out.println(F("  calshow | muat     tampilkan min/max | muat ulang dari NVS"));
   Out.println(F("  pos                stream nilai 0-1000 + posisi (-1000..1000) + cabang kiri/kanan"));
   Out.println(F("  warna hitam|putih  warna garis"));
@@ -206,7 +207,7 @@ static void handleCal(int argc, char** argv) {
 
 static void handle(int argc, char** argv) {
   const char* c = argv[0];
-  if (diagCommand(argc, argv)) return;  // enc pin, ukur roda, cek sensor, cpr, roda, jarakban, trim, balik, ambang, derau, saring, zona, hilang, bat <volt>
+  if (diagCommand(argc, argv)) return;  // enc pin, ukur roda, cek sensor, cpr, roda, jarakban, trim, balik, ambang, derau, sesuai, saring, zona, hilang, bat <volt>
   if (!strcmp(c, "help") || !strcmp(c, "?")) {
     printHelp();
   } else if (!strcmp(c, "info")) {

@@ -63,6 +63,14 @@ ulang dari atas. Kanal A encoder kanan tidak memakai via sama sekali.
 
 ## 2. Sensor
 
+> **Cukup sekali (19/12).** Hasil kalibrasi tersimpan walau robot dimatikan atau di-upload ulang. Tiap kali mulai, robot menyesuaikan sendiri
+> dengan lampu dan lantai: taruh **lurus di garis, bukan di simpang**, tekan Mulai, lepas. Di bawah tombol Mulai tertulis hasilnya:
+> - "sudah disesuaikan ..." = beres.
+> - "garis kurang jelas ..." = tetap jalan memakai kalibrasi tersimpan. Geser robot ke bagian garis yang lurus kalau mau disesuaikan.
+> - "S1 gelap di luar garis ..." = ada noda, bayangan, atau sensor itu bermasalah.
+>
+> Langkah di bawah diulang hanya sesudah sensor atau kabelnya dibetulkan. Mematikan fitur ini: `sesuai off`.
+
 **Syarat:** di lintasan yang akan dipakai, lampu ruangan / senter sama dengan waktu robot jalan, robot menapak di lantai
 (jangan diangkat).
 
@@ -92,7 +100,7 @@ Belum pasti, karena belum ada rekaman sesudah GND disambung. Cocokkan dengan gej
 |---|---|---|
 | Robot kaget-kaget di garis lurus | suku D bereaksi ke getaran bacaan | saringan D, bagian 5 |
 | Robot goyang lebar kiri-kanan | Kp terlalu besar untuk kecepatan 65 | bagian 5 |
-| Bar di putih ikut naik-turun | kalibrasi lama masih dipakai, atau cahaya berubah | bagian 2 langkah 2, lalu derau |
+| Bar di putih ikut naik-turun | cahaya berubah sesudah robot mulai | berhenti lalu Mulai lagi di garis lurus (robot menyesuaikan sendiri), lalu derau |
 | Robot mengerem sendiri di garis lurus | S1–S3 / S10–S12 sesekali lewat ambang, dikira cabang | `ambang 600` |
 | Bar loncat-loncat walau robot diam | kontak kabel atau solderan | goyang kabel 8 pin sambil melihat bar |
 

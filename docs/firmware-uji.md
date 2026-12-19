@@ -44,6 +44,7 @@ Ketik `help` untuk daftar perintah. Untuk tes pertama **angkat robot** (roda tid
 | `cal putih` (robot diam, 12 sensor di atas putih, 2 s) | "Kalibrasi putih berhasil", min = angka putih, max = 3200 | S.. (loncat-loncat): kontak/solderan; S.. (terlalu gelap): sensor tidak di atas putih atau LED mati. Angka hitam lain: `cal putih 2000 <hitam>` |
 | `cal` lalu geser robot melintasi garis 3 s | "Kalibrasi berhasil" + tabel min/max | GAGAL S…: sensor itu tidak pernah melihat garis + lantai, ulangi |
 | `cal 1-6 10000`, lalu `cal 7-12 10000` (dibagi dua, 16/12) | "Kalibrasi S1-S6 berhasil...", lalu `calshow`: angka S7–S12 tidak berubah sesudah bagian pertama | GAGAL S…: ulangi bagian itu saja. Juga bisa `cal putih 1-6`, atau satu sensor `cal 5-5` |
+| `jalan` dengan robot diam lurus di garis (19/12) | "Sensor: sudah disesuaikan ..." sebelum roda berputar; `calshow` tidak berubah | "garis kurang jelas": di simpang / miring. "S.. gelap di luar garis": noda, bayangan, sensor rusak. Banding: `sesuai off` |
 | `cal 3000 putar` | robot berayun kiri-kanan sendiri, lalu berhasil | ayunan terlalu kecil/besar: ubah `CAL_SWING_MS` |
 | `pos` | nilai 0–1000 per sensor, `pos` ≈ 0 saat garis di tengah, + saat garis di kanan robot | tanda terbalik = urutan sensor terbalik (lihat di atas) |
 | letakkan di persimpangan | `<KIRI` / `KANAN>` muncul | |

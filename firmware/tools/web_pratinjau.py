@@ -137,6 +137,9 @@ def status(q):
                  rms=int((t - s["mode_t"]) * 1000))
     if s["res"]:
         d["res"] = s["res"]
+    if s.get("ad") is not None:
+        d.update(ad=s["ad"], adt=["S1 gelap di luar garis: cek lantai, bayangan, atau sensornya",
+                                   "sudah disesuaikan dengan lantai dan cahaya sekarang"][s["ad"]])
     if s["mode"] in ("idle", "motor"):
         d["bmv"] = 3108
         if q.get("raw") == ["1"]:
@@ -224,11 +227,12 @@ def command(line):
         s["rt"] = int(w[2]) - 1
         out(f"rute dipilih + disimpan: {w[2]}. {ROUTES[s['rt']]}\n")
     elif c == "rute" and len(w) > 1:
-        s.update(mode="route", mode_t=now(), route_n=6)
+        s.update(mode="route", mode_t=now(), route_n=6, ad=0)  # contoh penyesuaian sensor yang gagal
         out(f"Rute {w[1]} \"{ROUTES[int(w[1]) - 1]}\", 6 indeks:\n")
     elif c == "jalan":
         out(f"kp {s['kp']:.3f}  kd {s['kd']:.1f}  spd {s['spd']}  acc {s['acc']} mm/s2\n")
-        s.update(mode="follow", mode_t=now())
+        s.update(mode="follow", mode_t=now(), ad=1)
+        out("Sensor: sudah disesuaikan dengan lantai dan cahaya sekarang\n")
     elif c in ("kp", "kd", "spd", "acc", "rem") and len(w) > 1:
         s[c] = float(w[1]) if c in ("kp", "kd") else int(float(w[1]))
         out(f"kp {s['kp']:.3f}  kd {s['kd']:.1f}  spd {s['spd']}  acc {s['acc']} mm/s2 (simpan = tulis ke NVS)\n")

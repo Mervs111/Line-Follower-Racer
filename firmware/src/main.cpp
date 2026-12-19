@@ -125,6 +125,34 @@ static const char* const TRIG_NAMES[] = {"persimpangan", "cabang kiri", "cabang 
                                          "langsung"};
 static const char* const ACT_NAMES[] = {"lurus", "belok kiri", "belok kanan", "putar balik", "berhenti"};
 
+const char* adaptText() {
+  static char b[112];
+  const LineFollower::Adapt a = robot.adaptResult();
+  if (a == LineFollower::ADAPT_ODD || a == LineFollower::ADAPT_UNSTABLE) {
+    size_t n = 0;
+    b[0] = '\0';
+    for (uint8_t i = 0; i < LineFollower::SENSOR_COUNT; i++)
+      if (robot.adaptOddMask() & (1u << i)) n += (size_t)snprintf(b + n, sizeof(b) - n, "S%u ", i + 1);
+    strlcat(b, a == LineFollower::ADAPT_ODD ? "gelap di luar garis: cek lantai, bayangan, atau sensornya"
+                                            : "bacaannya goyang: robot harus diam, atau cek kabelnya", sizeof(b));
+    return b;
+  }
+  switch (a) {
+    case LineFollower::ADAPT_OK: return "sudah disesuaikan dengan lantai dan cahaya sekarang";
+    case LineFollower::ADAPT_OFF: return "penyesuaian dimatikan (sesuai on)";
+    case LineFollower::ADAPT_WHITE_LINE: return "garis putih: memakai kalibrasi tersimpan";
+    case LineFollower::ADAPT_NO_CAL: return "belum dikalibrasi: pakai Kalibrasi putih sekali dulu";
+    case LineFollower::ADAPT_NO_LINE: return "garis kurang jelas, memakai kalibrasi tersimpan: taruh robot lurus di garis, bukan di simpang";
+    default: return "";
+  }
+}
+
+// Robot masih diam di garis: baca ulang putih dan hitam (±0,15 s) sebelum jalan.
+static void adaptSensors() {
+  robot.adaptStart();
+  Out.printf("Sensor: %s\n", adaptText());
+}
+
 bool startRoute(uint8_t routeNo) {
   if (mode != MODE_IDLE) stopAll(nullptr);
   if (!robot.isCalibrated()) {
@@ -144,6 +172,7 @@ bool startRoute(uint8_t routeNo) {
     Out.printf("  %2u: jika %s lakukan %s, lalu ikuti garis %s kec %u sejauh %u mm\n", i + 1,
                TRIG_NAMES[s.trigger], ACT_NAMES[s.action], s.whiteLine ? "putih" : "hitam", s.speed, s.followMm);
   }
+  adaptSensors();
   robot.routeBegin(routeBuf, routeLen);
   mode = MODE_ROUTE;
   runStartMs = millis();
@@ -156,6 +185,7 @@ bool startFollow() {
   if (mode != MODE_IDLE) stopAll(nullptr);
   if (!robot.isCalibrated()) Out.println(F("PERINGATAN: belum kalibrasi"));
   applySettings();
+  adaptSensors();
   robot.resetFollow();
   lostSince = 0;
   mode = MODE_FOLLOW;

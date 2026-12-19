@@ -392,6 +392,10 @@ odejs` ke PATH.
 - **Saringan noise (16/12, disetujui user)**: `sampleSensors()` memakai nilai tengah 3 bacaan terakhir tiap sensor (juga saat
   kalibrasi; `readRaw()` dan stream `raw` tetap asli), cabang kiri/kanan harus terlihat `BRANCH_CONFIRM` 3 bacaan
   berturut-turut. Jangan pakai `pattern_` langsung untuk mendeteksi simpang: pakai `branchL_` / `branchR_`.
+- **Penyesuaian sensor otomatis saat mulai (19/12, disetujui user; user capek kalibrasi terus, jangan menyuruh kalibrasi ulang tanpa alasan)**:
+  `adaptStart()` (0,15 s, robot diam di garis) membaca ulang putih dan hitam, dipakai `startFollow()`, `startRoute()`, `LfProgram::run()`.
+  `readSensors()` memakai `useMin_`/`useMax_`; `calMin_`/`calMax_` tetap kalibrasi tersimpan. Meragukan = kalibrasi tersimpan dipakai. Serial
+  `sesuai on|off` (NVS `sesuai`). Uji: `simulasi/uji-sasaran/uji_sesuai.mjs`. Belum dites di robot. Flash core 4 sudah 95,0%.
 - **Penghalus PID (19/12, disetujui user)**: suku D disaring orde satu `D_FILTER_MS` 10 ms + zona mati `DEAD_ZONE` ±15 posisi
   (`setSmoothing()`, serial `saring` / `zona`, web Atur PID, NVS `lfm_app`, 0 = mati). Di simulator sentakan motor turun ±15–20×, hampir
   seluruhnya dari saringan D. Belum dites di robot; uji banding di `docs/panduan-kalibrasi.md` bag. 5.
