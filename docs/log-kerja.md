@@ -6,6 +6,12 @@ Entri terbaru di atas.
 
 ## 19/12/2026
 
+- **Cek program pengganti `LFM-X1.zip` dari user** (ditulis ulang dari nol, bukan turunan firmware kita; belum dipasang, folder `firmware/` tidak diubah). Pin dan
+  arah motor sama dengan PCB, encoder kanan sudah benar, kendali 1 kHz di core terpisah dari Wi-Fi. **Aslinya gagal dibuild** di PlatformIO dan Arduino IDE (fungsi
+  template di `.ino`); salinan yang diperbaiki lolos di keduanya (core 2.0.17 dan 3.3.12), ditambah pengaman supaya STOP tetap dilayani kalau kendali terlambat. Uji
+  bawaannya 24 dari 24 lulus. Uji tambahan (oval dan kotak, PWM 65 dan 120, 8 ulangan): kalibrasi lama 12k dengan resistor 6,8k gagal 0 dari 8 di tiga dari empat
+  lintasan, kalibrasi baru 8 dari 8; **encoder kiri yang menghitung separuh: kotak 0 dari 8** karena mode ikuti garisnya berbelok di sudut memakai encoder (firmware kita tidak).
+  Tidak punya OLED, 5 tombol, program blok, dan penyesuaian sensor otomatis.
 - **Firmware dikembalikan ke versi Kamis 17/12** (`a4b1e71`, permintaan user: "balikin aja dulu kodenya ke versi kamis") untuk memastikan robot keluar garis karena kode
   atau karena alatnya (resistor sensor, kabel). Seluruh folder `firmware/` sama persis dengan commit itu. Versi terbaru tetap ada di `617ab2d`. Ikut hilang sementara:
   menu uji encoder dan kalibrasi motor, penghalus PID, batas garis hilang 350 ms, pemutus baterai, penyesuaian sensor, siaran sensor cepat. Ikut kembali: arah
