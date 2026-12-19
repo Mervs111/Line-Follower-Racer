@@ -69,7 +69,10 @@ ulang dari atas. Kanal A encoder kanan tidak memakai via sama sekali.
 > - "garis kurang jelas ..." = tetap jalan memakai kalibrasi tersimpan. Geser robot ke bagian garis yang lurus kalau mau disesuaikan.
 > - "S1 gelap di luar garis ..." = ada noda, bayangan, atau sensor itu bermasalah.
 >
-> Langkah di bawah diulang hanya sesudah sensor atau kabelnya dibetulkan. Mematikan fitur ini: `sesuai off`.
+> **Resistor sensor diganti (S6, S7 = 12k, lainnya 6,8k) = wajib kalibrasi geser sekali lagi**, langkah 2 di bawah. Jangan "Kalibrasi putih": cara itu menganggap
+> hitam 3200, padahal dengan 6,8k putihnya saja bisa ±2.500–3.100, jadi banyak sensor dianggap rusak dan dimatikan.
+>
+> Langkah di bawah diulang hanya sesudah sensor, resistor, atau kabelnya diubah. Mematikan fitur ini: `sesuai off`.
 
 **Syarat:** di lintasan yang akan dipakai, lampu ruangan / senter sama dengan waktu robot jalan, robot menapak di lantai
 (jangan diangkat).

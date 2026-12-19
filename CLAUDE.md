@@ -22,7 +22,7 @@ Program onsite pakai **Ardublock** (wajib di Day 2), belum dibahas terhadap renc
 ### Elektronik
 - **MCU: ESP32 biasa (DevKit 30 pin, CH340/CP2102)**, bukan S3 (harga). Hanya ADC1; ADC2 tidak dipakai (bentrok WiFi).
 - **Sensor: 12× QRE1113GR** (LED IR + fototransistor SMD; pin 1 A, 2 K, 3 C, 4 E) di sisi bawah PCB sensor.
-  A ← R 220 Ω ← +5V (±17 mA), K → GND, C ← R 10k (**dipasang 12k**, 07/12) ← +3V3, C → label `S1`…`S12`, E → GND. LED IR **selalu nyala**
+  A ← R 220 Ω ← +5V (±17 mA), K → GND, C ← R 10k (**dipasang 12k**, 07/12; **19/12 info user: S6 dan S7 12k, sepuluh lainnya 6,8k**, tanggal ganti belum diketahui) ← +3V3, C → label `S1`…`S12`, E → GND. LED IR **selalu nyala**
   (tanpa MOSFET/IR_EN): andalkan kalibrasi + pelindung cahaya.
 - **Mux: IC CD74HC4067M SOIC-24W** (`Package_SO:SOIC-24W_7.5x15.4mm_P1.27mm`) disolder di PCB sensor: VCC +3V3 +
   C 100 nF, E̅ → GND, **S1–S12 = I2–I13**, I0/I1/I14/I15 tidak tersambung, COM → `MUX_SIG`, select → `MUX_S0`…`MUX_S3`.

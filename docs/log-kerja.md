@@ -6,6 +6,13 @@ Entri terbaru di atas.
 
 ## 19/12/2026
 
+- **Robot masih keluar garis, padahal Kamis 17/12 bisa** (user menanyakan perubahan kodenya). Firmware Kamis (`a4b1e71`) dibangun ulang dan diadu dengan
+  yang sekarang di simulator: 10 kondisi (motor lemah sebelah, program tersendat, derau, sensor mati / gelap terus), lintasan oval dan kotak, PWM 65 / 100 / 150,
+  8 ulangan: **sama persis, semua sampai finish**. Jadi tidak ada bukti kode baru penyebabnya; simulator tidak meniru beban Wi-Fi dan kerusakan kabel.
+  **Info baru dari user: resistor S6 dan S7 12k, sepuluh sensor lain sekarang 6,8k** (tanggal ganti belum diketahui). Hitungan dari rekaman 16/12 (waktu itu GND kabel sensor
+  masih putus, jadi angkanya perkiraan): beda putih-hitam sensor 6,8k turun dari ±1.700–2.650 ke ±960–1.390, putihnya naik ke ±2.500–3.100. Simulator, lintasan kotak
+  PWM 120: kalibrasi geser ulang 8 dari 8, **kalibrasi lama (waktu masih 12k) 0 dari 8** di kedua firmware, penyesuaian otomatis tidak menolong; PWM 65 tetap 8 dari 8.
+  "Kalibrasi putih" mematikan 7 dari 12 sensor karena menganggap hitam 3200. Saran: kalibrasi geser sekali lagi. Kode tidak diubah.
 - **Robot menyesuaikan sensornya sendiri tiap kali mulai** (user: "aku muak kalibrasi terus menerus capek banget", lalu "Ya, bikinin"). Sesudah hitung mundur,
   selagi robot diam di garis, putih dan hitam dibaca ulang 0,15 s: putih dari sensor di luar garis, hitam dari sensor di garis. Berlaku untuk ikuti
   garis, rute, dan program blok. Tidak disimpan dan tidak menumpuk. Di simpang, di luar garis, atau ada sensor gelap sendirian, robot memakai kalibrasi
