@@ -23,6 +23,10 @@ Entri terbaru di atas.
 
   Jadi manfaatnya hampir semua dari saringan D; zona mati menambah simpangan 0,2–0,7 mm dan bisa dimatikan. Semua percobaan sampai finish, waktu tempuh sama.
   Build x1 (73,6%) dan core 4 (94,6%) tanpa peringatan, simulator 10/10 lulus, halaman web dicek dengan robot tiruan. **Belum di-upload dan belum diuji di robot.**
+- **Panduan ambil data untuk 10 sasaran** (user: "cara ambil datanya gimana untuk memenuhi seluruh ketercapaian ku?"): `docs/data-uji/panduan-uji-sasaran.md`, 5 uji
+  dengan tabel isian dan program siap tempel. Sasaran 4, 5, 6 digabung di 10 rute grid (53 simpang), sasaran 2 dan 3 di 10 jalan lurus. Program dibuat dan dicoba di
+  simulator dengan `simulasi/uji-sasaran/program_robot.mjs` (PWM 65: 50 dari 50 jalan sampai, maks. 2,8 mm). Temuan simulator: PWM 65 hanya 0,14 m/s, sasaran 0,5 m/s
+  perlu PWM ±200 di lintasan 2 m. **Sasaran 7 dan 8 belum bisa lolos** dengan firmware sekarang (berhenti 1.000 / 1.500 ms; belum ada pemutus motor).
 - Saran PID di `docs/panduan-kalibrasi.md` diralat: `kp 0.035` `kd 2.5` (18/12) → tetap `kp 0.07` `kd 3.5` dengan saringan; ditambah langkah uji banding
   5 kali tanpa dan 5 kali dengan penghalus untuk data laporan.
 

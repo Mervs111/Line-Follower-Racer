@@ -1,5 +1,7 @@
 # Data uji robot
 
+**Mau mengambil data untuk 10 sasaran laporan? Mulai dari [panduan uji sasaran](panduan-uji-sasaran.md).**
+
 Data mentah dari robot, dirujuk laporan (bagian S dan Lampiran E). Cara mengambil data baru: `panduan-uji-perbaikan.md`; mengolahnya menjadi
 tabel dan grafik: `olah_rekam.py`.
 

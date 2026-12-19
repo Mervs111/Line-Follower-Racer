@@ -167,5 +167,7 @@ menyimpang dari tengah garis.
 
 ## 6. Ambil datanya
 
+Untuk 10 sasaran laporan: [panduan uji sasaran](data-uji/panduan-uji-sasaran.md) (tabel isian + program siap tempel).
+
 Lanjut ke [panduan uji perbaikan](data-uji/panduan-uji-perbaikan.md): rekam `putih.csv` dan `geser.csv`, 10 kali jalan, 10 kali
 simpang. Yang paling berguna untuk laporan: rekaman **sebelum** (sudah ada, 17/12) dibanding **sesudah** GND disambung.
