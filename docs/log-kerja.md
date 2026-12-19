@@ -6,6 +6,11 @@ Entri terbaru di atas.
 
 ## 19/12/2026
 
+- **Firmware dikembalikan ke versi Kamis 17/12** (`a4b1e71`, permintaan user: "balikin aja dulu kodenya ke versi kamis") untuk memastikan robot keluar garis karena kode
+  atau karena alatnya (resistor sensor, kabel). Seluruh folder `firmware/` sama persis dengan commit itu. Versi terbaru tetap ada di `617ab2d`. Ikut hilang sementara:
+  menu uji encoder dan kalibrasi motor, penghalus PID, batas garis hilang 350 ms, pemutus baterai, penyesuaian sensor, siaran sensor cepat. Ikut kembali: arah
+  encoder kanan terbalik (rute dan belok belum bisa dipakai) dan bug berhenti seketika. Panduan uji 10 sasaran dan panduan kalibrasi ditulis untuk versi terbaru.
+  Belum di-upload.
 - **Robot masih keluar garis, padahal Kamis 17/12 bisa** (user menanyakan perubahan kodenya). Firmware Kamis (`a4b1e71`) dibangun ulang dan diadu dengan
   yang sekarang di simulator: 10 kondisi (motor lemah sebelah, program tersendat, derau, sensor mati / gelap terus), lintasan oval dan kotak, PWM 65 / 100 / 150,
   8 ulangan: **sama persis, semua sampai finish**. Jadi tidak ada bukti kode baru penyebabnya; simulator tidak meniru beban Wi-Fi dan kerusakan kabel.

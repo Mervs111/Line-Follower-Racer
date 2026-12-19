@@ -21,7 +21,7 @@ constexpr bool MOTOR_L_INVERT = true;          // 14/12 diuji user: "m 100 0" me
 constexpr bool MOTOR_R_INVERT = false;
 // Sesudah motor benar, "enc" saat maju harus naik di kedua roda; kalau turun, balik flag encodernya.
 constexpr bool ENC_L_INVERT = false;
-constexpr bool ENC_R_INVERT = false;        // 18/12 diuji user: dengan true, roda kanan maju terbaca minus
+constexpr bool ENC_R_INVERT = true;         // motor kanan terpasang cermin terhadap kiri (UKUR)
 // "raw" sambil menggeser garis dari kiri ke kanan: S1 harus bereaksi duluan. Kalau terbalik, set true.
 constexpr bool SENSOR_REVERSED = false;
 
@@ -50,10 +50,6 @@ constexpr uint16_t MIN_CAL_RANGE = 100;     // selisih max-min mentah minimal su
 constexpr uint16_t WHITE_CAL_BLACK_RAW = 3200;
 constexpr uint16_t WHITE_CAL_MIN_RANGE = 500;  // putih lebih dekat dari ini ke nilai hitam = sensor terlalu gelap
 constexpr uint16_t WHITE_CAL_MAX_STD = 150;    // simpangan baku saat robot diam di atas ini = sensor loncat-loncat
-// Penyesuaian otomatis saat mulai (19/12): robot diam di atas garis, putih dan hitam dibaca ulang selama ini. Dipakai kalau
-// 1-5 sensor berdampingan jelas lebih gelap (beda >= ADAPT_MIN_GAP, skala 0-1000 kalibrasi tersimpan) dari sisanya.
-constexpr uint16_t ADAPT_MS = 150;             // 15 periode kedip lampu 100 Hz
-constexpr uint16_t ADAPT_MIN_GAP = 250;
 constexpr uint8_t CAL_SPIN_PWM = 70;        // kecepatan ayun saat kalibrasi otomatis
 constexpr uint16_t CAL_SWING_MS = 150;      // lama tiap seperempat ayunan (kanan, kiri, kiri, kanan) (UKUR)
 
@@ -65,9 +61,6 @@ constexpr uint16_t COMP_MIN_VBAT_MV = 5000; // di bawah ini (mis. hanya USB) kom
 
 // ---------------------------------------------------------------- kendali
 constexpr uint16_t FOLLOW_HZ = 1000;        // laju PID follow()
-// Penghalus PID (19/12), 0 = mati. Tanpa saringan, posisi yang meloncat 0,4 mm sekali baca sudah menambah 34 PWM (Kd 3,5).
-constexpr uint8_t D_FILTER_MS = 10;         // suku D diratakan dengan konstanta waktu ini
-constexpr uint8_t DEAD_ZONE = 15;           // posisi sampai +-15 (0,6 mm) dianggap tepat di tengah
 // Batas percepatan maju (mm/s², 0 = mati). Holder 2x18650 + charger + BMS di ekor (konsep v19): perkiraan beban di
 // tumpuan depan tinggal ±4,5% dan hidung (dengan sensor) terangkat kalau robot dipercepat di atas ±1,6 m/s². follow(),
 // maju lurus di rute, dan forwardMm() menaikkan PWM dasar paling cepat sebesar ini; rem, belok/putar di tempat, dan
@@ -87,9 +80,7 @@ constexpr float TURN_MIN_DEG = 60.0f;       // belok: sensor tengah baru boleh m
 constexpr float UTURN_MIN_DEG = 150.0f;
 constexpr float TURN_MAX_DEG = 200.0f;      // lebih dari ini garis dianggap tidak ketemu
 constexpr float UTURN_MAX_DEG = 300.0f;
-// Garis hilang selama ini saat ikut garis / rute = berhenti (19/12, dulu 1000 / 1500). Sasaran laporan <= 500 ms sampai
-// robot diam, sisanya untuk mengerem. Serial / web "hilang <ms>"; naikkan kalau rute harus melewati garis yang terputus.
-constexpr uint16_t LOST_STOP_MS = 350;
+constexpr uint16_t LOST_FAIL_MS = 1500;     // garis hilang selama ini saat ikut garis = rute gagal
 // Melambat di cabang / tikungan tajam (17/12, permintaan user): rem aktif sampai kecepatan CORNER_PWM, jalan pelan, dan
 // di rute berhenti dulu sebelum berputar. Diatur lewat serial / web "rem <pwm>|off" (0 = mati, perilaku lama).
 constexpr uint8_t CORNER_PWM = 70;          // PWM pelan paling besar; robot yang jalan pelan memakai 80% kecepatannya
@@ -105,15 +96,10 @@ constexpr float HEADING_KP = 4.0f;          // forwardMm(): koreksi PWM per dera
 // ---------------------------------------------------------------- baterai (Li-ion 2S)
 constexpr float VBAT_DIVIDER = 110.0f / 10.0f;  // R1 100k / R2 10k (terpasang kode 103, dicek user 13/12; KiCad 33k)
 constexpr uint16_t VBAT_LOW_MV = 6800;          // 3,4 V per sel: peringatan
-// Pemutus motor (19/12): di bawah VBAT_CUT_MV selama VBAT_CUT_HOLD_MS motor mati, dan baru boleh jalan lagi di atas
-// VBAT_CUT_RESET_MV (tegangan naik sendiri begitu motor berhenti, tanpa jarak ini motor akan mati-nyala terus).
-constexpr uint16_t VBAT_CUT_MV = 6400;          // 3,2 V per sel (sasaran laporan)
-constexpr uint16_t VBAT_CUT_RESET_MV = 7000;    // 3,5 V per sel
-constexpr uint16_t VBAT_CUT_HOLD_MS = 500;      // turun sesaat waktu motor mulai berputar tidak dihitung
 constexpr uint16_t VBAT_FULL_MV = 8400;
 constexpr uint16_t VBAT_EMPTY_MV = 6400;
 constexpr uint16_t VBAT_PRESENT_MV = 4000;      // di bawah ini dianggap baterai tidak terpasang
-constexpr float VBAT_TRIM = 1.0f;               // koreksi pembacaan ADC, bawaan; disetel dengan "bat <volt multimeter>"
+constexpr float VBAT_TRIM = 1.0f;               // koreksi pembacaan ADC (UKUR: V multimeter / V terbaca)
 
 // ---------------------------------------------------------------- tombol (tegangan BTN, pull-up R5 10k)
 // Pull-up R5 di PCB utama 10k sesuai KiCad (13/12: 0805 12k habis untuk pull-up PCB sensor). Board interface:

@@ -33,6 +33,7 @@ static uint32_t motorUntil = 0;  // 0 = tes motor jalan terus sampai stop
 static bool motorQuiet = false;  // kemudi manual web: tidak mencetak "motor berhenti" tiap tombol dilepas
 static const uint32_t MANUAL_DEADMAN_MS = 400;
 static uint32_t lostSince = 0;
+static const uint32_t FOLLOW_LOST_STOP_MS = 1000;
 
 // ---------------------------------------------------------------- pengaturan
 float cfgKp() { return cfg.kp1000 / 1000.0f; }
@@ -125,34 +126,6 @@ static const char* const TRIG_NAMES[] = {"persimpangan", "cabang kiri", "cabang 
                                          "langsung"};
 static const char* const ACT_NAMES[] = {"lurus", "belok kiri", "belok kanan", "putar balik", "berhenti"};
 
-const char* adaptText() {
-  static char b[112];
-  const LineFollower::Adapt a = robot.adaptResult();
-  if (a == LineFollower::ADAPT_ODD || a == LineFollower::ADAPT_UNSTABLE) {
-    size_t n = 0;
-    b[0] = '\0';
-    for (uint8_t i = 0; i < LineFollower::SENSOR_COUNT; i++)
-      if (robot.adaptOddMask() & (1u << i)) n += (size_t)snprintf(b + n, sizeof(b) - n, "S%u ", i + 1);
-    strlcat(b, a == LineFollower::ADAPT_ODD ? "gelap di luar garis: cek lantai, bayangan, atau sensornya"
-                                            : "bacaannya goyang: robot harus diam, atau cek kabelnya", sizeof(b));
-    return b;
-  }
-  switch (a) {
-    case LineFollower::ADAPT_OK: return "sudah disesuaikan dengan lantai dan cahaya sekarang";
-    case LineFollower::ADAPT_OFF: return "penyesuaian dimatikan (sesuai on)";
-    case LineFollower::ADAPT_WHITE_LINE: return "garis putih: memakai kalibrasi tersimpan";
-    case LineFollower::ADAPT_NO_CAL: return "belum dikalibrasi: pakai Kalibrasi putih sekali dulu";
-    case LineFollower::ADAPT_NO_LINE: return "garis kurang jelas, memakai kalibrasi tersimpan: taruh robot lurus di garis, bukan di simpang";
-    default: return "";
-  }
-}
-
-// Robot masih diam di garis: baca ulang putih dan hitam (±0,15 s) sebelum jalan.
-static void adaptSensors() {
-  robot.adaptStart();
-  Out.printf("Sensor: %s\n", adaptText());
-}
-
 bool startRoute(uint8_t routeNo) {
   if (mode != MODE_IDLE) stopAll(nullptr);
   if (!robot.isCalibrated()) {
@@ -172,7 +145,6 @@ bool startRoute(uint8_t routeNo) {
     Out.printf("  %2u: jika %s lakukan %s, lalu ikuti garis %s kec %u sejauh %u mm\n", i + 1,
                TRIG_NAMES[s.trigger], ACT_NAMES[s.action], s.whiteLine ? "putih" : "hitam", s.speed, s.followMm);
   }
-  adaptSensors();
   robot.routeBegin(routeBuf, routeLen);
   mode = MODE_ROUTE;
   runStartMs = millis();
@@ -185,7 +157,6 @@ bool startFollow() {
   if (mode != MODE_IDLE) stopAll(nullptr);
   if (!robot.isCalibrated()) Out.println(F("PERINGATAN: belum kalibrasi"));
   applySettings();
-  adaptSensors();
   robot.resetFollow();
   lostSince = 0;
   mode = MODE_FOLLOW;
@@ -332,10 +303,7 @@ void stopAll(const char* why) {
     uiRouteFinished();
   }
   robot.stop();
-  if (why) {
-    diagStop();
-    Out.printf("stop (%s)\n", why);
-  }
+  if (why) Out.printf("stop (%s)\n", why);
 }
 
 // ---------------------------------------------------------------- langkah tiap mode
@@ -363,9 +331,9 @@ static void stepFollow() {
   if (robot.lineDetected()) {
     lostSince = 0;
   } else if (lostSince == 0) {
-    lostSince = lfStampMs();
-  } else if (millis() - lostSince >= robot.lostStopMs()) {
-    stopAll("garis hilang");
+    lostSince = millis() | 1;
+  } else if (millis() - lostSince >= FOLLOW_LOST_STOP_MS) {
+    stopAll("garis hilang 1 s");
     robot.beep(300);
   }
 }
@@ -399,7 +367,6 @@ void setup() {
   loadSensorOrder();
   loadCornerSlow();
   robot.setButtonsEnabled(loadButtonsSetting());
-  diagBegin();  // ukuran roda, trim, arah motor/encoder, ambang sensor
   robot.setAbortCheck(webAbortCheck);  // STOP di halaman web membatalkan maju/putar/belok/indeks
   uiBegin();
   consoleBegin();
@@ -410,26 +377,8 @@ void setup() {
              robot.isCalibrated() ? "ada" : "BELUM", robot.buttonsEnabled() ? "nyala" : "mati");
 }
 
-// Baterai di bawah 3,2 V per sel: library mematikan motor (rute dan fungsi yang menunggu gagal sendiri), di sini mode yang
-// berjalan terus dihentikan dan pesannya dicetak sekali.
-static void pollBatteryCut() {
-  static bool shown = false;
-  const bool cut = robot.batteryCut();
-  if (cut && (mode == MODE_FOLLOW || mode == MODE_MOTOR)) stopAll("baterai lemah");
-  if (cut == shown) return;
-  shown = cut;
-  if (!cut) {
-    Out.println(F("baterai cukup lagi, motor boleh jalan"));
-    return;
-  }
-  robot.beep(700);
-  Out.printf("BATERAI LEMAH %.2f V: motor dimatikan sampai di atas %.1f V. Multimeter beda? ketik bat <volt>\n",
-             (double)robot.batteryVoltage(), Config::VBAT_CUT_RESET_MV / 1000.0);
-}
-
 void loop() {
   consolePoll();
-  pollBatteryCut();
   switch (mode) {
     case MODE_ROUTE: stepRoute(); break;
     case MODE_FOLLOW: stepFollow(); break;
@@ -437,7 +386,6 @@ void loop() {
     case MODE_MOTOR: stepMotor(); break;
     default: break;
   }
-  diagPoll();
   uiUpdate();
   wifiPoll();
   webPoll();

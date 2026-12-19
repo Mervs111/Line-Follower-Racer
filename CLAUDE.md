@@ -381,6 +381,10 @@ odejs` ke PATH.
   mulai program tanpa laptop (usulan tombol BOOT GPIO0), batas lulus sim vs robot (usulan 15% / 30 mm).
 
 ## Aturan teknis firmware
+- **SEMENTARA (19/12 malam, permintaan user "balikin aja dulu kodenya ke versi kamis"): folder `firmware/` = versi Kamis 17/12 (`a4b1e71`).** Versi terbaru
+  ada di `617ab2d`; pasang lagi **hanya kalau user minta**: `git restore --source 617ab2d --staged --worktree -- firmware`. Selama versi Kamis dipakai,
+  yang bertanda 18/12 dan 19/12 di bawah (uji encoder, `saring`, `zona`, `hilang`, `bat <volt>`, `sesuai`, siaran `/e`, pemutus baterai, `ENC_R_INVERT = false`) **tidak ada di
+  robot**, dan `simulasi/` (masih untuk versi baru, `uji-sasaran/bangun.py` tidak bisa dibangun) jangan dibangun ulang.
 - **Kompatibel dengan Arduino-ESP32 core 2.x DAN 3.x.** API LEDC berubah di 3.0 (`ledcSetup/ledcAttachPin` →
   `ledcAttach`). Bungkus pakai `#if ESP_ARDUINO_VERSION_MAJOR >= 3`, karena Mind+ bisa jadi pakai core yang lebih lama.
 - PWM motor 20 kHz, resolusi 8-bit.

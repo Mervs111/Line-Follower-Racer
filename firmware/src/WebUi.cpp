@@ -13,18 +13,14 @@
 // Alamat (semua GET, jawaban JSON kecuali halaman):
 //   /           halaman kontrol
 //   /i          versi, nama hotspot, daftar rute
-//   /s?n=&raw=&cal=&enc=  status robot + log sejak posisi n (raw=1: 12 nilai mentah, hanya saat diam; cal=1: min/max
-//               kalibrasi; enc=1: uji encoder + kalibrasi motor)
-//   /e          siaran bacaan sensor (Server-Sent Events): koneksi tetap terbuka, robot mengirim sendiri tiap 30 ms
-//               (50 ms saat berjalan). Bar sensor dan rekaman CSV memakai ini, jadi tidak menunggu /s.
+//   /s?n=&raw=&cal=  status robot + log sejak posisi n (raw=1: 12 nilai mentah, hanya saat diam; cal=1: min/max
+//               kalibrasi)
 //   /c?q=       antrekan perintah konsol (beberapa baris dipisah \n), dijalankan di loop() sesudah jawaban dikirim
 //   /d?l=&r=    kemudi manual PWM -255..255; berhenti sendiri 400 ms sesudah perintah terakhir
 //   /x          STOP sekarang (juga membatalkan perintah yang menunggu dan antrean perintah)
 // Program blok dari simulator dikirim lewat /c: "prog baru", lalu "prog + <baris>" (beberapa per permintaan), lalu
 // "prog simpan" (Program.cpp).
 #include <WiFi.h>
-#include <errno.h>
-#include <lwip/sockets.h>
 #include <stdarg.h>
 
 #include "App.h"
@@ -55,18 +51,6 @@ size_t respLen = 0;
 char pendingCmd[CMD_MAX];  // perintah dari /c, baris dipisah '\n'
 bool stopReq = false;      // STOP ditekan selama perintah yang menunggu
 uint32_t stopCount = 0;
-
-// Siaran sensor /e: paling banyak 2 halaman sekaligus (laptop + HP), yang ketiga kembali memakai /s.
-constexpr uint8_t LIVE_MAX = 2;
-constexpr uint32_t LIVE_IDLE_MS = 30;
-constexpr uint32_t LIVE_MOVING_MS = 50;
-constexpr uint32_t LIVE_STUCK_MS = 3000;  // selama ini tidak bisa mengirim = halaman sudah pergi
-struct LiveClient {
-  WiFiClient c;
-  bool on = false;
-  uint32_t lastOk = 0;
-};
-LiveClient live[LIVE_MAX];
 
 // ---------------------------------------------------------------- penyusun jawaban
 void add(const char* fmt, ...) __attribute__((format(printf, 1, 2)));
@@ -212,7 +196,7 @@ void handleStatus(const char* q) {
   uint32_t now = millis();
   respLen = 0;
   add("{\"m\":\"%s\",\"up\":%lu,\"bat\":%u,\"low\":%d,\"cal\":%d", modeCode(), (unsigned long)now,
-      (unsigned)robot.batteryMillivolts(), robot.batteryCut() ? 2 : robot.batteryLow() ? 1 : 0, robot.isCalibrated() ? 1 : 0);
+      (unsigned)robot.batteryMillivolts(), robot.batteryLow() ? 1 : 0, robot.isCalibrated() ? 1 : 0);
   if (mode == MODE_CALIB)
     add(",\"ct\":%lu,\"cd\":%u,\"cw\":%d", (unsigned long)(now - calStartMs), (unsigned)calDurationMs, calWhite ? 1 : 0);
 
@@ -245,30 +229,8 @@ void handleStatus(const char* q) {
     for (uint8_t i = 0; i < LineFollower::SENSOR_COUNT; i++) add(i ? ",%u" : "%u", (unsigned)mx[i]);
     add("]");
   }
-  if (robot.adaptResult() != LineFollower::ADAPT_NONE) {  // hasil penyesuaian sensor saat mulai terakhir
-    add(",\"ad\":%d,\"adt\":", robot.adaptResult() == LineFollower::ADAPT_OK ? 1 : 0);
-    addStr(adaptText());
-  }
   add(",\"el\":%ld,\"er\":%ld,\"mm\":%.1f,\"deg\":%.1f", robot.encoderLeft(), robot.encoderRight(),
       (double)robot.distanceMm(), (double)robot.headingDeg());
-  if (getLong(q, "enc", 0)) {  // menu Tes motor
-    EncTestInfo e;
-    encTestInfo(e);
-    add(",\"et\":{\"on\":%d,\"w\":[", e.on ? 1 : 0);
-    for (uint8_t i = 0; i < 2; i++) {
-      add("%s{\"n\":%ld,\"a\":%u,\"b\":%u,\"ga\":%lu,\"gb\":%lu,\"v\":%u,\"t\":", i ? "," : "", e.w[i].count,
-          (unsigned)e.w[i].a, (unsigned)e.w[i].b, (unsigned long)e.w[i].changesA, (unsigned long)e.w[i].changesB,
-          (unsigned)e.w[i].verdict);
-      addStr(e.w[i].text);
-      add("}");
-    }
-    add("]},\"mc\":{\"cpr\":%d,\"d\":%.2f,\"tr\":%.2f,\"tm\":%.1f,\"k\":%.4f,\"inv\":[%d,%d,%d,%d]}", robot.encoderCpr(),
-        (double)robot.wheelDiameterMm(), (double)robot.wheelTrackMm(), (double)robot.motorTrim(),
-        (double)robot.mmPerCount(), robot.motorInverted(false) ? 1 : 0, robot.motorInverted(true) ? 1 : 0,
-        robot.encoderInverted(false) ? 1 : 0, robot.encoderInverted(true) ? 1 : 0);
-  }
-  add(",\"th\":%d,\"nf\":%d,\"sar\":%d,\"zon\":%d", robot.lineThreshold(), robot.noiseFloor(), robot.dFilterMs(),
-      robot.deadZone());
   add(",\"kp\":%.3f,\"kd\":%.1f,\"spd\":%d,\"acc\":%d,\"rem\":%d,\"blk\":%d,\"rt\":%u", (double)cfgKp(), (double)cfgKd(),
       cfgSpeedPwm(), (int)cfg.accel, robot.cornerSlow(), cfg.blackLine ? 1 : 0, (unsigned)cfg.route);
   if (mode == MODE_ROUTE)
@@ -312,90 +274,6 @@ void handleStatus(const char* q) {
   while (p < total && respLen + 48 < RESP_MAX && addEsc(Out.at(p))) p++;
   add("\",\"ln\":%lu,\"more\":%d}", (unsigned long)p, p < total ? 1 : 0);
   sendJson();
-}
-
-// ---------------------------------------------------------------- siaran sensor (/e)
-void handleLive() {
-  for (LiveClient& l : live) {
-    if (l.on) continue;
-    static const char HEAD[] =
-        "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nCache-Control: no-store\r\n\r\nretry: 500\n\n";
-    client.write((const uint8_t*)HEAD, sizeof(HEAD) - 1);
-    l.c = client;
-    client = WiFiClient();  // soket pindah tangan; jangan stop(): di core 4 itu menutup soket yang sama
-    haveClient = false;
-    l.on = true;
-    l.lastOk = millis();
-    return;
-  }
-  sendHead(204, "text/plain", 0);  // 204 = browser tidak mencoba lagi
-}
-
-// data:<12 mentah>,<12 nilai 0-1000>,<posisi>,<1 garis + 2 cabang kiri + 4 cabang kanan>,<ms>,<us per baca>
-int liveFrame(char* b, const LineFollower::SensorFrame& f, uint32_t ms, uint16_t scanUs) {
-  char* p = b;
-  auto put = [&p](long v, char end) {
-    char t[12];
-    uint8_t n = 0;
-    unsigned long u = v < 0 ? (unsigned long)-v : (unsigned long)v;
-    if (v < 0) *p++ = '-';
-    do t[n++] = (char)('0' + u % 10);
-    while (u /= 10);
-    while (n) *p++ = t[--n];
-    *p++ = end;
-  };
-  memcpy(p, "data:", 5);
-  p += 5;
-  for (uint8_t i = 0; i < LineFollower::SENSOR_COUNT; i++) put(f.raw[i], ',');
-  for (uint8_t i = 0; i < LineFollower::SENSOR_COUNT; i++) put(f.val[i], ',');
-  put(f.pos, ',');
-  put((f.line ? 1 : 0) | (f.left ? 2 : 0) | (f.right ? 4 : 0), ',');
-  put((long)(ms & 0x7FFFFFFF), ',');
-  put(scanUs, '\n');
-  *p++ = '\n';
-  return (int)(p - b);
-}
-
-// Dikirim tanpa menunggu (MSG_DONTWAIT): kalau antrean Wi-Fi penuh, bacaan itu dilewati dan PID tidak tertahan.
-void livePoll() {
-  bool any = false;
-  for (const LiveClient& l : live) any |= l.on;
-  if (!any) return;
-  static uint32_t last = 0;
-  const uint32_t now = millis();
-  const bool moving = robotMoving();
-  if (now - last < (moving ? LIVE_MOVING_MS : LIVE_IDLE_MS)) return;
-  last = now;
-  if (muxHold >= 0 && !moving) {  // uji mux: kanal harus tetap diam supaya bisa diukur, halaman memakai /s
-    for (LiveClient& l : live) l.lastOk = now;
-    return;
-  }
-  // Saat berjalan cukup bacaan PID yang terakhir; saat kalibrasi bacaan calibrationUpdate().
-  if (mode != MODE_CALIB && (!moving || robot.sensorAgeUs() > 20000)) robot.position();
-  LineFollower::SensorFrame f = robot.lastFrame();
-  if (mode == MODE_CALIB) {
-    f.pos = 0;
-    f.line = f.left = f.right = false;
-  }
-  char b[192];
-  const int n = liveFrame(b, f, now, robot.scanUs());
-  for (LiveClient& l : live) {
-    if (!l.on) continue;
-    const int r = send(l.c.fd(), b, (size_t)n, MSG_DONTWAIT);
-    if (r == n) {
-      l.lastOk = now;
-    } else if (r >= 0 || (errno != EAGAIN && errno != EWOULDBLOCK) || now - l.lastOk > LIVE_STUCK_MS) {
-      l.c.stop();  // halaman ditutup / terkirim sebagian; browser menyambung lagi sendiri
-      l.on = false;
-    }
-  }
-}
-
-void liveStop() {
-  for (LiveClient& l : live) {
-    if (l.on) l.c.stop();
-    l.on = false;
-  }
 }
 
 void handleCommand(const char* q) {
@@ -442,8 +320,6 @@ void handleRequest() {
     sendOk(true);
   } else if (!strcmp(path, "/s")) {
     handleStatus(q);
-  } else if (!strcmp(path, "/e")) {
-    handleLive();
   } else if (!strcmp(path, "/d")) {
     handleDrive(q);
   } else if (!strcmp(path, "/c")) {
@@ -501,7 +377,7 @@ void serve() {
     return;
   }
   handleRequest();
-  if (haveClient) closeClient();  // /e: koneksinya diteruskan ke siaran
+  closeClient();
 }
 
 // Jalankan antrean perintah dari /c (boleh berisi perintah yang menunggu, mis. "maju 300").
@@ -529,7 +405,6 @@ void webStart() {
 void webStop() {
   if (!webui::running) return;
   if (webui::haveClient) webui::closeClient();
-  webui::liveStop();
   webui::server.end();
   webui::running = false;
   webui::pendingCmd[0] = '\0';
@@ -538,7 +413,6 @@ void webStop() {
 void webPoll() {
   using namespace webui;
   if (!running) return;
-  livePoll();
   static uint32_t last = 0;
   uint32_t now = millis();
   bool moving = (mode == MODE_ROUTE || mode == MODE_FOLLOW);
@@ -552,7 +426,6 @@ bool webAbortCheck() {
   using namespace webui;
   if (!running) return false;
   serve();  // dipanggil library tiap ±10 ms selama perintah yang menunggu
-  livePoll();
   bool s = stopReq;
   stopReq = false;
   return s;

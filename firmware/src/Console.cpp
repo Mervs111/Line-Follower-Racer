@@ -68,30 +68,18 @@ static void printPid() {
 static void printHelp() {
   Out.println(F("--- tes dasar"));
   Out.println(F("  info | beep <ms> | bat | komp on|off"));
-  Out.println(F("  bat <volt>         samakan bacaan baterai dengan multimeter (disimpan; motor mati di bawah 6,4 V)"));
   Out.println(F("  m <ki> <ka> [ms]   motor -255..255 (+ maju), berhenti sendiri sesudah ms (default 1500, 0 = terus)"));
   Out.println(F("  stop | lepas       rem / lepas motor (juga menghentikan rute dan ikut garis)"));
   Out.println(F("  enc [0]            stream encoder, jarak, sudut; enc 0 = reset"));
-  Out.println(F("  enc pin            uji kabel encoder: putar roda dengan tangan, kanal A/B yang mati ketahuan"));
   Out.println(F("  btn                stream tombol board interface (mV di GPIO34)"));
   Out.println(F("  tombol on|off      pakai / abaikan 5 tombol board interface (bawaan off, diingat)"));
   Out.println(F("  sensor balik       balik urutan S1..S12 kalau garis kiri terbaca kanan (diingat)"));
   Out.println(F("  mux <0-15>|off     uji mux: tahan satu kanal + baca (S1 = kanal 2), ukur pin S0..S3"));
-  Out.println(F("--- kalibrasi motor (langsung disimpan; langkahnya di docs/panduan-kalibrasi.md)"));
-  Out.println(F("  motor [bawaan]     tampilkan semua nilai | kembalikan ke bawaan"));
-  Out.println(F("  ukur roda          hitung encoder sambil roda diputar 10 kali, hasilnya angka untuk cpr"));
-  Out.println(F("  cpr <n> | roda <mm> | jarakban <mm>   hitungan per putaran, diameter ban, jarak tengah ban"));
-  Out.println(F("  trim <persen>      + = motor kanan diperlambat, - = kiri (-30..30)"));
-  Out.println(F("  balik motor|enc kiri|kanan   balik arah motor / hitungan encoder"));
   Out.println(F("--- sensor"));
-  Out.println(F("  cek sensor [detik] geser robot melintasi garis: beda putih-hitam tiap sensor + sensor kembar"));
-  Out.println(F("  ambang <100-900>   mulai angka ini sensor dianggap melihat garis (bawaan 500)"));
-  Out.println(F("  derau <0-850>      sampai angka ini diabaikan saat menghitung posisi (bawaan 150)"));
   Out.println(F("  raw                stream 12 nilai mentah S1..S12 (0-4095, gelap = besar)"));
   Out.println(F("  cal [ms] [putar]   kalibrasi (default 10000 ms, 1000-60000; geser tangan; putar = robot berayun)"));
   Out.println(F("  cal putih [ms] [hitam]   robot diam, 12 sensor di atas putih (default 2000 ms, hitam dianggap 3200)"));
   Out.println(F("  cal 1-6 [ms] | cal 7-12 [ms] | cal putih 1-6 [ms] [hitam]   sebagian sensor, hasil sensor lain tetap"));
-  Out.println(F("  sesuai on|off      saat mulai, putih dan hitam dibaca ulang selagi robot diam di garis (bawaan on)"));
   Out.println(F("  calshow | muat     tampilkan min/max | muat ulang dari NVS"));
   Out.println(F("  pos                stream nilai 0-1000 + posisi (-1000..1000) + cabang kiri/kanan"));
   Out.println(F("  warna hitam|putih  warna garis"));
@@ -99,10 +87,8 @@ static void printHelp() {
   Out.println(F("  kp <v> | kd <v> | spd <pwm>   atur PID dan kecepatan (tanpa angka = tampilkan)"));
   Out.println(F("  acc <mm/s2>        batas percepatan maju supaya hidung tidak terangkat (0 = mati)"));
   Out.println(F("  rem <pwm>|off      mengerem lalu pelan sebesar ini di cabang / sebelum belok (bawaan 70, diingat)"));
-  Out.println(F("  saring <ms>        ratakan suku D (bawaan 10, 0 = mati); zona <0-200> = abaikan getaran di tengah (15)"));
-  Out.println(F("  hilang <ms>        berhenti sesudah garis hilang selama ini (bawaan 350, disimpan)"));
   Out.println(F("  simpan             simpan kp/kd/spd/acc/warna/rute ke NVS"));
-  Out.println(F("  jalan              ikuti garis sampai stop (berhenti sendiri kalau garis hilang)"));
+  Out.println(F("  jalan              ikuti garis sampai stop (berhenti sendiri kalau garis hilang 1 s)"));
   Out.println(F("--- gerak terukur & path planning (tombol apa pun = batal)"));
   Out.println(F("  maju <mm> [pwm]    maju lurus (encoder), negatif = mundur"));
   Out.println(F("  putar <deg> [pwm]  putar di tempat, + = kiri"));
@@ -207,7 +193,6 @@ static void handleCal(int argc, char** argv) {
 
 static void handle(int argc, char** argv) {
   const char* c = argv[0];
-  if (diagCommand(argc, argv)) return;  // enc pin, ukur roda, cek sensor, cpr, roda, jarakban, trim, balik, ambang, derau, sesuai, saring, zona, hilang, bat <volt>
   if (!strcmp(c, "help") || !strcmp(c, "?")) {
     printHelp();
   } else if (!strcmp(c, "info")) {
@@ -219,7 +204,7 @@ static void handle(int argc, char** argv) {
   } else if (!strcmp(c, "bat")) {
     uint16_t mv = robot.batteryMillivolts();
     if (mv == 0) Out.println(F("baterai tidak terbaca (hanya USB?)"));
-    else Out.printf("baterai %.2f V%s\n", mv / 1000.0f, robot.batteryCut() ? " LEMAH, motor dimatikan" : robot.batteryLow() ? " LEMAH, segera cas" : "");
+    else Out.printf("baterai %.2f V%s\n", mv / 1000.0f, robot.batteryLow() ? " LEMAH, segera cas" : "");
   } else if (!strcmp(c, "komp") && argc > 1) {
     bool on = strcmp(argv[1], "off") != 0;
     robot.setVoltageCompensation(on);
@@ -372,7 +357,7 @@ void consolePoll() {
   char** argv;
   if (serialCmd.poll(Serial, argc, argv)) handle(argc, argv);
   static uint32_t lastStream = 0;
-  if (streamMode != STREAM_NONE && mode == MODE_IDLE && millis() - lastStream >= 50) {
+  if (streamMode != STREAM_NONE && mode == MODE_IDLE && millis() - lastStream >= 100) {
     lastStream = millis();
     printStream();
   }

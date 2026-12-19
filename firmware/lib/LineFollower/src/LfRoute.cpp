@@ -23,7 +23,7 @@ static uint32_t expectMs(float mm, int pwm) {
 }
 
 // Busur tiap roda (mm) saat putar di tempat sejauh deg derajat.
-float LineFollower::arcMm(float deg) const { return deg / RAD2DEG * trackMm_ * 0.5f; }
+static float arcMm(float deg) { return deg / RAD2DEG * Config::WHEEL_TRACK_MM * 0.5f; }
 
 // ==================================================================== bantu
 void LineFollower::phaseBegin(Phase p) {
@@ -35,13 +35,13 @@ void LineFollower::phaseBegin(Phase p) {
 float LineFollower::phaseMm() {
   int32_t l, r;
   LfEncoders::read(l, r);
-  return (float)((l - phEncL_) + (r - phEncR_)) * 0.5f * mmPerCount_;
+  return (float)((l - phEncL_) + (r - phEncR_)) * 0.5f * Config::MM_PER_COUNT;
 }
 
 float LineFollower::phaseDeg() {
   int32_t l, r;
   LfEncoders::read(l, r);
-  return (float)((r - phEncR_) - (l - phEncL_)) * mmPerCount_ / trackMm_ * RAD2DEG;
+  return (float)((r - phEncR_) - (l - phEncL_)) * Config::MM_PER_COUNT / Config::WHEEL_TRACK_MM * RAD2DEG;
 }
 
 void LineFollower::checkEncoderAlive() {
@@ -83,8 +83,6 @@ bool LineFollower::matches(uint8_t trigger) const {
   return trigger == TRIG_JUNCTION || (trigger == TRIG_LEFT && brL_) || (trigger == TRIG_RIGHT && brR_) ||
          (trigger == TRIG_BOTH && brL_ && brR_);
 }
-
-static const char MSG_BATTERY[] = "Gagal: baterai lemah";
 
 void LineFollower::routeFail(const char* msg) {
   stop();
@@ -195,10 +193,6 @@ LfRouteState LineFollower::routeUpdate() {
   uint32_t now = micros();
   if ((uint32_t)(now - routeTickUs_) < 1000) return routeState_;
   routeTickUs_ = now;
-  if (batteryCut()) {
-    routeFail(MSG_BATTERY);
-    return routeState_;
-  }
 
   const LfStep& st = steps_[routeIdx_];
   refreshSensors();
@@ -212,8 +206,8 @@ LfRouteState LineFollower::routeUpdate() {
     if (lineSeen_) {
       lostSinceMs_ = 0;
     } else if (lostSinceMs_ == 0) {
-      lostSinceMs_ = lfStampMs();
-    } else if (millis() - lostSinceMs_ >= lostStopMs_) {
+      lostSinceMs_ = millis() | 1;
+    } else if (millis() - lostSinceMs_ >= Config::LOST_FAIL_MS) {
       routeFail("Gagal: garis hilang");
     }
   };
@@ -255,9 +249,9 @@ LfRouteState LineFollower::routeUpdate() {
         // tengah persimpangan = y sensor lengan terdepan yang melihat + setengah lebar garis, di depan poros
         float y = 0;
         for (uint8_t i = 0; i < 3; i++) {
-          if (left && val_[i] >= threshold_) y = fmaxf(y, Config::SENSOR_Y_MM[i]);
+          if (left && val_[i] >= Config::LINE_THRESHOLD) y = fmaxf(y, Config::SENSOR_Y_MM[i]);
           uint8_t j = SENSOR_COUNT - 1 - i;
-          if (right && val_[j] >= threshold_) y = fmaxf(y, Config::SENSOR_Y_MM[j]);
+          if (right && val_[j] >= Config::LINE_THRESHOLD) y = fmaxf(y, Config::SENSOR_Y_MM[j]);
         }
         toCenterMm_ = y + Config::LINE_WIDTH_MM * 0.5f + Config::APPROACH_OFFSET_MM;
         brL_ = left;
@@ -343,7 +337,7 @@ LfRouteState LineFollower::routeUpdate() {
         angleOk = ang >= need;
         tooFar = ang >= maxDeg || el >= expectMs(arcMm(maxDeg), Config::TURN_PWM) * 4 + 1000;
       }
-      bool centerSees = val_[5] >= threshold_ || val_[6] >= threshold_;
+      bool centerSees = val_[5] >= Config::LINE_THRESHOLD || val_[6] >= Config::LINE_THRESHOLD;
       if (angleOk && centerSees) {
         stop();
         startPost();
@@ -396,12 +390,11 @@ bool LineFollower::waitAbort() {
   lastCheck = now;
   bool byButton = buttonClicked() != BTN_NONE;
   bool byCheck = abortFn_ && abortFn_();  // selalu dipanggil: pembatal tambahan bisa perlu dilayani terus
-  const bool byBattery = batteryCut();
-  if (!byButton && !byCheck && !byBattery) return false;
+  if (!byButton && !byCheck) return false;
   stop();
   aborted_ = true;
   routeState_ = ROUTE_FAILED;
-  routeMsg_ = byBattery ? MSG_BATTERY : byButton ? "Dibatalkan tombol" : "Dibatalkan";
+  routeMsg_ = byButton ? "Dibatalkan tombol" : "Dibatalkan";
   return true;
 }
 
@@ -489,7 +482,7 @@ bool LineFollower::turnToLine(bool left, int speed) {
     bool tooFar = encDead_ ? el >= expectMs(arcMm(Config::TURN_MAX_DEG), speed) * 13 / 10 + 300
                            : (fabsf(phaseDeg()) >= Config::TURN_MAX_DEG ||
                               el >= expectMs(arcMm(Config::TURN_MAX_DEG), speed) * 4 + 1000);
-    if (angleOk && (val_[5] >= threshold_ || val_[6] >= threshold_)) break;
+    if (angleOk && (val_[5] >= Config::LINE_THRESHOLD || val_[6] >= Config::LINE_THRESHOLD)) break;
     if (tooFar) {
       stop();
       return false;
@@ -513,8 +506,8 @@ bool LineFollower::followMs(int speed, uint32_t ms) {
     if (lineSeen_) {
       lost = 0;
     } else if (lost == 0) {
-      lost = lfStampMs();
-    } else if (millis() - lost >= lostStopMs_) {
+      lost = millis() | 1;
+    } else if (millis() - lost >= Config::LOST_FAIL_MS) {
       stop();
       aborted_ = true;
       routeState_ = ROUTE_FAILED;

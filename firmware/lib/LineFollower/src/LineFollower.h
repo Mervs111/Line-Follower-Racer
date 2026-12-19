@@ -42,13 +42,6 @@ struct LfStep {
   bool whiteLine;     // sesudah aksi ikuti garis putih (false = hitam)
 };
 
-// Catatan waktu mulai (ms) untuk penghitung yang memakai 0 = "belum mulai". Jangan memakai millis() | 1: pada milidetik genap
-// hasilnya 1 ms di depan, selisih tak bertandanya meluap, dan batas waktu langsung dianggap lewat (ditemukan 19/12).
-inline uint32_t lfStampMs() {
-  const uint32_t t = millis();
-  return t ? t : 1;
-}
-
 class LineFollower {
  public:
   static constexpr uint8_t SENSOR_COUNT = Config::SENSOR_COUNT;
@@ -102,18 +95,6 @@ class LineFollower {
   const uint16_t* calibrationMin() const { return calMin_; }
   const uint16_t* calibrationMax() const { return calMax_; }
 
-  // Penyesuaian otomatis saat mulai (19/12). Robot DIAM dengan garis di bawah sensor (bukan di persimpangan): putih dibaca
-  // ulang dari sensor di luar garis, putih sensor di garis dan tetangganya ditaksir dari situ, hitam diskalakan dari sensor
-  // di garis. Berlaku sampai penyesuaian atau kalibrasi berikutnya, tidak disimpan, dan selalu dihitung dari kalibrasi
-  // tersimpan (tidak menumpuk). Kalau bacaan meragukan, kalibrasi tersimpan dipakai apa adanya. Menunggu ±0,15 s.
-  enum Adapt : uint8_t { ADAPT_NONE, ADAPT_OK, ADAPT_OFF, ADAPT_WHITE_LINE, ADAPT_NO_CAL, ADAPT_UNSTABLE, ADAPT_NO_LINE, ADAPT_ODD };
-  Adapt adaptStart();
-  void setAutoAdapt(bool on) { adaptOn_ = on; }
-  bool autoAdapt() const { return adaptOn_; }
-  Adapt adaptResult() const { return adapt_; }
-  // Sensor yang gelap di luar garis (ADAPT_ODD) atau bacaannya goyang (ADAPT_UNSTABLE), bit i = S(i+1).
-  uint16_t adaptOddMask() const { return adaptOdd_; }
-
   // ---------------------------------------------------------------- garis
   // true = garis hitam di lantai putih (default), false = garis putih di lantai hitam.
   void setLineColor(bool blackOnWhite);
@@ -125,17 +106,6 @@ class LineFollower {
   uint16_t sensorValue(uint8_t n);
   // Array 12 nilai ternormalisasi dari bacaan terakhir (tanpa membaca ulang).
   const uint16_t* sensorValues() const { return val_; }
-  // Bacaan terakhir apa adanya, tanpa membaca ulang dan tanpa mengubah hitungan cabang (siaran ke halaman web).
-  struct SensorFrame {
-    const uint16_t* raw;  // mentah asli, belum disaring
-    const uint16_t* val;  // 0-1000
-    int pos;
-    bool line, left, right;
-  };
-  SensorFrame lastFrame() const { return {hist_[histPos_], val_, position_, lineSeen_, branchL_, branchR_}; }
-  uint32_t sensorAgeUs() const { return micros() - lastReadUs_; }
-  // Lama membaca ke-12 sensor satu kali (us), diukur di bacaan terakhir.
-  uint16_t scanUs() const { return scanUs_; }
   // Bit i = 1 kalau sensor S(i+1) melihat garis (nilai >= 500).
   uint16_t sensorPattern();
   // Posisi garis -1000..1000: 0 = tengah, + = garis di kanan robot, -1000/1000 = di bawah S1/S12.
@@ -144,17 +114,6 @@ class LineFollower {
   bool lineDetected();
   // Jumlah sensor yang melihat garis.
   uint8_t sensorsOnLine();
-
-  // Ambang garis: nilai ternormalisasi (0-1000) mulai sensor dianggap melihat garis (pola sensor, cabang, kunci belok).
-  // Derau: nilai sampai sebesar ini tidak ikut menghitung posisi. Derau selalu di bawah ambang. Bawaan
-  // Config::LINE_THRESHOLD dan Config::NOISE_FLOOR.
-  void setLineThreshold(int v) {
-    threshold_ = constrain(v, 100, 900);
-    setNoiseFloor(noiseFloor_);
-  }
-  int lineThreshold() const { return threshold_; }
-  void setNoiseFloor(int v) { noiseFloor_ = constrain(v, 0, threshold_ - 50); }
-  int noiseFloor() const { return noiseFloor_; }
 
   // ---------------------------------------------------------------- persimpangan
   // Cabang kiri / kanan: sensor lengan (S1-S3 / S10-S12, |x| >= 28 mm) melihat garis. Di garis lurus garis 2 cm
@@ -180,18 +139,9 @@ class LineFollower {
   // Default Config::ACCEL_MAX_MM_S2.
   void setAccelLimit(float mmPerS2) { accelMmS2_ = mmPerS2 > 0.0f ? mmPerS2 : 0.0f; }
   float accelLimit() const { return accelMmS2_; }
-  // Balik arah motor (bawaan Config::MOTOR_L_INVERT / MOTOR_R_INVERT).
-  void setMotorInvert(bool left, bool right) {
-    motInvL_ = left;
-    motInvR_ = right;
-  }
-  bool motorInverted(bool right) const { return right ? motInvR_ : motInvL_; }
-  // Penyeimbang motor (persen, -30..30): + = motor kanan diperlambat, - = motor kiri. Berlaku untuk semua gerakan.
-  void setMotorTrim(float percent) { trim_ = constrain(percent, -30.0f, 30.0f); }
-  float motorTrim() const { return trim_; }
 
   // ---------------------------------------------------------------- encoder
-  // Hitungan encoder sejak begin()/resetEncoders() (+ = maju). Bawaan 840 hitungan per putaran roda (RobotConfig.h).
+  // Hitungan encoder sejak begin()/resetEncoders() (+ = maju). 840 hitungan per putaran roda (RobotConfig.h).
   long encoderLeft();
   long encoderRight();
   void resetEncoders();
@@ -199,18 +149,6 @@ class LineFollower {
   float distanceMm();
   // Sudut putar robot sejak reset (derajat, + = berlawanan jarum jam / ke kiri), dari selisih encoder.
   float headingDeg();
-  // Ukuran roda hasil ukur: hitungan per putaran roda (100..5000), diameter ban (20..80 mm), jarak tengah ban kiri-kanan
-  // (50..200 mm). Nilai di luar rentang diabaikan (yang lama tetap). Bawaan dari RobotConfig.h.
-  void setWheelCal(int cpr, float diameterMm, float trackMm);
-  int encoderCpr() const { return cpr_; }
-  float wheelDiameterMm() const { return wheelMm_; }
-  float wheelTrackMm() const { return trackMm_; }
-  float mmPerCount() const { return mmPerCount_; }
-  // Balik arah hitungan encoder (bawaan Config::ENC_L_INVERT / ENC_R_INVERT); hitungan mulai lagi dari 0.
-  void setEncoderInvert(bool left, bool right);
-  bool encoderInverted(bool right) const { return right ? encInvR_ : encInvL_; }
-  // Level pin encoder sekarang (bit 0 = A, bit 1 = B), untuk uji kabel.
-  static uint8_t encoderPins(bool right);
 
   // ---------------------------------------------------------------- PID ikut garis
   // Satu langkah PID ikut garis pada laju tetap 1 kHz; kalau dipanggil lebih cepat langsung return.
@@ -220,17 +158,6 @@ class LineFollower {
   void follow(int speed, float kp, float kd);
   // Lupakan error sebelumnya (suku D mulai dari nol). follow() melakukannya sendiri sesudah jeda > 20 ms.
   void resetFollow() { followStarted_ = false; }
-  // Penghalus PID (19/12). dMs: perubahan posisi (suku D) diratakan dengan konstanta waktu ini. zone: posisi sampai
-  // +-zone dianggap tepat di tengah; di luarnya dikurangi zone, jadi koreksi tidak melompat di batasnya. 0 = mati.
-  void setSmoothing(int dMs, int zone) {
-    dFilterMs_ = constrain(dMs, 0, 100);
-    deadZone_ = constrain(zone, 0, 200);
-  }
-  int dFilterMs() const { return dFilterMs_; }
-  int deadZone() const { return deadZone_; }
-  // Garis hilang selama ini saat ikut garis / rute = berhenti (ms).
-  void setLostStopMs(int ms) { lostStopMs_ = (uint16_t)constrain(ms, 50, 3000); }
-  uint16_t lostStopMs() const { return lostStopMs_; }
   // follow() yang mengerem lalu melambat ke cornerSlow() selama cabang / tikungan tajam terlihat atau garis hilang,
   // dan kembali ke speed CORNER_HOLD_MS sesudahnya. cornerSlow() 0 = sama dengan follow().
   void followCorner(int speed, float kp, float kd);
@@ -325,13 +252,6 @@ class LineFollower {
   uint16_t batteryMillivolts();
   // true kalau baterai terpasang dan di bawah 6,8 V (3,4 V per sel): segera cas.
   bool batteryLow();
-  // true = baterai di bawah 3,2 V per sel selama 0,5 detik: motor() mengerem dan rute / fungsi yang menunggu dihentikan,
-  // sampai tegangan di atas 3,5 V per sel (dicas / diganti).
-  bool batteryCut();
-  // Koreksi pembacaan: volt = tegangan yang sama menurut multimeter. false = baterai tidak terbaca / selisih > 25%.
-  bool calibrateBattery(float volt);
-  void setBatteryTrim(float k) { vbatTrim_ = constrain(k, 0.75f, 1.25f); }
-  float batteryTrim() const { return vbatTrim_; }
 
  private:
   void driveRaw(int left, int right);
@@ -356,7 +276,6 @@ class LineFollower {
   bool matches(uint8_t trigger) const;  // cabang yang sudah terlihat (brL_/brR_) cocok dengan pemicu
   float phaseMm();
   float phaseDeg();
-  float arcMm(float deg) const;  // busur tiap roda saat putar di tempat sejauh deg
   bool reached(float targetMm, int pwm);
   void checkEncoderAlive();
   bool waitAbort();
@@ -379,7 +298,6 @@ class LineFollower {
   uint32_t phMs_ = 0, routeTickUs_ = 0;
   float ignoreMm_ = 0, toCenterMm_ = 0;
   uint32_t lostSinceMs_ = 0;
-  uint16_t lostStopMs_ = Config::LOST_STOP_MS;
   bool endPending_ = false;
   bool brL_ = false, brR_ = false;
   bool encDead_ = false;
@@ -401,24 +319,17 @@ class LineFollower {
   uint16_t vbatMv_ = 0;
   uint32_t vbatReadMs_ = 0;
   bool vbatHave_ = false;
-  float vbatTrim_ = Config::VBAT_TRIM;
-  bool vbatCut_ = false;
-  uint32_t vbatLowMs_ = 0;  // sejak kapan di bawah VBAT_CUT_MV (0 = tidak)
 
   // PID
   bool followStarted_ = false;
   uint32_t lastFollowUs_ = 0;
   int prevError_ = 0;
-  float dFilt_ = 0.0f;
-  int dFilterMs_ = Config::D_FILTER_MS;
-  int deadZone_ = Config::DEAD_ZONE;
   int lastCorrection_ = 0;
 
   // sensor & kalibrasi
   uint16_t raw_[SENSOR_COUNT] = {};        // mentah sesudah disaring (nilai tengah 3 bacaan terakhir)
   uint16_t hist_[3][SENSOR_COUNT] = {};    // 3 bacaan mentah terakhir, histPos_ = yang terbaru
   uint8_t histPos_ = 0;
-  uint16_t scanUs_ = 0;
   bool sampleSensors();    // baca + saring ke raw_; true = riwayat baru diisi ulang (bacaan sebelumnya basi)
   uint16_t val_[SENSOR_COUNT] = {};
   uint16_t calMin_[SENSOR_COUNT];
@@ -435,13 +346,6 @@ class LineFollower {
   bool calibrationEnd(bool any, bool save);
   bool sensorReversed_ = Config::SENSOR_REVERSED;
   void updateCalState();   // hitung calBadMask_ + calibrated_ dari rentang calMin_/calMax_
-  uint16_t useMin_[SENSOR_COUNT];  // yang dipakai readSensors(): calMin_/calMax_, atau hasil adaptStart()
-  uint16_t useMax_[SENSOR_COUNT];
-  void useCalibration();   // salin calMin_/calMax_ ke useMin_/useMax_
-  Adapt adaptMeasure();
-  bool adaptOn_ = true;
-  Adapt adapt_ = ADAPT_NONE;
-  uint16_t adaptOdd_ = 0;
   void reverseCal();
   bool calibrated_ = false;
   bool blackLine_ = true;
@@ -453,17 +357,6 @@ class LineFollower {
   int position_ = 0;
   int lastSeenPos_ = 0;
   bool lineSeen_ = false;
-
-  // hasil ukur robot (bawaan RobotConfig.h)
-  int threshold_ = Config::LINE_THRESHOLD;
-  int noiseFloor_ = Config::NOISE_FLOOR;
-  int cpr_ = (int)Config::ENCODER_CPR;
-  float wheelMm_ = Config::WHEEL_DIAMETER_MM;
-  float trackMm_ = Config::WHEEL_TRACK_MM;
-  float mmPerCount_ = Config::MM_PER_COUNT;
-  float trim_ = 0.0f;
-  bool motInvL_ = Config::MOTOR_L_INVERT, motInvR_ = Config::MOTOR_R_INVERT;
-  bool encInvL_ = Config::ENC_L_INVERT, encInvR_ = Config::ENC_R_INVERT;
 
   bool motorsEnabled_ = false;
   int lastLeft_ = 0, lastRight_ = 0;

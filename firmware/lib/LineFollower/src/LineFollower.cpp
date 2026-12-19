@@ -79,13 +79,10 @@ static uint16_t median3(uint16_t a, uint16_t b, uint16_t c) {
 // Nilai tengah 3 bacaan terakhir: satu lonjakan terbuang tanpa menumpulkan tepi garis (beda dengan rata-rata).
 bool LineFollower::sampleSensors() {
   const bool stale = !haveRead_ || (uint32_t)(micros() - lastReadUs_) > Config::SENSOR_STALE_US;
-  const uint8_t scans = stale ? 3 : 1;
-  const uint32_t t0 = micros();
-  for (uint8_t n = scans; n > 0; n--) {
+  for (uint8_t n = stale ? 3 : 1; n > 0; n--) {
     histPos_ = (uint8_t)((histPos_ + 1) % 3);
     readRaw(hist_[histPos_]);
   }
-  scanUs_ = (uint16_t)((micros() - t0) / scans);
   for (uint8_t i = 0; i < SENSOR_COUNT; i++) raw_[i] = median3(hist_[0][i], hist_[1][i], hist_[2][i]);
   lastReadUs_ = micros();
   haveRead_ = true;
@@ -187,111 +184,6 @@ void LineFollower::updateCalState() {
   }
   const uint16_t center = (uint16_t)((1u << (SENSOR_COUNT / 2 - 1)) | (1u << (SENSOR_COUNT / 2)));
   calibrated_ = bad <= 2 && (calBadMask_ & center) == 0;
-  useCalibration();
-}
-
-void LineFollower::useCalibration() {
-  memcpy(useMin_, calMin_, sizeof(useMin_));
-  memcpy(useMax_, calMax_, sizeof(useMax_));
-}
-
-// ==================================================================== penyesuaian otomatis saat mulai
-LineFollower::Adapt LineFollower::adaptStart() {
-  useCalibration();
-  adaptOdd_ = 0;
-  adapt_ = !adaptOn_ ? ADAPT_OFF : !blackLine_ ? ADAPT_WHITE_LINE : !haveCal_ || !calibrated_ ? ADAPT_NO_CAL : adaptMeasure();
-  haveRead_ = false;
-  return adapt_;
-}
-
-LineFollower::Adapt LineFollower::adaptMeasure() {
-  const uint16_t part = calMask_;  // laporan kalibrasi terakhir jangan berubah
-  calibrationStart();
-  const uint32_t t0 = millis();
-  while (millis() - t0 < Config::ADAPT_MS) {
-    calibrationUpdate();
-    yield();
-  }
-  calMask_ = part;
-  if (workCount_ == 0) return ADAPT_UNSTABLE;
-
-  // rata-rata tiap sensor di skala kalibrasi tersimpan (0 = putih lama, 1 = hitam lama, boleh di luar itu)
-  float mean[SENSOR_COUNT], v[SENSOR_COUNT];
-  uint8_t order[SENSOR_COUNT], n = 0;
-  uint16_t live = 0;
-  for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
-    if (calBadMask_ & (1u << i)) continue;
-    mean[i] = (float)workSum_[i] / (float)workCount_;
-    const float var = (float)workSumSq_[i] / (float)workCount_ - mean[i] * mean[i];
-    if (var > (float)Config::WHITE_CAL_MAX_STD * Config::WHITE_CAL_MAX_STD) {
-      adaptOdd_ |= (uint16_t)(1u << i);
-      continue;
-    }
-    v[i] = (mean[i] - calMin_[i]) / (float)(calMax_[i] - calMin_[i]);
-    live |= (uint16_t)(1u << i);
-    uint8_t k = n++;  // urut naik
-    for (; k > 0 && v[order[k - 1]] > v[i]; k--) order[k] = order[k - 1];
-    order[k] = i;
-  }
-  if (n < 8 || __builtin_popcount(adaptOdd_) > 2) return ADAPT_UNSTABLE;
-  adaptOdd_ = 0;
-
-  // lompatan terbesar memisahkan lantai (di bawah) dari garis (di atas)
-  uint8_t cut = 1;
-  for (uint8_t k = 2; k < n; k++)
-    if (v[order[k]] - v[order[k - 1]] > v[order[cut]] - v[order[cut - 1]]) cut = k;
-  if (v[order[cut]] - v[order[cut - 1]] < Config::ADAPT_MIN_GAP / 1000.0f || n - cut > 5) return ADAPT_NO_LINE;
-  uint16_t dark = 0;
-  for (uint8_t k = cut; k < n; k++) dark |= (uint16_t)(1u << order[k]);
-
-  // garis = deret gelap terpanjang (sensor mati di antaranya dilewati); garis 20 mm selalu menutupi minimal 2 sensor
-  uint16_t line = 0;
-  for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
-    uint16_t run = 0;
-    for (; i < SENSOR_COUNT && ((dark & (1u << i)) || !(live & (1u << i))); i++) run |= (uint16_t)(1u << i);
-    if ((run & dark) && __builtin_popcount(run) > __builtin_popcount(line)) line = run;
-  }
-  if (__builtin_popcount(line) < 2 || (dark & ~line)) {
-    adaptOdd_ = __builtin_popcount(line) < 2 ? dark : (uint16_t)(dark & ~line);
-    return ADAPT_ODD;
-  }
-
-  // lantai: di luar garis dan bukan tetangganya (tetangga bisa kena tepi garis)
-  const uint16_t floorMask = (uint16_t)(live & ~(line | line << 1 | line >> 1));
-  if (__builtin_popcount(floorMask) < 4) return ADAPT_NO_LINE;
-  float white[SENSOR_COUNT];
-  for (int8_t i = 0; i < SENSOR_COUNT; i++) {
-    int8_t l = i, r = i;
-    while (l >= 0 && !(floorMask & (1u << l))) l--;
-    while (r < SENSOR_COUNT && !(floorMask & (1u << r))) r++;
-    if (l == r) white[i] = v[i];
-    else if (l < 0) white[i] = v[r];
-    else if (r >= SENSOR_COUNT) white[i] = v[l];
-    else white[i] = v[l] + (v[r] - v[l]) * (float)(i - l) / (float)(r - l);
-  }
-
-  // beda hitam-putih sekarang dibanding kalibrasi: rata-rata sensor yang sepenuhnya di garis
-  float most = 0.0f, sum = 0.0f;
-  uint8_t full = 0;
-  for (uint8_t i = 0; i < SENSOR_COUNT; i++)
-    if ((dark & (1u << i)) && v[i] - white[i] > most) most = v[i] - white[i];
-  for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
-    if (!(dark & (1u << i)) || v[i] - white[i] < 0.8f * most) continue;
-    sum += v[i] - white[i];
-    full++;
-  }
-  const float contrast = sum / (float)full;
-
-  for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
-    if (calBadMask_ & (1u << i)) continue;
-    const float range = (float)(calMax_[i] - calMin_[i]);
-    const float w = constrain((float)calMin_[i] + white[i] * range, 0.0f, 4000.0f);
-    float b = w + contrast * range;
-    if (b > 4095.0f) b = 4095.0f;
-    useMin_[i] = (uint16_t)w;
-    useMax_[i] = (uint16_t)b;
-  }
-  return ADAPT_OK;
 }
 
 void LineFollower::reverseCal() {
@@ -379,14 +271,14 @@ void LineFollower::readSensors() {
   int32_t den = 0;
   uint16_t pattern = 0;
   for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
-    int32_t range = (int32_t)useMax_[i] - useMin_[i];
-    int32_t v = range > 0 ? ((int32_t)raw_[i] - useMin_[i]) * 1000 / range : 0;
+    int32_t range = (int32_t)calMax_[i] - calMin_[i];
+    int32_t v = range > 0 ? ((int32_t)raw_[i] - calMin_[i]) * 1000 / range : 0;
     v = constrain(v, 0, 1000);
     if (!blackLine_) v = 1000 - v;  // garis putih: yang terang jadi 1000
     if (calBadMask_ & (1u << i)) v = 0;  // sensor mati (gagal kalibrasi): tidak ikut posisi / pola
     val_[i] = (uint16_t)v;
-    if (v >= threshold_) pattern |= (uint16_t)(1u << i);
-    if (v > noiseFloor_) {
+    if (v >= Config::LINE_THRESHOLD) pattern |= (uint16_t)(1u << i);
+    if (v > Config::NOISE_FLOOR) {
       num += v * Config::SENSOR_X_CMM[i];
       den += v;
     }
@@ -476,32 +368,16 @@ long LineFollower::encoderRight() {
 
 void LineFollower::resetEncoders() { LfEncoders::reset(); }
 
-void LineFollower::setWheelCal(int cpr, float diameterMm, float trackMm) {
-  if (cpr >= 100 && cpr <= 5000) cpr_ = cpr;
-  if (diameterMm >= 20.0f && diameterMm <= 80.0f) wheelMm_ = diameterMm;
-  if (trackMm >= 50.0f && trackMm <= 200.0f) trackMm_ = trackMm;
-  mmPerCount_ = 3.14159265f * wheelMm_ / (float)cpr_;
-}
-
-void LineFollower::setEncoderInvert(bool left, bool right) {
-  encInvL_ = left;
-  encInvR_ = right;
-  LfEncoders::setInvert(left, right);
-  LfEncoders::reset();
-}
-
-uint8_t LineFollower::encoderPins(bool right) { return LfEncoders::pinLevels(right ? 1 : 0); }
-
 float LineFollower::distanceMm() {
   int32_t l, r;
   LfEncoders::read(l, r);
-  return (float)(l + r) * 0.5f * mmPerCount_;
+  return (float)(l + r) * 0.5f * Config::MM_PER_COUNT;
 }
 
 float LineFollower::headingDeg() {
   int32_t l, r;
   LfEncoders::read(l, r);
-  return (float)(r - l) * mmPerCount_ / trackMm_ * 57.29578f;
+  return (float)(r - l) * Config::MM_PER_COUNT / Config::WHEEL_TRACK_MM * 57.29578f;
 }
 
 // ==================================================================== tombol (tangga resistor)
@@ -545,7 +421,7 @@ void LineFollower::updateBattery(bool force) {
   uint32_t now = millis();
   if (!force && vbatHave_ && now - vbatReadMs_ < 20) return;
   vbatReadMs_ = now;
-  uint32_t mv = (uint32_t)((float)readPinMv(Pins::VBAT_SENSE) * Config::VBAT_DIVIDER * vbatTrim_);
+  uint32_t mv = (uint32_t)((float)readPinMv(Pins::VBAT_SENSE) * Config::VBAT_DIVIDER * Config::VBAT_TRIM);
   if (mv < Config::VBAT_PRESENT_MV) {
     vbatMv_ = 0;  // tidak ada baterai (hanya USB)
   } else if (!vbatHave_ || vbatMv_ == 0) {
@@ -554,28 +430,6 @@ void LineFollower::updateBattery(bool force) {
     vbatMv_ = (uint16_t)(((uint32_t)vbatMv_ * 7 + mv) / 8);  // rata-rata bergerak
   }
   vbatHave_ = true;
-
-  // pemutus motor; 0 (tidak terbaca) tidak mengubah apa pun
-  if (vbatMv_ >= Config::VBAT_CUT_RESET_MV) vbatCut_ = false;
-  if (vbatMv_ == 0 || vbatMv_ >= Config::VBAT_CUT_MV) vbatLowMs_ = 0;
-  else if (vbatLowMs_ == 0) vbatLowMs_ = now ? now : 1;
-  else if (now - vbatLowMs_ >= Config::VBAT_CUT_HOLD_MS) vbatCut_ = true;
-}
-
-bool LineFollower::batteryCut() {
-  updateBattery();
-  return vbatCut_;
-}
-
-bool LineFollower::calibrateBattery(float volt) {
-  const uint16_t mv = batteryMillivolts();
-  if (mv == 0) return false;
-  const float k = vbatTrim_ * volt * 1000.0f / (float)mv;
-  if (!(k >= 0.75f && k <= 1.25f)) return false;
-  vbatTrim_ = k;
-  vbatHave_ = false;  // rata-rata mulai lagi dengan koreksi baru
-  vbatLowMs_ = 0;
-  return true;
 }
 
 uint16_t LineFollower::batteryMillivolts() {
@@ -631,12 +485,10 @@ static void driveChannel(uint8_t in1, uint8_t in2, uint8_t pwmPin, uint8_t ch, i
 }
 
 void LineFollower::driveRaw(int left, int right) {
-  if (motInvL_) left = -left;
-  if (motInvR_) right = -right;
+  if (Config::MOTOR_L_INVERT) left = -left;
+  if (Config::MOTOR_R_INVERT) right = -right;
   left = constrain(left, -255, 255);
   right = constrain(right, -255, 255);
-  if (trim_ > 0.0f) right = (int)lroundf((float)right * (1.0f - trim_ / 100.0f));  // sesudah dibatasi 255
-  if (trim_ < 0.0f) left = (int)lroundf((float)left * (1.0f + trim_ / 100.0f));
   driveChannel(Pins::MOTOR_AIN1, Pins::MOTOR_AIN2, Pins::MOTOR_PWMA, PWM_CH_LEFT, left);
   driveChannel(Pins::MOTOR_BIN1, Pins::MOTOR_BIN2, Pins::MOTOR_PWMB, PWM_CH_RIGHT, right);
   if (!motorsEnabled_) {
@@ -671,17 +523,18 @@ void LineFollower::disarmChainWatchdog() {
 
 void LineFollower::motor(int left, int right) {
   disarmChainWatchdog();
-  updateBattery();
-  if (vbatCut_) left = right = 0;  // baterai lemah: hanya boleh mengerem
   lastLeft_ = constrain(left, -255, 255);
   lastRight_ = constrain(right, -255, 255);
   basePwm_ = (float)(lastLeft_ + lastRight_) * 0.5f;
   baseUs_ = micros();
   chainBraked = false;
   int l = lastLeft_, r = lastRight_;
-  if (voltageComp_ && vbatMv_ >= Config::COMP_MIN_VBAT_MV) {  // hanya USB / baterai tidak terbaca: tanpa kompensasi
-    l = (int)((int32_t)l * Config::MOTOR_NOMINAL_MV / vbatMv_);
-    r = (int)((int32_t)r * Config::MOTOR_NOMINAL_MV / vbatMv_);
+  if (voltageComp_) {
+    updateBattery();
+    if (vbatMv_ >= Config::COMP_MIN_VBAT_MV) {  // hanya USB / baterai tidak terbaca: tanpa kompensasi
+      l = (int)((int32_t)l * Config::MOTOR_NOMINAL_MV / vbatMv_);
+      r = (int)((int32_t)r * Config::MOTOR_NOMINAL_MV / vbatMv_);
+    }
   }
   driveRaw(l, r);
 }
@@ -728,14 +581,11 @@ void LineFollower::follow(int speed, float kp, float kd) {
   lastFollowUs_ = (fresh || since > 2 * period) ? now : lastFollowUs_ + period;
   refreshSensors();  // bacaan < 0,5 ms dipakai ulang (routeUpdate sudah membaca di siklus yang sama)
   int err = position_;
-  err = err > deadZone_ ? err - deadZone_ : (err < -deadZone_ ? err + deadZone_ : 0);
-  // saringan D orde satu; dFilterMs_ 0 = selisih mentah
-  if (fresh) dFilt_ = 0.0f;
-  else dFilt_ += ((float)(err - prevError_) - dFilt_) / (1.0f + (float)dFilterMs_ * (Config::FOLLOW_HZ / 1000.0f));
+  int d = fresh ? 0 : err - prevError_;
   prevError_ = err;
   followStarted_ = true;
 
-  float u = kp * (float)err + kd * dFilt_;
+  float u = kp * (float)err + kd * (float)d;
   int corr = (int)constrain(u, -510.0f, 510.0f);
   lastCorrection_ = corr;
   driveBase(speed, corr);  // garis di kanan (err > 0) -> roda kiri lebih cepat -> belok kanan
@@ -749,7 +599,7 @@ float LineFollower::wheelSpeed() {
     LfEncoders::read(l, r);
     int32_t dl = abs(l - spL_), dr = abs(r - spR_);
     // roda tercepat, bukan rata-rata: satu encoder rusak tidak membuat robot dikira sudah pelan
-    spMmS_ = dt < 100000 ? (float)(dl > dr ? dl : dr) * mmPerCount_ * 1e6f / (float)dt : -1.0f;
+    spMmS_ = dt < 100000 ? (float)(dl > dr ? dl : dr) * Config::MM_PER_COUNT * 1e6f / (float)dt : -1.0f;
     spL_ = l;
     spR_ = r;
     spUs_ = now;
@@ -834,7 +684,6 @@ void LineFollower::begin() {
     calMin_[i] = 0;
     calMax_[i] = 4095;
   }
-  useCalibration();
   haveCal_ = false;
   calibrated_ = false;
   loadCalibration();
