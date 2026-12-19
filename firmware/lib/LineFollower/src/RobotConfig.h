@@ -61,6 +61,9 @@ constexpr uint16_t COMP_MIN_VBAT_MV = 5000; // di bawah ini (mis. hanya USB) kom
 
 // ---------------------------------------------------------------- kendali
 constexpr uint16_t FOLLOW_HZ = 1000;        // laju PID follow()
+// Penghalus PID (19/12), 0 = mati. Tanpa saringan, posisi yang meloncat 0,4 mm sekali baca sudah menambah 34 PWM (Kd 3,5).
+constexpr uint8_t D_FILTER_MS = 10;         // suku D diratakan dengan konstanta waktu ini
+constexpr uint8_t DEAD_ZONE = 15;           // posisi sampai +-15 (0,6 mm) dianggap tepat di tengah
 // Batas percepatan maju (mm/s², 0 = mati). Holder 2x18650 + charger + BMS di ekor (konsep v19): perkiraan beban di
 // tumpuan depan tinggal ±4,5% dan hidung (dengan sensor) terangkat kalau robot dipercepat di atas ±1,6 m/s². follow(),
 // maju lurus di rute, dan forwardMm() menaikkan PWM dasar paling cepat sebesar ini; rem, belok/putar di tempat, dan

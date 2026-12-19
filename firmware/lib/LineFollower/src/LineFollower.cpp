@@ -602,11 +602,14 @@ void LineFollower::follow(int speed, float kp, float kd) {
   lastFollowUs_ = (fresh || since > 2 * period) ? now : lastFollowUs_ + period;
   refreshSensors();  // bacaan < 0,5 ms dipakai ulang (routeUpdate sudah membaca di siklus yang sama)
   int err = position_;
-  int d = fresh ? 0 : err - prevError_;
+  err = err > deadZone_ ? err - deadZone_ : (err < -deadZone_ ? err + deadZone_ : 0);
+  // saringan D orde satu; dFilterMs_ 0 = selisih mentah
+  if (fresh) dFilt_ = 0.0f;
+  else dFilt_ += ((float)(err - prevError_) - dFilt_) / (1.0f + (float)dFilterMs_ * (Config::FOLLOW_HZ / 1000.0f));
   prevError_ = err;
   followStarted_ = true;
 
-  float u = kp * (float)err + kd * (float)d;
+  float u = kp * (float)err + kd * dFilt_;
   int corr = (int)constrain(u, -510.0f, 510.0f);
   lastCorrection_ = corr;
   driveBase(speed, corr);  // garis di kanan (err > 0) -> roda kiri lebih cepat -> belok kanan

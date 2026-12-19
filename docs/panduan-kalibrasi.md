@@ -90,17 +90,19 @@ Belum pasti, karena belum ada rekaman sesudah GND disambung. Cocokkan dengan gej
 
 | Gejala | Kemungkinan | Yang dilakukan |
 |---|---|---|
-| Robot goyang kiri-kanan di garis lurus | PID terlalu besar untuk kecepatan 65 | bagian 5 |
+| Robot kaget-kaget di garis lurus | suku D bereaksi ke getaran bacaan | saringan D, bagian 5 |
+| Robot goyang lebar kiri-kanan | Kp terlalu besar untuk kecepatan 65 | bagian 5 |
 | Bar di putih ikut naik-turun | kalibrasi lama masih dipakai, atau cahaya berubah | bagian 2 langkah 2, lalu derau |
 | Robot mengerem sendiri di garis lurus | S1–S3 / S10–S12 sesekali lewat ambang, dikira cabang | `ambang 600` |
 | Bar loncat-loncat walau robot diam | kontak kabel atau solderan | goyang kabel 8 pin sambil melihat bar |
 
-Yang sudah bisa dihitung, PID sekarang memang besar untuk kecepatan 65:
+Yang sudah bisa dihitung untuk Kp 0,07, Kd 3,5, kecepatan 65 **tanpa** saringan D (firmware sebelum 19/12):
 
 - **Kp**: garis di ujung sensor = posisi 1000. 0,07 × 1000 = **70 PWM**, lebih besar dari kecepatan jalannya (65), jadi satu
   roda sampai berputar mundur (65 − 70 = −5) dan roda lain 135.
 - **Kd**: posisi 1000 = 41,39 mm, jadi 1 satuan = 0,041 mm. Posisi yang bergetar 0,4 mm (10 satuan) saja dalam satu langkah
-  sudah menambah 3,5 × 10 = **35 PWM**, lebih dari setengah kecepatan.
+  sudah menambah 3,5 × 10 = **35 PWM**, lebih dari setengah kecepatan. Sejak 19/12 suku D disaring 10 ms, jadi getaran yang
+  sama hanya menambah 35 / 11 = **±3 PWM** per langkah.
 
 Kp 0,07 dan Kd 3,5 berasal dari simulasi pada kecepatan 120, belum disetel ulang untuk 65.
 
@@ -131,17 +133,37 @@ langsung disimpan di robot; `motor` menampilkan semua, `motor bawaan` mengembali
 
 ## 5. PID untuk kecepatan 65
 
-Menu **5. Atur PID**. Titik awal yang disarankan (dihitung dari bagian 3, **belum diuji di robot**):
+Menu **5. Atur PID**. Titik awal (**belum diuji di robot**; saran lama `kp 0.035` `kd 2.5` diganti karena penyebab
+kaget-kaget ternyata suku D yang tidak disaring, bukan Kp):
 
 ```
-kp 0.035
-kd 2.5
+kp 0.07
+kd 3.5
 spd 65
+saring 10
+zona 15
 ```
 
-1. Jalankan **Ikuti garis saja**. Robot telat membelok atau keluar di tikungan → naikkan `kp` 0,005.
-2. Robot goyang → naikkan `kd` 0,5. Robot bergetar halus → `kd` kebesaran, turunkan 0,5.
-3. Ubah **satu** angka tiap percobaan, lalu catat. Kalau sudah bagus tekan **Simpan ke robot** (`simpan`).
+`saring` (ms) meratakan suku D, `zona` mengabaikan posisi sekecil itu di tengah garis (15 = 0,6 mm). Keduanya 0 = mati dan
+langsung disimpan di robot.
+
+1. Jalankan **Ikuti garis saja**. Masih kaget-kaget → `saring 20`.
+2. Goyang lebar dan pelan → turunkan `kp` 0,01, atau naikkan `kd` 0,5.
+3. Telat membelok atau keluar di tikungan → naikkan `kp` 0,005.
+4. Ubah **satu** angka tiap percobaan, lalu catat. Kalau sudah bagus tekan **Simpan ke robot** (`simpan`).
+
+### Uji banding sebelum dan sesudah (bisa jadi data laporan)
+
+Lintasan, baterai, `kp`, `kd`, dan `spd` harus sama. Yang berbeda hanya dua angka ini:
+
+| Percobaan | Isi | Jalankan |
+|---|---|---|
+| Tanpa penghalus | `saring 0`, `zona 0` | 5 kali |
+| Dengan penghalus | `saring 10`, `zona 15` | 5 kali |
+
+Tiap kali jalan: menu Lihat sensor → **Rekam** 30 detik, pindah ke Mulai → **Ikuti garis saja**. Beri nama `tanpa-1.csv` dan
+`dengan-1.csv` dan seterusnya, catat sampai finish atau tidak. Kolom posisi di CSV dipakai menghitung seberapa jauh robot
+menyimpang dari tengah garis.
 
 ## 6. Ambil datanya
 

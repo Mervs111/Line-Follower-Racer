@@ -392,6 +392,9 @@ odejs` ke PATH.
 - **Saringan noise (16/12, disetujui user)**: `sampleSensors()` memakai nilai tengah 3 bacaan terakhir tiap sensor (juga saat
   kalibrasi; `readRaw()` dan stream `raw` tetap asli), cabang kiri/kanan harus terlihat `BRANCH_CONFIRM` 3 bacaan
   berturut-turut. Jangan pakai `pattern_` langsung untuk mendeteksi simpang: pakai `branchL_` / `branchR_`.
+- **Penghalus PID (19/12, disetujui user)**: suku D disaring orde satu `D_FILTER_MS` 10 ms + zona mati `DEAD_ZONE` ±15 posisi
+  (`setSmoothing()`, serial `saring` / `zona`, web Atur PID, NVS `lfm_app`, 0 = mati). Di simulator sentakan motor turun ±15–20×, hampir
+  seluruhnya dari saringan D. Belum dites di robot; uji banding di `docs/panduan-kalibrasi.md` bag. 5.
 - `follow()` jalan di rate tetap (mis. 1 kHz, cek pakai `micros()`). Kalau dipanggil lebih cepat, langsung return.
   Nggak boleh ada `delay()`.
 - **Rem di cabang (17/12, permintaan user)**: `setCornerSlow()` / serial + web `rem <pwm>|off` (NVS `rem`, default 70). Rute mengerem,

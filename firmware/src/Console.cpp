@@ -97,6 +97,7 @@ static void printHelp() {
   Out.println(F("  kp <v> | kd <v> | spd <pwm>   atur PID dan kecepatan (tanpa angka = tampilkan)"));
   Out.println(F("  acc <mm/s2>        batas percepatan maju supaya hidung tidak terangkat (0 = mati)"));
   Out.println(F("  rem <pwm>|off      mengerem lalu pelan sebesar ini di cabang / sebelum belok (bawaan 70, diingat)"));
+  Out.println(F("  saring <ms>        ratakan suku D (bawaan 10, 0 = mati); zona <0-200> = abaikan getaran di tengah (15)"));
   Out.println(F("  simpan             simpan kp/kd/spd/acc/warna/rute ke NVS"));
   Out.println(F("  jalan              ikuti garis sampai stop (berhenti sendiri kalau garis hilang 1 s)"));
   Out.println(F("--- gerak terukur & path planning (tombol apa pun = batal)"));
@@ -203,7 +204,7 @@ static void handleCal(int argc, char** argv) {
 
 static void handle(int argc, char** argv) {
   const char* c = argv[0];
-  if (diagCommand(argc, argv)) return;  // enc pin, ukur roda, cek sensor, cpr, roda, jarakban, trim, balik, ambang, derau
+  if (diagCommand(argc, argv)) return;  // enc pin, ukur roda, cek sensor, cpr, roda, jarakban, trim, balik, ambang, derau, saring, zona
   if (!strcmp(c, "help") || !strcmp(c, "?")) {
     printHelp();
   } else if (!strcmp(c, "info")) {

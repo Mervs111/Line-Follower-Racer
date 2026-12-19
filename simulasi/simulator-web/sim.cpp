@@ -98,6 +98,9 @@ SIM_EXPORT(sim_init) void sim_init(int preloadCalibration) {
   robot.setButtonsEnabled(false);  // tidak ada board interface
 }
 
+// Penghalus PID robot (perintah saring / zona), untuk uji banding di uji_halus.mjs. Panggil sesudah sim_init().
+SIM_EXPORT(sim_smooth) void sim_smooth(int dMs, int zone) { robot.setSmoothing(dMs, zone); }
+
 SIM_EXPORT(sim_calibrated) int sim_calibrated() { return robot.isCalibrated() ? 1 : 0; }
 
 // 0 = berhasil, selain itu nomor baris yang salah (pesan di sim_error()).

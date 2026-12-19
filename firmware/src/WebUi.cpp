@@ -263,7 +263,8 @@ void handleStatus(const char* q) {
         (double)robot.mmPerCount(), robot.motorInverted(false) ? 1 : 0, robot.motorInverted(true) ? 1 : 0,
         robot.encoderInverted(false) ? 1 : 0, robot.encoderInverted(true) ? 1 : 0);
   }
-  add(",\"th\":%d,\"nf\":%d", robot.lineThreshold(), robot.noiseFloor());
+  add(",\"th\":%d,\"nf\":%d,\"sar\":%d,\"zon\":%d", robot.lineThreshold(), robot.noiseFloor(), robot.dFilterMs(),
+      robot.deadZone());
   add(",\"kp\":%.3f,\"kd\":%.1f,\"spd\":%d,\"acc\":%d,\"rem\":%d,\"blk\":%d,\"rt\":%u", (double)cfgKp(), (double)cfgKd(),
       cfgSpeedPwm(), (int)cfg.accel, robot.cornerSlow(), cfg.blackLine ? 1 : 0, (unsigned)cfg.route);
   if (mode == MODE_ROUTE)

@@ -4,6 +4,28 @@ Catatan apa yang dikerjakan tiap hari di repo (oleh user dan Claude Code), diran
 logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi kegiatan tim yang benar-benar terjadi.
 Entri terbaru di atas.
 
+## 19/12/2026
+
+- **Penghalus PID: saringan D + zona mati** (user: "Ya, pasang", sesudah membandingkan dengan kode robot teman yang jalannya lancar; kode itu tidak
+  disimpan di repo). Suku D kita tadinya selisih mentah tiap 1 ms: posisi yang meloncat 0,4 mm sekali baca sudah menambah ±34 PWM. Sekarang suku D diratakan
+  10 ms dan posisi ±15 (0,6 mm) di tengah garis diabaikan. Perintah `saring <ms>` dan `zona <0-200>`, juga di web Atur PID; 0 = mati, langsung disimpan.
+  **Hasil simulator** (`simulasi/simulator-web/uji_halus.mjs`, library asli, oval, 5 percobaan per baris, Kp 0,07 Kd 3,5, derau sensor 40 ADC), sentakan =
+  perubahan selisih PWM kiri-kanan tiap 1 ms, simpangan = jarak tengah deret sensor ke garis (rms):
+
+  | PWM | Penghalus | Sentakan | Simpangan |
+  |---|---|---|---|
+  | 65 | mati | 26,6 | 1,73 mm |
+  | 65 | saringan D saja | 1,4 | 1,76 mm |
+  | 65 | saringan D + zona mati | 0,8 | 2,44 mm |
+  | 120 | mati | 35,2 | 4,87 mm |
+  | 120 | saringan D saja | 2,7 | 4,89 mm |
+  | 120 | saringan D + zona mati | 3,6 | 5,10 mm |
+
+  Jadi manfaatnya hampir semua dari saringan D; zona mati menambah simpangan 0,2–0,7 mm dan bisa dimatikan. Semua percobaan sampai finish, waktu tempuh sama.
+  Build x1 (73,6%) dan core 4 (94,6%) tanpa peringatan, simulator 10/10 lulus, halaman web dicek dengan robot tiruan. **Belum di-upload dan belum diuji di robot.**
+- Saran PID di `docs/panduan-kalibrasi.md` diralat: `kp 0.035` `kd 2.5` (18/12) → tetap `kp 0.07` `kd 3.5` dengan saringan; ditambah langkah uji banding
+  5 kali tanpa dan 5 kali dengan penghalus untuk data laporan.
+
 ## 18/12/2026
 
 - **Tampilan sensor di web tidak lagi tersendat** (user: "gimana caranya ngurangin lag dan delay bagi sensornya"). Penyebab: halaman meminta data

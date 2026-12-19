@@ -43,6 +43,7 @@ void diagBegin() {
   }
   robot.setLineThreshold(p.getInt("ambang", robot.lineThreshold()));
   robot.setNoiseFloor(p.getInt("derau", robot.noiseFloor()));
+  robot.setSmoothing(p.getInt("saring", robot.dFilterMs()), p.getInt("zona", robot.deadZone()));
   p.end();
 }
 
@@ -418,6 +419,14 @@ bool diagCommand(int argc, char** argv) {
       putInt("derau", robot.noiseFloor());
     }
     printThreshold();
+  } else if (!strcmp(c, "saring") || !strcmp(c, "zona")) {
+    const bool d = c[0] == 's';
+    if (argc > 1 && parseNumber(argv[1], 0, d ? 100 : 200, v)) {
+      const int n = (int)lroundf(v);
+      if (n != (d ? robot.dFilterMs() : robot.deadZone())) putInt(c, n);
+      robot.setSmoothing(d ? n : robot.dFilterMs(), d ? robot.deadZone() : n);
+    }
+    Out.printf("saring D %d ms | zona mati %d (0 = mati)\n", robot.dFilterMs(), robot.deadZone());
   } else {
     return false;
   }

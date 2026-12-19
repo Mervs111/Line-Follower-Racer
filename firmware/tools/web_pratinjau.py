@@ -31,7 +31,7 @@ t0 = time.time()
 log = []  # potongan teks
 log_total = 0
 s = dict(mode="idle", cal=1, kp=0.070, kd=3.5, spd=120, acc=800, rem=70, blk=1, rt=0, btn=0, enc=[0.0, 0.0],
-         drive=(0, 0), drive_until=0.0, mode_t=0.0, cal_dur=3.0, route_n=6, res=None, th=500, nf=150, cpr=840, roda=36.0, jarakban=98.0, trim=0.0,
+         drive=(0, 0), drive_until=0.0, mode_t=0.0, cal_dur=3.0, route_n=6, res=None, th=500, nf=150, sar=10, zon=15, cpr=840, roda=36.0, jarakban=98.0, trim=0.0,
          inv=[1, 0, 0, 1], et=None, cek=None)
 
 
@@ -147,7 +147,7 @@ def status(q):
     if q.get("cal") == ["1"]:
         ada = s["cal"] or s.get("have")
         d.update(cmin=CMIN if ada else [0] * N, cmax=CMAX if ada else [4095] * N)
-    d.update(th=s["th"], nf=s["nf"])
+    d.update(th=s["th"], nf=s["nf"], sar=s["sar"], zon=s["zon"])
     if q.get("enc") == ["1"]:
         d["et"] = enc_test()
         d["mc"] = {"cpr": s["cpr"], "d": s["roda"], "tr": s["jarakban"], "tm": s["trim"],
@@ -190,6 +190,10 @@ def command(line):
         if len(w) > 1:
             s["th" if c == "ambang" else "nf"] = int(w[1])
         out(f"ambang {s['th']} | derau {s['nf']}\n")
+    elif c in ("saring", "zona"):
+        if len(w) > 1:
+            s[c[:3]] = int(w[1])
+        out(f"saring D {s['sar']} ms | zona mati {s['zon']} (0 = mati)\n")
     elif c in ("cpr", "roda", "jarakban", "trim"):
         if len(w) > 1:
             s[c] = int(w[1]) if c == "cpr" else float(w[1])

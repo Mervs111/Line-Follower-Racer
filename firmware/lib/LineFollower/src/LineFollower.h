@@ -201,6 +201,14 @@ class LineFollower {
   void follow(int speed, float kp, float kd);
   // Lupakan error sebelumnya (suku D mulai dari nol). follow() melakukannya sendiri sesudah jeda > 20 ms.
   void resetFollow() { followStarted_ = false; }
+  // Penghalus PID (19/12). dMs: perubahan posisi (suku D) diratakan dengan konstanta waktu ini. zone: posisi sampai
+  // +-zone dianggap tepat di tengah; di luarnya dikurangi zone, jadi koreksi tidak melompat di batasnya. 0 = mati.
+  void setSmoothing(int dMs, int zone) {
+    dFilterMs_ = constrain(dMs, 0, 100);
+    deadZone_ = constrain(zone, 0, 200);
+  }
+  int dFilterMs() const { return dFilterMs_; }
+  int deadZone() const { return deadZone_; }
   // follow() yang mengerem lalu melambat ke cornerSlow() selama cabang / tikungan tajam terlihat atau garis hilang,
   // dan kembali ke speed CORNER_HOLD_MS sesudahnya. cornerSlow() 0 = sama dengan follow().
   void followCorner(int speed, float kp, float kd);
@@ -368,6 +376,9 @@ class LineFollower {
   bool followStarted_ = false;
   uint32_t lastFollowUs_ = 0;
   int prevError_ = 0;
+  float dFilt_ = 0.0f;
+  int dFilterMs_ = Config::D_FILTER_MS;
+  int deadZone_ = Config::DEAD_ZONE;
   int lastCorrection_ = 0;
 
   // sensor & kalibrasi

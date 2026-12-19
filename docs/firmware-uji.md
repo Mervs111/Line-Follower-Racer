@@ -59,6 +59,10 @@ Ketik `help` untuk daftar perintah. Untuk tes pertama **angkat robot** (roda tid
 3. Naikkan `spd` sedikit demi sedikit, ulangi 1–2 kalau mulai lepas di tikungan.
 4. `simpan` (tersimpan ke NVS, sama dengan menu Atur PID).
 
+**Penghalus PID (`saring`, `zona`, 19/12).** `saring <ms>` meratakan suku D (bawaan 10), `zona <0-200>` mengabaikan posisi
+kecil di tengah garis (bawaan 15). 0 = mati, langsung disimpan. Uji: `saring 0` + `zona 0` dibanding bawaan pada lintasan dan
+PID yang sama; langkahnya di `docs/panduan-kalibrasi.md` bagian 5.
+
 **Batas percepatan (`acc`, 04/12).** Holder 18650 + charger + BMS di ekor membuat tumpuan depan ringan: kalau robot
 dipercepat terlalu cepat, hidung (dan sensor) terangkat. `follow()`, maju lurus di rute, dan `maju` menaikkan
 kecepatan paling cepat `acc` mm/s² (default 800). Rem, belok, dan perintah `m` tidak dibatasi.

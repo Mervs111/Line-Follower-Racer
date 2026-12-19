@@ -54,6 +54,7 @@ error). Sesudah itu publish ulang artifact-nya dari berkas yang sama.
 | `blok.js` | 18 blok (Rute & garis, Gerak, Kontrol, Suara, Pengaturan), blok → teks program, teks → blok |
 | `halaman.html` | tampilan (sumber `simulator.html`) |
 | `uji.mjs` | uji tanpa browser: `node uji.mjs` |
+| `uji_halus.mjs` | banding saringan D + zona mati PID pada derau sensor berbeda: `node uji_halus.mjs [ms,zona ...]` |
 | `cek_halaman.cjs` | cek halaman di Chromium (Playwright), gambar ke `build/cek/` |
 
 Format teks program dan daftar perintah: kepala `firmware/lib/LineFollower/src/LfProgram.h`. Di robot: perintah
