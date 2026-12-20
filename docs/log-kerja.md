@@ -6,6 +6,11 @@ Entri terbaru di atas.
 
 ## 20/12/2026
 
+- **Sensor "putih kebaca hitam": kalibrasinya yang salah, sensornya baik** (dibaca lewat USB, program versi Kamis). Robot diam di atas putih 25 s: ke-12 sensor stabil
+  (goyang ±10 dari 4095), tetapi putihnya 1488 645 154 1835 2163 1600 2240 2876 2282 2983 3377 2874, jauh di atas putih tersimpan 314 527 146 705 1143 74 164 1102 95 1149
+  2192 101 (hitam tersimpan 3513-4095), jadi S7-S12 terbaca 500-700 dan dianggap garis. Nilai tersimpan itu muncul lagi saat robot diangkat/digeser, kemungkinan karena
+  kalibrasi lama ikut merekam sensor yang lebih dekat ke kertas daripada saat robot menapak. Perbaikan: `cal putih 2000 4095` dikirim saat robot menapak di atas putih
+  (hitam 4095, bukan bawaan 3200, karena putih S11 sudah 3377). Sesudahnya ke-12 sensor 0 di atas putih dan cabang palsu hilang. **Garis hitam dan jalan belum dites.**
 - **Kembali ke program lama (versi Kamis 17/12, folder `firmware/`)** atas permintaan user: dengan program LFM-X1 baru sensornya dilaporkan tidak bisa dipakai. Penyebabnya
   belum diketahui (robot tidak tercolok waktu dicek). Disiapkan paket upload siap pakai `kirim/upload-lama/` (tidak masuk repo), build `x1` tanpa perubahan kode, flash 40 MHz;
   **belum diupload**. Yang perlu diingat di versi ini: arah encoder kanan masih terbalik, jadi rute dan belok belum bisa diandalkan; mode ikuti garis tidak memakai encoder.
