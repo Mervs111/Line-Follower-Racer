@@ -6,6 +6,11 @@ Entri terbaru di atas.
 
 ## 20/12/2026
 
+- **PCB interface ternyata sedang dilepas (info user); dugaan baru: hidung robot mengambang karena itu.** OLED "tidak terdeteksi" jadi bukan gejala kerusakan. Dihitung dari
+  daftar massa konsep v19 (perkiraan, belum ditimbang; skid cetak menggantikan ball caster): beban di skid +7,3 g dengan PCB interface (14 g, 58 mm di depan poros), -2,2 g
+  tanpa PCB interface, +29,6 g dengan interface dan 4 mur M8 di kantong hidung. Cocok dengan bacaan: kalibrasi semalam muncul lagi saat sensor dekat ke kertas, tetapi saat
+  robot diam semua sensor terbaca setengah hitam. Semalam robot jalan dengan resistor 6,8k yang sama, jadi **penggantian resistor ditunda**. Uji tekan hidung sebelumnya tidak
+  jelas kapan hidungnya ditekan, jadi kesimpulan "bukan hidung terangkat" ditarik kembali. Berikutnya: pasang lagi PCB interface, lalu bandingkan bacaan di putih.
 - **Versi Kamis + kalibrasi semalam sudah diupload user dan dicek lewat USB**: kalibrasi terpasang persis, 3 kali nyala tanpa crash, tetapi OLED tetap tidak terdeteksi (3 dari 3)
   dan ke-12 sensor terbaca 462-949 (S1-S12: 478 543 674 595 486 462 571 621 589 671 711 949; alas di bawah robot belum diketahui). Program dan kalibrasi sama dengan semalam,
   jadi bedanya di perangkat keras. Berikutnya: sambungan board interface / OLED.
