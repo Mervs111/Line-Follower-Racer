@@ -1,0 +1,114 @@
+--- a/firmware/lib/LineFollower/src/RobotConfig.h
++++ b/firmware/lib/LineFollower/src/RobotConfig.h
+@@ -39,6 +39,13 @@
+ constexpr uint16_t SENSOR_CACHE_US = 500;   // bacaan sensor dipakai ulang kalau umurnya di bawah ini
+ constexpr uint16_t LINE_THRESHOLD = 500;    // nilai ternormalisasi (0-1000) yang dianggap "lihat garis"
+ constexpr uint16_t NOISE_FLOOR = 150;       // nilai di bawah ini tidak ikut rata-rata posisi
++// Geser lantai (20/12): cahaya dan tinggi hidung menggeser bacaan semua sensor hampir sama besar. Geseran itu diambil dari
++// sensor yang sedang di lantai (selisih ke putih kalibrasi, terkecil ke-FLOOR_RANK; garis menutupi paling banyak 7
++// sensor termasuk tepinya) dan dibuang, jadi tidak perlu kalibrasi ulang tiap kondisi berubah.
++constexpr uint8_t FLOOR_RANK = 4;
++constexpr int16_t FLOOR_CONTRAST = 1800;    // beda mentah hitam - putih (rekaman robot 20/12: +-1100 sampai 2000)
++constexpr uint32_t FLOOR_TAU_US = 500000;   // saat jalan geseran mengikuti pelan; robot diam: langsung
++constexpr uint16_t FLOOR_STILL_MS = 500;
+ constexpr uint16_t LOST_SUM = 300;          // jumlah nilai di atas NOISE_FLOOR di bawah ini = garis hilang
+ // Penyaring noise (16/12): tiap sensor memakai nilai tengah 3 bacaan terakhir (satu lonjakan terbuang, telat 1 bacaan),
+ // dan cabang kiri/kanan baru diakui sesudah terlihat sekian bacaan berturut-turut (1 bacaan = 1 ms di follow()/rute).
+--- a/firmware/lib/LineFollower/src/LineFollower.h
++++ b/firmware/lib/LineFollower/src/LineFollower.h
+@@ -345,6 +345,10 @@
+   bool haveCal_ = false;   // calMin_/calMax_ berisi hasil kalibrasi (bukan rentang bawaan 0-4095)
+   bool calibrationEnd(bool any, bool save);
+   bool sensorReversed_ = Config::SENSOR_REVERSED;
++  void updateFloorShift();  // geseran semua sensor terhadap putih kalibrasi (cahaya, tinggi hidung)
++  float floorShift_ = 0.0f;
++  bool floorInit_ = false;
++  uint32_t floorUs_ = 0, floorMoveMs_ = 0;
+   void updateCalState();   // hitung calBadMask_ + calibrated_ dari rentang calMin_/calMax_
+   void reverseCal();
+   bool calibrated_ = false;
+--- a/firmware/lib/LineFollower/src/LineFollower.cpp
++++ b/firmware/lib/LineFollower/src/LineFollower.cpp
+@@ -264,15 +264,53 @@
+ static constexpr uint16_t ARM_LEFT_MASK = 0x0007;   // S1..S3
+ static constexpr uint16_t ARM_RIGHT_MASK = 0x0E00;  // S10..S12
+ 
++void LineFollower::updateFloorShift() {
++  const uint32_t now = micros();
++  const uint32_t dt = now - floorUs_;
++  floorUs_ = now;
++  const bool moving = lastLeft_ != 0 || lastRight_ != 0;
++  if (moving) floorMoveMs_ = millis();
++
++  int16_t d[SENSOR_COUNT];
++  uint8_t n = 0;
++  for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
++    if (calBadMask_ & (1u << i)) continue;
++    const int16_t v = (int16_t)((int32_t)raw_[i] - calMin_[i]);
++    uint8_t k = n++;  // urut naik
++    for (; k > 0 && d[k - 1] > v; k--) d[k] = d[k - 1];
++    d[k] = v;
++  }
++  if (n < 8) return;
++  // putih kalibrasi = putih paling gelap yang pernah terukur, jadi lantai yang lebih terang tidak perlu digeser
++  const float target = d[Config::FLOOR_RANK - 1] > 0 ? (float)d[Config::FLOOR_RANK - 1] : 0.0f;
++  if (!floorInit_ || (!moving && millis() - floorMoveMs_ >= Config::FLOOR_STILL_MS)) {
++    floorShift_ = target;
++    floorInit_ = true;
++    return;
++  }
++  if (__builtin_popcount(pattern_) > 5) return;  // di simpang hampir semua sensor hitam: lantai tidak terlihat
++  const float a = (float)(dt < 20000 ? dt : 20000) / (float)Config::FLOOR_TAU_US;
++  floorShift_ += (target - floorShift_) * a;
++}
++
+ void LineFollower::readSensors() {
+   const bool refilled = sampleSensors();
++  const bool useFloor = haveCal_ && blackLine_;
++  if (useFloor) updateFloorShift();
+ 
+   int32_t num = 0;  // jumlah nilai x posisi x (0,01 mm)
+   int32_t den = 0;
+   uint16_t pattern = 0;
+   for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
+-    int32_t range = (int32_t)calMax_[i] - calMin_[i];
+-    int32_t v = range > 0 ? ((int32_t)raw_[i] - calMin_[i]) * 1000 / range : 0;
++    int32_t low = calMin_[i], high = calMax_[i];
++    if (useFloor) {
++      low += (int32_t)floorShift_;
++      high = low + Config::FLOOR_CONTRAST;
++      if (high > 4095) high = 4095;
++      if (high - low < Config::MIN_CAL_RANGE) high = low;  // lantainya saja sudah mentok: sensor tidak dipakai
++    }
++    const int32_t range = high - low;
++    int32_t v = range > 0 ? ((int32_t)raw_[i] - low) * 1000 / range : 0;
+     v = constrain(v, 0, 1000);
+     if (!blackLine_) v = 1000 - v;  // garis putih: yang terang jadi 1000
+     if (calBadMask_ & (1u << i)) v = 0;  // sensor mati (gagal kalibrasi): tidak ikut posisi / pola
+--- a/firmware/src/main.cpp
++++ b/firmware/src/main.cpp
+@@ -359,8 +359,24 @@
+ }
+ 
+ // ---------------------------------------------------------------- setup & loop
++// Kalibrasi dikunci (permintaan user 20/12): putih = nilai tertinggi dari 3 kali ukur putih 20/12, hitam 3900: tiap robot menyala nilainya dikembalikan ke sini.
++// Kalibrasi baru hanya berlaku sampai robot dimatikan. NVS ditulis hanya kalau isinya berbeda.
++static void lockCalibration() {
++  static const uint16_t MN[12] = {2727, 2294, 1535, 1833, 2161, 1594, 2239, 2876, 2287, 2992, 3388, 2890};
++  static const uint16_t MX[12] = {3900, 3900, 3900, 3900, 3900, 3900, 3900, 3900, 3900, 3900, 3900, 3900};
++  uint16_t mn[12] = {0}, mx[12] = {0};
++  Preferences p;
++  if (!p.begin("lfm", false)) return;
++  if (p.getBytesLength("cmin") == sizeof(mn)) p.getBytes("cmin", mn, sizeof(mn));
++  if (p.getBytesLength("cmax") == sizeof(mx)) p.getBytes("cmax", mx, sizeof(mx));
++  if (memcmp(mn, MN, sizeof(MN)) != 0) p.putBytes("cmin", MN, sizeof(MN));
++  if (memcmp(mx, MX, sizeof(MX)) != 0) p.putBytes("cmax", MX, sizeof(MX));
++  p.end();
++}
++
+ void setup() {
+   Serial.begin(115200);
++  lockCalibration();
+   robot.begin();  // juga memuat kalibrasi dari NVS
+   loadSettings();
+   applySettings();

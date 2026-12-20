@@ -6,6 +6,15 @@ Entri terbaru di atas.
 
 ## 20/12/2026
 
+- **Geser lantai: bacaan sensor menyesuaikan sendiri tanpa kalibrasi ulang** (`firmware/tambalan/kamis-geser-lantai.patch`, dipasang di atas versi Kamis; paket
+  `kirim/upload-lama/`, build `x1` tanpa warning, **belum diupload**). Sebabnya: cek 17:22 sesudah kalibrasi gabungan diupload menunjukkan garis jelas (S5-S7 mentah 4095, posisi +40),
+  tetapi putih naik bersama +-420 di atas putih kalibrasi, sehingga S10 dan S11 (kadang S3) ikut terbaca hitam = cabang palsu. Program sekarang mengambil geseran itu dari sensor yang sedang di
+  lantai (selisih ke putih kalibrasi, terkecil ke-4, minimal 0) dan membuangnya: langsung saat robot diam >= 0,5 s, pelan (0,5 s) saat jalan, ditahan saat lebih dari 5 sensor hitam.
+  Rentang hitam - putih dipakai 1800 untuk semua sensor.
+- **Uji di laptop dengan kode robot yang sama** (simulator, lantai dan hitam dari 5 rekaman hari ini, 7 program x 10 ulangan): keadaan 17:22 belokan siku (kotak), simpang T, dan rute
+  grid naik dari 0/10 menjadi 10/10; total 24 menjadi 29 dari 35 kombinasi lulus, tidak ada yang turun; 10 uji bawaan simulator lulus. Yang masih gagal: simpang di keadaan 14:00 dan
+  arena IARC di tiga keadaan (gagal juga di versi lama). Di hitungan, garis 30 mm di kiri terbaca posisi -2 dengan kalibrasi tetap dan sekitar -500 dengan geser lantai (benar -724).
+  Ini model, bukan hasil uji robot.
 - **Kalibrasi gabungan dikunci di program** (permintaan user: pakai satu kalibrasi terbaik saja, karena hasil kalibrasi beda terus di tempat yang sama). Putih diambil dari nilai
   tertinggi 3 kali ukur putih hari ini (13:37, 13:39, dan kalibrasi putih user siang), hitam 3900 untuk semua: putih 2727 2294 1535 1833 2161 1594 2239 2876 2287 2992 3388 2890.
   Dihitung ulang dengan rumus `readSensors()` versi Kamis pada rekaman: kalibrasi semalam membuat 6 dari 12 sensor terbaca hitam di putih (13:39) dan ke-12 sensor hitam di rekaman
