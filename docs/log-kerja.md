@@ -6,6 +6,9 @@ Entri terbaru di atas.
 
 ## 20/12/2026
 
+- **Versi Kamis + kalibrasi semalam sudah diupload user dan dicek lewat USB**: kalibrasi terpasang persis, 3 kali nyala tanpa crash, tetapi OLED tetap tidak terdeteksi (3 dari 3)
+  dan ke-12 sensor terbaca 462-949 (S1-S12: 478 543 674 595 486 462 571 621 589 671 711 949; alas di bawah robot belum diketahui). Program dan kalibrasi sama dengan semalam,
+  jadi bedanya di perangkat keras. Berikutnya: sambungan board interface / OLED.
 - **Kembali ke keadaan semalam** (permintaan user: semalam robot jalan dan OLED menyala). Program LFM-X1 baru yang masuk 19/12 22.36 belum pernah dikalibrasi, jadi yang jalan
   semalam firmware kita. Dua paket disiapkan (tidak masuk repo): `kirim/upload-lama/` = versi Kamis `a4b1e71`, `kirim/upload-19des/` = versi 19/12 malam `617ab2d`. Keduanya
   mengembalikan kalibrasi semalam sekali saja saat pertama menyala (min 314 527 146 705 1143 74 164 1102 95 1149 2192 101; max 4095 3804 3513 4065 3990 3995 lalu 4095),
