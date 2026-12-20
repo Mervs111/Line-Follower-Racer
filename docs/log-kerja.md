@@ -6,6 +6,11 @@ Entri terbaru di atas.
 
 ## 20/12/2026
 
+- **Sesudah kalibrasi putih, bacaan di garis masih jelek: jarak PCB sensor ke lantai berubah-ubah (dugaan kuat, sedang diuji).** Bacaan mentah robot diam, S1-S12:
+  di atas putih 1488 645 154 1835 2163 1600 2240 2876 2282 2983 3377 2874; di garis, baterai menyala 2485 2529 2554 3393 3892 2844 2497 3324 3264 3796 3520 2146 (S3 naik dari
+  154 ke 2554 padahal garis 2 cm hanya menutup 2-3 sensor). Waktu robot digeser, sisi kiri sempat terbaca 500-700 sementara sisi kanan 0. Semua sensor pernah turun jauh saat
+  dekat, jadi sensornya baik. Cocok dengan hitungan lama: beban tumpuan depan cuma 4,8% berat robot, hidung mudah terangkat. Uji: hidung ditekan pelan, bacaan harus turun.
+  Kalibrasi di robot juga sudah tertimpa kalibrasi yang gagal (hanya S6 berisi, 3375-3520; status BELUM). Baterai 7,00 V.
 - **Sensor "putih kebaca hitam": kalibrasinya yang salah, sensornya baik** (dibaca lewat USB, program versi Kamis). Robot diam di atas putih 25 s: ke-12 sensor stabil
   (goyang ±10 dari 4095), tetapi putihnya 1488 645 154 1835 2163 1600 2240 2876 2282 2983 3377 2874, jauh di atas putih tersimpan 314 527 146 705 1143 74 164 1102 95 1149
   2192 101 (hitam tersimpan 3513-4095), jadi S7-S12 terbaca 500-700 dan dianggap garis. Nilai tersimpan itu muncul lagi saat robot diangkat/digeser, kemungkinan karena
