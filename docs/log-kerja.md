@@ -6,6 +6,9 @@ Entri terbaru di atas.
 
 ## 20/12/2026
 
+- **Kembali ke program lama (versi Kamis 17/12, folder `firmware/`)** atas permintaan user: dengan program LFM-X1 baru sensornya dilaporkan tidak bisa dipakai. Penyebabnya
+  belum diketahui (robot tidak tercolok waktu dicek). Disiapkan paket upload siap pakai `kirim/upload-lama/` (tidak masuk repo), build `x1` tanpa perubahan kode, flash 40 MHz;
+  **belum diupload**. Yang perlu diingat di versi ini: arah encoder kanan masih terbalik, jadi rute dan belok belum bisa diandalkan; mode ikuti garis tidak memakai encoder.
 - **Robot beep terus dan hotspot tidak muncul dengan program LFM-X1 baru: crash saat menyala, bukan baterai** (pesan robot dibaca lewat USB, saklar baterai mati).
   15 kali dinyalakan ulang, 10 di antaranya crash (total 14 crash `IllegalInstruction`), semuanya di tahap menyalakan Wi-Fi; buzzer masih menyala waktu crash,
   jadi terdengar beep berulang. Isi memori saat crash dibandingkan dengan berkas program: beda satu bit (`00000000` terbaca `00000004`, `000000f0` terbaca
