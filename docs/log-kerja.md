@@ -6,6 +6,13 @@ Entri terbaru di atas.
 
 ## 20/12/2026
 
+- **Kembali ke keadaan semalam** (permintaan user: semalam robot jalan dan OLED menyala). Program LFM-X1 baru yang masuk 19/12 22.36 belum pernah dikalibrasi, jadi yang jalan
+  semalam firmware kita. Dua paket disiapkan (tidak masuk repo): `kirim/upload-lama/` = versi Kamis `a4b1e71`, `kirim/upload-19des/` = versi 19/12 malam `617ab2d`. Keduanya
+  mengembalikan kalibrasi semalam sekali saja saat pertama menyala (min 314 527 146 705 1143 74 164 1102 95 1149 2192 101; max 4095 3804 3513 4065 3990 3995 lalu 4095),
+  karena kalibrasi itu tertimpa siang ini. Lolos build `x1`, **belum diupload**. Kalibrasi yang sedang ada di robot (buatan user, hitam 3700): 2381 2053 1237 1425 1879 1248 1695
+  2462 1691 2697 (S11 mati) 2578.
+- **OLED tidak terdeteksi di robot** (dua kali dinyalakan ulang lewat USB, firmware versi Kamis yang mendukung OLED). Semalam masih menyala, jadi ada yang berubah di perangkat
+  keras: board interface, header J6, atau kabelnya perlu dicek.
 - **Usulan user: resistor LED 150 ohm + penerima 12k.** Dihitung dari bacaan putih asli hari ini (hitam dianggap 3900, terang dianggap sebanding arus): selisih putih ke hitam
   sensor terlemah (S11) naik dari 523 menjadi 923 (12k saja), 767 (150 saja), atau 1353 (keduanya). LED 25 mA per buah, total 12 LED ±0,30 A, panas resistor 0,096 W (batas umum
   0805 0,125 W), jadi aman. Gambar: `hardware/sensor-garis/ganti-resistor-150-12k.png`. Belum dipasang.
