@@ -11,7 +11,8 @@ Entri terbaru di atas.
   jadi terdengar beep berulang. Isi memori saat crash dibandingkan dengan berkas program: beda satu bit (`00000000` terbaca `00000004`, `000000f0` terbaca
   `000000f4`), dan titik yang sama terbaca benar di percobaan lain, jadi yang salah pembacaan flash, bukan isinya. Program itu diupload dari Arduino IDE dengan
   flash 80 MHz; firmware kita dari PlatformIO selalu 40 MHz. Perbaikan: paket `kirim/upload/` (tidak masuk repo) diganti build 40 MHz (core 2.0.17).
-  **Belum diupload dan belum dites di robot.** Temuan lain: laptop tidak bisa masuk mode upload sendiri, tombol BOOT harus ditahan.
+  **Diupload user, dites ulang lewat USB: 15 kali dinyalakan ulang, 0 crash**, tiap kali siap dalam ±0,8 s, hotspot `LFM-X1` terlihat dari laptop (sinyal 86%).
+  Nyala dengan baterai, sensor, encoder, dan jalan belum dites dengan program ini. Temuan lain: laptop tidak bisa masuk mode upload sendiri, tombol BOOT harus ditahan.
 
 ## 19/12/2026
 

@@ -385,6 +385,7 @@ odejs` ke PATH.
   panduan `docs/data-uji/panduan-uji-program-baru.md`. Nama perintah dan skalanya beda: 1.000 posisi = 44 mm, NVS `lfmx1`, tanpa OLED. Belum dites di robot.
 - **Flash ESP32 robot ini wajib 40 MHz (20/12)**: bawaan Arduino IDE 80 MHz membuat bacaan flash salah satu bit, lalu crash `IllegalInstruction` saat Wi-Fi
   menyala (beep terus, hotspot tidak muncul). PlatformIO `esp32dev` sudah 40 MHz. Arduino IDE: Tools > Flash Frequency > 40MHz. Upload: tahan tombol BOOT.
+  Sesudah diganti 40 MHz: 0 crash dari 15 kali nyala (tadinya 10 dari 15 crash).
 - **SEMENTARA (19/12 malam, permintaan user "balikin aja dulu kodenya ke versi kamis"): folder `firmware/` = versi Kamis 17/12 (`a4b1e71`).** Versi terbaru
   ada di `617ab2d`; pasang lagi **hanya kalau user minta**: `git restore --source 617ab2d --staged --worktree -- firmware`. Selama versi Kamis dipakai,
   yang bertanda 18/12 dan 19/12 di bawah (uji encoder, `saring`, `zona`, `hilang`, `bat <volt>`, `sesuai`, siaran `/e`, pemutus baterai, `ENC_R_INVERT = false`) **tidak ada di
