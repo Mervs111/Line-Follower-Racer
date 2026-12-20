@@ -4,6 +4,15 @@ Catatan apa yang dikerjakan tiap hari di repo (oleh user dan Claude Code), diran
 logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi kegiatan tim yang benar-benar terjadi.
 Entri terbaru di atas.
 
+## 20/12/2026
+
+- **Robot beep terus dan hotspot tidak muncul dengan program LFM-X1 baru: crash saat menyala, bukan baterai** (pesan robot dibaca lewat USB, saklar baterai mati).
+  15 kali dinyalakan ulang, 10 di antaranya crash (total 14 crash `IllegalInstruction`), semuanya di tahap menyalakan Wi-Fi; buzzer masih menyala waktu crash,
+  jadi terdengar beep berulang. Isi memori saat crash dibandingkan dengan berkas program: beda satu bit (`00000000` terbaca `00000004`, `000000f0` terbaca
+  `000000f4`), dan titik yang sama terbaca benar di percobaan lain, jadi yang salah pembacaan flash, bukan isinya. Program itu diupload dari Arduino IDE dengan
+  flash 80 MHz; firmware kita dari PlatformIO selalu 40 MHz. Perbaikan: paket `kirim/upload/` (tidak masuk repo) diganti build 40 MHz (core 2.0.17).
+  **Belum diupload dan belum dites di robot.** Temuan lain: laptop tidak bisa masuk mode upload sendiri, tombol BOOT harus ditahan.
+
 ## 19/12/2026
 
 - **Persiapan ambil data 10 sasaran dengan program LFM-X1 baru** (permintaan user: "ayo ambil data pake kode baru"). Dibuat versi `LFM-X1-siap-data.zip` (di `kirim/`, tidak masuk

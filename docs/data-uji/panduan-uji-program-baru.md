@@ -18,7 +18,8 @@ Catat apa adanya. **GAGAL dengan data lengkap tetap sah**, jadi percobaan yang g
 
 ## Persiapan (sekali saja)
 
-1. Upload `LFM_X1/LFM_X1.ino`, sambungkan laptop ke Wi-Fi `LFM-X1`, buka http://192.168.4.1
+1. Upload `LFM_X1/LFM_X1.ino`. Di Arduino IDE **wajib** Tools > Flash Frequency > **40MHz** (bawaannya 80 MHz, di robot ini program crash dan
+   beep terus saat menyala, 20/12). Tahan tombol BOOT waktu tulisan "Connecting..." muncul. Lalu sambungkan laptop ke Wi-Fi `LFM-X1`, buka http://192.168.4.1
 2. **Cek encoder.** Nyalakan ulang robot supaya angkanya mulai dari 0, buka **Tes motor**, lalu dorong robot lurus **tepat 100 cm** dengan tangan.
    Kiri dan kanan harus sama-sama naik sampai **±7.400**.
    - Satu sisi cuma separuhnya: kabel encoder sisi itu masih bermasalah.
