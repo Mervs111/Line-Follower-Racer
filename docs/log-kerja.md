@@ -6,6 +6,9 @@ Entri terbaru di atas.
 
 ## 20/12/2026
 
+- **Usulan user: resistor LED 150 ohm + penerima 12k.** Dihitung dari bacaan putih asli hari ini (hitam dianggap 3900, terang dianggap sebanding arus): selisih putih ke hitam
+  sensor terlemah (S11) naik dari 523 menjadi 923 (12k saja), 767 (150 saja), atau 1353 (keduanya). LED 25 mA per buah, total 12 LED ±0,30 A, panas resistor 0,096 W (batas umum
+  0805 0,125 W), jadi aman. Gambar: `hardware/sensor-garis/ganti-resistor-150-12k.png`. Belum dipasang.
 - **Resistor 12k tidak ada, jadi 6,8k dipertahankan (info user).** Logika penyesuaian otomatis versi terbaru (`adaptMeasure` di `617ab2d`) dicoba di luar robot dengan bacaan
   asli hari ini: waktu robot di garis hasilnya "tidak ada garis", baik dengan kalibrasi lama maupun kalibrasi putih, jadi software saja tidak cukup. Cara fisik yang tersisa:
   (1) sensor diturunkan dengan mengamplas dasar skid paling banyak 1 mm (lubang baut skid buntu di 1,2 mm); (2) resistor 330 atau 470 ohm ditumpuk di atas 220 ohm LED
