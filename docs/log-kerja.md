@@ -6,6 +6,9 @@ Entri terbaru di atas.
 
 ## 20/12/2026
 
+- **Sepuluh resistor penerima disarankan balik ke 12k** (info user: 6,8k dipasang sesudah Kamis 17/12, yaitu sesudah robot terakhir jalan baik). Dibuat gambar penanda dari file PCB:
+  `hardware/sensor-garis/ganti-resistor-12k.png` (ganti R2, R4, R6, R8, R10, R16, R18, R20, R22, R24; R12 dan R14 tetap 12k; baris depan 220 ohm jangan disentuh). Belum
+  dikerjakan, jadi belum terbukti ini penyebabnya. Sesudah diganti: kalibrasi sekali dan bandingkan bacaan di putih.
 - **Dugaan hidung terangkat tidak terbukti; tersangka berikutnya resistor 6,8k.** Waktu hidung ditekan (rekaman 132 s) bacaan hampir tidak berubah (S1 2485 → 2460, S12 2130 →
   2175), jadi skid sudah menapak. Begitu robot berpindah tempat, S6 dan S7 turun ke 95 dan 273, jadi sensornya sendiri masih kuat dari dekat. Pantulan yang sama menghasilkan
   penurunan tegangan sebanding dengan resistor penerima: 6,8k hanya memberi 57% dari 12k. Bacaan 2485 (S1) dan 2143 (S12) dengan 6,8k setara ±1255 dan ±650 kalau memakai 12k
