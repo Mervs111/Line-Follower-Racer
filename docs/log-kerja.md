@@ -6,6 +6,10 @@ Entri terbaru di atas.
 
 ## 20/12/2026
 
+- **Resistor 12k tidak ada, jadi 6,8k dipertahankan (info user).** Logika penyesuaian otomatis versi terbaru (`adaptMeasure` di `617ab2d`) dicoba di luar robot dengan bacaan
+  asli hari ini: waktu robot di garis hasilnya "tidak ada garis", baik dengan kalibrasi lama maupun kalibrasi putih, jadi software saja tidak cukup. Cara fisik yang tersisa:
+  (1) sensor diturunkan dengan mengamplas dasar skid paling banyak 1 mm (lubang baut skid buntu di 1,2 mm); (2) resistor 330 atau 470 ohm ditumpuk di atas 220 ohm LED
+  (jadi 132 / 150 ohm, terang ±1,7 / 1,5 kali). Uji dulu tanpa mengubah apa pun: kertas HVS dilipat 3 kali diselipkan di bawah S1-S4. Belum dikerjakan.
 - **Sepuluh resistor penerima disarankan balik ke 12k** (info user: 6,8k dipasang sesudah Kamis 17/12, yaitu sesudah robot terakhir jalan baik). Dibuat gambar penanda dari file PCB:
   `hardware/sensor-garis/ganti-resistor-12k.png` (ganti R2, R4, R6, R8, R10, R16, R18, R20, R22, R24; R12 dan R14 tetap 12k; baris depan 220 ohm jangan disentuh). Belum
   dikerjakan, jadi belum terbukti ini penyebabnya. Sesudah diganti: kalibrasi sekali dan bandingkan bacaan di putih.
