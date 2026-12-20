@@ -6,6 +6,10 @@ Entri terbaru di atas.
 
 ## 20/12/2026
 
+- **Dugaan hidung terangkat tidak terbukti; tersangka berikutnya resistor 6,8k.** Waktu hidung ditekan (rekaman 132 s) bacaan hampir tidak berubah (S1 2485 → 2460, S12 2130 →
+  2175), jadi skid sudah menapak. Begitu robot berpindah tempat, S6 dan S7 turun ke 95 dan 273, jadi sensornya sendiri masih kuat dari dekat. Pantulan yang sama menghasilkan
+  penurunan tegangan sebanding dengan resistor penerima: 6,8k hanya memberi 57% dari 12k. Bacaan 2485 (S1) dan 2143 (S12) dengan 6,8k setara ±1255 dan ±650 kalau memakai 12k
+  (hitungan, ADC dianggap linear). Belum dibuktikan di robot; menunggu info user kapan resistor diganti (sebelum atau sesudah Kamis 17/12).
 - **Sesudah kalibrasi putih, bacaan di garis masih jelek: jarak PCB sensor ke lantai berubah-ubah (dugaan kuat, sedang diuji).** Bacaan mentah robot diam, S1-S12:
   di atas putih 1488 645 154 1835 2163 1600 2240 2876 2282 2983 3377 2874; di garis, baterai menyala 2485 2529 2554 3393 3892 2844 2497 3324 3264 3796 3520 2146 (S3 naik dari
   154 ke 2554 padahal garis 2 cm hanya menutup 2-3 sensor). Waktu robot digeser, sisi kiri sempat terbaca 500-700 sementara sisi kanan 0. Semua sensor pernah turun jauh saat
