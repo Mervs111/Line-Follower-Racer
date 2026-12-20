@@ -6,6 +6,9 @@ Entri terbaru di atas.
 
 ## 20/12/2026
 
+- **PCB interface dipasang lagi: OLED terdeteksi, sensor belum pulih.** Robot diam, USB, kalibrasi semalam: mentah 2609 2538 2453 2884 3467 3445 3357 2961 2177 2803 3375 2995
+  (nilai 520-860, rata-rata 674). S5-S7 paling gelap, kemungkinan robot berdiri di garis. Jadi memasang PCB interface saja tidak cukup; hidung mengambang belum terbukti maupun
+  gugur. Dibuat alat bantu dari laptop: robot berbunyi saat rata-rata nilai sensor di bawah 400, untuk mencari posisi atau ketinggian yang benar.
 - **PCB interface ternyata sedang dilepas (info user); dugaan baru: hidung robot mengambang karena itu.** OLED "tidak terdeteksi" jadi bukan gejala kerusakan. Dihitung dari
   daftar massa konsep v19 (perkiraan, belum ditimbang; skid cetak menggantikan ball caster): beban di skid +7,3 g dengan PCB interface (14 g, 58 mm di depan poros), -2,2 g
   tanpa PCB interface, +29,6 g dengan interface dan 4 mur M8 di kantong hidung. Cocok dengan bacaan: kalibrasi semalam muncul lagi saat sensor dekat ke kertas, tetapi saat
