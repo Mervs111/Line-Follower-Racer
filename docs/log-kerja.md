@@ -6,6 +6,16 @@ Entri terbaru di atas.
 
 ## 20/12/2026
 
+- **Kalibrasi gabungan dikunci di program** (permintaan user: pakai satu kalibrasi terbaik saja, karena hasil kalibrasi beda terus di tempat yang sama). Putih diambil dari nilai
+  tertinggi 3 kali ukur putih hari ini (13:37, 13:39, dan kalibrasi putih user siang), hitam 3900 untuk semua: putih 2727 2294 1535 1833 2161 1594 2239 2876 2287 2992 3388 2890.
+  Dihitung ulang dengan rumus `readSensors()` versi Kamis pada rekaman: kalibrasi semalam membuat 6 dari 12 sensor terbaca hitam di putih (13:39) dan ke-12 sensor hitam di rekaman
+  17:14; kalibrasi gabungan 0 sensor hitam di putih dan hanya S5-S7 (kadang S4) di rekaman 17:14 (dugaan robot di garis, belum dikonfirmasi user). Uji silang (putih dari 2 ukuran,
+  diuji ke ukuran ke-3): 0 sensor hitam di ketiganya. Rekaman "di garis" 14:00 tetap rancu (S4-S6 dan S9-S10 hitam). S11 paling lemah (selisih 512).
+- Tiap robot menyala kalibrasinya dikembalikan ke nilai itu; kalibrasi dari menu hanya berlaku sampai robot dimatikan. Ada di paket `kirim/upload-lama/` dan `kirim/upload-19des/`
+  (tidak masuk repo, lolos build `x1` tanpa warning), **belum diupload**.
+- **Sebab kalibrasi beda terus: bacaan mentahnya yang berubah.** Tiga ukuran putih di atas berbeda 353-1647 per sensor (S6: 144, 1594, 1248). Dugaan: tinggi atau kemiringan hidung
+  berubah tiap robot ditaruh (beban hidung hanya +-7 g, kabel USB pun bisa mengangkatnya). Belum dibuktikan; alat bunyi tidak berbunyi selama 125 s, tetapi robot hampir tidak bergerak
+  di rekaman itu, jadi langkah tekan / angkat / tutup belum terjawab.
 - **PCB interface dipasang lagi: OLED terdeteksi, sensor belum pulih.** Robot diam, USB, kalibrasi semalam: mentah 2609 2538 2453 2884 3467 3445 3357 2961 2177 2803 3375 2995
   (nilai 520-860, rata-rata 674). S5-S7 paling gelap, kemungkinan robot berdiri di garis. Jadi memasang PCB interface saja tidak cukup; hidung mengambang belum terbukti maupun
   gugur. Dibuat alat bantu dari laptop: robot berbunyi saat rata-rata nilai sensor di bawah 400, untuk mencari posisi atau ketinggian yang benar.
