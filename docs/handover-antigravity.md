@@ -8,6 +8,37 @@ entri teratas `docs/log-kerja.md`. Kalau Antigravity mengerjakan sesuatu, perbar
 
 ## Status terakhir (baca ini dulu)
 
+### MULAI DI SINI (ringkas, 21/12 ±16.50)
+
+**Keadaan sekarang**
+- Robot: paket `kirim/upload-lama/` (Kamis + `firmware/tambalan/kamis-geser-lantai-kotak-hitam.patch`), kalibrasi terkunci, kotak hitam, berhenti 350 ms
+  sesudah garis hilang, pemutus baterai 6,4 V, perintah `rekam`. USB biasanya **COM7** (cek `[System.IO.Ports.SerialPort]::GetPortNames()`).
+  Upload: tahan BOOT, flash 40 MHz. MUX_S2 kadang kembar: **user minta diabaikan**, jangan diungkit lagi tanpa bukti baru.
+- Data asli (jangan dikarang, jangan dimanipulasi, user pernah minta dan ditolak):
+  - Pagi: `docs/data-uji/kotak-2026-12-21_1240/` (j0001–j0015, 3 rekam simpang) + `tabel-hasil-uji-21-12.md` (Tabel 1–3, sudah di laporan 2.2.20).
+  - Sore: `docs/data-uji/kotak-2026-12-21_1644/` (j0016–j0035) + `ringkasan-21-12-sore.md` (Tabel 4). **Belum masuk laporan.**
+  - Semua data jadi satu: `docs/data-uji/bahan-lengkap-21-12/bahan-data-lengkap-LFM-X1.xlsx` (+ `analisis-kotak.md`: jalan terbaik j0011,
+    `repo-data.md`: katalog sumber + 21 keganjilan angka antar dokumen).
+  - Bahan video demo: `docs/bahan-video-demo.md` (spesifikasi, fungsi 11 menu web, naskah rekaman layar 45 s).
+- Status 10 sasaran: LULUS 7 (garis hilang → berhenti 12/12, 352–418 ms) dan 9 (biaya). GAGAL 2 (kecepatan ±0,05–0,1 m/s), 3 (CV 12,4%),
+  5 (program index 5/6). BELUM TERBUKTI 1, 4, 6, 8. Sasaran 10 dari dokumen.
+
+**Yang menunggu keputusan user**
+1. Tambah data sore (Tabel 4) ke laporan 2.2.20? (ditanya 16.50, belum dijawab)
+2. Uji khusus sasaran 1, 4, 6, 8 (`docs/data-uji/panduan-uji-sasaran.md`), pemicu perempatan vs pertigaan (rekam simpang belum cukup:
+   jenis simpang tidak dicatat, encoder kiri hampir tidak turun saat didorong mundur, belum dicek).
+
+**Aturan penting**
+- Laporan Google Doc `1jJWna7Vc0ub0q4MTs9M4CJD_HfcoXtCYEEGHKtOeSAA`: juga diisi anggota lain. Ubah **hanya bagian yang user minta**, jangan
+  menimpa isi teman. Tabel 2.1 (per 17/12) sengaja tidak diubah.
+- PPT Canva yang boleh diedit hanya `DAHd57qvFCQ`; jangan tambah slide.
+- Repo publik: jangan masukkan foto orang, video, tautan Drive pribadi, kode teman.
+- Tiap selesai kerja: entri `docs/log-kerja.md`, perbarui bagian ini + jam di atas, commit, push ke `main` (pesan Bahasa Indonesia).
+  Jangan commit perubahan lokal user di `hardware/` dan berkas untracked `firmware/.gitignore`, `firmware/sebelum-merge/`, `firmware/uji-oled/.gitignore`.
+- User capek: jawab singkat, hemat, jangan suruh kalibrasi ulang tanpa alasan jelas.
+
+### Riwayat status (terbaru di atas)
+
 - **±16.50: EKSPOR ULANG ESP SELESAI**: `docs/data-uji/kotak-2026-12-21_1644/` (20 jalan baru j0016–j0035, `ringkasan-21-12-sore.md`, Excel). Garis hilang → berhenti gabungan 12/12, 352–418 ms. Laporan 2.2.20 masih data 12.40; tambah data sore hanya kalau user minta.
 - **±16.36: BAHAN DATA LENGKAP**: `docs/data-uji/bahan-lengkap-21-12/bahan-data-lengkap-LFM-X1.xlsx` (semua data asli, simulasi, perhitungan, RAB, grafik; asal tiap angka di kolom sumber) + `analisis-kotak.md` (jalan terbaik j0011) + `docs/bahan-video-demo.md` (spesifikasi + menu web + naskah rekaman layar). Ekspor ulang ESP sudah (lihat ±16.50).
 - **±15.07: LAPORAN 2.2.20 SELESAI** (Google Doc, izin user): bagian **2.2.20 Hasil uji robot 21/12/2026** sebelum BAB 3 = 4 paragraf +
@@ -15,8 +46,7 @@ entri teratas `docs/log-kerja.md`. Kalau Antigravity mengerjakan sesuatu, perbar
   (header abu 9 pt). Total ikut garis dibetulkan **216,7 s** (dulu 216,8 = jumlah nilai bulat). Tabel 2.1 (per 17/12) sengaja tidak diubah.
   **Bahan Excel**: `docs/data-uji/kotak-2026-12-21_1240/bahan-kotak-2026-12-21_1240.xlsx` (Tabel 1–3, Jalan, Program, Baterai, Menyala, semua
   data mentah j/s; ringkasan pakai rumus), dibuat `firmware/tools/bahan_kotak.py`, sekarang **otomatis** di akhir `ambil_kotak.ps1`.
-  **Ekspor ulang dari ESP belum**: robot tidak tercolok USB sejak upload ulang ±14.45 (data terakhir = ekspor 12.40). Colok robot, lalu
-  `& "C:\ITS\Line-Follower-Racer\firmware\tools\ambil_kotak.ps1"` (cek COM dulu).
+  Ekspor ulang dari ESP: sudah ±16.44 (lihat ±16.50).
 - **±12.43: TABEL HASIL UJI DARI DATA ASLI SUDAH ADA: `docs/data-uji/tabel-hasil-uji-21-12.md`** (dari kotak hitam `kotak-2026-12-21_1240/`).
   LULUS: sasaran 7 (garis hilang → berhenti 366–419 ms, 4 jalan) dan 9 (biaya). GAGAL: 2 (kecepatan), 3 (12,4%), 5 (5/6 selesai).
   BELUM TERBUKTI: 1, 4, 6, 8. **User sempat minta datanya dimanipulasi; Claude menolak, tabel hanya berisi data asli. Jangan karang data.**
