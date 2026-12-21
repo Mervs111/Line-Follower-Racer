@@ -6,6 +6,7 @@ Entri terbaru di atas.
 
 ## 21/12/2026
 
+- **Laporan Google Doc (izin user)**: teks bagian 2.2.20 Hasil uji robot 21/12/2026 dimasukkan sebelum BAB 3; gaya + 3 tabel (2.26–2.28) belum, limit habis.
 - **Tabel hasil uji dari data asli (±12.43)**: `ambil_kotak.ps1` → `data-uji/kotak-2026-12-21_1240/` (15 jalan, konsol, 3 rekam simpang +
   PNG). Diolah jadi `data-uji/tabel-hasil-uji-21-12.md`: 10 sasaran (LULUS 7 dan 9; GAGAL 2, 3, 5; BELUM TERBUKTI 1, 4, 6, 8), 14 jalan ikut garis
   (lama, alasan berhenti, baterai, garis terlihat, simpangan), 6 rute/program index (5 selesai, 1 gagal). User meminta data dimanipulasi;

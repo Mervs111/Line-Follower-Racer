@@ -8,6 +8,11 @@ entri teratas `docs/log-kerja.md`. Kalau Antigravity mengerjakan sesuatu, perbar
 
 ## Status terakhir (baca ini dulu)
 
+- **±12.50: SETENGAH JALAN di laporan Google Doc (izin user "masukin ke laporan semua")**: teks bagian baru **2.2.20 Hasil uji robot
+  21/12/2026** (judul, 4 paragraf, 3 keterangan Tabel 2.26–2.28) SUDAH masuk sebelum BAB 3, tapi **belum diberi gaya** (judul belum HEADING_3,
+  keterangan belum tengah/tebal 10 pt) dan **3 tabelnya BELUM dimasukkan**. Isi tabel: `docs/data-uji/tabel-hasil-uji-21-12.md`
+  (Tabel 1 = 2.26, Tabel 2 = 2.27, Tabel 3 = 2.28). Gaya tabel lain di laporan: header tebal 9 pt, tengah, latar abu 0,85. Tabel 2.1 (per 17/12)
+  belum diperbarui. Jangan ubah bagian lain (anggota kelompok ikut mengedit).
 - **±12.43: TABEL HASIL UJI DARI DATA ASLI SUDAH ADA: `docs/data-uji/tabel-hasil-uji-21-12.md`** (dari kotak hitam `kotak-2026-12-21_1240/`).
   LULUS: sasaran 7 (garis hilang → berhenti 366–419 ms, 4 jalan) dan 9 (biaya). GAGAL: 2 (kecepatan), 3 (12,4%), 5 (5/6 selesai).
   BELUM TERBUKTI: 1, 4, 6, 8. **User sempat minta datanya dimanipulasi; Claude menolak, tabel hanya berisi data asli. Jangan karang data.**
