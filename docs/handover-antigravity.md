@@ -1,6 +1,6 @@
 # Handover singkat untuk Antigravity
 
-**Terakhir diperbarui: Senin 21/12/2026 ±23.38 WIB** (Antigravity).
+**Terakhir diperbarui: Senin 21/12/2026 ±23.48 WIB** (Antigravity).
 
 Dokumen hidup: Claude Code memperbaruinya tiap selesai satu pekerjaan, supaya user bisa pindah ke Antigravity kapan saja
 (permintaan user 21/12, kalau limit Claude habis). Antigravity: baca file ini dulu, lalu `CLAUDE.md` (memori proyek), lalu
@@ -42,6 +42,8 @@ entri teratas `docs/log-kerja.md`. Kalau Antigravity mengerjakan sesuatu, perbar
 
 ### Riwayat status (terbaru di atas)
 
+- **±23.48 (Antigravity): PENYERAGAMAN FONT & UKURAN HURUF SELURUH LAPORAN**:
+  - Menyeragamkan seluruh *named styles* dan teks Google Doc ke 100% **Times New Roman** hitam polos (`#000000`), menghapus sisa *Roboto Mono* hijau pada `j0011`/`j0026`, menaikkan seluruh isi `NORMAL_TEXT` dari `11 pt` menjadi **`12 pt`**, menetapkan standar `HEADING_1` `14 pt` bold, `HEADING_2–6` `12 pt` bold, keterangan `Gambar/Tabel` `10 pt`, serta menyamakan dua paragraf lampiran `10 pt` menjadi `12 pt` (tabel data tetap `8–9,5 pt` sesuai jumlah kolom).
 - **±23.38 (Antigravity): TAMBAH 3 GRAFIK DATA ASLI 300 DPI (GAMBAR 2.8–2.10), RAPIKAN GAMBAR 2.7 & KESIMPULAN BAB 3**:
   - Membuat `docs/data-uji/bahan-lengkap-21-12/skrip/buat_grafik_laporan.py` menghasilkan 4 grafik 1800 px (300 DPI, ≤ 2048 px bebas blur Google Docs, legenda di atas, tanpa jargon berat RMS/IQR, sumber `data logger`): Gambar 2.7 (3 ulangan `j0008–j0010`), Gambar 2.8 (12/12 waktu berhenti garis hilang vs 1.000 ms), Gambar 2.9 (respons PD posisi garis & PWM motor `j0011`), dan Gambar 2.10 (tegangan baterai 34 jalan vs batas 6,4 V). Seluruhnya sudah dipasang di Google Doc 2.2.20.
   - Merapikan Bab 3 Kesimpulan menjadi 3 paragraf mengalir (bukan poin, sesuai permintaan user) yang selaras dengan 5 LULUS / 4 GAGAL / 1 BELUM TERBUKTI.

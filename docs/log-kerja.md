@@ -6,6 +6,8 @@ Entri terbaru di atas.
 
 ## 21/12/2026
 
+- **Penyeragaman font & ukuran huruf seluruh Laporan Akhir Google Docs (Antigravity, ±23.48)**:
+  - Menyeragamkan seluruh dokumen ke 100% **Times New Roman** hitam (`#000000`) tanpa sisa font asing (`Roboto Mono` / `Georgia`), mengubah seluruh teks isi biasa (`NORMAL_TEXT`) dari `11 pt` menjadi **`12 pt`**, menetapkan `HEADING_1` `14 pt` bold, `HEADING_2–6` `12 pt` bold, menyamakan keterangan `Gambar 2.8–2.10` ke `10 pt` (seragam dengan caption lain), serta menaikkan dua paragraf isi lampiran dari `10 pt` menjadi `12 pt` (tabel data tetap `8–9,5 pt` sesuai lebar kolom).
 - **Tambah 3 grafik data asli 300 DPI (Gambar 2.8–2.10), rapikan Gambar 2.7 & Bab 3 Kesimpulan (Antigravity, ±23.38)**:
   - Menambahkan `docs/data-uji/bahan-lengkap-21-12/skrip/buat_grafik_laporan.py` untuk menghasilkan 4 grafik tajam 1800 px (300 DPI, legenda di atas tanpa tumpang tindih, bahasa mahasiswa tanpa jargon RMS/IQR, sumber `data logger`): pembaruan **Gambar 2.7** (3 ulangan `j0008–j0010`) serta 3 grafik baru di 2.2.20 yaitu **Gambar 2.8** (`grafik-berhenti-garis-hilang.png`, 12/12 percobaan 352–419 ms vs target 1.000 ms), **Gambar 2.9** (`grafik-respon-pd-j0011.png`, posisi garis & koreksi PWM motor percobaan terbaik), dan **Gambar 2.10** (`grafik-tegangan-baterai.png`, 34 jalan vs batas pemutus 6,4 V).
   - Merapikan **Bab 3 Kesimpulan** dari 5 paragraf panjang menjadi 3 paragraf padat yang saling terhubung (tetap format paragraf sesuai permintaan user, bukan poin).
