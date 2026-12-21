@@ -1,0 +1,685 @@
+--- a/firmware/lib/LineFollower/src/RobotConfig.h
++++ b/firmware/lib/LineFollower/src/RobotConfig.h
+@@ -39,6 +39,13 @@
+ constexpr uint16_t SENSOR_CACHE_US = 500;   // bacaan sensor dipakai ulang kalau umurnya di bawah ini
+ constexpr uint16_t LINE_THRESHOLD = 500;    // nilai ternormalisasi (0-1000) yang dianggap "lihat garis"
+ constexpr uint16_t NOISE_FLOOR = 150;       // nilai di bawah ini tidak ikut rata-rata posisi
++// Geser lantai (20/12): cahaya dan tinggi hidung menggeser bacaan semua sensor hampir sama besar. Geseran itu diambil dari
++// sensor yang sedang di lantai (selisih ke putih kalibrasi, terkecil ke-FLOOR_RANK; garis menutupi paling banyak 7
++// sensor termasuk tepinya) dan dibuang, jadi tidak perlu kalibrasi ulang tiap kondisi berubah.
++constexpr uint8_t FLOOR_RANK = 4;
++constexpr int16_t FLOOR_CONTRAST = 1800;    // beda mentah hitam - putih (rekaman robot 20/12: +-1100 sampai 2000)
++constexpr uint32_t FLOOR_TAU_US = 500000;   // saat jalan geseran mengikuti pelan; robot diam: langsung
++constexpr uint16_t FLOOR_STILL_MS = 500;
+ constexpr uint16_t LOST_SUM = 300;          // jumlah nilai di atas NOISE_FLOOR di bawah ini = garis hilang
+ // Penyaring noise (16/12): tiap sensor memakai nilai tengah 3 bacaan terakhir (satu lonjakan terbuang, telat 1 bacaan),
+ // dan cabang kiri/kanan baru diakui sesudah terlihat sekian bacaan berturut-turut (1 bacaan = 1 ms di follow()/rute).
+@@ -98,6 +105,11 @@
+ constexpr uint16_t VBAT_LOW_MV = 6800;          // 3,4 V per sel: peringatan
+ constexpr uint16_t VBAT_FULL_MV = 8400;
+ constexpr uint16_t VBAT_EMPTY_MV = 6400;
++// Pemutus motor (19/12, dipasang ulang 21/12): di bawah VBAT_CUT_MV selama VBAT_CUT_HOLD_MS motor mati, baru boleh jalan
++// lagi di atas VBAT_CUT_RESET_MV (tegangan naik sendiri begitu motor berhenti; tanpa jarak ini motor mati-nyala terus).
++constexpr uint16_t VBAT_CUT_MV = 6400;          // 3,2 V per sel (sasaran laporan)
++constexpr uint16_t VBAT_CUT_RESET_MV = 7000;    // 3,5 V per sel
++constexpr uint16_t VBAT_CUT_HOLD_MS = 500;      // turun sesaat waktu motor mulai berputar tidak dihitung
+ constexpr uint16_t VBAT_PRESENT_MV = 4000;      // di bawah ini dianggap baterai tidak terpasang
+ constexpr float VBAT_TRIM = 1.0f;               // koreksi pembacaan ADC (UKUR: V multimeter / V terbaca)
+ 
+--- a/firmware/lib/LineFollower/src/LineFollower.h
++++ b/firmware/lib/LineFollower/src/LineFollower.h
+@@ -106,6 +106,9 @@
+   uint16_t sensorValue(uint8_t n);
+   // Array 12 nilai ternormalisasi dari bacaan terakhir (tanpa membaca ulang).
+   const uint16_t* sensorValues() const { return val_; }
++  const uint16_t* rawValues() const { return raw_; }  // mentah tersaring yang terakhir dipakai (kotak hitam)
++  int motorLeft() const { return lastLeft_; }          // PWM terakhir yang diminta ke motor()
++  int motorRight() const { return lastRight_; }
+   // Bit i = 1 kalau sensor S(i+1) melihat garis (nilai >= 500).
+   uint16_t sensorPattern();
+   // Posisi garis -1000..1000: 0 = tengah, + = garis di kanan robot, -1000/1000 = di bawah S1/S12.
+@@ -252,6 +255,8 @@
+   uint16_t batteryMillivolts();
+   // true kalau baterai terpasang dan di bawah 6,8 V (3,4 V per sel): segera cas.
+   bool batteryLow();
++  // true = baterai di bawah 3,2 V per sel selama 0,5 s: motor() hanya boleh berhenti sampai baterai di atas 3,5 V per sel.
++  bool batteryCut();
+ 
+  private:
+   void driveRaw(int left, int right);
+@@ -319,6 +324,8 @@
+   uint16_t vbatMv_ = 0;
+   uint32_t vbatReadMs_ = 0;
+   bool vbatHave_ = false;
++  bool vbatCut_ = false;
++  uint32_t vbatLowMs_ = 0;  // sejak kapan di bawah VBAT_CUT_MV (0 = tidak)
+ 
+   // PID
+   bool followStarted_ = false;
+@@ -345,6 +352,10 @@
+   bool haveCal_ = false;   // calMin_/calMax_ berisi hasil kalibrasi (bukan rentang bawaan 0-4095)
+   bool calibrationEnd(bool any, bool save);
+   bool sensorReversed_ = Config::SENSOR_REVERSED;
++  void updateFloorShift();  // geseran semua sensor terhadap putih kalibrasi (cahaya, tinggi hidung)
++  float floorShift_ = 0.0f;
++  bool floorInit_ = false;
++  uint32_t floorUs_ = 0, floorMoveMs_ = 0;
+   void updateCalState();   // hitung calBadMask_ + calibrated_ dari rentang calMin_/calMax_
+   void reverseCal();
+   bool calibrated_ = false;
+--- a/firmware/lib/LineFollower/src/LineFollower.cpp
++++ b/firmware/lib/LineFollower/src/LineFollower.cpp
+@@ -264,15 +264,53 @@
+ static constexpr uint16_t ARM_LEFT_MASK = 0x0007;   // S1..S3
+ static constexpr uint16_t ARM_RIGHT_MASK = 0x0E00;  // S10..S12
+ 
++void LineFollower::updateFloorShift() {
++  const uint32_t now = micros();
++  const uint32_t dt = now - floorUs_;
++  floorUs_ = now;
++  const bool moving = lastLeft_ != 0 || lastRight_ != 0;
++  if (moving) floorMoveMs_ = millis();
++
++  int16_t d[SENSOR_COUNT];
++  uint8_t n = 0;
++  for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
++    if (calBadMask_ & (1u << i)) continue;
++    const int16_t v = (int16_t)((int32_t)raw_[i] - calMin_[i]);
++    uint8_t k = n++;  // urut naik
++    for (; k > 0 && d[k - 1] > v; k--) d[k] = d[k - 1];
++    d[k] = v;
++  }
++  if (n < 8) return;
++  // putih kalibrasi = putih paling gelap yang pernah terukur, jadi lantai yang lebih terang tidak perlu digeser
++  const float target = d[Config::FLOOR_RANK - 1] > 0 ? (float)d[Config::FLOOR_RANK - 1] : 0.0f;
++  if (!floorInit_ || (!moving && millis() - floorMoveMs_ >= Config::FLOOR_STILL_MS)) {
++    floorShift_ = target;
++    floorInit_ = true;
++    return;
++  }
++  if (__builtin_popcount(pattern_) > 5) return;  // di simpang hampir semua sensor hitam: lantai tidak terlihat
++  const float a = (float)(dt < 20000 ? dt : 20000) / (float)Config::FLOOR_TAU_US;
++  floorShift_ += (target - floorShift_) * a;
++}
++
+ void LineFollower::readSensors() {
+   const bool refilled = sampleSensors();
++  const bool useFloor = haveCal_ && blackLine_;
++  if (useFloor) updateFloorShift();
+ 
+   int32_t num = 0;  // jumlah nilai x posisi x (0,01 mm)
+   int32_t den = 0;
+   uint16_t pattern = 0;
+   for (uint8_t i = 0; i < SENSOR_COUNT; i++) {
+-    int32_t range = (int32_t)calMax_[i] - calMin_[i];
+-    int32_t v = range > 0 ? ((int32_t)raw_[i] - calMin_[i]) * 1000 / range : 0;
++    int32_t low = calMin_[i], high = calMax_[i];
++    if (useFloor) {
++      low += (int32_t)floorShift_;
++      high = low + Config::FLOOR_CONTRAST;
++      if (high > 4095) high = 4095;
++      if (high - low < Config::MIN_CAL_RANGE) high = low;  // lantainya saja sudah mentok: sensor tidak dipakai
++    }
++    const int32_t range = high - low;
++    int32_t v = range > 0 ? ((int32_t)raw_[i] - low) * 1000 / range : 0;
+     v = constrain(v, 0, 1000);
+     if (!blackLine_) v = 1000 - v;  // garis putih: yang terang jadi 1000
+     if (calBadMask_ & (1u << i)) v = 0;  // sensor mati (gagal kalibrasi): tidak ikut posisi / pola
+@@ -430,6 +468,15 @@
+     vbatMv_ = (uint16_t)(((uint32_t)vbatMv_ * 7 + mv) / 8);  // rata-rata bergerak
+   }
+   vbatHave_ = true;
++  if (vbatMv_ >= Config::VBAT_CUT_RESET_MV) vbatCut_ = false;
++  if (vbatMv_ == 0 || vbatMv_ >= Config::VBAT_CUT_MV) vbatLowMs_ = 0;
++  else if (vbatLowMs_ == 0) vbatLowMs_ = now ? now : 1;
++  else if (now - vbatLowMs_ >= Config::VBAT_CUT_HOLD_MS) vbatCut_ = true;
++}
++
++bool LineFollower::batteryCut() {
++  updateBattery();
++  return vbatCut_;
+ }
+ 
+ uint16_t LineFollower::batteryMillivolts() {
+@@ -523,6 +570,8 @@
+ 
+ void LineFollower::motor(int left, int right) {
+   disarmChainWatchdog();
++  updateBattery();
++  if (vbatCut_) left = right = 0;  // baterai lemah: hanya boleh berhenti
+   lastLeft_ = constrain(left, -255, 255);
+   lastRight_ = constrain(right, -255, 255);
+   basePwm_ = (float)(lastLeft_ + lastRight_) * 0.5f;
+--- a/firmware/src/main.cpp
++++ b/firmware/src/main.cpp
+@@ -10,6 +10,7 @@
+ #include <Preferences.h>
+ 
+ #include "App.h"
++#include "Kotak.h"
+ #include "Routes.h"
+ 
+ LineFollower robot;
+@@ -303,11 +304,23 @@
+     uiRouteFinished();
+   }
+   robot.stop();
++  kotakStopReason(why);
+   if (why) Out.printf("stop (%s)\n", why);
+ }
+ 
+ // ---------------------------------------------------------------- langkah tiap mode
++// Pemutus baterai (sasaran 8): motor() sudah dimatikan library, di sini mode ikut dihentikan dan dicatat.
++static bool batteryStop() {
++  if (!robot.batteryCut()) return false;
++  char why[48];
++  snprintf(why, sizeof(why), "baterai lemah %.2f V, motor dimatikan", robot.batteryVoltage());
++  stopAll(why);
++  robot.beep(700);
++  return true;
++}
++
+ static void stepRoute() {
++  if (batteryStop()) return;
+   static uint8_t lastIdx = 0;
+   LfRouteState s = robot.routeUpdate();
+   if (robot.routeIndex() != lastIdx) {
+@@ -320,6 +333,7 @@
+   runTimeMs = millis() - runStartMs;
+   runIndexReached = (s == ROUTE_DONE) ? robot.routeCount() : robot.routeIndex() - 1;
+   runMessage = robot.routeMessage();
++  kotakStopReason(runMessage);
+   robot.beep(s == ROUTE_DONE ? 250 : 700);
+   Out.printf("%s, %lu.%02lu s, indeks %u/%u\n", runMessage, (unsigned long)(runTimeMs / 1000),
+              (unsigned long)(runTimeMs % 1000 / 10), runIndexReached, robot.routeCount());
+@@ -327,6 +341,7 @@
+ }
+ 
+ static void stepFollow() {
++  if (batteryStop()) return;
+   robot.followCorner(cfgSpeedPwm(), cfgKp(), cfgKd());
+   if (robot.lineDetected()) {
+     lostSince = 0;
+@@ -351,7 +366,9 @@
+ }
+ 
+ static void stepMotor() {
++  if (batteryStop()) return;
+   if (motorUntil && (int32_t)(millis() - motorUntil) >= 0) {
++    kotakStopReason(motorQuiet ? "kemudi web dilepas" : "waktu habis");
+     robot.stop();
+     mode = MODE_IDLE;
+     if (!motorQuiet) Out.println(F("motor berhenti (waktu habis)"));
+@@ -359,9 +376,26 @@
+ }
+ 
+ // ---------------------------------------------------------------- setup & loop
++// Kalibrasi dikunci (permintaan user 20/12): putih = nilai tertinggi dari 3 kali ukur putih 20/12, hitam 3900: tiap robot menyala nilainya dikembalikan ke sini.
++// Kalibrasi baru hanya berlaku sampai robot dimatikan. NVS ditulis hanya kalau isinya berbeda.
++static void lockCalibration() {
++  static const uint16_t MN[12] = {2727, 2294, 1535, 1833, 2161, 1594, 2239, 2876, 2287, 2992, 3388, 2890};
++  static const uint16_t MX[12] = {3900, 3900, 3900, 3900, 3900, 3900, 3900, 3900, 3900, 3900, 3900, 3900};
++  uint16_t mn[12] = {0}, mx[12] = {0};
++  Preferences p;
++  if (!p.begin("lfm", false)) return;
++  if (p.getBytesLength("cmin") == sizeof(mn)) p.getBytes("cmin", mn, sizeof(mn));
++  if (p.getBytesLength("cmax") == sizeof(mx)) p.getBytes("cmax", mx, sizeof(mx));
++  if (memcmp(mn, MN, sizeof(MN)) != 0) p.putBytes("cmin", MN, sizeof(MN));
++  if (memcmp(mx, MX, sizeof(MX)) != 0) p.putBytes("cmax", MX, sizeof(MX));
++  p.end();
++}
++
+ void setup() {
+   Serial.begin(115200);
++  lockCalibration();
+   robot.begin();  // juga memuat kalibrasi dari NVS
++  kotakBegin();
+   loadSettings();
+   applySettings();
+   loadSensorOrder();
+@@ -386,6 +420,7 @@
+     case MODE_MOTOR: stepMotor(); break;
+     default: break;
+   }
++  kotakPoll();
+   uiUpdate();
+   wifiPoll();
+   webPoll();
+--- a/firmware/src/Console.cpp
++++ b/firmware/src/Console.cpp
+@@ -1,6 +1,7 @@
+ // Console.cpp — perintah teks untuk tes per bagian: dari Serial (115200 baud, akhiri dengan Enter) atau dari kotak
+ // konsol halaman web (consoleRun). Ketik help. Urutan tes di robot baru: docs/firmware-uji.md.
+ #include "App.h"
++#include "Kotak.h"
+ #include "Routes.h"
+ #include "SerialCommand.h"
+ 
+@@ -68,6 +69,7 @@
+ static void printHelp() {
+   Out.println(F("--- tes dasar"));
+   Out.println(F("  info | beep <ms> | bat | komp on|off"));
++  Out.println(F("  kotak [konsol | jalan <n> | semua | hapus ya]   kotak hitam: riwayat konsol + rekaman jalan"));
+   Out.println(F("  m <ki> <ka> [ms]   motor -255..255 (+ maju), berhenti sendiri sesudah ms (default 1500, 0 = terus)"));
+   Out.println(F("  stop | lepas       rem / lepas motor (juga menghentikan rute dan ikut garis)"));
+   Out.println(F("  enc [0]            stream encoder, jarak, sudut; enc 0 = reset"));
+@@ -263,6 +265,8 @@
+   } else if (!strcmp(c, "simpan")) {
+     saveSettings();
+     Out.println(F("pengaturan disimpan"));
++  } else if (!strcmp(c, "kotak")) {
++    kotakCommand(argc, argv);
+   } else if (!strcmp(c, "jalan")) {
+     printPid();
+     startFollow();
+--- /dev/null
++++ b/firmware/src/Kotak.h
+@@ -0,0 +1,16 @@
++// Kotak.h — kotak hitam (20/12): catatan robot yang tetap ada sesudah robot mati, di flash (LittleFS, partisi "spiffs").
++//  - /konsol.txt   semua teks konsol (Out), ditambah tiap robot menyala (nomor, sebab menyala ulang, baterai) dan
++//                  tegangan baterai tiap 60 s saat diam. Lebih dari 200 KB: dipindah ke /konsol-lama.txt.
++//  - /jNNNN.bin    tiap kali robot jalan (ikut garis, rute, tes motor, kemudi web): 40 s terakhir, 25 sampel per
++//                  detik (waktu, baterai, posisi, pola, koreksi PID, PWM kiri/kanan, 12 sensor mentah). 20 terakhir disimpan.
++// Flash hanya ditulis saat robot diam (menulis flash menahan prosesor puluhan ms, PID harus tetap 1 kHz). Kalau robot
++// mati di tengah jalan, rekaman jalan itu hilang, tetapi baris "menyala" berikutnya mencatat sebabnya (mis. BROWNOUT).
++// Perintah konsol "kotak ..." mencetak isinya lewat Serial saja (tidak masuk konsol web / log).
++#pragma once
++
++#include "App.h"
++
++void kotakBegin();                     // setup(), sesudah robot.begin()
++void kotakPoll();                      // loop(): rekam sampel saat jalan, simpan saat diam
++void kotakStopReason(const char* why); // alasan berhenti terakhir (stopAll, rute selesai, motor habis waktu)
++void kotakCommand(int argc, char** argv);
+--- /dev/null
++++ b/firmware/src/Kotak.cpp
+@@ -0,0 +1,389 @@
++// Kotak.cpp — kotak hitam, lihat Kotak.h.
++#include "Kotak.h"
++
++#include <LittleFS.h>
++#include <Preferences.h>
++#include <esp_system.h>
++#include <string.h>
++
++namespace {
++constexpr uint32_t SAMPLE_MS = 40;            // 25 sampel per detik
++constexpr uint16_t SAMPLE_COUNT = 1000;       // 40 s terakhir tiap jalan (40 KB RAM)
++constexpr uint8_t RUN_KEEP = 20;              // rekaman jalan yang disimpan
++constexpr uint32_t KONSOL_MAX = 200 * 1024;   // lalu dipindah ke /konsol-lama.txt
++constexpr uint32_t FLUSH_MS = 2000;           // konsol ditulis tiap 2 s saat diam
++constexpr uint32_t BAT_LOG_MS = 60000;        // tegangan baterai tiap 60 s saat diam
++constexpr uint32_t MAGIC = 0x314A464C;        // "LFJ1"
++
++struct Sample {
++  uint32_t t;        // ms sejak mulai jalan
++  uint16_t vbat;     // mV (rata-rata bergerak library), 0 = hanya USB
++  int16_t pos;       // posisi -1000..1000
++  uint16_t pattern;  // bit sensor >= ambang (bit 0 = S1)
++  int16_t corr;      // koreksi PID terakhir
++  int16_t left, right;
++  uint16_t raw[LineFollower::SENSOR_COUNT];  // mentah tersaring, yang dipakai robot
++};
++static_assert(sizeof(Sample) == 40, "ukuran sampel berubah: ubah juga pembaca di laptop");
++
++struct Header {
++  uint32_t magic;
++  uint16_t boot;       // nomor menyala
++  uint8_t kind;        // AppMode saat jalan
++  uint8_t wrapped;     // 1 = lebih dari 40 s, awalnya terpotong
++  uint32_t count;      // jumlah sampel di berkas
++  uint32_t durationMs;
++  uint16_t vbatStart, vbatMin;
++  char why[40];        // alasan berhenti
++};
++
++Sample samples[SAMPLE_COUNT];
++uint16_t head = 0;
++uint32_t total = 0;
++bool ready = false;
++bool running = false;
++uint8_t runKind = MODE_IDLE;
++uint32_t runStart = 0, lastSample = 0, lastFlush = 0, lastBat = 0;
++uint16_t vStart = 0, vMin = 0;
++uint16_t bootNo = 0;
++uint16_t runNo = 0;  // nomor berkas jalan terakhir
++uint32_t savedOut = 0;
++char why[40] = "";
++
++const char* modeName(uint8_t m) {
++  switch (m) {
++    case MODE_FOLLOW: return "ikut garis";
++    case MODE_ROUTE: return "rute";
++    case MODE_MOTOR: return "motor / kemudi web";
++    default: return "lain";
++  }
++}
++
++const char* resetName(esp_reset_reason_t r) {
++  switch (r) {
++    case ESP_RST_POWERON: return "POWERON (saklar, colok USB, tombol EN, atau upload)";
++    case ESP_RST_BROWNOUT: return "BROWNOUT (tegangan turun terlalu rendah)";
++    case ESP_RST_SW: return "SW (restart oleh program / OTA)";
++    case ESP_RST_PANIC: return "PANIC (program crash)";
++    case ESP_RST_INT_WDT:
++    case ESP_RST_TASK_WDT:
++    case ESP_RST_WDT: return "WATCHDOG (program macet)";
++    case ESP_RST_EXT: return "EXT (pin reset)";
++    case ESP_RST_DEEPSLEEP: return "DEEPSLEEP";
++    default: return "tidak diketahui";
++  }
++}
++
++uint16_t fileNo(const char* name) {  // "j0012.bin" atau "/j0012.bin" -> 12, selain itu 0
++  if (*name == '/') name++;
++  if (name[0] != 'j' || strlen(name) != 9 || strcmp(name + 5, ".bin")) return 0;
++  uint16_t n = 0;
++  for (uint8_t i = 1; i < 5; i++) {
++    if (name[i] < '0' || name[i] > '9') return 0;
++    n = (uint16_t)(n * 10 + (name[i] - '0'));
++  }
++  return n;
++}
++
++// nomor berkas jalan terkecil dan terbesar, jumlahnya
++uint8_t scanRuns(uint16_t& lo, uint16_t& hi) {
++  lo = 0xFFFF;
++  hi = 0;
++  uint8_t n = 0;
++  File root = LittleFS.open("/");
++  if (!root) return 0;
++  for (File f = root.openNextFile(); f; f = root.openNextFile()) {
++    const uint16_t k = fileNo(f.name());
++    if (!k) continue;
++    n++;
++    if (k < lo) lo = k;
++    if (k > hi) hi = k;
++  }
++  return n;
++}
++
++void appendText(const char* path, const char* text, size_t len) {
++  File f = LittleFS.open(path, FILE_APPEND);
++  if (!f) return;
++  f.write((const uint8_t*)text, len);
++  f.close();
++}
++
++// Teks konsol baru (Out) ke /konsol.txt. Hanya saat robot diam.
++void flushConsole() {
++  const uint32_t end = Out.total();
++  if (end == savedOut) return;
++  {
++    File f = LittleFS.open("/konsol.txt", "r");
++    const size_t size = f ? f.size() : 0;
++    if (f) f.close();
++    if (size > KONSOL_MAX) {
++      LittleFS.remove("/konsol-lama.txt");
++      LittleFS.rename("/konsol.txt", "/konsol-lama.txt");
++    }
++  }
++  File f = LittleFS.open("/konsol.txt", FILE_APPEND);
++  if (!f) return;
++  uint32_t from = savedOut;
++  if (from < Out.oldest()) {
++    f.printf("\n[... %lu huruf konsol hilang (buffer 4 KB penuh)]\n", (unsigned long)(Out.oldest() - from));
++    from = Out.oldest();
++  }
++  char buf[128];
++  size_t n = 0;
++  for (uint32_t p = from; p < end; p++) {
++    buf[n++] = Out.at(p);
++    if (n == sizeof(buf)) {
++      f.write((const uint8_t*)buf, n);
++      n = 0;
++    }
++  }
++  if (n) f.write((const uint8_t*)buf, n);
++  f.close();
++  savedOut = end;
++}
++
++void startRun(uint8_t kind) {
++  running = true;
++  runKind = kind;
++  runStart = lastSample = millis();
++  head = 0;
++  total = 0;
++  why[0] = 0;
++  vStart = vMin = robot.batteryMillivolts();
++  Out.printf("[kotak] mulai %s, baterai %.2f V\n", modeName(kind), vStart / 1000.0f);
++}
++
++void takeSample() {
++  Sample& s = samples[head];
++  s.t = millis() - runStart;
++  s.vbat = robot.batteryMillivolts();
++  s.pos = (int16_t)robot.position();
++  s.pattern = robot.sensorPattern();
++  s.corr = (int16_t)robot.lastCorrection();
++  s.left = (int16_t)robot.motorLeft();
++  s.right = (int16_t)robot.motorRight();
++  memcpy(s.raw, robot.rawValues(), sizeof(s.raw));
++  if (s.vbat && (vMin == 0 || s.vbat < vMin)) vMin = s.vbat;
++  head = (uint16_t)((head + 1) % SAMPLE_COUNT);
++  total++;
++}
++
++void endRun() {
++  running = false;
++  const uint32_t dur = millis() - runStart;
++  const uint32_t count = total < SAMPLE_COUNT ? total : SAMPLE_COUNT;
++  uint16_t lo, hi;
++  uint8_t have = scanRuns(lo, hi);
++  if (hi > runNo) runNo = hi;
++  runNo = (uint16_t)(runNo % 9999 + 1);
++  char path[24];
++  snprintf(path, sizeof(path), "/j%04u.bin", runNo);
++  File f = LittleFS.open(path, "w");
++  bool ok = false;
++  if (f) {
++    Header h = {};
++    h.magic = MAGIC;
++    h.boot = bootNo;
++    h.kind = runKind;
++    h.wrapped = total > SAMPLE_COUNT;
++    h.count = count;
++    h.durationMs = dur;
++    h.vbatStart = vStart;
++    h.vbatMin = vMin;
++    strlcpy(h.why, why[0] ? why : "-", sizeof(h.why));
++    ok = f.write((const uint8_t*)&h, sizeof(h)) == sizeof(h);
++    const uint16_t first = total < SAMPLE_COUNT ? 0 : head;  // urut waktu
++    for (uint32_t i = 0; ok && i < count; i++)
++      ok = f.write((const uint8_t*)&samples[(first + i) % SAMPLE_COUNT], sizeof(Sample)) == sizeof(Sample);
++    f.close();
++    have++;
++  }
++  // simpan RUN_KEEP terakhir
++  while (ok && have > RUN_KEEP && scanRuns(lo, hi) > RUN_KEEP) {
++    char old[24];
++    snprintf(old, sizeof(old), "/j%04u.bin", lo);
++    if (!LittleFS.remove(old)) break;
++    have--;
++  }
++  Out.printf("[kotak] selesai %s %lu.%01lu s, baterai %.2f -> min %.2f V, alasan: %s, rekaman %s%s\n", modeName(runKind),
++             (unsigned long)(dur / 1000), (unsigned long)(dur % 1000 / 100), vStart / 1000.0f, vMin / 1000.0f,
++             why[0] ? why : "-", path + 1, ok ? "" : " GAGAL DISIMPAN");
++}
++
++// ---- pencetak (Serial saja)
++void printRun(const char* path) {
++  File f = LittleFS.open(path, "r");
++  Header h;
++  if (!f || f.read((uint8_t*)&h, sizeof(h)) != sizeof(h) || h.magic != MAGIC) {
++    Serial.printf("%s: bukan rekaman jalan\n", path);
++    if (f) f.close();
++    return;
++  }
++  h.why[sizeof(h.why) - 1] = 0;
++  Serial.printf("##### %s menyala ke-%u, %s, %lu.%03lu s, baterai %u -> min %u mV, alasan: %s%s\n", path + 1, h.boot,
++                modeName(h.kind), (unsigned long)(h.durationMs / 1000), (unsigned long)(h.durationMs % 1000), h.vbatStart,
++                h.vbatMin, h.why, h.wrapped ? " (hanya 40 s terakhir)" : "");
++  Serial.println(F("t_ms,vbat_mv,posisi,pola,koreksi,pwm_kiri,pwm_kanan,S1,S2,S3,S4,S5,S6,S7,S8,S9,S10,S11,S12"));
++  Sample s;
++  for (uint32_t i = 0; i < h.count && f.read((uint8_t*)&s, sizeof(s)) == sizeof(s); i++) {
++    Serial.printf("%lu,%u,%d,%03X,%d,%d,%d", (unsigned long)s.t, s.vbat, s.pos, s.pattern, s.corr, s.left, s.right);
++    for (uint8_t k = 0; k < LineFollower::SENSOR_COUNT; k++) Serial.printf(",%u", s.raw[k]);
++    Serial.println();
++  }
++  f.close();
++  Serial.println(F("##### akhir"));
++}
++
++void printText(const char* path) {
++  File f = LittleFS.open(path, "r");
++  if (!f) return;
++  Serial.printf("##### %s %u byte\n", path + 1, (unsigned)f.size());
++  uint8_t buf[256];
++  for (int n; (n = f.read(buf, sizeof(buf))) > 0;) Serial.write(buf, n);
++  f.close();
++  Serial.println(F("\n##### akhir"));
++}
++
++void printList() {
++  Serial.printf("kotak hitam: %u KB terpakai dari %u KB, menyala ke-%u\n", (unsigned)(LittleFS.usedBytes() / 1024),
++                (unsigned)(LittleFS.totalBytes() / 1024), bootNo);
++  File root = LittleFS.open("/");
++  for (File f = root.openNextFile(); f; f = root.openNextFile()) {
++    const char* n = f.name();
++    if (*n == '/') n++;
++    if (fileNo(n)) {
++      Header h;
++      if (f.read((uint8_t*)&h, sizeof(h)) == sizeof(h) && h.magic == MAGIC) {
++        h.why[sizeof(h.why) - 1] = 0;
++        Serial.printf("  %s  menyala ke-%u, %s %lu.%01lu s, baterai %u -> min %u mV, %s\n", n, h.boot, modeName(h.kind),
++                      (unsigned long)(h.durationMs / 1000), (unsigned long)(h.durationMs % 1000 / 100), h.vbatStart,
++                      h.vbatMin, h.why);
++        continue;
++      }
++    }
++    Serial.printf("  %s  %u byte\n", n, (unsigned)f.size());
++  }
++}
++}  // namespace
++
++void kotakStopReason(const char* text) {
++  if (running && text && text[0]) strlcpy(why, text, sizeof(why));
++}
++
++void kotakBegin() {
++  Preferences p;
++  if (p.begin("lfm_app", false)) {
++    bootNo = (uint16_t)(p.getUShort("boot", 0) + 1);
++    p.putUShort("boot", bootNo);
++    p.end();
++  }
++  ready = LittleFS.begin(false);
++  if (!ready) {
++    Out.println(F("[kotak] menyiapkan penyimpanan (sekali saja, beberapa detik) ..."));
++    ready = LittleFS.begin(true);
++  }
++  if (!ready) {
++    Out.println(F("[kotak] penyimpanan gagal: kotak hitam mati"));
++    return;
++  }
++  uint16_t lo;
++  scanRuns(lo, runNo);
++  const uint16_t mv = robot.batteryMillivolts();
++  char line[200];
++  const int n = snprintf(line, sizeof(line), "\n===== menyala ke-%u, sebab: %s, baterai %.2f V, kotak %u/%u KB\n", bootNo,
++                         resetName(esp_reset_reason()), mv / 1000.0f, (unsigned)(LittleFS.usedBytes() / 1024),
++                         (unsigned)(LittleFS.totalBytes() / 1024));
++  Out.print(line + 1);  // juga ke konsol (tanpa baris kosong di depan)
++  appendText("/konsol.txt", line, (size_t)n > sizeof(line) - 1 ? sizeof(line) - 1 : (size_t)n);
++  savedOut = Out.total();  // baris tadi sudah ditulis
++  lastFlush = lastBat = millis();
++}
++
++void kotakPoll() {
++  if (!ready) return;
++  const bool move = mode == MODE_FOLLOW || mode == MODE_ROUTE || mode == MODE_MOTOR;
++  if (move) {
++    if (!running || mode != runKind) {
++      if (running) endRun();  // ganti mode tanpa berhenti
++      startRun(mode);
++    }
++    if (millis() - lastSample >= SAMPLE_MS) {
++      lastSample += SAMPLE_MS;
++      if (millis() - lastSample >= SAMPLE_MS) lastSample = millis();  // tertinggal jauh: jangan mengejar
++      takeSample();
++    }
++    return;
++  }
++  if (running) {
++    endRun();
++    flushConsole();
++    lastFlush = millis();
++  }
++  if (mode != MODE_IDLE || appBusy) return;
++  const uint32_t now = millis();
++  if (now - lastBat >= BAT_LOG_MS) {
++    lastBat = now;
++    flushConsole();
++    const uint16_t mv = robot.batteryMillivolts();
++    char line[48];
++    const int n = snprintf(line, sizeof(line), "[%lu s] baterai %.2f V\n", (unsigned long)(now / 1000), mv / 1000.0f);
++    appendText("/konsol.txt", line, (size_t)n);
++  }
++  if (now - lastFlush >= FLUSH_MS) {
++    lastFlush = now;
++    flushConsole();
++  }
++}
++
++void kotakCommand(int argc, char** argv) {
++  if (!ready) {
++    Serial.println(F("kotak hitam mati (penyimpanan gagal)"));
++    return;
++  }
++  if (mode != MODE_IDLE) {
++    Serial.println(F("kotak: hentikan robot dulu"));
++    return;
++  }
++  flushConsole();
++  const char* sub = argc > 1 ? argv[1] : "";
++  if (!sub[0]) {
++    printList();
++  } else if (!strcmp(sub, "konsol")) {
++    printText("/konsol-lama.txt");
++    printText("/konsol.txt");
++  } else if (!strcmp(sub, "jalan") && argc > 2) {
++    char path[24];
++    snprintf(path, sizeof(path), "/j%04u.bin", (unsigned)constrain(atoi(argv[2]), 0, 9999));
++    printRun(path);
++  } else if (!strcmp(sub, "semua")) {
++    printList();
++    printText("/konsol-lama.txt");
++    printText("/konsol.txt");
++    uint16_t lo, hi;
++    if (scanRuns(lo, hi))
++      for (uint16_t k = lo; k <= hi; k++) {
++        char path[24];
++        snprintf(path, sizeof(path), "/j%04u.bin", k);
++        if (LittleFS.exists(path)) printRun(path);
++      }
++    Serial.println(F("##### selesai semua"));
++  } else if (!strcmp(sub, "hapus") && argc > 2 && !strcmp(argv[2], "ya")) {
++    File root = LittleFS.open("/");
++    char names[40][16];
++    uint8_t n = 0;
++    for (File f = root.openNextFile(); f && n < 40; f = root.openNextFile()) {
++      const char* nm = f.name();
++      snprintf(names[n++], sizeof(names[0]), "%s%s", *nm == '/' ? "" : "/", nm);
++    }
++    root.close();
++    for (uint8_t i = 0; i < n; i++) LittleFS.remove(names[i]);
++    Serial.printf("kotak: %u berkas dihapus\n", n);
++  } else {
++    Serial.println(F("kotak                 daftar isi"));
++    Serial.println(F("kotak konsol          riwayat konsol (termasuk sebab menyala ulang, baterai tiap 60 s)"));
++    Serial.println(F("kotak jalan <nomor>   rekaman satu jalan (CSV)"));
++    Serial.println(F("kotak semua           semuanya (dipakai skrip ambil data di laptop)"));
++    Serial.println(F("kotak hapus ya        hapus semua isi kotak hitam"));
++  }
++}

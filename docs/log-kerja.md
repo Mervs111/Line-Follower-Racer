@@ -4,6 +4,26 @@ Catatan apa yang dikerjakan tiap hari di repo (oleh user dan Claude Code), diran
 logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi kegiatan tim yang benar-benar terjadi.
 Entri terbaru di atas.
 
+## 21/12/2026
+
+- **Info user: sesudah geser lantai diupload (20/12 malam), "sensornya udah aman sekarang".**
+- **Log konsol web semalam** (ditempel user, disimpan apa adanya di `docs/data-uji/konsol-web-diterima-21-12.txt`; jam tidak tercatat): 3 sesi dipisah 2 kali "robot menyala
+  ulang"; peringatan baterai lemah 20 kali, 6,59-6,79 V (3,30-3,40 V per sel, di bawah batas peringatan 6,8 V). Sesi 1: 10 dari 13 kalibrasi putih gagal "loncat-loncat", lalu
+  menyala ulang **tepat sesudah `jalan`** (dugaan: tegangan turun saat motor mulai, belum terbukti karena sebab menyala ulang tidak dicatat). Sesi 2: 43 perintah kalibrasi, lalu
+  menyala ulang tanpa perintah gerak (sebab tidak diketahui). Sesi 3: 13 kali `jalan`, 5 berhenti "garis hilang 1 s", 2 STOP web, 6 masih jalan saat `jalan` berikutnya dikirim.
+  Riwayat konsol yang lain tidak bisa diambil dari robot: buffer konsol hanya 4 KB di RAM dan hilang tiap menyala ulang / upload; di laptop tidak ada rekaman CSV semalam.
+- **Kotak hitam + pemutus baterai** (permintaan user: data saat baterai lemah robot langsung mati, riwayat konsol, data sensor). `firmware/tambalan/kamis-geser-lantai-kotak-hitam.patch`
+  (menggantikan `kamis-geser-lantai.patch`; dicek: versi Kamis + tambalan = kode yang dibuild), paket `kirim/upload-lama/`, **belum diupload**:
+  - `src/Kotak.cpp`: LittleFS di partisi "spiffs" (1,3 MB). `/konsol.txt` = semua teks konsol + baris tiap menyala (nomor, **sebab menyala ulang** dari `esp_reset_reason()`:
+    POWERON / BROWNOUT / PANIC / WATCHDOG, baterai) + baterai tiap 60 s saat diam. Tiap jalan (ikut garis, rute, tes motor, kemudi web): 40 s terakhir, 25 sampel/s (waktu, baterai,
+    posisi, pola, koreksi PID, PWM kiri/kanan, 12 sensor mentah) di RAM 40 KB, ditulis ke `/jNNNN.bin` begitu robot berhenti (flash tidak ditulis selama jalan), 20 terakhir disimpan.
+    Serial `kotak`, `kotak konsol`, `kotak jalan <n>`, `kotak semua`, `kotak hapus ya` (dicetak lewat Serial saja).
+  - Pemutus baterai dari 19/12: di bawah 6,4 V selama 0,5 s motor mati dan mode berhenti dengan alasan "baterai lemah x V, motor dimatikan", jalan lagi di atas 7,0 V.
+  - `firmware/tools/ambil_kotak.ps1`: ambil semua lewat USB tanpa menyalakan ulang robot, pecah ke `docs/data-uji/kotak-<tanggal_jam>/` (konsol, CSV per jalan, ringkasan),
+    tandai BROWNOUT / PANIC / WATCHDOG. Diuji dengan keluaran contoh dan port palsu (belum dengan robot).
+  - Build `x1` (RAM 34,1%, flash 76,1%) dan `x1_terbaru` (core 4, flash 97,3%) tanpa warning; 10 uji bawaan simulator dan 35 uji jalan hasil 20/12 sama persis. Bagian LittleFS
+    tidak bisa diuji di simulator.
+
 ## 20/12/2026
 
 - **Geser lantai: bacaan sensor menyesuaikan sendiri tanpa kalibrasi ulang** (`firmware/tambalan/kamis-geser-lantai.patch`, dipasang di atas versi Kamis; paket

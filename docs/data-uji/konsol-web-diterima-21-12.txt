@@ -1,0 +1,272 @@
+Salinan konsol halaman web robot yang ditempel user 21/12/2026 pagi ("semalem"). Tanggal dan jam tiap baris tidak tercatat.
+Awal salinan terpotong oleh user. Isi di bawah apa adanya.
+----------------------------------------------------------------------------------------------------
+ama dengan serial USB. Ketik help untuk daftar.
+
+Wi-Fi: hotspot "LFM-X1" (sandi lfmx1234), buka http://192.168.4.1 di laptop
+
+LFM X1 firmware 0.1.0 siap. Kalibrasi: BELUM. Tombol: mati. Ketik help.
+> cal putih 2000 3700
+kalibrasi putih 2000 ms, robot jangan digeser...
+Kalibrasi putih berhasil, disimpan ke NVS (hitam dianggap 3700)
+PERINGATAN: baterai lemah 6.78 V
+> cal 1-6 30000
+sensor S1-6 saja: kalibrasi 30000 ms, geser robot melintasi garis...
+> cal 1-6 30000
+sensor S1-6 saja: kalibrasi 30000 ms, geser robot melintasi garis...
+Kalibrasi S1-S6 berhasil, disimpan ke NVS. Robot bisa jalan.
+> cal putih 2000 3700
+kalibrasi putih 2000 ms, robot jangan digeser...
+Kalibrasi putih GAGAL di S1 (loncat-loncat) S4 (loncat-loncat) S5 (loncat-loncat) S6 (loncat-loncat) S8 (loncat-loncat) S10 (loncat-loncat) S12 (loncat-loncat): robot belum bisa jalan.
+> cal putih 2000 3700
+kalibrasi putih 2000 ms, robot jangan digeser...
+Kalibrasi putih GAGAL di S1 (loncat-loncat) S4 (loncat-loncat) S5 (loncat-loncat) S7 (loncat-loncat) S8 (loncat-loncat) S9 (loncat-loncat) S10 (loncat-loncat) S12 (loncat-loncat): robot belum bisa jalan.
+> cal putih 2000 4095
+kalibrasi putih 2000 ms, robot jangan digeser...
+Kalibrasi putih GAGAL di S4 (loncat-loncat) S5 (loncat-loncat) S8 (loncat-loncat) S10 (loncat-loncat): robot belum bisa jalan.
+> cal putih 2000 4095
+kalibrasi putih 2000 ms, robot jangan digeser...
+> cal putih 2000 4095
+kalibrasi putih 2000 ms, robot jangan digeser...
+Kalibrasi putih GAGAL di S1 (loncat-loncat) S2 (loncat-loncat) S3 (loncat-loncat) S4 (loncat-loncat) S5 (loncat-loncat): robot belum bisa jalan.
+> cal putih 2000 4095
+kalibrasi putih 2000 ms, robot jangan digeser...
+Kalibrasi putih GAGAL di S1 (loncat-loncat) S2 (loncat-loncat) S3 (loncat-loncat) S4 (loncat-loncat) S5 (loncat-loncat) S6 (loncat-loncat) S8 (loncat-loncat) S12 (loncat-loncat): robot belum bisa jalan.
+> cal putih 2000 4095
+kalibrasi putih 2000 ms, robot jangan digeser...
+Kalibrasi putih GAGAL di S1 (loncat-loncat) S2 (loncat-loncat) S4 (loncat-loncat) S5 (loncat-loncat) S6 (loncat-loncat) S7 (loncat-loncat) S8 (loncat-loncat) S12 (loncat-loncat): robot belum bisa jalan.
+> cal putih 2000 4095
+kalibrasi putih 2000 ms, robot jangan digeser...
+> cal putih 2000 4095
+kalibrasi putih 2000 ms, robot jangan digeser...
+Kalibrasi putih GAGAL di S1 (loncat-loncat) S2 (loncat-loncat) S3 (loncat-loncat) S4 (loncat-loncat) S5 (loncat-loncat) S6 (loncat-loncat): robot belum bisa jalan.
+> cal putih 2000 4095
+kalibrasi putih 2000 ms, robot jangan digeser...
+Kalibrasi putih GAGAL di S1 (loncat-loncat) S2 (loncat-loncat) S3 (loncat-loncat) S4 (loncat-loncat) S5 (loncat-loncat) S6 (loncat-loncat) S8 (loncat-loncat) S12 (loncat-loncat): robot belum bisa jalan.
+> cal putih 2000 4095
+kalibrasi putih 2000 ms, robot jangan digeser...
+Kalibrasi putih GAGAL di S2 (loncat-loncat) S5 (loncat-loncat) S6 (loncat-loncat) S8 (loncat-loncat) S12 (loncat-loncat): robot belum bisa jalan.
+> cal putih 2000 4095
+kalibrasi putih 2000 ms, robot jangan digeser...
+Kalibrasi putih GAGAL di S1 (loncat-loncat) S4 (loncat-loncat) S5 (loncat-loncat) S7 (loncat-loncat) S8 (loncat-loncat) S9 (loncat-loncat) S11 (loncat-loncat): robot belum bisa jalan.
+> cal 30000
+kalibrasi 30000 ms, geser robot melintasi garis...
+Kalibrasi berhasil, disimpan ke NVS
+PERINGATAN: baterai lemah 6.79 V
+PERINGATAN: baterai lemah 6.74 V
+> beep 60
+> beep 60
+> beep 60
+> jalan
+kp 0.070  kd 3.5  spd 60  acc 800 mm/s2 (simpan = tulis ke NVS)
+rem cabang: pelan PWM 55
+
+--- robot menyala ulang ---
+Wi-Fi: hotspot "LFM-X1" (sandi lfmx1234), buka http://192.168.4.1 di laptop
+
+LFM X1 firmware 0.1.0 siap. Kalibrasi: ada. Tombol: mati. Ketik help.
+> cal 1-6 30000
+sensor S1-6 saja: kalibrasi 30000 ms, geser robot melintasi garis...
+> cal 1-6 30000
+sensor S1-6 saja: kalibrasi 30000 ms, geser robot melintasi garis...
+> cal 1-6 30000
+sensor S1-6 saja: kalibrasi 30000 ms, geser robot melintasi garis...
+Kalibrasi S1-S6 berhasil, disimpan ke NVS. Robot bisa jalan.
+> cal 30000
+kalibrasi 30000 ms, geser robot melintasi garis...
+Kalibrasi berhasil, disimpan ke NVS
+> cal 30000
+kalibrasi 30000 ms, geser robot melintasi garis...
+Kalibrasi berhasil, disimpan ke NVS
+> cal putih 2000 3700
+kalibrasi putih 2000 ms, robot jangan digeser...
+Kalibrasi putih GAGAL di S7 (loncat-loncat) S11 (loncat-loncat): robot belum bisa jalan.
+> cal putih 2000 3700
+kalibrasi putih 2000 ms, robot jangan digeser...
+> cal putih 2000 3700
+kalibrasi putih 2000 ms, robot jangan digeser...
+Kalibrasi putih GAGAL di S11 (terlalu gelap): sensor itu tidak dipakai, robot tetap bisa jalan.
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+Kalibrasi putih S1-S6 berhasil, disimpan ke NVS (hitam dianggap 3700). Bagian lain belum/gagal: S11. Robot bisa jalan.
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+Kalibrasi putih S1-S6 berhasil, disimpan ke NVS (hitam dianggap 3700). Bagian lain belum/gagal: S11. Robot bisa jalan.
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+Kalibrasi putih S1-S6 berhasil, disimpan ke NVS (hitam dianggap 3700). Bagian lain belum/gagal: S11. Robot bisa jalan.
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+Kalibrasi putih S1-S6 berhasil, disimpan ke NVS (hitam dianggap 3700). Bagian lain belum/gagal: S11. Robot bisa jalan.
+bisa jalan.
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+Kalibrasi putih S1-S6 berhasil, disimpan ke NVS (hitam dianggap 3700). Bagian lain belum/gagal: S11. Robot bisa jalan.
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+Kalibrasi putih S1-S6 berhasil, disimpan ke NVS (hitam dianggap 3700). Bagian lain belum/gagal: S11. Robot bisa jalan.
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+Kalibrasi putih S1-S6 berhasil, disimpan ke NVS (hitam dianggap 3700). Bagian lain belum/gagal: S11. Robot bisa jalan.
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+Kalibrasi putih S1-S6 berhasil, disimpan ke NVS (hitam dianggap 3700). Bagian lain belum/gagal: S11. Robot bisa jalan.
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+Kalibrasi putih S1-S6 GAGAL di S1 (loncat-loncat) S2 (loncat-loncat) S3 (loncat-loncat) S4 (loncat-loncat) S5 (loncat-loncat) S6 (loncat-loncat). Bagian lain belum/gagal: S11. Robot belum bisa jalan.
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+Kalibrasi putih S1-S6 berhasil, disimpan ke NVS (hitam dianggap 3700). Bagian lain belum/gagal: S11. Robot bisa jalan.
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+> cal putih 1-6 2000 3700
+sensor S1-6 saja: kalibrasi putih 2000 ms, robot jangan digeser...
+Kalibrasi putih S1-S6 berhasil, disimpan ke NVS (hitam dianggap 3700). Bagian lain belum/gagal: S11. Robot bisa jalan.
+
+--- robot menyala ulang ---
+Wi-Fi: hotspot "LFM-X1" (sandi lfmx1234), buka http://192.168.4.1 di laptop
+
+LFM X1 firmware 0.1.0 siap. Kalibrasi: ada. Tombol: mati. Ketik help.
+> beep 60
+> beep 60
+> beep 60
+> jalan
+kp 0.070  kd 3.5  spd 60  acc 800 mm/s2 (simpan = tulis ke NVS)
+rem cabang: pelan PWM 55
+stop (garis hilang 1 s)
+PERINGATAN: baterai lemah 6.72 V
+> beep 60
+> beep 60
+> beep 60
+> beep 60
+> beep 60
+> jalan
+kp 0.070  kd 3.5  spd 60  acc 800 mm/s2 (simpan = tulis ke NVS)
+rem cabang: pelan PWM 55
+stop (garis hilang 1 s)
+PERINGATAN: baterai lemah 6.64 V
+> beep 60
+> beep 60
+PERINGATAN: baterai lemah 6.79 V
+> beep 60
+> jalan
+kp 0.070  kd 3.5  spd 60  acc 800 mm/s2 (simpan = tulis ke NVS)
+rem cabang: pelan PWM 55
+> beep 60
+stop (garis hilang 1 s)
+PERINGATAN: baterai lemah 6.79 V
+> beep 60
+> beep 60
+> beep 60
+> jalan
+kp 0.070  kd 3.5  spd 60  acc 800 mm/s2 (simpan = tulis ke NVS)
+rem cabang: pelan PWM 55
+stop (web)
+PERINGATAN: baterai lemah 6.76 V
+PERINGATAN: baterai lemah 6.77 V
+PERINGATAN: baterai lemah 6.74 V
+PERINGATAN: baterai lemah 6.74 V
+PERINGATAN: baterai lemah 6.77 V
+> beep 60
+> beep 60
+> beep 60
+> beep 60
+> jalan
+kp 0.070  kd 3.5  spd 60  acc 800 mm/s2 (simpan = tulis ke NVS)
+rem cabang: pelan PWM 55
+stop (web)
+PERINGATAN: baterai lemah 6.69 V
+PERINGATAN: baterai lemah 6.71 V
+PERINGATAN: baterai lemah 6.76 V
+> beep 60
+> beep 60
+> beep 60
+PERINGATAN: baterai lemah 6.74 V
+> jalan
+kp 0.070  kd 3.5  spd 60  acc 800 mm/s2 (simpan = tulis ke NVS)
+rem cabang: pelan PWM 55
+stop (garis hilang 1 s)
+PERINGATAN: baterai lemah 6.69 V
+PERINGATAN: baterai lemah 6.72 V
+PERINGATAN: baterai lemah 6.74 V
+> beep 60
+> beep 60
+> jalan
+kp 0.070  kd 3.5  spd 60  acc 800 mm/s2 (simpan = tulis ke NVS)
+rem cabang: pelan PWM 55
+> beep 60
+> beep 60
+> beep 60
+> beep 60
+> jalan
+kp 0.070  kd 3.5  spd 60  acc 800 mm/s2 (simpan = tulis ke NVS)
+rem cabang: pelan PWM 55
+> beep 60
+> jalan
+kp 0.070  kd 3.5  spd 60  acc 800 mm/s2 (simpan = tulis ke NVS)
+rem cabang: pelan PWM 55
+> beep 60
+> beep 60
+> beep 60
+> jalan
+kp 0.070  kd 3.5  spd 60  acc 800 mm/s2 (simpan = tulis ke NVS)
+rem cabang: pelan PWM 55
+> beep 60
+> jalan
+kp 0.070  kd 3.5  spd 60  acc 800 mm/s2 (simpan = tulis ke NVS)
+rem cabang: pelan PWM 55
+> beep 60
+> jalan
+kp 0.070  kd 3.5  spd 60  acc 800 mm/s2 (simpan = tulis ke NVS)
+rem cabang: pelan PWM 55
+> jalan
+kp 0.070  kd 3.5  spd 60  acc 800 mm/s2 (simpan = tulis ke NVS)
+rem cabang: pelan PWM 55
+stop (garis hilang 1 s)
+PERINGATAN: baterai lemah 6.59 V
