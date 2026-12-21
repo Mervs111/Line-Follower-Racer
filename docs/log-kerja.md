@@ -4,6 +4,12 @@ Catatan apa yang dikerjakan tiap hari di repo (oleh user dan Claude Code), diran
 logbook utama (`docs/logbook/logbook-utama.md`); logbook itu tetap hanya diisi kegiatan tim yang benar-benar terjadi.
 Entri terbaru di atas.
 
+## 22/12/2026
+
+- **Sinkronisasi isi & pemadatan susunan PPT Presentasi Akhir Canva `DAHd57qvFCQ` (Antigravity, ±00.12)**:
+  - Memperbarui 10 slide secara *native* (tetap 100% bisa diedit langsung di Canva, tanpa menambah slide baru) agar selaras dengan Laporan Akhir Google Docs dengan bahasa yang ringkas dan jelas memisahkan **yang berhasil vs yang gagal**: Sampul (`21 Desember 2026`), Reverse Engineering & Spesifikasi (`270 g` hasil timbang asli), Rancangan Mekanik (`270 g`, selisih `−80 g`, Evaluasi pusat massa), Hasil Uji Robot (`12/12` berhenti 352–419 ms, `5/6` *path planning*, 34 rekaman, error berhenti `±18–22 mm`, kotak penyebab gagal), Status Sasaran (**5 LULUS / 4 GAGAL / 1 BELUM TERBUKTI**), WBS & Anggaran (`100%`, pengadaan oleh departemen LULUS mengacu RAB Rp937.390), Analisis Bahaya (proteksi baterai `6,4 V` `Terpasang`), dan Kesimpulan 2 kolom (**Yang berhasil (5 LULUS)** vs **Yang gagal & solusi ke depan**).
+  - Memadatkan alur presentasi sesuai Opsi A pilihan user: presentasi inti menjadi **18 slide + Slide 19 TERIMAKASIH**, sedangkan 11 slide teknis (Flowchart, Spesifikasi Lengkap, Perhitungan Kecepatan/PWM/Daya, Detail Kendala & Debug Sensor 16/12, dan Tabel WBS 1/2–2/2) dipindah ke belakang slide penutup sebagai cadangan Q&A (`Slide 20–30`) sebelum Lampiran RAB (`Slide 31–33`). Seluruh nomor halaman di pojok kanan bawah (`8–18` dan `20–30`) serta rujukan silang (`slide 12` → `slide 22`) sudah dirapikan dan disimpan permanen di Canva.
+
 ## 21/12/2026
 
 - **Penyeragaman font & ukuran huruf seluruh Laporan Akhir Google Docs (Antigravity, ±23.48)**:

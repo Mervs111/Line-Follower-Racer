@@ -1,6 +1,6 @@
 # Handover singkat untuk Antigravity
 
-**Terakhir diperbarui: Senin 21/12/2026 ±23.48 WIB** (Antigravity).
+**Terakhir diperbarui: Selasa 22/12/2026 ±00.12 WIB** (Antigravity).
 
 Dokumen hidup: Claude Code memperbaruinya tiap selesai satu pekerjaan, supaya user bisa pindah ke Antigravity kapan saja
 (permintaan user 21/12, kalau limit Claude habis). Antigravity: baca file ini dulu, lalu `CLAUDE.md` (memori proyek), lalu
@@ -8,9 +8,12 @@ entri teratas `docs/log-kerja.md`. Kalau Antigravity mengerjakan sesuatu, perbar
 
 ## Status terakhir (baca ini dulu)
 
-### MULAI DI SINI (ringkas, 21/12 ±23.05)
+### MULAI DI SINI (ringkas, 22/12 ±00.12)
 
 **Keadaan sekarang**
+- **PPT Presentasi Akhir Canva (`DAHd57qvFCQ`) SUDAH SELESAI DISINKRONKAN & DIPADATKAN (Opsi A, 100% bisa diedit langsung di Canva):**
+  - 10 slide utama diselaraskan penuh dengan Laporan Akhir Google Docs (bahasa mahasiswa yang ringkas, menonjolkan **5 LULUS / 4 GAGAL / 1 BELUM TERBUKTI**, massa timbang asli **270 g**, hasil uji 21/12 `12/12` berhenti 352–419 ms & `5/6` path planning, pengadaan oleh departemen < Rp1 juta, WBS `100%`, pemutus baterai `6,4 V` terpasang, dan slide kesimpulan dua kolom **Yang berhasil vs Yang gagal & solusi ke depan**).
+  - Susunan slide dipadatkan menjadi **18 slide presentasi utama + Slide 19 TERIMAKASIH**; 11 slide teknis (`Flowchart`, `Spesifikasi Lengkap`, `Perhitungan Torsi/PWM/Daya`, `Kendala PCB & Debug Sensor 16/12`, `Tabel WBS 1/2–2/2`) dipindah ke belakang sebagai cadangan Q&A (`Slide 20–30`) sebelum Lampiran RAB (`Slide 31–33`), seluruh nomor halaman (`8–18` dan `20–30`) serta rujukan silang (`slide 12` → `slide 22`) sudah dirapikan. Jumlah total tetap 33 slide (0 slide baru ditambah).
 - Robot: paket `kirim/upload-lama/` (Kamis + `firmware/tambalan/kamis-geser-lantai-kotak-hitam.patch`), kalibrasi terkunci, *data logger*, berhenti 350 ms
   sesudah garis hilang, pemutus baterai 6,4 V, perintah `rekam`. **Berat timbang aktual robot = 270 g** (dikonfirmasi user 21/12, 80 g di bawah batas 350 g; menggantikan perkiraan CAD ±315 g). USB biasanya **COM7**. Upload: tahan BOOT, flash 40 MHz. MUX_S2 kadang kembar: **user minta diabaikan**, jangan diungkit lagi tanpa bukti baru.
 - **Laporan Akhir Google Doc (`1jJWna7Vc0ub0q4MTs9M4CJD_HfcoXtCYEEGHKtOeSAA`) SUDAH DIREVISI SESUAI SEMUA 13 KOMENTAR USER & MASUKAN DOSEN:**
@@ -42,6 +45,9 @@ entri teratas `docs/log-kerja.md`. Kalau Antigravity mengerjakan sesuatu, perbar
 
 ### Riwayat status (terbaru di atas)
 
+- **22/12 ±00.12 (Antigravity): SINKRONISASI & PEMADATAN PPT CANVA (`DAHd57qvFCQ`)**:
+  - Memperbarui 10 slide secara *native* di Canva agar selaras dengan Laporan Akhir Google Docs (tanggal 21/12, massa timbang `270 g`, evaluasi pusat massa, hasil uji 21/12 `12/12` berhenti 352–419 ms & `5/6` path planning, tabel Status Sasaran **5 LULUS / 4 GAGAL / 1 BELUM TERBUKTI**, WBS `100%` + pengadaan departemen LULUS, Analisis Bahaya baterai `Terpasang`, dan Kesimpulan 2 kolom **Yang berhasil vs Yang gagal & solusi ke depan**).
+  - Memadatkan alur presentasi sesuai Opsi A pilihan user: presentasi utama jadi **18 slide + Slide 19 TERIMAKASIH**, sementara 11 slide teknis dipindah ke belakang sebagai cadangan Q&A (`Slide 20–30`) sebelum Lampiran RAB (`31–33`), lengkap dengan penomoran ulang halaman `8–18` & `20–30` serta perbaikan rujukan `slide 12` → `slide 22`.
 - **±23.48 (Antigravity): PENYERAGAMAN FONT & UKURAN HURUF SELURUH LAPORAN**:
   - Menyeragamkan seluruh *named styles* dan teks Google Doc ke 100% **Times New Roman** hitam polos (`#000000`), menghapus sisa *Roboto Mono* hijau pada `j0011`/`j0026`, menaikkan seluruh isi `NORMAL_TEXT` dari `11 pt` menjadi **`12 pt`**, menetapkan standar `HEADING_1` `14 pt` bold, `HEADING_2–6` `12 pt` bold, keterangan `Gambar/Tabel` `10 pt`, serta menyamakan dua paragraf lampiran `10 pt` menjadi `12 pt` (tabel data tetap `8–9,5 pt` sesuai jumlah kolom).
 - **±23.38 (Antigravity): TAMBAH 3 GRAFIK DATA ASLI 300 DPI (GAMBAR 2.8–2.10), RAPIKAN GAMBAR 2.7 & KESIMPULAN BAB 3**:
