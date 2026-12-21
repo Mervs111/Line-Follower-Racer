@@ -1,6 +1,6 @@
 # Handover singkat untuk Antigravity
 
-**Terakhir diperbarui: Senin 21/12/2026 ±23.20 WIB** (Antigravity).
+**Terakhir diperbarui: Senin 21/12/2026 ±23.38 WIB** (Antigravity).
 
 Dokumen hidup: Claude Code memperbaruinya tiap selesai satu pekerjaan, supaya user bisa pindah ke Antigravity kapan saja
 (permintaan user 21/12, kalau limit Claude habis). Antigravity: baca file ini dulu, lalu `CLAUDE.md` (memori proyek), lalu
@@ -16,6 +16,8 @@ entri teratas `docs/log-kerja.md`. Kalau Antigravity mengerjakan sesuatu, perbar
 - **Laporan Akhir Google Doc (`1jJWna7Vc0ub0q4MTs9M4CJD_HfcoXtCYEEGHKtOeSAA`) SUDAH DIREVISI SESUAI SEMUA 13 KOMENTAR USER & MASUKAN DOSEN:**
   - `RINGKASAN` + `Kata Kunci` dihapus; seluruh 47 sitasi kotak `[1]`–`[24]` bersih; istilah kaku diganti Inggris miring + `Tabel 2.4 Anggaran daya` → `Perkiraan konsumsi daya LFM X1`.
   - **5 Diagram diperjelas resolusi & hurufnya** (≤ 2048 px, 307–450 DPI, huruf ~6,5–8 pt di A4, `docs/diagram-drawio/` + 5 tab `LFM-X1-semua-diagram.drawio`): Gambar 1.1, 1.2, 1.3a, 1.3b, dan Wiring Diagram potret-seimbang (kini **Gambar L.5** setelah Gambar L.4 uji 2D dihapus).
+  - **4 Grafik data asli 300 DPI di 2.2.20 (`docs/data-uji/bahan-lengkap-21-12/skrip/buat_grafik_laporan.py`):** Gambar 2.7 dirapikan (font lebih besar, legenda di atas, sumber `data logger`), plus 3 grafik baru dari rekaman ESP32 21/12: **Gambar 2.8** (batang waktu berhenti 12/12 garis hilang vs 1.000 ms), **Gambar 2.9** (respons kendali PD: posisi garis & PWM motor percobaan terbaik `j0011`), dan **Gambar 2.10** (tegangan baterai 2S pada 34 jalan vs batas 6,4 V).
+  - **Bab 3 Kesimpulan dirapikan jadi 3 paragraf padat** (bukan poin, tanpa trivia log harian 11–17/12) & **Rekomendasi Pengembangan** (8 poin) + **Tabel 2.31** (5 baris lengkap) diselaraskan dengan seluruh penyebab kegagalan.
   - **Penyesuaian 13 komentar user (±23.05):**
     - Hapus frasa "rute terpendek otomatis / blok rute terpendek" di Tujuan.
     - Tabel 2.1, Tabel 2.26, Tabel 2.31, dan Bab III diselaraskan penuh per 21/12: **5 LULUS** (Sasaran 6 error berhenti ±18–22 mm; Sasaran 7 berhenti garis hilang 12/12 dalam 352–419 ms; Sasaran 8 baterai lemah ukur multimeter 3,25–3,31 V/sel berfluktuasi di bawah beban hingga motor nyala-mati menyentuh ambang 6,4 V; Sasaran 9 biaya dibelikan departemen mengacu RAB Rp937.390 di bawah Rp1.000.000; Sasaran 10 dokumentasi logbook pekan 4–16 lengkap, pekan 1–3 pembelajaran awal), **4 GAGAL** (Sasaran 2 kecepatan ±0,08–0,1 m/s akibat pusat massa terlalu berat ke belakang sehingga hidung terangkat; Sasaran 3 keterulangan 12,4%; Sasaran 4 deteksi simpang akibat sensor sensitif & lintasan tidak datar/lurus; Sasaran 5 *path planning* 5/6 di video demo, belum 10 rute penuh), **1 BELUM TERBUKTI** (Sasaran 1 akurasi posisi di kertas milimeter).
@@ -40,6 +42,9 @@ entri teratas `docs/log-kerja.md`. Kalau Antigravity mengerjakan sesuatu, perbar
 
 ### Riwayat status (terbaru di atas)
 
+- **±23.38 (Antigravity): TAMBAH 3 GRAFIK DATA ASLI 300 DPI (GAMBAR 2.8–2.10), RAPIKAN GAMBAR 2.7 & KESIMPULAN BAB 3**:
+  - Membuat `docs/data-uji/bahan-lengkap-21-12/skrip/buat_grafik_laporan.py` menghasilkan 4 grafik 1800 px (300 DPI, ≤ 2048 px bebas blur Google Docs, legenda di atas, tanpa jargon berat RMS/IQR, sumber `data logger`): Gambar 2.7 (3 ulangan `j0008–j0010`), Gambar 2.8 (12/12 waktu berhenti garis hilang vs 1.000 ms), Gambar 2.9 (respons PD posisi garis & PWM motor `j0011`), dan Gambar 2.10 (tegangan baterai 34 jalan vs batas 6,4 V). Seluruhnya sudah dipasang di Google Doc 2.2.20.
+  - Merapikan Bab 3 Kesimpulan menjadi 3 paragraf mengalir (bukan poin, sesuai permintaan user) yang selaras dengan 5 LULUS / 4 GAGAL / 1 BELUM TERBUKTI.
 - **±23.05 (Antigravity): SEMUA 13 KOMENTAR USER DI GOOGLE DOCS SELESAI DISESUAIKAN**:
   - Hapus frasa rute terpendek otomatis/blok rute terpendek di Tujuan; ganti `Tabel 2.4 Anggaran daya` → `Perkiraan konsumsi daya LFM X1`; hapus `Gambar L.4` (Uji 2D) dan nomori ulang Lampiran `L.4`–`L.5`.
   - Selaraskan Tabel 2.1, Tabel 2.2, Tabel 2.26, Tabel 2.31, dan Bab III sesuai pengukuran fisik & klarifikasi user (5 LULUS: error berhenti ±18–22 mm, garis hilang 12/12, baterai lemah 3,25–3,31 V/sel multimeter di bawah beban, biaya dibelikan departemen < Rp1 juta, dokumentasi pekan 4–16 lengkap; 4 GAGAL: kecepatan akibat pusat massa berat ke belakang, keterulangan, deteksi simpang pada lintasan tidak datar, jumlah uji path planning; 1 BELUM TERBUKTI: akurasi posisi kertas milimeter).
