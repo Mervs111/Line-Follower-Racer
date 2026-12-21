@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Generator 3 diagram Draw.io simpel dengan foto komponen asli tertanam (offline-ready)
-plus pratinjau PNG cepat. Pin mengacu pada firmware/lib/LineFollower/src/Pins.h.
+"""Generator 5 diagram Draw.io + pratinjau PNG beresolusi tinggi (<=2048 px, 300+ DPI)
+agar mudah dibaca pada kertas A4 (lebar cetak 15 cm).
+Pin mengacu pada firmware/lib/LineFollower/src/Pins.h.
 """
 import base64
 import html
@@ -9,7 +10,7 @@ import math
 import pathlib
 import re
 import xml.etree.ElementTree as ET
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 OUT_DIR = pathlib.Path(__file__).resolve().parent
 KOMP_DIR = OUT_DIR / "komponen"
@@ -17,33 +18,17 @@ PREV_DIR = OUT_DIR / "pratinjau"
 KOMP_DIR.mkdir(parents=True, exist_ok=True)
 PREV_DIR.mkdir(parents=True, exist_ok=True)
 
-# Clean old files if renamed
-for old in ("2-diagram-blok-sistem.drawio", "3-arsitektur-sistem.drawio"):
-    (OUT_DIR / old).unlink(missing_ok=True)
-for old in ("2-diagram-blok-sistem.png", "2-diagram-blok-sistem.svg",
-            "3-arsitektur-sistem.png", "3-arsitektur-sistem.svg"):
-    (PREV_DIR / old).unlink(missing_ok=True)
-
-# Extract image14 (PCB sensor render) from scratch laporan if not yet present
-SCRATCH_LAP = pathlib.Path(r"C:\Users\revis\.gemini\antigravity\brain\b48c3b53-2b23-4c78-a674-a65005bb65c3\scratch\laporan.md")
-if SCRATCH_LAP.exists() and not (KOMP_DIR / "pcb_sensor.png").exists():
-    src = SCRATCH_LAP.read_text(encoding="utf-8")
-    m = re.search(r"\[image14\]:\s*<data:image/(\w+);base64,([^>]+)>", src)
-    if m:
-        (KOMP_DIR / f"pcb_sensor.{m.group(1)}").write_bytes(base64.b64decode(m.group(2)))
-
-
-# Mode hitam putih (21/12, permintaan user: gaya laporan polos, tanpa warna).
+# Mode hitam putih untuk garis & kotak; foto komponen tetap berwarna.
 HITAM_PUTIH = True
-DAYA = {"#EA580C", "#DC2626", "#D97706"}  # warna lama jalur daya -> garis tebal
+DAYA = {"#EA580C", "#DC2626", "#D97706"}  # jalur daya -> garis tebal
 
 
 def bw_html(value: str) -> str:
     return re.sub(r"color:#[0-9A-Fa-f]{6}", "color:#000000", value) if HITAM_PUTIH else value
 
 
-def load_b64(img_path: pathlib.Path, max_px=300) -> tuple[str, Image.Image]:
-    im = Image.open(img_path).convert("RGBA")  # foto komponen tetap berwarna (user 21/12)
+def load_b64(img_path: pathlib.Path, max_px=480) -> tuple[str, Image.Image]:
+    im = Image.open(img_path).convert("RGBA")
     im.thumbnail((max_px, max_px), Image.LANCZOS)
     buf = io.BytesIO()
     im.save(buf, format="PNG", optimize=True)
@@ -76,54 +61,57 @@ class DrawioDiagram:
         self._next_id += 1
         return cid
 
-    def add_box(self, x, y, w, h, value="", fill="#FFFFFF", stroke="#64748B",
-                font_color="#0F172A", font_size=12, rounded=True, dashed=False,
-                stroke_width=1.5, align="center", valign="middle", bold=False,
-                arc_size=10, spacing_top=6):
+    def add_box(self, x, y, w, h, value="", fill="#FFFFFF", stroke="#000000",
+                font_color="#000000", font_size=16, rounded=False, dashed=False,
+                stroke_width=1.8, align="center", valign="middle", bold=False,
+                arc_size=10, spacing_top=6, shape="rect"):
         if HITAM_PUTIH:
             fill = "none" if fill == "none" else "#FFFFFF"
-            stroke, font_color, rounded, value = "#000000", "#000000", False, bw_html(value)
-            stroke_width = min(stroke_width, 1.3)
+            stroke, font_color, value = "#000000", "#000000", bw_html(value)
+            if shape == "rect":
+                rounded = False
         cid = self._id()
+
+        shape_prefix = {
+            "rect": f"rounded={'1' if rounded else '0'}",
+            "stadium": "rounded=1;arcSize=50",
+            "ellipse": "ellipse;aspect=fixed",
+            "hexagon": "shape=hexagon;perimeter=hexagonPerimeter2;fixedSize=1;size=22",
+            "parallelogram": "shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=18",
+            "diamond": "rhombus",
+            "predefined": "shape=process;backgroundOutline=1;size=0.12",
+            "offpage": "shape=offPageConnector;size=0.35",
+        }[shape]
+
         parts = [
-            f"rounded={'1' if rounded else '0'}", "whiteSpace=wrap", "html=1",
+            shape_prefix, "whiteSpace=wrap", "html=1",
             f"fillColor={fill}", f"strokeColor={stroke}", f"strokeWidth={stroke_width}",
             f"fontColor={font_color}", f"fontSize={font_size}", "fontFamily=Helvetica",
-            f"align={align}", f"verticalAlign={valign}", f"arcSize={arc_size}",
+            f"align={align}", f"verticalAlign={valign}",
             f"spacingTop={spacing_top}", "spacingLeft=6", "spacingRight=6",
         ]
+        if shape == "rect" and rounded:
+            parts.append(f"arcSize={arc_size}")
         if dashed:
-            parts += ["dashed=1", "dashPattern=6 4"]
+            parts += ["dashed=1", "dashPattern=8 5"]
         if bold:
             parts.append("fontStyle=1")
+
         self.cells.append({
             "kind": "box", "id": cid, "x": x, "y": y, "w": w, "h": h,
             "value": value, "style": ";".join(parts) + ";",
             "meta": dict(fill=fill, stroke=stroke, font_color=font_color, font_size=font_size,
                          rounded=rounded, dashed=dashed, stroke_width=stroke_width,
                          align=align, valign=valign, bold=bold, arc_size=arc_size,
-                         spacing_top=spacing_top, shape="rect"),
+                         spacing_top=spacing_top, shape=shape),
         })
         return cid
 
-    def add_ellipse(self, x, y, w, h, value: str, fill="#FFFFFF", stroke="#1E3A5F",
-                    font_color="#0F172A", font_size=22, stroke_width=2.0):
-        if HITAM_PUTIH:
-            fill, stroke, font_color, stroke_width = "#FFFFFF", "#000000", "#000000", 1.3
-        cid = self._id()
-        style = (
-            f"ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor={fill};"
-            f"strokeColor={stroke};strokeWidth={stroke_width};fontColor={font_color};"
-            f"fontSize={font_size};fontFamily=Helvetica;fontStyle=1;"
-        )
-        self.cells.append({
-            "kind": "box", "id": cid, "x": x, "y": y, "w": w, "h": h,
-            "value": value, "style": style,
-            "meta": dict(fill=fill, stroke=stroke, font_color=font_color, font_size=font_size,
-                         stroke_width=stroke_width, align="center", valign="middle",
-                         bold=True, shape="ellipse"),
-        })
-        return cid
+    def add_ellipse(self, x, y, w, h, value: str, fill="#FFFFFF", stroke="#000000",
+                    font_color="#000000", font_size=26, stroke_width=2.0, bold=True):
+        return self.add_box(x, y, w, h, value, fill=fill, stroke=stroke,
+                            font_color=font_color, font_size=font_size,
+                            stroke_width=stroke_width, bold=bold, shape="ellipse")
 
     def add_image(self, x, y, w, h, photo_key: str):
         cid = self._id()
@@ -136,20 +124,20 @@ class DrawioDiagram:
         return cid
 
     def add_photo_card(self, x, y, w, h, photo_key: str, title: str, subtitle: str = "",
-                       fill="#FFFFFF", stroke="#64748B", img_h=None, stroke_width=1.6):
-        """Card box with embedded component photo on top and clean caption below."""
-        self.add_box(x, y, w, h, "", fill=fill, stroke=stroke, stroke_width=stroke_width, rounded=True)
-        ih = img_h if img_h is not None else int(h * 0.56)
+                       fill="#FFFFFF", stroke="#000000", img_h=None, stroke_width=1.8,
+                       title_size=17.5, sub_size=14.5):
+        self.add_box(x, y, w, h, "", fill=fill, stroke=stroke, stroke_width=stroke_width)
+        ih = img_h if img_h is not None else int(h * 0.48)
         self.add_image(x + 10, y + 8, w - 20, ih, photo_key)
-        lbl = f"<b>{title}</b>" + (f"<br><span style='font-size:10.5px;color:#475569'>{subtitle}</span>" if subtitle else "")
+        lbl = f"<b>{title}</b>" + (
+            f"<br><span style='font-size:{sub_size}px;color:#000000'>{subtitle}</span>" if subtitle else ""
+        )
         self.add_text(x + 6, y + ih + 10, w - 12, h - ih - 14, lbl,
-                      font_size=12, font_color="#0F172A", align="center", valign="middle", bg="none")
+                      font_size=title_size, font_color="#000000", align="center", valign="middle", bg="none")
 
-    def add_text(self, x, y, w, h, value: str, font_size=12, font_color="#0F172A",
+    def add_text(self, x, y, w, h, value: str, font_size=16, font_color="#000000",
                  bold=False, align="left", valign="middle", bg="none"):
         if HITAM_PUTIH:
-            if y < 70:  # judul + subjudul tidak digambar: judul ada di caption laporan
-                return None
             font_color, value = "#000000", bw_html(value)
             bg = "none" if bg == "none" else "#FFFFFF"
         cid = self._id()
@@ -166,11 +154,12 @@ class DrawioDiagram:
         })
         return cid
 
-    def add_edge(self, pts, stroke="#1D4ED8", stroke_width=2.0, dashed=False,
+    def add_edge(self, pts, stroke="#1D4ED8", stroke_width=1.8, dashed=False,
                  end_arrow="block", start_arrow="none", label="", label_pos=None,
-                 label_w=160, label_bg="#FFFFFF", label_color=None):
+                 label_w=180, label_bg="#FFFFFF", label_color=None,
+                 label_size=15.5, label_bold=True):
         if HITAM_PUTIH:
-            stroke_width = 2.6 if stroke.upper() in DAYA else 1.4
+            stroke_width = 3.0 if stroke.upper() in DAYA else 1.8
             stroke = label_color = "#000000"
         cid = self._id()
         parts = [
@@ -179,7 +168,7 @@ class DrawioDiagram:
             f"strokeColor={stroke}", f"strokeWidth={stroke_width}", "rounded=0", "html=1",
         ]
         if dashed:
-            parts += ["dashed=1", "dashPattern=6 4"]
+            parts += ["dashed=1", "dashPattern=8 5"]
         self.cells.append({
             "kind": "edge", "id": cid, "pts": pts, "style": ";".join(parts) + ";",
             "meta": dict(stroke=stroke, stroke_width=stroke_width, dashed=dashed,
@@ -187,10 +176,11 @@ class DrawioDiagram:
         })
         if label and label_pos:
             lx, ly = label_pos
-            lh = 17 * (label.count("<br>") + 1) + 4
+            n_lines = label.count("<br>") + 1
+            lh = int(label_size * 1.45 * n_lines + 6)
             self.add_text(lx - label_w / 2, ly - lh / 2, label_w, lh, label,
-                          font_size=10.5, font_color=label_color or stroke,
-                          align="center", valign="middle", bg=label_bg, bold=True)
+                          font_size=label_size, font_color=label_color or stroke,
+                          align="center", valign="middle", bg=label_bg, bold=label_bold)
         return cid
 
     def to_diagram_element(self) -> ET.Element:
@@ -232,285 +222,421 @@ class DrawioDiagram:
 
 
 # ==============================================================================
-# 1. DIAGRAM BLOK KENDALI (SIMPLE & BERSIH)
+# 1. DIAGRAM BLOK KENDALI (GAMBAR 1.1) — HURUF BESAR (~7-8 pt DI A4)
 # ==============================================================================
 def build_kendali_simple() -> DrawioDiagram:
-    d = DrawioDiagram("kendali-simple", "Diagram Blok Kendali", 1180, 500)
-    d.add_text(30, 18, 1120, 30, "Diagram Blok Sistem Kendali Loop Tertutup — LFM X1",
-               font_size=20, bold=True)
-    d.add_text(30, 48, 1120, 20, "Kendali PD 1 kHz di ESP32 · Umpan balik sensor garis (luar) &amp; encoder motor (dalam)",
-               font_size=12, font_color="#475569")
+    d = DrawioDiagram("kendali-simple", "Diagram Blok Kendali", 1060, 520)
 
-    # Forward path (y center = 225)
-    d.add_box(30, 190, 120, 70, "<b>Setpoint</b><br><span style='font-size:11px;color:#475569'>Garis tengah<br>(posisi = 0)</span>",
-              fill="#F8FAFC", stroke="#94A3B8")
-    d.add_ellipse(196, 201, 48, 48, "Σ")
-    d.add_text(174, 192, 22, 18, "+", font_size=14, font_color="#1E3A5F", bold=True, align="center")
-    d.add_text(192, 250, 22, 18, "−", font_size=15, font_color="#1E3A5F", bold=True, align="center")
+    # Forward path (y center = 212)
+    d.add_box(16, 160, 120, 104,
+              "<b>Setpoint</b><br><span style='font-size:15px'>Garis tengah<br>(posisi = 0)</span>",
+              font_size=18)
+    d.add_ellipse(174, 186, 52, 52, "Σ", font_size=28)
+    d.add_text(156, 170, 22, 22, "+", font_size=19, bold=True, align="center")
+    d.add_text(170, 238, 22, 22, "−", font_size=22, bold=True, align="center")
 
-    d.add_box(292, 180, 180, 90,
-              "<b>Kontroler PD (ESP32)</b><br><span style='font-size:11px;color:#DBEAFE'>u = Kp·e + Kd·Δe<br>Laju 1 kHz · PWM kiri/kanan</span>",
-              fill="#1E3A5F", stroke="#0F172A", font_color="#FFFFFF")
+    d.add_box(258, 152, 188, 120,
+              "<b>Kontroler PD</b><br><span style='font-size:15px'>(ESP32)<br>u = Kp·e + Kd·Δe<br>1 kHz · PWM motor</span>",
+              font_size=18)
 
-    d.add_box(526, 180, 166, 90,
-              "<b>Driver TB6612FNG</b><br><span style='font-size:11px;color:#475569'>2 kanal motor (20 kHz)<br>Kiri &amp; Kanan</span>",
-              fill="#FFFFFF", stroke="#1D4ED8")
+    d.add_box(492, 156, 160, 112,
+              "<b>Driver Motor</b><br><span style='font-size:15px'>TB6612FNG<br>2 kanal (20 kHz)<br>Kiri &amp; Kanan</span>",
+              font_size=18)
 
-    d.add_box(746, 180, 166, 90,
-              "<b>2× Motor N20 + Roda</b><br><span style='font-size:11px;color:#475569'>6 V 500 RPM<br>Ban silikon Ø36 mm</span>",
-              fill="#FFFFFF", stroke="#64748B")
+    d.add_box(690, 156, 156, 112,
+              "<b>2× Motor N20</b><br><span style='font-size:15px'>+ Roda Silikon<br>6 V · 500 RPM<br>Ban Ø36 mm</span>",
+              font_size=18)
 
-    d.add_box(970, 180, 174, 90,
-              "<b>Robot di Lintasan</b><br><span style='font-size:11px;color:#78350F'>Arah &amp; posisi robot<br>mengikuti garis hitam</span>",
-              fill="#FEF3C7", stroke="#D97706", font_color="#78350F")
+    d.add_box(896, 156, 148, 112,
+              "<b>Robot di<br>Lintasan</b><br><span style='font-size:15px'>Arah &amp; posisi<br>ikut garis hitam</span>",
+              font_size=18)
 
-    # Disturbance
-    d.add_box(970, 86, 174, 52, "<b>Gangguan</b><br><span style='font-size:10.5px;color:#475569'>Tikungan, selip, cahaya</span>",
-              fill="#FFFFFF", stroke="#64748B", dashed=True, font_size=11)
+    # Top row: Encoder & Gangguan
+    d.add_box(675, 22, 186, 76,
+              "<b>2× Encoder Motor</b><br><span style='font-size:15px'>Jarak &amp; sudut belok</span>",
+              font_size=17.5)
+    d.add_box(884, 22, 160, 76,
+              "<b>Gangguan</b><br><span style='font-size:15px'>Tikungan, selip,<br>cahaya luar</span>",
+              dashed=True, font_size=17.5)
 
-    # Inner loop: Encoder
-    d.add_box(746, 86, 166, 52, "<b>2× Encoder Motor</b><br><span style='font-size:10.5px;color:#065F46'>Jarak &amp; sudut belok</span>",
-              fill="#ECFDF5", stroke="#059669", font_color="#065F46", font_size=11)
+    # Bottom row: Sensor Garis
+    d.add_box(454, 344, 344, 92,
+              "<b>Sensor Garis (12× QRE1113GR + Mux)</b><br>"
+              "<span style='font-size:15px'>ADC1 GPIO36 → Posisi garis (−1000..+1000)</span>",
+              font_size=17.5)
 
-    # Outer loop: Sensor Garis
-    d.add_box(560, 356, 260, 72,
-              "<b>Sensor Garis (12× QRE1113GR + Mux)</b><br><span style='font-size:11px;color:#475569'>ADC1 GPIO36 → Posisi garis (−1000..+1000)</span>",
-              fill="#EFF6FF", stroke="#2563EB")
+    # Forward edges
+    d.add_edge([(136, 212), (174, 212)], label="r", label_pos=(150, 196), label_w=24, label_bg="none", label_size=15.5)
+    d.add_edge([(226, 212), (258, 212)], label="e", label_pos=(242, 194), label_w=24, label_bg="none", label_size=15.5)
+    d.add_edge([(446, 212), (492, 212)], label="PWM", label_pos=(469, 194), label_w=54, label_bg="none", label_size=15)
+    d.add_edge([(652, 212), (690, 212)], label="A/B", label_pos=(671, 194), label_w=42, label_bg="none", label_size=15)
+    d.add_edge([(846, 212), (896, 212)], dashed=True, label="gerak", label_pos=(871, 194), label_w=54, label_bg="none", label_size=14.5)
+    d.add_edge([(970, 98), (970, 156)], dashed=True)
 
-    # Edges
-    d.add_edge([(150, 225), (196, 225)], stroke="#1D4ED8", label="r", label_pos=(172, 210), label_w=24, label_bg="none")
-    d.add_edge([(244, 225), (292, 225)], stroke="#1D4ED8", label="e", label_pos=(268, 210), label_w=24, label_bg="none")
-    d.add_edge([(472, 225), (526, 225)], stroke="#1D4ED8", label="PWM", label_pos=(499, 210), label_w=46, label_bg="none")
-    d.add_edge([(692, 225), (746, 225)], stroke="#1D4ED8", label="A/B", label_pos=(719, 210), label_w=36, label_bg="none")
-    d.add_edge([(912, 225), (970, 225)], stroke="#64748B", dashed=True, label="gerak", label_pos=(941, 210), label_w=46, label_bg="none")
-    d.add_edge([(1057, 138), (1057, 180)], stroke="#64748B", dashed=True)
+    # Inner loop: Encoder -> Kontroler PD
+    d.add_edge([(768, 156), (768, 98)], dashed=True, label="putaran", label_pos=(810, 127), label_w=74, label_bg="none", label_size=15)
+    d.add_edge([(675, 60), (352, 60), (352, 152)],
+               label="Umpan balik encoder (PCNT)", label_pos=(514, 42), label_w=255, label_bg="none", label_size=15.5)
 
-    # Encoder inner loop
-    d.add_edge([(829, 180), (829, 138)], stroke="#64748B", dashed=True, label="putaran", label_pos=(864, 159), label_w=54, label_bg="none")
-    d.add_edge([(746, 112), (382, 112), (382, 180)], stroke="#059669",
-               label="Umpan balik encoder (PCNT)", label_pos=(564, 98), label_w=190, label_bg="none")
-
-    # Sensor outer loop
-    d.add_edge([(1057, 270), (1057, 392), (820, 392)], stroke="#64748B", dashed=True,
-               label="pantulan IR garis", label_pos=(944, 378), label_w=120, label_bg="none")
-    d.add_edge([(560, 392), (220, 392), (220, 249)], stroke="#1D4ED8",
-               label="y = posisi garis terukur", label_pos=(390, 378), label_w=170, label_bg="none")
-
-    # Simple legend
-    d.add_box(30, 448, 1114, 34,
-              "<span style='font-size:11px;color:#334155'>"
-              "<b>———</b> Sinyal listrik &nbsp;&nbsp;|&nbsp;&nbsp; "
-              "<b>- - -</b> Gerak &amp; pantulan fisik &nbsp;&nbsp;|&nbsp;&nbsp; "
-              "e = r − y (error posisi)</span>",
-              fill="#F8FAFC", stroke="#E2E8F0", font_size=11)
-    return d
-
-
-# ==============================================================================
-# 2. ARSITEKTUR SISTEM SIMPLE (DENGAN FOTO KOMPONEN ASLI)
-# ==============================================================================
-def build_arsitektur_simple() -> DrawioDiagram:
-    d = DrawioDiagram("arsitektur-simple", "Arsitektur Sistem (Simple)", 1220, 740)
-    d.add_text(30, 16, 1160, 30, "Arsitektur Sistem — Robot Line Follower LFM X1",
-               font_size=20, bold=True)
-    d.add_text(30, 46, 1160, 20, "Gambaran ringkas komponen utama, alur kendali, komunikasi Wi-Fi/USB, dan catu daya",
-               font_size=12, font_color="#475569")
-
-    # Top: User / Laptop
-    d.add_box(420, 82, 380, 74,
-              "<b>Laptop / HP Pengguna</b><br><span style='font-size:11px;color:#1E40AF'>Halaman Web (192.168.4.1) · Simulator Blockly · Mind+ V2</span>",
-              fill="#EFF6FF", stroke="#2563EB", stroke_width=2.0)
-
-    # Center: ESP32 with photo
-    d.add_photo_card(490, 224, 240, 178, "esp32",
-                     "ESP32 DevKit",
-                     "Kendali PD 1 kHz · Path Planning<br>Wi-Fi LFM-X1 · Data Logger",
-                     fill="#F8FAFC", stroke="#1E3A5F", img_h=96, stroke_width=2.2)
-
-    # Left: PCB Sensor with photo
-    d.add_photo_card(46, 224, 246, 178, "pcb_sensor",
-                     "PCB Sensor Garis",
-                     "12× QRE1113GR + Mux CD74HC4067<br>Membaca posisi garis &amp; simpang",
-                     fill="#FFFFFF", stroke="#0284C7", img_h=96)
-
-    # Right: TB6612 -> Motor N20 with photos
-    d.add_photo_card(824, 224, 170, 178, "tb6612",
-                     "Driver TB6612FNG",
-                     "Penggerak 2 motor<br>PWM 20 kHz",
-                     fill="#FFFFFF", stroke="#059669", img_h=96)
-    d.add_photo_card(1024, 224, 170, 178, "motor",
-                     "2× Motor N20",
-                     "500 RPM + Encoder<br>Ban Ø36 × 19 mm",
-                     fill="#ECFDF5", stroke="#059669", img_h=96)
-
-    # Bottom-left: Indikator (OLED & Buzzer) — simple clean card
-    d.add_box(46, 514, 246, 92,
-              "<b>Tampilan &amp; Indikator</b><br><span style='font-size:11px;color:#475569'>• OLED 0,96\" (I2C)<br>• Buzzer Aktif (alarm &amp; beep)</span>",
-              fill="#F5F3FF", stroke="#7C3AED")
-
-    # Bottom-center & right: Catu Daya with real component photos!
-    d.add_box(366, 480, 828, 198, "<b>Sistem Catu Daya</b>",
-              fill="#FEFCE8", stroke="#EAB308", font_color="#854D0E",
-              align="left", valign="top", spacing_top=8, font_size=12.5)
-    d.add_photo_card(676, 514, 232, 148, "baterai",
-                     "Baterai 2S 18650 (7,4 V)",
-                     "+ BMS 2S 8A &amp; Charger USB-C",
-                     fill="#FFFFFF", stroke="#EA580C", img_h=82)
-    d.add_photo_card(390, 514, 226, 148, "mp1584",
-                     "Buck MP1584 (5 V)",
-                     "Penurun tegangan ke +5 V",
-                     fill="#FFFFFF", stroke="#DC2626", img_h=82)
-    d.add_box(964, 536, 206, 104,
-              "<b>Distribusi Tegangan</b><br><span style='font-size:11px;color:#475569'>"
-              "• <b>7,4 V</b> → Driver Motor<br>"
-              "• <b>+5 V</b> → ESP32 &amp; LED Sensor<br>"
-              "• <b>+3,3 V</b> → Mux, Encoder, OLED</span>",
-              fill="#FFFFFF", stroke="#F59E0B", align="left")
-
-    # Clean Arrows!
-    # Laptop <-> ESP32
-    d.add_edge([(610, 156), (610, 224)], stroke="#2563EB", start_arrow="block", end_arrow="block",
-               label="Wi-Fi Hotspot LFM-X1 / USB-C", label_pos=(610, 190), label_w=210)
-    # Sensor <-> ESP32
-    d.add_edge([(292, 294), (490, 294)], stroke="#0284C7", label="Data 12 sensor (ADC1)", label_pos=(391, 278), label_w=154, label_bg="none")
-    d.add_edge([(490, 336), (292, 336)], stroke="#0284C7", label="Pilih kanal S0–S3", label_pos=(391, 352), label_w=134, label_bg="none")
-    # ESP32 -> TB6612 -> Motor
-    d.add_edge([(730, 313), (824, 313)], stroke="#059669", label="PWM &amp; Arah", label_pos=(777, 296), label_w=84, label_bg="none")
-    d.add_edge([(994, 313), (1024, 313)], stroke="#059669")
-    # Encoder feedback Motor -> ESP32 cleanly over top!
-    d.add_edge([(1109, 224), (1109, 178), (690, 178), (690, 224)], stroke="#059669",
-               label="Umpan balik encoder A/B (ke ESP32)", label_pos=(955, 164), label_w=230, label_bg="none")
-    # ESP32 -> Indikator
-    d.add_edge([(510, 402), (510, 434), (169, 434), (169, 514)], stroke="#7C3AED",
-               label="I2C OLED &amp; Buzzer", label_pos=(320, 420), label_w=130, label_bg="none")
-    # Power chain inside Catu Daya
-    d.add_edge([(676, 588), (616, 588)], stroke="#EA580C", stroke_width=2.2)
-    d.add_edge([(908, 588), (964, 588)], stroke="#EA580C", stroke_width=2.2)
-    # Power connections UP from Catu Daya to ESP32, TB6612, and Sensor!
-    d.add_edge([(880, 514), (880, 402)], stroke="#EA580C", stroke_width=2.2,
-               label="VBAT 7,4 V<br>ke driver motor", label_pos=(950, 446), label_w=110, label_bg="none")
-    d.add_edge([(600, 514), (600, 402)], stroke="#DC2626", stroke_width=2.2,
-               label="+5 V ke ESP32", label_pos=(662, 446), label_w=96, label_bg="none")
+    # Outer loop: Robot -> Sensor -> Σ
+    d.add_edge([(970, 268), (970, 390), (798, 390)], dashed=True,
+               label="pantulan IR garis", label_pos=(884, 368), label_w=155, label_bg="none", label_size=15)
+    d.add_edge([(454, 390), (200, 390), (200, 238)],
+               label="y = posisi garis terukur", label_pos=(328, 368), label_w=215, label_bg="none", label_size=15.5)
 
     # Legend
-    d.add_box(30, 694, 1164, 32,
-              "<span style='font-size:11px;color:#334155'>"
-              "Garis tipis: sinyal data dan kendali &nbsp;&nbsp;|&nbsp;&nbsp; "
-              "Garis tebal: jalur daya (baterai 7,4 V dan +5 V)</span>",
-              fill="#F8FAFC", stroke="#E2E8F0", font_size=11)
+    d.add_box(16, 462, 1028, 42,
+              "<span style='font-size:15px'>"
+              "Garis utuh: sinyal listrik &nbsp;&nbsp;|&nbsp;&nbsp; "
+              "Garis putus-putus: gerak &amp; pantulan fisik &nbsp;&nbsp;|&nbsp;&nbsp; "
+              "e = r − y (error posisi)</span>",
+              font_size=15)
     return d
 
 
 # ==============================================================================
-# 3. WIRING DIAGRAM DENGAN FOTO KOMPONEN ASLI (PIN AKURAT Pins.h)
+# 2. ARSITEKTUR SISTEM SIMPLE (GAMBAR 1.2) — HURUF BESAR & FOTO KOMPONEN TAJAM
+# ==============================================================================
+def build_arsitektur_simple() -> DrawioDiagram:
+    d = DrawioDiagram("arsitektur-simple", "Arsitektur Sistem (Simple)", 1046, 826)
+
+    # Top: Laptop / HP
+    d.add_box(246, 18, 520, 86,
+              "<b>Laptop / HP Pengguna</b><br>"
+              "<span style='font-size:15px'>Halaman Web (192.168.4.1) · Simulator Blockly · Mind+ V2</span>",
+              font_size=18.5, stroke_width=2.0)
+
+    # Middle row: 4 photo cards
+    d.add_photo_card(16, 206, 228, 210, "pcb_sensor",
+                     "PCB Sensor Garis",
+                     "12× QRE1113GR + Mux<br>Baca garis &amp; simpang",
+                     img_h=102, title_size=17.5, sub_size=14.5)
+
+    d.add_photo_card(372, 206, 232, 210, "esp32",
+                     "ESP32 DevKit",
+                     "Kendali PD 1 kHz · Rute<br>Wi-Fi · Data Logger",
+                     img_h=102, stroke_width=2.2, title_size=17.5, sub_size=14.5)
+
+    d.add_photo_card(686, 206, 158, 210, "tb6612",
+                     "TB6612FNG",
+                     "Driver 2 motor<br>PWM 20 kHz",
+                     img_h=102, title_size=17.5, sub_size=14.5)
+
+    d.add_photo_card(870, 206, 160, 210, "motor",
+                     "2× Motor N20",
+                     "500 RPM + Enc<br>Ban Ø36 mm",
+                     img_h=102, title_size=17.5, sub_size=14.5)
+
+    # Bottom-left: Indikator
+    d.add_box(16, 546, 228, 140,
+              "<b>Tampilan &amp; Indikator</b><br>"
+              "<span style='font-size:15px'>• OLED 0,96\" (I2C)<br>• Buzzer Aktif<br>&nbsp;&nbsp;(alarm &amp; beep)</span>",
+              font_size=17.5)
+
+    # Bottom-right: Sistem Catu Daya container
+    d.add_box(282, 506, 748, 240, "<b>Sistem Catu Daya</b>",
+              align="left", valign="top", spacing_top=8, font_size=17.5)
+
+    d.add_photo_card(300, 548, 210, 182, "mp1584",
+                     "Buck MP1584",
+                     "Penurun ke +5 V",
+                     img_h=96, title_size=17, sub_size=14.5)
+
+    d.add_photo_card(544, 548, 218, 182, "baterai",
+                     "Baterai 2S 18650",
+                     "7,4 V + BMS 2S 8A<br>&amp; Charger USB-C",
+                     img_h=86, title_size=17, sub_size=14)
+
+    d.add_box(792, 554, 224, 170,
+              "<b>Distribusi Tegangan</b><br><span style='font-size:14px'>"
+              "• 7,4 V → Driver Motor<br>"
+              "• +5 V → ESP32 &amp; Sensor<br>"
+              "• +3,3 V → Mux, Encoder,<br>&nbsp;&nbsp;dan OLED</span>",
+              align="left", font_size=16.5)
+
+    # Arrows (ZERO CROSSINGS, ZERO BOX COLLISIONS!)
+    # Laptop <-> ESP32
+    d.add_edge([(446, 104), (446, 206)], start_arrow="block", end_arrow="block",
+               label="Wi-Fi Hotspot LFM-X1<br>atau USB-C", label_pos=(334, 152), label_w=198, label_bg="none", label_size=14.5)
+
+    # Encoder feedback Motor -> ESP32 cleanly over top-right
+    d.add_edge([(950, 206), (950, 156), (562, 156), (562, 206)],
+               label="Umpan balik encoder A/B (ke ESP32)", label_pos=(780, 136), label_w=295, label_bg="none", label_size=15)
+
+    # Sensor <-> ESP32 (wide 128 px gap)
+    d.add_edge([(244, 286), (372, 286)],
+               label="Data 12 sensor<br>(ADC1)", label_pos=(308, 256), label_w=122, label_bg="none", label_size=14)
+    d.add_edge([(372, 344), (244, 344)],
+               label="Pilih kanal<br>S0–S3", label_pos=(308, 374), label_w=116, label_bg="none", label_size=14)
+
+    # ESP32 -> TB6612 -> Motor
+    d.add_edge([(604, 312), (686, 312)],
+               label="PWM &amp;<br>Arah", label_pos=(645, 282), label_w=76, label_bg="none", label_size=14.5)
+    d.add_edge([(844, 312), (870, 312)])
+
+    # ESP32 -> Indikator (leaves ESP32 bottom at x=410, routes cleanly BELOW PCB Sensor!)
+    d.add_edge([(406, 416), (406, 460), (130, 460), (130, 546)],
+               label="I2C OLED &amp; Buzzer", label_pos=(264, 442), label_w=172, label_bg="none", label_size=14.5)
+
+    # Power arrows inside Catu Daya (thick)
+    d.add_edge([(544, 639), (510, 639)], stroke="#EA580C")
+    d.add_edge([(762, 639), (792, 639)], stroke="#EA580C")
+
+    # Power UP: Buck +5V -> ESP32 (x=488, cleanly RIGHT of 'Sistem Catu Daya' title!), Baterai -> TB6612
+    d.add_edge([(488, 548), (488, 416)], stroke="#DC2626",
+               label="+5 V ke ESP32", label_pos=(560, 466), label_w=128, label_bg="none", label_size=14.5)
+    d.add_edge([(732, 548), (732, 416)], stroke="#EA580C",
+               label="VBAT 7,4 V<br>ke driver motor", label_pos=(808, 464), label_w=136, label_bg="none", label_size=14.5)
+
+    # Legend
+    d.add_box(16, 766, 1014, 42,
+              "<span style='font-size:15px'>"
+              "Garis tipis: sinyal data &amp; kendali &nbsp;&nbsp;|&nbsp;&nbsp; "
+              "Garis tebal: jalur daya (baterai 7,4 V &amp; +5 V)</span>",
+              font_size=15)
+    return d
+
+
+# ==============================================================================
+# 3. WIRING DIAGRAM DENGAN FOTO KOMPONEN (GAMBAR L.6) — PORTRAIT-BALANCED!
+#    Mengisi 15 x 16,9 cm di halaman A4 -> huruf 2x lebih besar (>6.5-7.5 pt)
 # ==============================================================================
 def build_wiring_foto() -> DrawioDiagram:
-    d = DrawioDiagram("wiring-foto", "Wiring Diagram (Foto Komponen)", 1360, 820)
-    d.add_text(30, 16, 1300, 30, "Wiring Diagram — Robot Line Follower LFM X1",
-               font_size=20, bold=True)
-    d.add_text(30, 46, 1300, 20, "Sambungan pin aktual sesuai PCB Utama Tanpa PTH &amp; Pins.h (semua GND terhubung bersama)",
-               font_size=12, font_color="#475569")
+    d = DrawioDiagram("wiring-foto", "Wiring Diagram (Foto Komponen)", 1044, 1172)
 
-    # CENTER: ESP32 DevKit photo card (large, focal point!)
-    d.add_photo_card(520, 250, 300, 224, "esp32",
-                     "ESP32 DevKit (30 Pin)",
-                     "ADC1: GPIO36 (Sensor), GPIO39 (Baterai)<br>VIN (+5 V) · 3V3 Out · GND",
-                     fill="#F8FAFC", stroke="#1E3A5F", img_h=136, stroke_width=2.5)
-
-    # TOP-LEFT: PCB Sensor Garis (photo)
-    d.add_photo_card(36, 94, 276, 198, "pcb_sensor",
+    # TIER 1 (TOP): PCB Sensor & Driver TB6612
+    d.add_photo_card(18, 18, 424, 214, "pcb_sensor",
                      "PCB Sensor Garis (J1 JST 8 Pin)",
                      "12× QRE1113GR + Mux CD74HC4067<br>1:+5V · 2:3V3 · 3:GND · 4-7:S3-S0 · 8:SIG",
-                     fill="#FFFFFF", stroke="#0284C7", img_h=112)
+                     img_h=102, title_size=17.5, sub_size=14.5)
 
-    # BOTTOM-LEFT: Baterai 2S + BMS + Saklar (photo) & MP1584 (photo)
-    d.add_photo_card(36, 520, 236, 186, "baterai",
-                     "Baterai 2S 18650 (7,4 V)",
-                     "+ BMS 2S 8A · Charger USB-C<br>+ Saklar Utama ON/OFF",
-                     fill="#FEFCE8", stroke="#EA580C", img_h=100)
-    d.add_photo_card(322, 520, 212, 186, "mp1584",
-                     "Buck MP1584 (5 V Tetap)",
-                     "IN+ ← VBAT · OUT+ → +5 V<br>(lewat dioda 1N5819)",
-                     fill="#FEF2F2", stroke="#DC2626", img_h=100)
-
-    # Pembagi Tegangan (compact box between Baterai & ESP32)
-    d.add_box(194, 344, 174, 72,
-              "<b>Pembagi Baterai</b><br><span style='font-size:10.5px;color:#475569'>100 kΩ / 10 kΩ + 100 nF<br>VBAT → ADC GPIO39</span>",
-              fill="#FFFBEB", stroke="#D97706")
-
-    # TOP-RIGHT: Driver TB6612FNG (photo)
-    d.add_photo_card(1036, 94, 286, 198, "tb6612",
+    d.add_photo_card(580, 18, 426, 214, "tb6612",
                      "Driver Motor TB6612FNG",
                      "VM ← VBAT (7,4 V) · VCC ← 3,3 V<br>STBY: GPIO16 · AO1/2 (Kiri) · BO1/2 (Kanan)",
-                     fill="#FFFFFF", stroke="#059669", img_h=112)
+                     img_h=102, title_size=17.5, sub_size=14.5)
 
-    # BOTTOM-RIGHT: Motor N20 + Encoder (photo)
-    d.add_photo_card(1036, 470, 286, 206, "motor",
-                     "2× Motor N20 + Encoder (J2 &amp; J3)",
-                     "Kabel Motor: M+/M− ke AO1/2 &amp; BO1/2<br>Encoder: VCC 3,3 V · GND · Kanal A &amp; B",
-                     fill="#ECFDF5", stroke="#059669", img_h=116)
+    # TIER 2 (MIDDLE): Pembagi Baterai, ESP32 DevKit, 2x Motor N20
+    d.add_box(18, 504, 214, 126,
+              "<b>Pembagi Baterai</b><br><span style='font-size:14.5px'>"
+              "100 kΩ / 10 kΩ<br>+ 100 nF<br>VBAT → GPIO39</span>",
+              font_size=17.5)
 
-    # BOTTOM-CENTER: OLED & Buzzer
-    d.add_box(588, 566, 166, 74,
-              "<b>OLED 0,96\" I2C</b><br><span style='font-size:10.5px;color:#475569'>SDA: GPIO21 · SCL: GPIO22<br>VCC: 3,3 V · GND</span>",
-              fill="#F5F3FF", stroke="#7C3AED")
-    d.add_box(782, 566, 166, 74,
-              "<b>Buzzer Aktif</b><br><span style='font-size:10.5px;color:#475569'>Basis S8050: GPIO12<br>+ Pull-down 10 kΩ</span>",
-              fill="#F5F3FF", stroke="#7C3AED")
+    d.add_photo_card(352, 434, 336, 250, "esp32",
+                     "ESP32 DevKit (30 Pin)",
+                     "ADC1: GPIO36 (Sensor), GPIO39 (Baterai)<br>VIN (+5 V) · 3V3 Out · GND",
+                     img_h=136, stroke_width=2.3, title_size=18, sub_size=14.5)
 
-    # ================= CLEAN COLORED WIRES =================
-    # 1. PCB Sensor <-> ESP32
-    d.add_edge([(312, 168), (584, 168), (584, 250)], stroke="#0284C7", stroke_width=2.2,
-               label="MUX_SIG → GPIO36 (ADC1)", label_pos=(460, 152), label_w=172, label_bg="#FFFFFF")
-    d.add_edge([(554, 250), (554, 214), (312, 214)], stroke="#2563EB", stroke_width=2.2,
-               label="S0:26 · S1:25 · S2:33 · S3:32", label_pos=(432, 200), label_w=180, label_bg="#FFFFFF")
+    d.add_photo_card(766, 444, 240, 240, "motor",
+                     "2× Motor N20 + Encoder",
+                     "Motor: M+/M− ← AO1/2, BO1/2<br>Enc: 3,3 V · GND · Kanal A &amp; B",
+                     img_h=120, title_size=17, sub_size=13.5)
 
-    # 2. Baterai -> MP1584 -> ESP32 VIN & PCB Sensor (+5V)
-    d.add_edge([(272, 613), (322, 613)], stroke="#EA580C", stroke_width=2.6,
-               label="VBAT", label_pos=(297, 598), label_w=42, label_bg="none")
-    # VBAT -> Pembagi Baterai -> ESP32 GPIO39
-    d.add_edge([(154, 520), (154, 380), (194, 380)], stroke="#EA580C", stroke_width=2.2,
-               label="VBAT", label_pos=(126, 456), label_w=46, label_bg="none")
-    d.add_edge([(368, 380), (520, 380)], stroke="#D97706", stroke_width=2.2,
-               label="VBAT_SENSE → GPIO39", label_pos=(444, 364), label_w=148, label_bg="#FFFFFF")
-    # MP1584 (+5V) -> ESP32 VIN & PCB Sensor (+5V)
-    d.add_edge([(428, 520), (428, 444), (520, 444)], stroke="#DC2626", stroke_width=2.6,
-               label="+5 V → ESP32 VIN", label_pos=(486, 496), label_w=108, label_bg="none")
-    d.add_edge([(520, 280), (312, 280)], stroke="#DC2626", stroke_width=2.2,
-               label="+5 V &amp; 3,3 V → Sensor", label_pos=(416, 298), label_w=150, label_bg="none")
-    # VBAT (7,4V) -> TB6612 VM cleanly along bottom & right edge!
-    d.add_edge([(154, 706), (154, 738), (1340, 738), (1340, 193), (1322, 193)], stroke="#EA580C", stroke_width=2.6,
-               label="VBAT (6,4–8,4 V) → VM Driver Motor TB6612FNG", label_pos=(740, 726), label_w=310, label_bg="#FFFFFF")
+    # TIER 3 (BOTTOM): Baterai, Buck MP1584, OLED, Buzzer
+    d.add_photo_card(18, 824, 232, 230, "baterai",
+                     "Baterai 2S 18650 (7,4 V)",
+                     "+ BMS 2S 8A · USB-C<br>+ Saklar Utama ON/OFF",
+                     img_h=112, title_size=17, sub_size=14.5)
 
-    # 3. ESP32 -> TB6612FNG (Kanal A, Kanal B, STBY)
-    d.add_edge([(740, 250), (740, 146), (1036, 146)], stroke="#059669", stroke_width=2.2,
-               label="Kanal A (Kiri): PWMA 15 · AIN1 4 · AIN2 2", label_pos=(886, 130), label_w=246, label_bg="#FFFFFF")
-    d.add_edge([(774, 250), (774, 192), (1036, 192)], stroke="#059669", stroke_width=2.2,
-               label="Kanal B (Kanan): PWMB 18 · BIN1 17 · BIN2 5", label_pos=(902, 176), label_w=256, label_bg="#FFFFFF")
-    d.add_edge([(806, 250), (806, 236), (1036, 236)], stroke="#0F766E", stroke_width=2.0,
-               label="STBY → GPIO16", label_pos=(920, 222), label_w=114, label_bg="#FFFFFF")
+    d.add_photo_card(314, 824, 224, 230, "mp1584",
+                     "Buck MP1584 (5 V)",
+                     "IN+ ← VBAT · OUT+ → +5 V<br>(lewat dioda 1N5819)",
+                     img_h=112, title_size=17, sub_size=14)
 
-    # 4. TB6612 -> Motors (AO1/2, BO1/2)
-    d.add_edge([(1179, 292), (1179, 470)], stroke="#EA580C", stroke_width=2.6,
-               label="AO1/2 (Motor Kiri)<br>BO1/2 (Motor Kanan)", label_pos=(1179, 378), label_w=150, label_bg="#FFFFFF")
+    d.add_box(570, 884, 206, 126,
+              "<b>OLED 0,96\" I2C</b><br><span style='font-size:14.5px'>"
+              "SDA: GPIO21<br>SCL: GPIO22<br>VCC: 3,3 V · GND</span>",
+              font_size=17)
 
-    # 5. Encoders -> ESP32 (PCNT)
-    d.add_edge([(1036, 520), (968, 520), (968, 366), (820, 366)], stroke="#10B981", stroke_width=2.2,
-               label="ENC Kiri: GPIO13, 14<br>ENC Kanan: GPIO23, 19", label_pos=(906, 434), label_w=154, label_bg="#FFFFFF")
+    d.add_box(800, 884, 206, 126,
+              "<b>Buzzer Aktif</b><br><span style='font-size:14.5px'>"
+              "Basis S8050: GPIO12<br>+ Pull-down 10 kΩ<br>VCC: 5 V · GND</span>",
+              font_size=17)
 
-    # 6. ESP32 -> OLED & Buzzer
-    d.add_edge([(670, 474), (670, 566)], stroke="#7C3AED", stroke_width=2.0,
-               label="SDA 21 · SCL 22", label_pos=(618, 520), label_w=104, label_bg="#FFFFFF")
-    d.add_edge([(746, 474), (746, 514), (865, 514), (865, 566)], stroke="#7C3AED", stroke_width=2.0,
-               label="GPIO12", label_pos=(820, 502), label_w=64, label_bg="#FFFFFF")
+    # ================= PLANAR WIRES (ZERO CROSSINGS, ZERO TEXT OVERLAP!) =================
+    # 1. PCB Sensor <-> ESP32 (nested cleanly in Corridor 1 Left: 80 < 165 < 250 < 374 < 424 < 474)
+    d.add_edge([(250, 232), (250, 278), (474, 278), (474, 434)],
+               label="MUX_SIG → GPIO36 (ADC1)", label_pos=(364, 260), label_w=218, label_bg="none", label_size=14.5)
+    d.add_edge([(424, 434), (424, 332), (165, 332), (165, 232)],
+               label="S0:26 · S1:25 · S2:33 · S3:32", label_pos=(294, 314), label_w=245, label_bg="none", label_size=14.5)
+    d.add_edge([(374, 434), (374, 386), (80, 386), (80, 232)], stroke="#DC2626",
+               label="+5 V &amp; 3,3 V → Sensor", label_pos=(227, 368), label_w=195, label_bg="none", label_size=14.5)
+
+    # 2. ESP32 -> TB6612FNG (nested cleanly in Corridor 1 Right: 524 < 576 < 628 < 775 < 825 < 875)
+    d.add_edge([(524, 434), (524, 278), (775, 278), (775, 232)],
+               label="Kiri: PWMA 15 · AIN1 4 · AIN2 2", label_pos=(650, 260), label_w=246, label_bg="none", label_size=14.5)
+    d.add_edge([(576, 434), (576, 332), (825, 332), (825, 232)],
+               label="Kanan: PWMB 18 · BIN1 17 · BIN2 5", label_pos=(700, 314), label_w=246, label_bg="none", label_size=14)
+    d.add_edge([(628, 434), (628, 386), (875, 386), (875, 232)],
+               label="STBY → GPIO16", label_pos=(750, 368), label_w=145, label_bg="none", label_size=14.5)
+
+    # 3. TB6612 -> Motor (far-right of Corridor 1: x=944 > 875!)
+    d.add_edge([(944, 232), (944, 444)], stroke="#EA580C",
+               label="AO1/2 (Kiri)<br>BO1/2 (Kanan)", label_pos=(944, 360), label_w=124, label_bg="#FFFFFF", label_size=14)
+
+    # 4. Pembagi Baterai -> ESP32 GPIO39
+    d.add_edge([(232, 567), (352, 567)],
+               label="VBAT_SENSE<br>→ GPIO39", label_pos=(292, 536), label_w=112, label_bg="none", label_size=14)
+
+    # 5. Baterai -> Pembagi, Buck, & TB6612 VM (outer bottom-right rail)
+    d.add_edge([(125, 824), (125, 630)], stroke="#EA580C",
+               label="VBAT", label_pos=(88, 728), label_w=60, label_bg="none", label_size=15)
+    d.add_edge([(250, 939), (314, 939)], stroke="#EA580C",
+               label="VBAT", label_pos=(282, 916), label_w=58, label_bg="none", label_size=15)
+    d.add_edge([(134, 1054), (134, 1088), (1026, 1088), (1026, 125), (1006, 125)], stroke="#EA580C",
+               label="VBAT (6,4–8,4 V) → VM Driver Motor TB6612FNG", label_pos=(580, 1088), label_w=410, label_bg="#FFFFFF", label_size=15)
+
+    # 6. Buck MP1584 (+5 V) -> ESP32 VIN
+    d.add_edge([(426, 824), (426, 684)], stroke="#DC2626",
+               label="+5 V →<br>ESP32 VIN", label_pos=(366, 756), label_w=108, label_bg="none", label_size=14.5)
+
+    # 7. Encoders -> ESP32 (Corridor 2 Upper, y=730)
+    d.add_edge([(886, 684), (886, 730), (656, 730), (656, 684)],
+               label="ENC Kiri: GPIO13, 14 · ENC Kanan: GPIO23, 19", label_pos=(800, 752), label_w=365, label_bg="none", label_size=14.5)
+
+    # 8. ESP32 -> Buzzer (Corridor 2 Mid, y=804) & OLED (Corridor 2 Low, y=844)
+    d.add_edge([(604, 684), (604, 804), (903, 804), (903, 884)],
+               label="GPIO12", label_pos=(848, 822), label_w=76, label_bg="none", label_size=14.5)
+    d.add_edge([(544, 684), (544, 844), (673, 844), (673, 884)],
+               label="SDA 21 · SCL 22", label_pos=(612, 862), label_w=148, label_bg="none", label_size=14.5)
 
     # Legend bar
-    d.add_box(30, 766, 1300, 36,
-              "<span style='font-size:11px;color:#334155'>"
-              "Garis tebal: jalur daya (VBAT dan +5 V) &nbsp;&nbsp;|&nbsp;&nbsp; "
+    d.add_box(18, 1116, 1008, 40,
+              "<span style='font-size:15px'>"
+              "Garis tebal: jalur daya (VBAT &amp; +5 V) &nbsp;&nbsp;|&nbsp;&nbsp; "
               "Garis tipis: jalur sinyal &nbsp;&nbsp;|&nbsp;&nbsp; "
-              "Semua GND tersambung ke ground bersama di PCB</span>",
-              fill="#F8FAFC", stroke="#E2E8F0", font_size=11)
+              "Semua GND terhubung bersama di PCB</span>",
+              font_size=15)
+    return d
+
+
+# ==============================================================================
+# 4. FLOWCHART LTM — DIAGRAM 1 (GAMBAR 1.3a) — TAJAM 350+ DPI (ASPEK ASLI 0.85)
+# ==============================================================================
+def build_flowchart_1a() -> DrawioDiagram:
+    d = DrawioDiagram("flowchart-1a", "Flowchart LTM (Diagram 1)", 600, 686)
+
+    # Main vertical spine centered at x=210
+    d.add_box(150, 14, 120, 44, "START", shape="stadium", font_size=16, bold=True)
+    d.add_box(126, 84, 168, 62, "Inisialisasi<br>Sistem", shape="hexagon", font_size=15.5)
+
+    # Off-page connector '2' on left
+    d.add_box(36, 114, 52, 54, "2", shape="offpage", font_size=16, bold=True)
+
+    d.add_box(122, 184, 176, 60, "Display OLED", shape="parallelogram", font_size=15.5)
+    d.add_box(122, 276, 176, 58, "Push Button", shape="parallelogram", font_size=15.5)
+    d.add_box(100, 362, 220, 112, "Tombol Navigasi", shape="diamond", font_size=15.5)
+    d.add_box(126, 514, 168, 64, "Aktifkan Sensor Garis", shape="rect", font_size=15.5)
+    d.add_box(126, 610, 168, 60, "Loop Control", shape="predefined", font_size=15.5)
+
+    # Off-page connector '1' at bottom right of Loop Control
+    d.add_box(340, 614, 52, 54, "1", shape="offpage", font_size=16, bold=True)
+
+    # Right branch: Kalibrasi Sensor & Kalibrasi Berhasil? (more breathing room!)
+    d.add_box(396, 386, 158, 64, "Kalibrasi Sensor", shape="rect", font_size=15.5)
+    d.add_box(398, 250, 154, 96, "Kalibrasi<br>Berhasil?", shape="diamond", font_size=15)
+
+    # Edges
+    d.add_edge([(210, 58), (210, 84)])
+    d.add_edge([(210, 146), (210, 184)])
+    d.add_edge([(62, 168), (62, 198), (134, 198)])  # connector 2 -> Display OLED
+    d.add_edge([(210, 244), (210, 276)])
+    d.add_edge([(210, 334), (210, 362)])
+
+    # Tidak ditekan: left of diamond -> up -> Display OLED
+    d.add_edge([(100, 418), (62, 418), (62, 222), (128, 222)],
+               label="Tidak<br>ditekan", label_pos=(36, 312), label_w=64, label_bg="none", label_size=14, label_bold=False)
+
+    # Tombol Kalibrasi -> Kalibrasi Sensor
+    d.add_edge([(320, 418), (396, 418)],
+               label="Tombol<br>Kalibrasi", label_pos=(358, 388), label_w=76, label_bg="none", label_size=13.5, label_bold=False)
+
+    # Kalibrasi Sensor -> Kalibrasi Berhasil?
+    d.add_edge([(475, 386), (475, 346)])
+
+    # Berhasil -> Simpan hasil kalibrasi -> Display OLED
+    d.add_edge([(475, 250), (475, 214), (288, 214)],
+               label="Simpan hasil kalibrasi", label_pos=(404, 194), label_w=172, label_bg="none", label_size=14, label_bold=False)
+    d.add_text(394, 240, 74, 22, "Berhasil", font_size=14, align="right")
+
+    # Gagal, ulangi -> loop back to Kalibrasi Sensor
+    d.add_edge([(552, 298), (582, 298), (582, 418), (554, 418)])
+    d.add_text(520, 336, 60, 42, "Gagal,<br>ulangi", font_size=13.5, align="center")
+
+    # Tombol start -> Aktifkan Sensor Garis -> Loop Control -> 1
+    d.add_edge([(210, 474), (210, 514)],
+               label="Tombol<br>start", label_pos=(252, 492), label_w=66, label_bg="none", label_size=14, label_bold=False)
+    d.add_edge([(210, 578), (210, 610)])
+    d.add_edge([(294, 640), (340, 640)])
+    return d
+
+
+# ==============================================================================
+# 5. FLOWCHART LTM — DIAGRAM 2 (GAMBAR 1.3b) — TAJAM 350+ DPI (ASPEK ASLI 1.13)
+# ==============================================================================
+def build_flowchart_1b() -> DrawioDiagram:
+    d = DrawioDiagram("flowchart-1b", "Flowchart LTM (Diagram 2)", 740, 654)
+
+    # Top-left connector '1'
+    d.add_box(102, 16, 52, 54, "1", shape="offpage", font_size=16, bold=True)
+
+    # Top row (y center = 140)
+    d.add_box(50, 106, 156, 68, "Baca Sensor<br>Garis", shape="parallelogram", font_size=16)
+    d.add_box(246, 106, 162, 68, "Hitung Posisi<br>&amp; Error", shape="rect", font_size=16)
+    d.add_box(444, 92, 132, 96, "Kondisi<br>Garis?", shape="diamond", font_size=15.5)
+
+    # 3 condition connectors (H, S, T)
+    d.add_ellipse(362, 274, 42, 42, "H", font_size=16, bold=False)
+    d.add_text(294, 274, 64, 42, "Garis<br>hilang", font_size=14.5, align="right")
+
+    d.add_ellipse(489, 274, 42, 42, "S", font_size=16, bold=False)
+    d.add_text(448, 320, 124, 24, "Persimpangan", font_size=14.5, align="center")
+
+    d.add_ellipse(610, 274, 42, 42, "T", font_size=16, bold=False)
+    d.add_text(656, 274, 70, 42, "Titik<br>Tujuan", font_size=14.5, align="left")
+
+    # Lower loop row (y center = 446)
+    d.add_box(578, 412, 144, 68, "Hitung PID", shape="rect", font_size=16)
+    d.add_box(416, 412, 134, 68, "Baca<br>Encoder", shape="parallelogram", font_size=15.5)
+    d.add_box(248, 412, 136, 68, "Hitung PWM", shape="rect", font_size=16)
+    d.add_box(66, 412, 150, 68, "Kirim ke<br>Driver", shape="parallelogram", font_size=16)
+
+    # Bottom row (y center = 562)
+    d.add_box(66, 528, 150, 68, "Baca Baterai", shape="parallelogram", font_size=16)
+    d.add_box(252, 514, 150, 96, "Stop atau<br>Baterai Low?", shape="diamond", font_size=14.5)
+    d.add_box(454, 528, 156, 68, "Matikan<br>Motor", shape="parallelogram", font_size=16)
+    d.add_box(646, 535, 52, 54, "2", shape="offpage", font_size=16, bold=True)
+
+    # Edges
+    d.add_edge([(128, 70), (128, 106)])
+    d.add_edge([(198, 140), (246, 140)])
+    d.add_edge([(408, 140), (444, 140)])
+
+    # Kondisi Garis? -> H, S, T
+    d.add_edge([(510, 188), (510, 274)])  # S
+    d.add_edge([(510, 224), (383, 224), (383, 274)])  # H
+    d.add_edge([(510, 224), (631, 224), (631, 274)])  # T
+
+    # Normal -> Hitung PID
+    d.add_edge([(576, 140), (650, 140), (650, 412)],
+               label="Normal", label_pos=(618, 120), label_w=72, label_bg="none", label_size=15, label_bold=False)
+
+    # Hitung PID -> Baca Encoder -> Hitung PWM -> Kirim ke Driver
+    d.add_edge([(578, 446), (542, 446)])
+    d.add_edge([(424, 446), (384, 446)])
+    d.add_edge([(248, 446), (208, 446)])
+
+    # Kirim ke Driver -> Baca Baterai -> Stop atau Baterai Low?
+    d.add_edge([(141, 480), (141, 528)])
+    d.add_edge([(208, 562), (252, 562)])
+
+    # Ya -> Matikan Motor -> 2
+    d.add_edge([(402, 562), (462, 562)],
+               label="Ya", label_pos=(430, 542), label_w=36, label_bg="none", label_size=15, label_bold=False)
+    d.add_edge([(602, 562), (646, 562)])
+
+    # tidak, ulangi -> outer left loop back to Baca Sensor Garis
+    d.add_edge([(327, 610), (327, 636), (20, 636), (20, 140), (58, 140)],
+               label="tidak, ulangi", label_pos=(176, 620), label_w=110, label_bg="none", label_size=14.5, label_bold=False)
     return d
 
 
@@ -527,26 +653,47 @@ def save_drawio(diagrams, out_path: pathlib.Path):
 
 
 def _strip_html(val: str):
+    """Parse multi-line HTML labels, preserving open <b> and <span style=...> across <br>."""
     parts = re.split(r"<br\s*/?>", val)
     out = []
+    bold_open = False
+    cur_col = None
+    cur_sz = None
     for p in parts:
-        is_bold = "<b>" in p or "font-weight:700" in p
+        line_bold = bold_open or ("<b>" in p) or ("font-weight:700" in p)
         m_col = re.search(r"color:(#[0-9A-Fa-f]{6})", p)
         m_sz = re.search(r"font-size:([0-9.]+)px", p)
+        line_col = m_col.group(1) if m_col else cur_col
+        line_sz = float(m_sz.group(1)) if m_sz else cur_sz
         txt = html.unescape(re.sub(r"<[^>]+>", "", p)).replace("\xa0", " ")
-        out.append((txt, is_bold, m_col.group(1) if m_col else None, float(m_sz.group(1)) if m_sz else None))
+        out.append((txt, line_bold, line_col, line_sz))
+        # Update carry-over state for next line
+        if "<b>" in p and "</b>" not in p:
+            bold_open = True
+        if "</b>" in p:
+            bold_open = False
+        if "<span" in p and "</span>" not in p:
+            cur_col = line_col
+            cur_sz = line_sz
+        if "</span>" in p:
+            cur_col = None
+            cur_sz = None
     return out
 
 
-def render_png(d: DrawioDiagram, stem: str):
+def render_png(d: DrawioDiagram, stem: str, target_max_px: int = 2048):
     png_path = PREV_DIR / f"{stem}.png"
-    S = 2
-    img = Image.new("RGB", (d.width * S, d.height * S), "#FFFFFF")
+
+    # Compute exact scale so final cropped image has longest side == target_max_px (no Google Docs blur!)
+    pad_u = 14
+    S = target_max_px / float(max(d.width, d.height))
+    img = Image.new("RGB", (int(round(d.width * S)), int(round(d.height * S))), "#FFFFFF")
     draw = ImageDraw.Draw(img)
 
     font_cache = {}
+
     def get_font(sz, bold=False):
-        key = (round(sz * S), bold)
+        key = (round(sz * S, 1), bold)
         if key not in font_cache:
             path = r"C:\Windows\Fonts\arialbd.ttf" if bold else r"C:\Windows\Fonts\arial.ttf"
             try:
@@ -555,7 +702,8 @@ def render_png(d: DrawioDiagram, stem: str):
                 font_cache[key] = ImageFont.load_default()
         return font_cache[key]
 
-    def draw_dashed_line(p1, p2, color, width, dash=12, gap=8):
+    def draw_dashed_line(p1, p2, color, width, dash=10, gap=6):
+        dash_px, gap_px = dash * S, gap * S
         x1, y1 = p1
         x2, y2 = p2
         dist = math.hypot(x2 - x1, y2 - y1)
@@ -564,12 +712,13 @@ def render_png(d: DrawioDiagram, stem: str):
         dx, dy = (x2 - x1) / dist, (y2 - y1) / dist
         pos = 0.0
         while pos < dist:
-            seg = min(dash, dist - pos)
+            seg = min(dash_px, dist - pos)
             draw.line([(x1 + dx * pos, y1 + dy * pos), (x1 + dx * (pos + seg), y1 + dy * (pos + seg))],
                       fill=color, width=width)
-            pos += dash + gap
+            pos += dash_px + gap_px
 
-    def draw_arrowhead(p_from, p_to, color, size=14):
+    def draw_arrowhead(p_from, p_to, color, size_u=8.5):
+        size = size_u * S
         x1, y1 = p_from
         x2, y2 = p_to
         ang = math.atan2(y2 - y1, x2 - x1)
@@ -580,12 +729,21 @@ def render_png(d: DrawioDiagram, stem: str):
         ]
         draw.polygon(poly, fill=color)
 
-    def draw_lines(x, y, w, h, value, meta):
+    def draw_poly_outline(pts, fill, outline, width):
+        if fill:
+            draw.polygon(pts, fill=fill)
+        if outline:
+            for i in range(len(pts)):
+                draw.line([pts[i], pts[(i + 1) % len(pts)]], fill=outline, width=width)
+
+    overflows = []
+
+    def draw_lines(x, y, w, h, value, meta, check_fit=True):
         if not value:
             return
         lines_info = _strip_html(value)
-        base_sz = meta.get("font_size", 12)
-        base_col = meta.get("font_color", "#0F172A")
+        base_sz = meta.get("font_size", 16)
+        base_col = meta.get("font_color", "#000000")
         base_bold = meta.get("bold", False)
         align = meta.get("align", "center")
         valign = meta.get("valign", "middle")
@@ -597,18 +755,21 @@ def render_png(d: DrawioDiagram, stem: str):
             f = get_font(sz, bold=(is_b or base_bold))
             col = col_o or base_col
             if txt == "":
-                lh = int(sz * S * 0.7)
+                lh = int(sz * S * 0.65)
                 rendered.append(("", f, col, 0, lh))
             else:
                 bb = draw.textbbox((0, 0), txt, font=f)
-                lh = int(sz * S * 1.35)
-                rendered.append((txt, f, col, bb[2] - bb[0], lh))
+                tw = bb[2] - bb[0]
+                lh = int(sz * S * 1.32)
+                if check_fit and tw > w - 8 * S:
+                    overflows.append((stem, txt, round(tw / S, 1), round(w / S, 1)))
+                rendered.append((txt, f, col, tw, lh))
             total_h += lh
 
-        cy = y + pt if valign == "top" else (y + h - total_h - 6 if valign == "bottom" else y + (h - total_h) / 2)
+        cy = y + pt if valign == "top" else (y + h - total_h - 4 * S if valign == "bottom" else y + (h - total_h) / 2)
         for txt, f, col, tw, lh in rendered:
             if txt:
-                cx = x + 14 if align == "left" else (x + w - tw - 14 if align == "right" else x + (w - tw) / 2)
+                cx = x + 10 * S if align == "left" else (x + w - tw - 10 * S if align == "right" else x + (w - tw) / 2)
                 draw.text((cx, cy), txt, font=f, fill=col)
             cy += lh
 
@@ -616,11 +777,36 @@ def render_png(d: DrawioDiagram, stem: str):
         if c["kind"] == "box":
             m = c["meta"]
             x, y, w, h = c["x"] * S, c["y"] * S, c["w"] * S, c["h"] * S
-            sw = max(1, int(round(m.get("stroke_width", 1.5) * S)))
+            sw = max(2, int(round(m.get("stroke_width", 1.8) * S)))
             fill = None if m["fill"] == "none" else m["fill"]
             stroke = None if m["stroke"] == "none" else m["stroke"]
-            if m["shape"] == "ellipse":
+            sh = m["shape"]
+
+            if sh == "ellipse":
                 draw.ellipse([x, y, x + w, y + h], fill=fill, outline=stroke, width=sw)
+            elif sh == "stadium":
+                draw.rounded_rectangle([x, y, x + w, y + h], radius=h / 2, fill=fill, outline=stroke, width=sw)
+            elif sh == "hexagon":
+                dx = 22 * S
+                pts = [(x + dx, y), (x + w - dx, y), (x + w, y + h / 2),
+                       (x + w - dx, y + h), (x + dx, y + h), (x, y + h / 2)]
+                draw_poly_outline(pts, fill, stroke, sw)
+            elif sh == "parallelogram":
+                sk = 18 * S
+                pts = [(x + sk, y), (x + w, y), (x + w - sk, y + h), (x, y + h)]
+                draw_poly_outline(pts, fill, stroke, sw)
+            elif sh == "diamond":
+                pts = [(x + w / 2, y), (x + w, y + h / 2), (x + w / 2, y + h), (x, y + h / 2)]
+                draw_poly_outline(pts, fill, stroke, sw)
+            elif sh == "predefined":
+                draw.rectangle([x, y, x + w, y + h], fill=fill, outline=stroke, width=sw)
+                bar = w * 0.12
+                draw.line([(x + bar, y), (x + bar, y + h)], fill=stroke, width=sw)
+                draw.line([(x + w - bar, y), (x + w - bar, y + h)], fill=stroke, width=sw)
+            elif sh == "offpage":
+                cut = h * 0.65
+                pts = [(x, y), (x + w, y), (x + w, y + cut), (x + w / 2, y + h), (x, y + cut)]
+                draw_poly_outline(pts, fill, stroke, sw)
             else:
                 rad = min(10, m.get("arc_size", 8)) * S if m.get("rounded") else 0
                 if m.get("dashed"):
@@ -631,12 +817,18 @@ def render_png(d: DrawioDiagram, stem: str):
                     draw_dashed_line((x, y + h), (x, y), stroke, sw)
                 else:
                     draw.rounded_rectangle([x, y, x + w, y + h], radius=rad, fill=fill, outline=stroke, width=sw)
-            draw_lines(x, y, w, h, c["value"], m)
+
+            # Adjust text box slightly for offpage pentagon
+            ty, th = (y, h * 0.72) if sh == "offpage" else (y, h)
+            draw_lines(x, ty, w, th, c["value"], m, check_fit=(sh == "rect"))
 
         elif c["kind"] == "image":
-            x, y, w, h = int(c["x"] * S), int(c["y"] * S), int(c["w"] * S), int(c["h"] * S)
+            x, y, w, h = int(round(c["x"] * S)), int(round(c["y"] * S)), int(round(c["w"] * S)), int(round(c["h"] * S))
             im = c["pil"].copy()
-            im.thumbnail((w, h), Image.LANCZOS)
+            # Scale cleanly to fit box (both downscale and mild upscale for crisp layout)
+            scale_im = min(w / im.width, h / im.height)
+            nw, nh = max(1, int(round(im.width * scale_im))), max(1, int(round(im.height * scale_im)))
+            im = im.resize((nw, nh), Image.LANCZOS)
             px = x + (w - im.width) // 2
             py = y + (h - im.height) // 2
             img.paste(im, (px, py), im)
@@ -645,46 +837,57 @@ def render_png(d: DrawioDiagram, stem: str):
             m = c["meta"]
             pts = [(px * S, py * S) for px, py in c["pts"]]
             col = m["stroke"]
-            sw = max(2, int(round(m.get("stroke_width", 2.0) * S)))
+            sw = max(2, int(round(m.get("stroke_width", 1.8) * S)))
             for i in range(len(pts) - 1):
                 if m.get("dashed"):
                     draw_dashed_line(pts[i], pts[i + 1], col, sw)
                 else:
                     draw.line([pts[i], pts[i + 1]], fill=col, width=sw)
             if m["end_arrow"] != "none" and len(pts) >= 2:
-                draw_arrowhead(pts[-2], pts[-1], col, size=14)
+                draw_arrowhead(pts[-2], pts[-1], col)
             if m["start_arrow"] != "none" and len(pts) >= 2:
-                draw_arrowhead(pts[1], pts[0], col, size=14)
+                draw_arrowhead(pts[1], pts[0], col)
 
         elif c["kind"] == "text":
             m = c["meta"]
             x, y, w, h = c["x"] * S, c["y"] * S, c["w"] * S, c["h"] * S
             bg = m.get("fill")
             if bg and bg != "none":
-                draw.rounded_rectangle([x, y, x + w, y + h], radius=6, fill=bg)
-            draw_lines(x, y, w, h, c["value"], m)
+                draw.rectangle([x, y, x + w, y + h], fill=bg)
+            draw_lines(x, y, w, h, c["value"], m, check_fit=True)
 
-    if HITAM_PUTIH:
-        from PIL import ImageChops
-        bb = ImageChops.difference(img, Image.new("RGB", img.size, "#FFFFFF")).getbbox()
-        if bb:
-            pad = 16 * S
-            img = img.crop((max(0, bb[0] - pad), max(0, bb[1] - pad),
-                            min(img.width, bb[2] + pad), min(img.height, bb[3] + pad)))
-    img.save(png_path, "PNG")
-    print(f"Rendered {png_path.name} ({png_path.stat().st_size // 1024} KB)")
+    # Tight auto-crop with clean padding, guaranteed <= target_max_px
+    bb = ImageChops.difference(img, Image.new("RGB", img.size, "#FFFFFF")).getbbox()
+    if bb:
+        pad = int(round(pad_u * S))
+        img = img.crop((max(0, bb[0] - pad), max(0, bb[1] - pad),
+                        min(img.width, bb[2] + pad), min(img.height, bb[3] + pad)))
+    if max(img.size) > target_max_px:
+        img.thumbnail((target_max_px, target_max_px), Image.LANCZOS)
+
+    img.save(png_path, "PNG", dpi=(300, 300), optimize=True)
+    # Report effective printed font size on A4 (15 cm = 425 pt for wide diagrams)
+    print(f"Rendered {png_path.name:36s} | {img.size[0]:4d}x{img.size[1]:<4d} px | {png_path.stat().st_size // 1024:3d} KB")
+    for ov in overflows:
+        print(f"  [OVERFLOW] {ov[0]}: '{ov[1]}' width={ov[2]} > box={ov[3]}")
 
 
 if __name__ == "__main__":
     d1 = build_kendali_simple()
     d2 = build_arsitektur_simple()
     d3 = build_wiring_foto()
+    d4 = build_flowchart_1a()
+    d5 = build_flowchart_1b()
 
     save_drawio([d1], OUT_DIR / "1-diagram-blok-kendali.drawio")
     save_drawio([d2], OUT_DIR / "2-arsitektur-sistem-simple.drawio")
     save_drawio([d3], OUT_DIR / "3-wiring-diagram-foto.drawio")
-    save_drawio([d1, d2, d3], OUT_DIR / "LFM-X1-semua-diagram.drawio")
+    save_drawio([d4], OUT_DIR / "4-flowchart-ltm-a.drawio")
+    save_drawio([d5], OUT_DIR / "5-flowchart-ltm-b.drawio")
+    save_drawio([d1, d2, d3, d4, d5], OUT_DIR / "LFM-X1-semua-diagram.drawio")
 
-    render_png(d1, "1-diagram-blok-kendali")
-    render_png(d2, "2-arsitektur-sistem-simple")
-    render_png(d3, "3-wiring-diagram-foto")
+    render_png(d1, "1-diagram-blok-kendali", target_max_px=2048)
+    render_png(d2, "2-arsitektur-sistem-simple", target_max_px=2048)
+    render_png(d3, "3-wiring-diagram-foto", target_max_px=2048)
+    render_png(d4, "4-flowchart-ltm-a", target_max_px=1600)
+    render_png(d5, "5-flowchart-ltm-b", target_max_px=1600)
