@@ -44,7 +44,7 @@ sampai motor berhenti.
 | j0014 | 15,3 | garis hilang | 7,38 → 6,98 | 85% | 6,6 | 382 |
 | j0015 | 6,4 | dihentikan dari web | 7,38 → 7,14 | 92% | 7,4 | – |
 
-Ringkasan: 14 jalan ikut garis, total 216,8 s (rata-rata 15,5 s per jalan). 10 dihentikan sendiri dari web, 4 berhenti otomatis karena
+Ringkasan: 14 jalan ikut garis, total 216,7 s (rata-rata 15,5 s per jalan). 10 dihentikan sendiri dari web, 4 berhenti otomatis karena
 garis hilang. Simpangan rata-rata 3,7–14,0 mm.
 
 ## Tabel 3. Rute dan program index (log konsol robot)

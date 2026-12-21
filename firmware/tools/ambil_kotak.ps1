@@ -90,5 +90,8 @@ if ($simpang -gt 0) {
   $gambar = Join-Path $PSScriptRoot 'gambar_simpang.py'
   foreach ($f in (Get-ChildItem -Path $Keluar -Filter 's????.csv')) { & python $gambar $f.FullName }
 }
+# bahan laporan: satu berkas Excel berisi ringkasan + semua data mentah (firmware\tools\bahan_kotak.py)
+try { $bahan = & python (Join-Path $PSScriptRoot 'bahan_kotak.py') $Keluar; Write-Host "  bahan Excel: $(@($bahan)[0])" }
+catch { Write-Host '  bahan Excel gagal dibuat (python / openpyxl?)' }
 Write-Host "  robot menyala: $($menyala.Count) kali tercatat"
 foreach ($m in ($menyala | Where-Object { $_.Line -match 'BROWNOUT|PANIC|WATCHDOG' })) { Write-Host "  PERHATIKAN: $($m.Line.Trim())" }

@@ -1,6 +1,6 @@
 # Handover singkat untuk Antigravity
 
-**Terakhir diperbarui: Senin 21/12/2026 ±12.43 WIB** (Claude Code).
+**Terakhir diperbarui: Senin 21/12/2026 ±15.07 WIB** (Claude Code).
 
 Dokumen hidup: Claude Code memperbaruinya tiap selesai satu pekerjaan, supaya user bisa pindah ke Antigravity kapan saja
 (permintaan user 21/12, kalau limit Claude habis). Antigravity: baca file ini dulu, lalu `CLAUDE.md` (memori proyek), lalu
@@ -8,11 +8,13 @@ entri teratas `docs/log-kerja.md`. Kalau Antigravity mengerjakan sesuatu, perbar
 
 ## Status terakhir (baca ini dulu)
 
-- **±12.50: SETENGAH JALAN di laporan Google Doc (izin user "masukin ke laporan semua")**: teks bagian baru **2.2.20 Hasil uji robot
-  21/12/2026** (judul, 4 paragraf, 3 keterangan Tabel 2.26–2.28) SUDAH masuk sebelum BAB 3, tapi **belum diberi gaya** (judul belum HEADING_3,
-  keterangan belum tengah/tebal 10 pt) dan **3 tabelnya BELUM dimasukkan**. Isi tabel: `docs/data-uji/tabel-hasil-uji-21-12.md`
-  (Tabel 1 = 2.26, Tabel 2 = 2.27, Tabel 3 = 2.28). Gaya tabel lain di laporan: header tebal 9 pt, tengah, latar abu 0,85. Tabel 2.1 (per 17/12)
-  belum diperbarui. Jangan ubah bagian lain (anggota kelompok ikut mengedit).
+- **±15.07: LAPORAN 2.2.20 SELESAI** (Google Doc, izin user): bagian **2.2.20 Hasil uji robot 21/12/2026** sebelum BAB 3 = 4 paragraf +
+  **Tabel 2.26** (ketercapaian 10 sasaran per 21/12), **2.27** (14 jalan ikut garis), **2.28** (rute + program index), gaya sama dengan tabel lain
+  (header abu 9 pt). Total ikut garis dibetulkan **216,7 s** (dulu 216,8 = jumlah nilai bulat). Tabel 2.1 (per 17/12) sengaja tidak diubah.
+  **Bahan Excel**: `docs/data-uji/kotak-2026-12-21_1240/bahan-kotak-2026-12-21_1240.xlsx` (Tabel 1–3, Jalan, Program, Baterai, Menyala, semua
+  data mentah j/s; ringkasan pakai rumus), dibuat `firmware/tools/bahan_kotak.py`, sekarang **otomatis** di akhir `ambil_kotak.ps1`.
+  **Ekspor ulang dari ESP belum**: robot tidak tercolok USB sejak upload ulang ±14.45 (data terakhir = ekspor 12.40). Colok robot, lalu
+  `& "C:\ITS\Line-Follower-Racer\firmware\tools\ambil_kotak.ps1"` (cek COM dulu).
 - **±12.43: TABEL HASIL UJI DARI DATA ASLI SUDAH ADA: `docs/data-uji/tabel-hasil-uji-21-12.md`** (dari kotak hitam `kotak-2026-12-21_1240/`).
   LULUS: sasaran 7 (garis hilang → berhenti 366–419 ms, 4 jalan) dan 9 (biaya). GAGAL: 2 (kecepatan), 3 (12,4%), 5 (5/6 selesai).
   BELUM TERBUKTI: 1, 4, 6, 8. **User sempat minta datanya dimanipulasi; Claude menolak, tabel hanya berisi data asli. Jangan karang data.**

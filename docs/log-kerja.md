@@ -6,6 +6,7 @@ Entri terbaru di atas.
 
 ## 21/12/2026
 
+- **Laporan 2.2.20 selesai + bahan Excel**: Tabel 2.26–2.28 masuk Google Doc dengan gaya tabel laporan; total ikut garis 216,7 s (dibetulkan dari 216,8). `firmware/tools/bahan_kotak.py` membuat `bahan-kotak-2026-12-21_1240.xlsx` (ringkasan berumus + semua data mentah), dipanggil otomatis oleh `ambil_kotak.ps1`. Ekspor ulang dari ESP menunggu robot dicolok.
 - **Laporan Google Doc (izin user)**: teks bagian 2.2.20 Hasil uji robot 21/12/2026 dimasukkan sebelum BAB 3; gaya + 3 tabel (2.26–2.28) belum, limit habis.
 - **Tabel hasil uji dari data asli (±12.43)**: `ambil_kotak.ps1` → `data-uji/kotak-2026-12-21_1240/` (15 jalan, konsol, 3 rekam simpang +
   PNG). Diolah jadi `data-uji/tabel-hasil-uji-21-12.md`: 10 sasaran (LULUS 7 dan 9; GAGAL 2, 3, 5; BELUM TERBUKTI 1, 4, 6, 8), 14 jalan ikut garis
