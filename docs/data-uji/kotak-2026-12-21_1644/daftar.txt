@@ -1,0 +1,26 @@
+kotak hitam: 400 KB terpakai dari 1408 KB, menyala ke-27
+  j0016.bin  menyala ke-24, ikut garis 8.8 s, baterai 7395 -> min 7161 mV, web
+  j0017.bin  menyala ke-24, ikut garis 10.9 s, baterai 7369 -> min 7185 mV, web
+  j0018.bin  menyala ke-24, ikut garis 6.4 s, baterai 7365 -> min 7124 mV, garis hilang 350 ms
+  j0019.bin  menyala ke-24, ikut garis 12.5 s, baterai 7376 -> min 7077 mV, web
+  j0020.bin  menyala ke-24, ikut garis 16.6 s, baterai 7334 -> min 6959 mV, web
+  j0021.bin  menyala ke-24, ikut garis 14.5 s, baterai 7314 -> min 6969 mV, web
+  j0022.bin  menyala ke-24, ikut garis 8.7 s, baterai 7334 -> min 7107 mV, web
+  j0023.bin  menyala ke-24, ikut garis 14.2 s, baterai 7369 -> min 7073 mV, web
+  j0024.bin  menyala ke-24, ikut garis 20.3 s, baterai 7332 -> min 7052 mV, web
+  j0025.bin  menyala ke-24, ikut garis 7.8 s, baterai 7297 -> min 7033 mV, web
+  j0026.bin  menyala ke-24, ikut garis 11.7 s, baterai 7356 -> min 6848 mV, garis hilang 350 ms
+  j0027.bin  menyala ke-24, ikut garis 1.6 s, baterai 7314 -> min 7221 mV, garis hilang 350 ms
+  j0028.bin  menyala ke-24, ikut garis 12.5 s, baterai 7319 -> min 7004 mV, garis hilang 350 ms
+  j0029.bin  menyala ke-24, ikut garis 11.5 s, baterai 7345 -> min 7042 mV, garis hilang 350 ms
+  j0030.bin  menyala ke-24, ikut garis 20.2 s, baterai 7349 -> min 7042 mV, web
+  j0031.bin  menyala ke-24, ikut garis 9.1 s, baterai 7350 -> min 7082 mV, garis hilang 350 ms
+  j0032.bin  menyala ke-24, ikut garis 15.2 s, baterai 7331 -> min 6934 mV, web
+  j0033.bin  menyala ke-24, ikut garis 13.0 s, baterai 7343 -> min 7047 mV, garis hilang 350 ms
+  j0034.bin  menyala ke-24, ikut garis 6.4 s, baterai 7325 -> min 7116 mV, garis hilang 350 ms
+  j0035.bin  menyala ke-24, ikut garis 33.3 s, baterai 7306 -> min 6922 mV, web
+  konsol.txt  52366 byte
+  s0001.bin  menyala ke-15, rekam simpang 10.0 s, 371 sampel
+  s0002.bin  menyala ke-15, rekam simpang 10.0 s, 380 sampel
+  s0003.bin  menyala ke-15, rekam simpang 10.0 s, 373 sampel
+[  2848][E][vfs_api.cpp:105] open(): /littlefs/konsol-lama.txt does not exist, no permits for creation

@@ -1,0 +1,13 @@
+> info
+===== menyala ke-27, sebab: POWERON (saklar, colok USB, tombol EN, atau upload), baterai 0.00 V, kotak 400/1408 KB
+[   675][E][Preferences.cpp:50] begin(): nvs_open failed: NOT_FOUND
+Wi-Fi: hotspot "LFM-X1" (sandi lfmx1234), buka http://192.168.4.1 di laptop
+
+LFM X1 firmware 0.1.0 siap. Kalibrasi: ada. Tombol: mati. Ketik help.
+LFM X1 firmware 0.1.0, Arduino-ESP32 core 2.x, kalibrasi ada, baterai 0.00 V, tombol mati, OLED ada
+> bat
+baterai tidak terbaca (hanya USB?)
+> calshow
+min: 3136 2819 2743 2836 2613 2303 2480 2876 2287 2992 3388 2890 
+max: 3900 3900 3900 3900 3900 3900 3900 3900 3900 3900 3900 3900 
+terkalibrasi: ya

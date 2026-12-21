@@ -1,0 +1,23 @@
+j0016: menyala ke-24, ikut garis, 8.810 s, baterai 7395 -> min 7161 mV, alasan: web
+j0017: menyala ke-24, ikut garis, 10.964 s, baterai 7369 -> min 7185 mV, alasan: web
+j0018: menyala ke-24, ikut garis, 6.472 s, baterai 7365 -> min 7124 mV, alasan: garis hilang 350 ms
+j0019: menyala ke-24, ikut garis, 12.576 s, baterai 7376 -> min 7077 mV, alasan: web
+j0020: menyala ke-24, ikut garis, 16.669 s, baterai 7334 -> min 6959 mV, alasan: web
+j0021: menyala ke-24, ikut garis, 14.594 s, baterai 7314 -> min 6969 mV, alasan: web
+j0022: menyala ke-24, ikut garis, 8.749 s, baterai 7334 -> min 7107 mV, alasan: web
+j0023: menyala ke-24, ikut garis, 14.230 s, baterai 7369 -> min 7073 mV, alasan: web
+j0024: menyala ke-24, ikut garis, 20.377 s, baterai 7332 -> min 7052 mV, alasan: web
+j0025: menyala ke-24, ikut garis, 7.824 s, baterai 7297 -> min 7033 mV, alasan: web
+j0026: menyala ke-24, ikut garis, 11.715 s, baterai 7356 -> min 6848 mV, alasan: garis hilang 350 ms
+j0027: menyala ke-24, ikut garis, 1.698 s, baterai 7314 -> min 7221 mV, alasan: garis hilang 350 ms
+j0028: menyala ke-24, ikut garis, 12.578 s, baterai 7319 -> min 7004 mV, alasan: garis hilang 350 ms
+j0029: menyala ke-24, ikut garis, 11.503 s, baterai 7345 -> min 7042 mV, alasan: garis hilang 350 ms
+j0030: menyala ke-24, ikut garis, 20.221 s, baterai 7349 -> min 7042 mV, alasan: web
+j0031: menyala ke-24, ikut garis, 9.113 s, baterai 7350 -> min 7082 mV, alasan: garis hilang 350 ms
+j0032: menyala ke-24, ikut garis, 15.217 s, baterai 7331 -> min 6934 mV, alasan: web
+j0033: menyala ke-24, ikut garis, 13.046 s, baterai 7343 -> min 7047 mV, alasan: garis hilang 350 ms
+j0034: menyala ke-24, ikut garis, 6.458 s, baterai 7325 -> min 7116 mV, alasan: garis hilang 350 ms
+j0035: menyala ke-24, ikut garis, 33.338 s, baterai 7306 -> min 6922 mV, alasan: web
+s0001: menyala ke-15, rekam simpang 10.000 s, 371 sampel tiap 10 ms
+s0002: menyala ke-15, rekam simpang 10.000 s, 380 sampel tiap 10 ms
+s0003: menyala ke-15, rekam simpang 10.000 s, 373 sampel tiap 10 ms
