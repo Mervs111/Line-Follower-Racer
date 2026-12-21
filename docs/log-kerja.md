@@ -6,6 +6,7 @@ Entri terbaru di atas.
 
 ## 21/12/2026
 
+- **Bahan data lengkap + bahan video demo** (permintaan user, 2 agen): `docs/data-uji/bahan-lengkap-21-12/` = `bahan-data-lengkap-LFM-X1.xlsx` (30 sheet: 24 tabel CSV data asli/simulasi/perhitungan/RAB, tabel md, 7 grafik), `repo-data.md` (katalog 29 sumber + keganjilan), `analisis-kotak.md` (jalan terbaik j0011: 13,6 s, garis terlihat 95%, simpangan RMS 6,7 mm; s0001–s0003 belum cukup membedakan perempatan/pertigaan; encoder kiri hampir tidak turun saat didorong mundur, belum dicek). Penyatu: `firmware/tools/bahan_lengkap.py`. `docs/bahan-video-demo.md` = spesifikasi, fungsi 11 menu web, naskah rekaman layar 45 s. Agen laporan/PPT dihentikan (hemat token), isinya tidak dipakai.
 - **Laporan 2.2.20 selesai + bahan Excel**: Tabel 2.26–2.28 masuk Google Doc dengan gaya tabel laporan; total ikut garis 216,7 s (dibetulkan dari 216,8). `firmware/tools/bahan_kotak.py` membuat `bahan-kotak-2026-12-21_1240.xlsx` (ringkasan berumus + semua data mentah), dipanggil otomatis oleh `ambil_kotak.ps1`. Ekspor ulang dari ESP menunggu robot dicolok.
 - **Laporan Google Doc (izin user)**: teks bagian 2.2.20 Hasil uji robot 21/12/2026 dimasukkan sebelum BAB 3; gaya + 3 tabel (2.26–2.28) belum, limit habis.
 - **Tabel hasil uji dari data asli (±12.43)**: `ambil_kotak.ps1` → `data-uji/kotak-2026-12-21_1240/` (15 jalan, konsol, 3 rekam simpang +

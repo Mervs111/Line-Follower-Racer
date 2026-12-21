@@ -1,0 +1,3 @@
+skenario,rencana_indeks_pemicu_aksi,rute,kecepatan_m_s,kp_m_s_per_mm,kd,waktu_s,error_ke_tujuan_mm,status,hasil,poros_terjauh_dari_garis_mm_README,sumber
+slide,left>left junction>right junction>left junction>right junction>left junction>stop,,0.4,0.006,0.0003,8.3,12.6,Selesai: berhenti di tujuan,LULUS,12,simulasi/hasil/coppeliasim_slide.json ; simulasi/README.md
+bfs,junction>forward junction>forward junction>right junction>forward junction>forward junction>stop,"(0,0) (0,1) (0,2) (0,3) (1,3) (2,3) (3,3)",0.4,0.006,0.0003,5.69,11.2,Selesai: berhenti di tujuan,LULUS,"9,5",simulasi/hasil/coppeliasim_bfs.json ; simulasi/README.md

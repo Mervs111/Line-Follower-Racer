@@ -1,0 +1,33 @@
+berkas,jumlah_baris,rentang_waktu_s,kolom,rata,min,maks,simpangan_baku,jumlah_4095,baris_garis_1,baris_total,keterangan,sumber
+rekam-sensor-2026-12-16T195456.csv,33,0.17-10.17,S1,1697,1092,3051,675,0,,,,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195456.csv
+rekam-sensor-2026-12-16T195456.csv,33,0.17-10.17,S2,2230,1664,4095,895,5,,,,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195456.csv
+rekam-sensor-2026-12-16T195456.csv,33,0.17-10.17,S3,1815,1178,3243,649,0,,,,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195456.csv
+rekam-sensor-2026-12-16T195456.csv,33,0.17-10.17,S4,1932,1435,3241,586,0,,,,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195456.csv
+rekam-sensor-2026-12-16T195456.csv,33,0.17-10.17,S5,1612,1123,2821,547,0,,,,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195456.csv
+rekam-sensor-2026-12-16T195456.csv,33,0.17-10.17,S6,2231,1644,4095,897,5,,,,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195456.csv
+rekam-sensor-2026-12-16T195456.csv,33,0.17-10.17,S7,2699,1805,4095,1021,10,,,,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195456.csv
+rekam-sensor-2026-12-16T195456.csv,33,0.17-10.17,S8,2870,2130,4095,856,10,,,,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195456.csv
+rekam-sensor-2026-12-16T195456.csv,33,0.17-10.17,S9,2090,1439,4095,896,3,,,,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195456.csv
+rekam-sensor-2026-12-16T195456.csv,33,0.17-10.17,S10,2420,1968,4095,571,2,,,,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195456.csv
+rekam-sensor-2026-12-16T195456.csv,33,0.17-10.17,S11,2696,1829,4095,1025,10,,,,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195456.csv
+rekam-sensor-2026-12-16T195456.csv,33,0.17-10.17,S12,2871,2154,4095,855,10,,,,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195456.csv
+rekam-sensor-2026-12-16T195456.csv,33,0.17-10.17,posisi,112,-1000,1000,717,,18,33,,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195456.csv
+rekam-sensor-2026-12-16T195456.csv,33,0.17-10.17,beda |S2-S6|,11.8,,,,,,,beda rata-rata absolut,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195456.csv
+rekam-sensor-2026-12-16T195456.csv,33,0.17-10.17,beda |S7-S11|,10.9,,,,,,,beda rata-rata absolut,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195456.csv
+rekam-sensor-2026-12-16T195456.csv,33,0.17-10.17,beda |S8-S12|,8.8,,,,,,,beda rata-rata absolut,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195456.csv
+rekam-sensor-2026-12-16T195517.csv,33,0.08-10.01,S1,1538,1067,3071,580,0,,,,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195517.csv
+rekam-sensor-2026-12-16T195517.csv,33,0.08-10.01,S2,2323,1671,4095,894,3,,,,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195517.csv
+rekam-sensor-2026-12-16T195517.csv,33,0.08-10.01,S3,1842,1298,3102,607,0,,,,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195517.csv
+rekam-sensor-2026-12-16T195517.csv,33,0.08-10.01,S4,1943,1423,3062,547,0,,,,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195517.csv
+rekam-sensor-2026-12-16T195517.csv,33,0.08-10.01,S5,1622,1112,2638,512,0,,,,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195517.csv
+rekam-sensor-2026-12-16T195517.csv,33,0.08-10.01,S6,2325,1662,4095,897,3,,,,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195517.csv
+rekam-sensor-2026-12-16T195517.csv,33,0.08-10.01,S7,2404,1815,4095,902,7,,,,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195517.csv
+rekam-sensor-2026-12-16T195517.csv,33,0.08-10.01,S8,2579,2160,4095,689,4,,,,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195517.csv
+rekam-sensor-2026-12-16T195517.csv,33,0.08-10.01,S9,2012,1457,4095,866,4,,,,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195517.csv
+rekam-sensor-2026-12-16T195517.csv,33,0.08-10.01,S10,2535,1980,4095,790,6,,,,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195517.csv
+rekam-sensor-2026-12-16T195517.csv,33,0.08-10.01,S11,2399,1828,4095,905,7,,,,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195517.csv
+rekam-sensor-2026-12-16T195517.csv,33,0.08-10.01,S12,2577,2143,4095,695,4,,,,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195517.csv
+rekam-sensor-2026-12-16T195517.csv,33,0.08-10.01,posisi,93,-1000,1000,647,,23,33,,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195517.csv
+rekam-sensor-2026-12-16T195517.csv,33,0.08-10.01,beda |S2-S6|,14.2,,,,,,,beda rata-rata absolut,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195517.csv
+rekam-sensor-2026-12-16T195517.csv,33,0.08-10.01,beda |S7-S11|,10.1,,,,,,,beda rata-rata absolut,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195517.csv
+rekam-sensor-2026-12-16T195517.csv,33,0.08-10.01,beda |S8-S12|,14.6,,,,,,,beda rata-rata absolut,docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195517.csv

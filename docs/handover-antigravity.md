@@ -1,6 +1,6 @@
 # Handover singkat untuk Antigravity
 
-**Terakhir diperbarui: Senin 21/12/2026 ±15.07 WIB** (Claude Code).
+**Terakhir diperbarui: Senin 21/12/2026 ±16.36 WIB** (Claude Code).
 
 Dokumen hidup: Claude Code memperbaruinya tiap selesai satu pekerjaan, supaya user bisa pindah ke Antigravity kapan saja
 (permintaan user 21/12, kalau limit Claude habis). Antigravity: baca file ini dulu, lalu `CLAUDE.md` (memori proyek), lalu
@@ -8,6 +8,7 @@ entri teratas `docs/log-kerja.md`. Kalau Antigravity mengerjakan sesuatu, perbar
 
 ## Status terakhir (baca ini dulu)
 
+- **±16.36: BAHAN DATA LENGKAP**: `docs/data-uji/bahan-lengkap-21-12/bahan-data-lengkap-LFM-X1.xlsx` (semua data asli, simulasi, perhitungan, RAB, grafik; asal tiap angka di kolom sumber) + `analisis-kotak.md` (jalan terbaik j0011) + `docs/bahan-video-demo.md` (spesifikasi + menu web + naskah rekaman layar). Ekspor ulang ESP masih menunggu robot dicolok.
 - **±15.07: LAPORAN 2.2.20 SELESAI** (Google Doc, izin user): bagian **2.2.20 Hasil uji robot 21/12/2026** sebelum BAB 3 = 4 paragraf +
   **Tabel 2.26** (ketercapaian 10 sasaran per 21/12), **2.27** (14 jalan ikut garis), **2.28** (rute + program index), gaya sama dengan tabel lain
   (header abu 9 pt). Total ikut garis dibetulkan **216,7 s** (dulu 216,8 = jumlah nilai bulat). Tabel 2.1 (per 17/12) sengaja tidak diubah.

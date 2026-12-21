@@ -1,0 +1,255 @@
+    jalan        mode  lama_s                       alasan  garis_terlihat_pct  garis_terdeteksi_fw_pct  simp_rata_mm  simp_bertanda_mm  simp_rms_mm  simp_p95_mm  simp_maks_mm  pct_posisi_mentok
+0   j0001        rute    16.2  Selesai: berhenti di tujuan                63.0                     79.4           9.5               2.4         13.2         28.0          41.4                1.2
+1   j0002  ikut garis    23.0                          web                81.7                     96.2           7.0               2.3          9.5         19.0          39.4                0.0
+2   j0003  ikut garis    16.9          garis hilang 350 ms                74.5                     89.8           8.2               3.9         10.8         20.1          35.2                0.0
+3   j0004  ikut garis     4.9          garis hilang 350 ms                62.8                     82.6          14.0              -4.0         16.0         23.7          27.7                0.0
+4   j0005  ikut garis    28.1                          web                67.1                     93.0           9.7               4.7         11.7         21.3          35.2                0.0
+5   j0006  ikut garis    14.8                          web                72.1                     90.2           7.4               1.4         10.1         21.2          40.4                0.0
+6   j0007  ikut garis    18.8          garis hilang 350 ms                88.2                     95.3           5.7               1.4          8.7         16.2          41.4                0.2
+7   j0008  ikut garis    15.6                          web                81.8                     91.3           5.3               1.3          8.5         15.8          40.0                0.0
+8   j0009  ikut garis    18.7                          web                81.5                     95.1           5.7               2.2          8.2         17.1          39.8                0.0
+9   j0010  ikut garis    15.8                          web                91.3                     98.2           6.1               2.3          8.9         19.8          38.8                0.0
+10  j0011  ikut garis    13.6                          web                95.0                     97.1           4.1               0.7          6.7         10.3          38.5                0.0
+11  j0012  ikut garis    16.4                          web                56.7                     84.4           8.8               1.4         12.0         22.9          35.2                0.0
+12  j0013  ikut garis     8.5                          web                62.6                     89.1           3.7               1.0          7.0         19.2          35.2                0.0
+13  j0014  ikut garis    15.3          garis hilang 350 ms                85.1                     94.8           6.6               1.3          9.1         17.5          41.4                0.3
+14  j0015  ikut garis     6.4                          web                91.8                     99.4           7.4              -3.7          9.8         19.1          27.2                0.0
+    jalan  pwm_rata  pct_roda_mundur  bat_awal_v  bat_min_v  bat_awal_csv_v  bat_min_csv_v  ruas_terpanjang_s  ruas_terpanjang_fw_s  kehilangan_pola  kehilangan_fw  kehilangan_fw_ge120ms  hilang_terlama_fw_ms  garis_hilang_ke_berhenti_ms  garis_hilang_ke_berhenti_fw_ms sisi_garis_terakhir  kembar_mux_pct  skor  peringkat
+0   j0001     52.65            23.82        7.43       7.04            7.44           7.04               1.76                  2.24               33             33                      8                   521                          NaN                             NaN                               31.36   NaN        NaN
+1   j0002     53.83             9.95        7.44       7.23            7.45           7.23               7.72                  7.88               21             12                      3                   161                          NaN                             NaN                                1.40  16.0        6.0
+2   j0003     53.62            20.57        7.40       7.27            7.41           7.27               2.00                  2.84               30             17                      4                   361                        419.0                           372.0               kanan           34.99   NaN        NaN
+3   j0004     55.77            29.75        7.45       7.26            7.46           7.26               0.76                  1.64               11              7                      2                   360                        388.0                           388.0               kanan           65.29   NaN        NaN
+4   j0005     52.98            16.29        7.45       7.18            7.44           7.18               4.92                  5.12               31             18                      7                   439                          NaN                             NaN                               33.29   NaN        NaN
+5   j0006     51.58            19.51        7.41       7.23            7.40           7.23               2.52                  4.16               19             17                      6                   200                          NaN                             NaN                               53.66   NaN        NaN
+6   j0007     53.72            11.97        7.42       7.30            7.42           7.30               5.16                 12.96               12              7                      3                   320                        366.0                           366.0               kanan            8.55   NaN        NaN
+7   j0008     50.35            17.69        7.45       7.22            7.46           7.22               8.52                  8.88                9             14                      6                   200                          NaN                             NaN                                0.26  10.0        3.0
+8   j0009     49.57            17.81        7.42       7.25            7.43           7.25               8.52                 14.44               13             16                      1                   120                          NaN                             NaN                                0.21  11.0        4.0
+9   j0010     53.37             7.12        7.42       7.25            7.42           7.25               9.72                  9.76               11              4                      1                   120                          NaN                             NaN                                0.00   8.0        2.0
+10  j0011     53.16            10.00        7.46       7.30            7.47           7.30              12.90                 12.90                1              4                      1                   120                          NaN                             NaN                                0.29   3.0        1.0
+11  j0012     48.21            26.89        7.46       7.26            7.44           7.26               1.20                  1.98               36             25                      6                   360                          NaN                             NaN                               59.41   NaN        NaN
+12  j0013     46.36            19.43        7.38       7.23            7.38           7.23               3.89                  3.89               12             15                      1                   240                          NaN                             NaN                               34.12   NaN        NaN
+13  j0014     49.47            24.02        7.38       6.98            7.38           6.98               3.64                  4.44               24             10                      1                   360                        382.0                           382.0                kiri            0.00  14.0        5.0
+14  j0015     53.17            19.50        7.38       7.14            7.37           7.14               2.46                  3.68                6              1                      0                    40                          NaN                             NaN                                0.00   NaN        NaN
+{
+ "terbaik": "j0011",
+ "calon": [
+  "j0011",
+  "j0010",
+  "j0008",
+  "j0009",
+  "j0014",
+  "j0002"
+ ],
+ "skor": [
+  {
+   "jalan": "j0011",
+   "rank_terlihat": 1.0,
+   "rank_rms": 1.0,
+   "rank_ruas": 1.0,
+   "skor": 3.0
+  },
+  {
+   "jalan": "j0010",
+   "rank_terlihat": 2.0,
+   "rank_rms": 4.0,
+   "rank_ruas": 2.0,
+   "skor": 8.0
+  },
+  {
+   "jalan": "j0008",
+   "rank_terlihat": 4.0,
+   "rank_rms": 3.0,
+   "rank_ruas": 3.0,
+   "skor": 10.0
+  },
+  {
+   "jalan": "j0009",
+   "rank_terlihat": 6.0,
+   "rank_rms": 2.0,
+   "rank_ruas": 3.0,
+   "skor": 11.0
+  },
+  {
+   "jalan": "j0014",
+   "rank_terlihat": 3.0,
+   "rank_rms": 5.0,
+   "rank_ruas": 6.0,
+   "skor": 14.0
+  },
+  {
+   "jalan": "j0002",
+   "rank_terlihat": 5.0,
+   "rank_rms": 6.0,
+   "rank_ruas": 5.0,
+   "skor": 16.0
+  }
+ ],
+ "tunggal": {
+  "garis_terlihat_tertinggi": "j0011",
+  "rms_terendah": "j0011",
+  "ruas_terpanjang": "j0011",
+  "terlama": "j0005"
+ },
+ "n_semua": 4225
+}
+                                                                   0               1                             2
+rekaman                                                        s0001           s0002                         s0003
+n_sampel                                                         371             380                           373
+lama_s                                                          9.99            9.99                          9.99
+mode                                                               0               0                             0
+pwm_maks                                                           0               0                             0
+fase                                                              -1              -1                            -1
+jarak_mm_awal                                                  373.1           738.1                        1241.0
+jarak_mm_akhir                                                 467.7           907.7                        1322.6
+enc_kiri_naik                                                   1036            1942                          1840
+enc_kiri_turun                                                    16               8                            12
+enc_kanan_naik                                                  1550            2535                          1956
+enc_kanan_turun                                                 1164            1950                          2572
+kanan_maju_mm                                                  208.7           341.3                         263.4
+kanan_mundur_mm                                                156.7           262.5                         346.3
+kanan_bersih_mm                                                 52.0            78.8                         -82.9
+kiri_total_mm                                                  137.3           260.4                         246.1
+kanan_ganti_arah                                                   5               6                             5
+garis_hilang_pct                                                20.5             8.4                           0.8
+maks_sensor_hitam                                                  8               7                             7
+pola_saat_maks                                                   1FE             7F0                           63E
+t_maks_s                                                        2.63            3.42                          5.42
+n_ge6_hitam                                                       41               5                            20
+n_ge8_hitam                                                       28               0                             0
+n_12_hitam                                                         0               0                             0
+lebar_pola_maks_mm                                              82.8            82.8                          76.7
+blok_bersambung_maks_mm                                         56.0            47.5                          40.4
+pola_blok_maks                                                   3FC             7F0                           1F8
+n_kedua_lengan_pola                                               36              13                            23
+n_cabang_kiri                                                     85              40                            23
+n_cabang_kanan                                                    67              78                           213
+n_cabang_keduanya                                                 35              13                            23
+pct_cabang_kiri                                                 22.9            10.5                           6.2
+pct_cabang_kanan                                                18.1            20.5                          57.1
+n_pola_berlubang                                                  42               8                            55
+pct_pola_berlubang                                              11.3             2.1                          14.7
+lubang_per_sensor                  S3:1 S4:21 S7:2 S8:18 S9:16 S11:3  S6:2 S7:1 S9:5  S4:7 S6:14 S7:8 S9:12 S11:19
+median_puncak_satu_garis                                       746.0           796.0                         772.0
+median_puncak_s6s7_garis_terlihat                              472.0           584.0                         678.0
+kembar_S1=S5_pct                                                 0.0             0.0                           0.0
+kembar_S2=S6_pct                                                 5.6             1.6                           0.4
+kembar_S7=S11_pct                                                3.5             0.0                           0.0
+kembar_S8=S12_pct                                                3.3             0.0                           1.5
+   rekaman  lintasan    arah  t_awal_s  t_akhir_s  jarak_kanan_mm  maks_sensor_hitam  sampel_lengan_kiri  sampel_lengan_kanan  sampel_kedua_lengan  cabang_kiri  cabang_kanan  garis_hilang   n
+0    s0001         1    maju      2.22       3.53            86.2                  8                  14                   11                    4           14            11            10  49
+1    s0001         2  mundur      3.53       5.26           -67.3                  8                  24                   30                   11           24            29             5  65
+2    s0001         3    maju      5.26       7.20            49.7                  8                  19                   10                    9           19            10            38  74
+3    s0001         4  mundur      7.20       8.31           -75.3                  8                  14                    7                    6           14             7             6  41
+4    s0001         5    maju      8.31       9.48            72.8                  8                  14                    9                    6           14             9            10  46
+5    s0001         6  mundur      9.48       9.99           -14.1                  2                   0                    2                    0            0             2            10  22
+6    s0002         1    maju      1.60       2.71            53.5                  5                   2                    8                    2            2             8             6  44
+7    s0002         2  mundur      2.71       3.94           -66.2                  7                   9                   13                    3            9            13             8  46
+8    s0002         3    maju      3.94       5.69            70.0                  5                  23                   13                    6           23            13            12  66
+9    s0002         4  mundur      5.69       7.69           -79.3                  5                   4                   32                    2            4            32             0  80
+10   s0002         5    maju      7.69       8.48            96.5                  3                   1                    4                    0            1             4             2  31
+11   s0002         6  mundur      8.48       9.28          -116.3                  5                   0                    6                    0            0             6             0  33
+12   s0002         7    maju      9.28      10.00           120.6                  3                   2                    2                    0            2             2             4  28
+13   s0003         1    maju      1.31       2.21            54.0                  4                   3                   22                    3            3            22             3  31
+14   s0003         2  mundur      2.21       3.47          -127.2                  6                   5                   24                    5            5            24             0  48
+15   s0003         3    maju      3.47       4.80           109.5                  6                   3                   25                    3            3            25             0  54
+16   s0003         4  mundur      4.80       6.62          -107.0                  7                   4                   35                    4            4            35             0  69
+17   s0003         5    maju      6.62       8.26            99.8                  6                   4                   33                    4            4            33             0  64
+18   s0003         6  mundur      8.26      10.00          -112.0                  7                   4                   33                    4            4            33             0  69
+    menyala_ke   t_s     v
+0            1    60  7.44
+1            1   120  7.42
+2            1   187  7.43
+3            1   247  7.43
+4            1   316  7.40
+5            1   376  7.40
+6            1   455  7.42
+7            1   515  7.40
+8            1   575  7.42
+9            2    60  7.49
+10           3    60  7.70
+11           3   120  7.71
+12           3   180  7.68
+13           3   240  7.69
+14           3   300  7.66
+15           3   360  7.67
+16           3   420  7.70
+17           3   480  7.66
+18           3   540  7.64
+19           3   600  7.66
+20           3   660  7.63
+21           3   720  7.65
+22           3   780  7.64
+23           3   840  0.00
+24           3   900  0.00
+25           3   960  0.00
+26           3  1020  0.00
+27           3  1080  0.00
+28           3  1140  0.00
+29           3  1200  0.00
+30           3  1260  0.00
+31           3  1320  0.00
+32           3  1380  0.00
+33           3  1440  0.00
+34           3  1500  0.00
+35           3  1560  0.00
+36           3  1621  0.00
+37           3  1681  0.00
+38           3  1741  0.00
+39           3  1801  0.00
+40           3  1861  0.00
+41           3  1921  0.00
+42           3  1981  0.00
+43           3  2041  0.00
+44           3  2101  0.00
+45           3  2161  0.00
+46           3  2221  0.00
+47           3  2281  0.00
+48           5    60  0.00
+49          11    61  7.71
+50          11   121  7.68
+51          11   181  7.68
+52          12    60  0.00
+53          12   120  0.00
+54          12   180  0.00
+55          12   240  0.00
+56          13    60  7.41
+57          13   120  7.39
+58          13   180  7.40
+59          13   240  7.36
+60          13   300  7.31
+61          13   381  7.39
+62          13   441  7.58
+63          14    60  0.00
+64          14   120  0.00
+65          14   180  0.00
+66          14   240  0.00
+67          14   300  7.64
+68          15    60  7.35
+69          15   120  7.36
+70          15   187  7.34
+71          15   247  7.35
+                                           rekaman pasangan  pct_beda_le20
+0                        sensor-mentah-21-12-a.txt    S1=S5            0.8
+1                        sensor-mentah-21-12-a.txt    S2=S6            0.9
+2                        sensor-mentah-21-12-a.txt   S7=S11            0.3
+3                        sensor-mentah-21-12-a.txt   S8=S12            0.6
+4                        sensor-mentah-21-12-b.txt    S1=S5            0.0
+5                        sensor-mentah-21-12-b.txt    S2=S6            0.3
+6                        sensor-mentah-21-12-b.txt   S7=S11            0.0
+7                        sensor-mentah-21-12-b.txt   S8=S12            0.0
+8                 sensor-mentah-21-12-c-mux-s2.txt    S1=S5           72.5
+9                 sensor-mentah-21-12-c-mux-s2.txt    S2=S6           73.2
+10                sensor-mentah-21-12-c-mux-s2.txt   S7=S11           67.9
+11                sensor-mentah-21-12-c-mux-s2.txt   S8=S12           80.2
+12  sensor-mentah-21-12-d-sesudah-upload-rekam.txt    S1=S5           74.0
+13  sensor-mentah-21-12-d-sesudah-upload-rekam.txt    S2=S6           86.0
+14  sensor-mentah-21-12-d-sesudah-upload-rekam.txt   S7=S11           77.5
+15  sensor-mentah-21-12-d-sesudah-upload-rekam.txt   S8=S12           72.4
+16       sensor-mentah-21-12-e-mux-macet-tetap.txt    S1=S5           91.6
+17       sensor-mentah-21-12-e-mux-macet-tetap.txt    S2=S6           98.9
+18       sensor-mentah-21-12-e-mux-macet-tetap.txt   S7=S11          100.0
+19       sensor-mentah-21-12-e-mux-macet-tetap.txt   S8=S12          100.0
+20       sensor-mentah-21-12-f-sesudah-abaikan.txt    S1=S5           89.4
+21       sensor-mentah-21-12-f-sesudah-abaikan.txt    S2=S6          100.0
+22       sensor-mentah-21-12-f-sesudah-abaikan.txt   S7=S11           10.6
+23       sensor-mentah-21-12-f-sesudah-abaikan.txt   S8=S12          100.0

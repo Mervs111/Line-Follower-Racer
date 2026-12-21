@@ -1,0 +1,97 @@
+berkas,jendela,jumlah_bacaan,sensor,rata,min,maks,simpangan_baku,persentil_99,jumlah_4095,sumber
+sensor-mentah-21-12-a.txt,semua,1485,S1,3299,792,4095,340,4024,13,docs/data-uji/sensor-mentah-21-12-a.txt
+sensor-mentah-21-12-a.txt,semua,1485,S2,2969,951,4095,408,3742,14,docs/data-uji/sensor-mentah-21-12-a.txt
+sensor-mentah-21-12-a.txt,semua,1485,S3,2977,1600,4095,279,3815,14,docs/data-uji/sensor-mentah-21-12-a.txt
+sensor-mentah-21-12-a.txt,semua,1485,S4,3154,2211,4095,166,3906,13,docs/data-uji/sensor-mentah-21-12-a.txt
+sensor-mentah-21-12-a.txt,semua,1485,S5,2978,2709,4095,117,3485,12,docs/data-uji/sensor-mentah-21-12-a.txt
+sensor-mentah-21-12-a.txt,semua,1485,S6,3654,1891,4095,325,3800,12,docs/data-uji/sensor-mentah-21-12-a.txt
+sensor-mentah-21-12-a.txt,semua,1485,S7,3980,1727,4095,409,4095,1370,docs/data-uji/sensor-mentah-21-12-a.txt
+sensor-mentah-21-12-a.txt,semua,1485,S8,3982,1603,4095,423,4095,1371,docs/data-uji/sensor-mentah-21-12-a.txt
+sensor-mentah-21-12-a.txt,semua,1485,S9,2700,171,4095,309,2980,11,docs/data-uji/sensor-mentah-21-12-a.txt
+sensor-mentah-21-12-a.txt,semua,1485,S10,2817,1502,4095,184,3310,11,docs/data-uji/sensor-mentah-21-12-a.txt
+sensor-mentah-21-12-a.txt,semua,1485,S11,3067,2440,4095,163,4095,25,docs/data-uji/sensor-mentah-21-12-a.txt
+sensor-mentah-21-12-a.txt,semua,1485,S12,1773,288,4095,344,4095,20,docs/data-uji/sensor-mentah-21-12-a.txt
+sensor-mentah-21-12-a.txt,0-85 s diam (baterai mati),835,S1,3369,3354,3388,5,3377,0,docs/data-uji/sensor-mentah-21-12-a.txt
+sensor-mentah-21-12-a.txt,0-85 s diam (baterai mati),835,S2,3034,3021,3046,5,3044,0,docs/data-uji/sensor-mentah-21-12-a.txt
+sensor-mentah-21-12-a.txt,0-85 s diam (baterai mati),835,S3,3027,3015,3042,4,3038,0,docs/data-uji/sensor-mentah-21-12-a.txt
+sensor-mentah-21-12-a.txt,0-85 s diam (baterai mati),835,S4,3177,3163,3194,5,3186,0,docs/data-uji/sensor-mentah-21-12-a.txt
+sensor-mentah-21-12-a.txt,0-85 s diam (baterai mati),835,S5,2983,2972,3001,5,2992,0,docs/data-uji/sensor-mentah-21-12-a.txt
+sensor-mentah-21-12-a.txt,0-85 s diam (baterai mati),835,S6,3748,3722,3781,10,3764,0,docs/data-uji/sensor-mentah-21-12-a.txt
+sensor-mentah-21-12-a.txt,0-85 s diam (baterai mati),835,S7,4095,4095,4095,0,4095,835,docs/data-uji/sensor-mentah-21-12-a.txt
+sensor-mentah-21-12-a.txt,0-85 s diam (baterai mati),835,S8,4095,4095,4095,0,4095,835,docs/data-uji/sensor-mentah-21-12-a.txt
+sensor-mentah-21-12-a.txt,0-85 s diam (baterai mati),835,S9,2746,2736,2762,5,2755,0,docs/data-uji/sensor-mentah-21-12-a.txt
+sensor-mentah-21-12-a.txt,0-85 s diam (baterai mati),835,S10,2825,2812,2842,5,2834,0,docs/data-uji/sensor-mentah-21-12-a.txt
+sensor-mentah-21-12-a.txt,0-85 s diam (baterai mati),835,S11,3044,3030,3056,4,3055,0,docs/data-uji/sensor-mentah-21-12-a.txt
+sensor-mentah-21-12-a.txt,0-85 s diam (baterai mati),835,S12,1741,1724,1761,7,1756,0,docs/data-uji/sensor-mentah-21-12-a.txt
+sensor-mentah-21-12-b.txt,semua,1185,S1,2577,317,4095,1038,3370,3,docs/data-uji/sensor-mentah-21-12-b.txt
+sensor-mentah-21-12-b.txt,semua,1185,S2,2727,373,4095,439,3237,2,docs/data-uji/sensor-mentah-21-12-b.txt
+sensor-mentah-21-12-b.txt,semua,1185,S3,2370,114,4095,995,3148,1,docs/data-uji/sensor-mentah-21-12-b.txt
+sensor-mentah-21-12-b.txt,semua,1185,S4,3057,710,4095,777,4050,3,docs/data-uji/sensor-mentah-21-12-b.txt
+sensor-mentah-21-12-b.txt,semua,1185,S5,3184,1082,4095,729,4095,400,docs/data-uji/sensor-mentah-21-12-b.txt
+sensor-mentah-21-12-b.txt,semua,1185,S6,2922,80,4095,1016,4095,399,docs/data-uji/sensor-mentah-21-12-b.txt
+sensor-mentah-21-12-b.txt,semua,1185,S7,2573,145,3521,522,3082,0,docs/data-uji/sensor-mentah-21-12-b.txt
+sensor-mentah-21-12-b.txt,semua,1185,S8,2649,831,3891,578,3127,0,docs/data-uji/sensor-mentah-21-12-b.txt
+sensor-mentah-21-12-b.txt,semua,1185,S9,2080,112,3645,414,2863,0,docs/data-uji/sensor-mentah-21-12-b.txt
+sensor-mentah-21-12-b.txt,semua,1185,S10,2734,1052,3961,293,2988,0,docs/data-uji/sensor-mentah-21-12-b.txt
+sensor-mentah-21-12-b.txt,semua,1185,S11,3121,2095,4056,239,3322,0,docs/data-uji/sensor-mentah-21-12-b.txt
+sensor-mentah-21-12-b.txt,semua,1185,S12,1921,118,3856,774,2706,0,docs/data-uji/sensor-mentah-21-12-b.txt
+sensor-mentah-21-12-b.txt,"85-123 s putih diam (baterai 7,81 V)",351,S1,3111,2955,3184,14,3134,0,docs/data-uji/sensor-mentah-21-12-b.txt
+sensor-mentah-21-12-b.txt,"85-123 s putih diam (baterai 7,81 V)",351,S2,2764,2651,2961,17,2812,0,docs/data-uji/sensor-mentah-21-12-b.txt
+sensor-mentah-21-12-b.txt,"85-123 s putih diam (baterai 7,81 V)",351,S3,2717,2686,2784,13,2743,0,docs/data-uji/sensor-mentah-21-12-b.txt
+sensor-mentah-21-12-b.txt,"85-123 s putih diam (baterai 7,81 V)",351,S4,2802,2688,2874,15,2834,0,docs/data-uji/sensor-mentah-21-12-b.txt
+sensor-mentah-21-12-b.txt,"85-123 s putih diam (baterai 7,81 V)",351,S5,2590,2422,2737,18,2612,0,docs/data-uji/sensor-mentah-21-12-b.txt
+sensor-mentah-21-12-b.txt,"85-123 s putih diam (baterai 7,81 V)",351,S6,2219,2122,2320,16,2288,0,docs/data-uji/sensor-mentah-21-12-b.txt
+sensor-mentah-21-12-b.txt,"85-123 s putih diam (baterai 7,81 V)",351,S7,2450,2348,2549,12,2479,0,docs/data-uji/sensor-mentah-21-12-b.txt
+sensor-mentah-21-12-b.txt,"85-123 s putih diam (baterai 7,81 V)",351,S8,2822,2727,3093,19,2850,0,docs/data-uji/sensor-mentah-21-12-b.txt
+sensor-mentah-21-12-b.txt,"85-123 s putih diam (baterai 7,81 V)",351,S9,1921,1863,2177,18,1968,0,docs/data-uji/sensor-mentah-21-12-b.txt
+sensor-mentah-21-12-b.txt,"85-123 s putih diam (baterai 7,81 V)",351,S10,2737,2626,2848,14,2766,0,docs/data-uji/sensor-mentah-21-12-b.txt
+sensor-mentah-21-12-b.txt,"85-123 s putih diam (baterai 7,81 V)",351,S11,3160,3036,3280,16,3211,0,docs/data-uji/sensor-mentah-21-12-b.txt
+sensor-mentah-21-12-b.txt,"85-123 s putih diam (baterai 7,81 V)",351,S12,1995,1934,2233,17,2037,0,docs/data-uji/sensor-mentah-21-12-b.txt
+sensor-mentah-21-12-c-mux-s2.txt,semua,96,S1,3437,2835,4095,621,4095,45,docs/data-uji/sensor-mentah-21-12-c-mux-s2.txt
+sensor-mentah-21-12-c-mux-s2.txt,semua,96,S2,3488,2658,4095,707,4095,55,docs/data-uji/sensor-mentah-21-12-c-mux-s2.txt
+sensor-mentah-21-12-c-mux-s2.txt,semua,96,S3,2898,2454,3568,471,3539,0,docs/data-uji/sensor-mentah-21-12-c-mux-s2.txt
+sensor-mentah-21-12-c-mux-s2.txt,semua,96,S4,2844,2377,3403,448,3399,0,docs/data-uji/sensor-mentah-21-12-c-mux-s2.txt
+sensor-mentah-21-12-c-mux-s2.txt,semua,96,S5,3565,2837,4095,617,4095,55,docs/data-uji/sensor-mentah-21-12-c-mux-s2.txt
+sensor-mentah-21-12-c-mux-s2.txt,semua,96,S6,3651,2658,4095,663,4095,66,docs/data-uji/sensor-mentah-21-12-c-mux-s2.txt
+sensor-mentah-21-12-c-mux-s2.txt,semua,96,S7,3452,3105,4095,384,4095,25,docs/data-uji/sensor-mentah-21-12-c-mux-s2.txt
+sensor-mentah-21-12-c-mux-s2.txt,semua,96,S8,2820,2528,4095,595,4095,17,docs/data-uji/sensor-mentah-21-12-c-mux-s2.txt
+sensor-mentah-21-12-c-mux-s2.txt,semua,96,S9,2972,2798,3761,256,3530,0,docs/data-uji/sensor-mentah-21-12-c-mux-s2.txt
+sensor-mentah-21-12-c-mux-s2.txt,semua,96,S10,2832,2673,3467,218,3320,0,docs/data-uji/sensor-mentah-21-12-c-mux-s2.txt
+sensor-mentah-21-12-c-mux-s2.txt,semua,96,S11,3382,3117,4095,327,4095,16,docs/data-uji/sensor-mentah-21-12-c-mux-s2.txt
+sensor-mentah-21-12-c-mux-s2.txt,semua,96,S12,2665,2529,4095,390,4095,6,docs/data-uji/sensor-mentah-21-12-c-mux-s2.txt
+sensor-mentah-21-12-d-sesudah-upload-rekam.txt,semua,96,S1,3016,1948,4095,863,4095,19,docs/data-uji/sensor-mentah-21-12-d-sesudah-upload-rekam.txt
+sensor-mentah-21-12-d-sesudah-upload-rekam.txt,semua,96,S2,3126,1951,4095,1013,4095,40,docs/data-uji/sensor-mentah-21-12-d-sesudah-upload-rekam.txt
+sensor-mentah-21-12-d-sesudah-upload-rekam.txt,semua,96,S3,2326,1686,3470,520,3322,0,docs/data-uji/sensor-mentah-21-12-d-sesudah-upload-rekam.txt
+sensor-mentah-21-12-d-sesudah-upload-rekam.txt,semua,96,S4,2319,1665,3275,425,3269,0,docs/data-uji/sensor-mentah-21-12-d-sesudah-upload-rekam.txt
+sensor-mentah-21-12-d-sesudah-upload-rekam.txt,semua,96,S5,3187,1948,4095,866,4095,20,docs/data-uji/sensor-mentah-21-12-d-sesudah-upload-rekam.txt
+sensor-mentah-21-12-d-sesudah-upload-rekam.txt,semua,96,S6,3279,1953,4095,986,4095,48,docs/data-uji/sensor-mentah-21-12-d-sesudah-upload-rekam.txt
+sensor-mentah-21-12-d-sesudah-upload-rekam.txt,semua,96,S7,3223,2354,4095,736,4095,37,docs/data-uji/sensor-mentah-21-12-d-sesudah-upload-rekam.txt
+sensor-mentah-21-12-d-sesudah-upload-rekam.txt,semua,96,S8,2348,673,4095,1461,4095,38,docs/data-uji/sensor-mentah-21-12-d-sesudah-upload-rekam.txt
+sensor-mentah-21-12-d-sesudah-upload-rekam.txt,semua,96,S9,2784,2019,3556,592,3556,0,docs/data-uji/sensor-mentah-21-12-d-sesudah-upload-rekam.txt
+sensor-mentah-21-12-d-sesudah-upload-rekam.txt,semua,96,S10,2677,1985,3409,533,3408,0,docs/data-uji/sensor-mentah-21-12-d-sesudah-upload-rekam.txt
+sensor-mentah-21-12-d-sesudah-upload-rekam.txt,semua,96,S11,3056,2345,4095,667,4095,25,docs/data-uji/sensor-mentah-21-12-d-sesudah-upload-rekam.txt
+sensor-mentah-21-12-d-sesudah-upload-rekam.txt,semua,96,S12,1809,670,4095,1214,4095,20,docs/data-uji/sensor-mentah-21-12-d-sesudah-upload-rekam.txt
+sensor-mentah-21-12-e-mux-macet-tetap.txt,semua,95,S1,3525,3488,3555,14,3549,0,docs/data-uji/sensor-mentah-21-12-e-mux-macet-tetap.txt
+sensor-mentah-21-12-e-mux-macet-tetap.txt,semua,95,S2,3173,3154,3197,8,3186,0,docs/data-uji/sensor-mentah-21-12-e-mux-macet-tetap.txt
+sensor-mentah-21-12-e-mux-macet-tetap.txt,semua,95,S3,2844,2815,2864,7,2860,0,docs/data-uji/sensor-mentah-21-12-e-mux-macet-tetap.txt
+sensor-mentah-21-12-e-mux-macet-tetap.txt,semua,95,S4,2474,2428,2489,8,2489,0,docs/data-uji/sensor-mentah-21-12-e-mux-macet-tetap.txt
+sensor-mentah-21-12-e-mux-macet-tetap.txt,semua,95,S5,3523,3502,3545,7,3543,0,docs/data-uji/sensor-mentah-21-12-e-mux-macet-tetap.txt
+sensor-mentah-21-12-e-mux-macet-tetap.txt,semua,95,S6,3173,3152,3190,7,3185,0,docs/data-uji/sensor-mentah-21-12-e-mux-macet-tetap.txt
+sensor-mentah-21-12-e-mux-macet-tetap.txt,semua,95,S7,3604,3571,3626,10,3622,0,docs/data-uji/sensor-mentah-21-12-e-mux-macet-tetap.txt
+sensor-mentah-21-12-e-mux-macet-tetap.txt,semua,95,S8,3108,3044,3138,14,3127,0,docs/data-uji/sensor-mentah-21-12-e-mux-macet-tetap.txt
+sensor-mentah-21-12-e-mux-macet-tetap.txt,semua,95,S9,2951,2924,2963,8,2960,0,docs/data-uji/sensor-mentah-21-12-e-mux-macet-tetap.txt
+sensor-mentah-21-12-e-mux-macet-tetap.txt,semua,95,S10,2524,2467,2544,10,2541,0,docs/data-uji/sensor-mentah-21-12-e-mux-macet-tetap.txt
+sensor-mentah-21-12-e-mux-macet-tetap.txt,semua,95,S11,3603,3569,3632,9,3622,0,docs/data-uji/sensor-mentah-21-12-e-mux-macet-tetap.txt
+sensor-mentah-21-12-e-mux-macet-tetap.txt,semua,95,S12,3107,3041,3136,14,3128,0,docs/data-uji/sensor-mentah-21-12-e-mux-macet-tetap.txt
+sensor-mentah-21-12-f-sesudah-abaikan.txt,semua,47,S1,3528,3505,3546,11,3546,0,docs/data-uji/sensor-mentah-21-12-f-sesudah-abaikan.txt
+sensor-mentah-21-12-f-sesudah-abaikan.txt,semua,47,S2,3174,3162,3184,5,3184,0,docs/data-uji/sensor-mentah-21-12-f-sesudah-abaikan.txt
+sensor-mentah-21-12-f-sesudah-abaikan.txt,semua,47,S3,2828,2819,2835,4,2835,0,docs/data-uji/sensor-mentah-21-12-f-sesudah-abaikan.txt
+sensor-mentah-21-12-f-sesudah-abaikan.txt,semua,47,S4,2434,2417,2444,5,2444,0,docs/data-uji/sensor-mentah-21-12-f-sesudah-abaikan.txt
+sensor-mentah-21-12-f-sesudah-abaikan.txt,semua,47,S5,3528,3516,3542,5,3541,0,docs/data-uji/sensor-mentah-21-12-f-sesudah-abaikan.txt
+sensor-mentah-21-12-f-sesudah-abaikan.txt,semua,47,S6,3173,3162,3181,5,3181,0,docs/data-uji/sensor-mentah-21-12-f-sesudah-abaikan.txt
+sensor-mentah-21-12-f-sesudah-abaikan.txt,semua,47,S7,3843,3448,4095,203,4095,5,docs/data-uji/sensor-mentah-21-12-f-sesudah-abaikan.txt
+sensor-mentah-21-12-f-sesudah-abaikan.txt,semua,47,S8,3107,3094,3116,5,3116,0,docs/data-uji/sensor-mentah-21-12-f-sesudah-abaikan.txt
+sensor-mentah-21-12-f-sesudah-abaikan.txt,semua,47,S9,2884,2772,2932,43,2932,0,docs/data-uji/sensor-mentah-21-12-f-sesudah-abaikan.txt
+sensor-mentah-21-12-f-sesudah-abaikan.txt,semua,47,S10,2440,2348,2486,35,2484,0,docs/data-uji/sensor-mentah-21-12-f-sesudah-abaikan.txt
+sensor-mentah-21-12-f-sesudah-abaikan.txt,semua,47,S11,3605,3598,3617,5,3617,0,docs/data-uji/sensor-mentah-21-12-f-sesudah-abaikan.txt
+sensor-mentah-21-12-f-sesudah-abaikan.txt,semua,47,S12,3107,3094,3118,4,3117,0,docs/data-uji/sensor-mentah-21-12-f-sesudah-abaikan.txt

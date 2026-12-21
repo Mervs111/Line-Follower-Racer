@@ -1,0 +1,16 @@
+jalan,mode,lama_s,baterai_awal_mV,baterai_min_mV,alasan_berhenti,garis_terlihat,simpangan_rata_mm,garis_hilang_ke_berhenti_ms,tanggal,sumber
+j0001,rute,16.223,7434,7044,Selesai: berhenti di tujuan,,,,21/12/2026,docs/data-uji/kotak-2026-12-21_1240/ringkasan-jalan.txt ; docs/data-uji/tabel-hasil-uji-21-12.md
+j0002,ikut garis,22.956,7442,7233,web,82%,"7,0",,21/12/2026,docs/data-uji/kotak-2026-12-21_1240/ringkasan-jalan.txt ; docs/data-uji/tabel-hasil-uji-21-12.md
+j0003,ikut garis,16.939,7403,7267,garis hilang 350 ms,74%,"8,2",419,21/12/2026,docs/data-uji/kotak-2026-12-21_1240/ringkasan-jalan.txt ; docs/data-uji/tabel-hasil-uji-21-12.md
+j0004,ikut garis,4.868,7453,7257,garis hilang 350 ms,63%,"14,0",388,21/12/2026,docs/data-uji/kotak-2026-12-21_1240/ringkasan-jalan.txt ; docs/data-uji/tabel-hasil-uji-21-12.md
+j0005,ikut garis,28.055,7454,7185,web,67%,"9,7",,21/12/2026,docs/data-uji/kotak-2026-12-21_1240/ringkasan-jalan.txt ; docs/data-uji/tabel-hasil-uji-21-12.md
+j0006,ikut garis,14.816,7406,7229,web,72%,"7,4",,21/12/2026,docs/data-uji/kotak-2026-12-21_1240/ringkasan-jalan.txt ; docs/data-uji/tabel-hasil-uji-21-12.md
+j0007,ikut garis,18.767,7415,7302,garis hilang 350 ms,88%,"5,7",366,21/12/2026,docs/data-uji/kotak-2026-12-21_1240/ringkasan-jalan.txt ; docs/data-uji/tabel-hasil-uji-21-12.md
+j0008,ikut garis,15.641,7447,7224,web,82%,"5,3",,21/12/2026,docs/data-uji/kotak-2026-12-21_1240/ringkasan-jalan.txt ; docs/data-uji/tabel-hasil-uji-21-12.md
+j0009,ikut garis,18.664,7417,7246,web,82%,"5,7",,21/12/2026,docs/data-uji/kotak-2026-12-21_1240/ringkasan-jalan.txt ; docs/data-uji/tabel-hasil-uji-21-12.md
+j0010,ikut garis,15.768,7425,7254,web,91%,"6,1",,21/12/2026,docs/data-uji/kotak-2026-12-21_1240/ringkasan-jalan.txt ; docs/data-uji/tabel-hasil-uji-21-12.md
+j0011,ikut garis,13.623,7455,7296,web,95%,"4,1",,21/12/2026,docs/data-uji/kotak-2026-12-21_1240/ringkasan-jalan.txt ; docs/data-uji/tabel-hasil-uji-21-12.md
+j0012,ikut garis,16.415,7463,7257,web,57%,"8,8",,21/12/2026,docs/data-uji/kotak-2026-12-21_1240/ringkasan-jalan.txt ; docs/data-uji/tabel-hasil-uji-21-12.md
+j0013,ikut garis,8.464,7375,7232,web,63%,"3,7",,21/12/2026,docs/data-uji/kotak-2026-12-21_1240/ringkasan-jalan.txt ; docs/data-uji/tabel-hasil-uji-21-12.md
+j0014,ikut garis,15.343,7385,6981,garis hilang 350 ms,85%,"6,6",382,21/12/2026,docs/data-uji/kotak-2026-12-21_1240/ringkasan-jalan.txt ; docs/data-uji/tabel-hasil-uji-21-12.md
+j0015,ikut garis,6.398,7377,7140,web,92%,"7,4",,21/12/2026,docs/data-uji/kotak-2026-12-21_1240/ringkasan-jalan.txt ; docs/data-uji/tabel-hasil-uji-21-12.md

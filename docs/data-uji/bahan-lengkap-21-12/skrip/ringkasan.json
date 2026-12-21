@@ -1,0 +1,62 @@
+{
+ "terbaik": "j0011",
+ "calon": [
+  "j0011",
+  "j0010",
+  "j0008",
+  "j0009",
+  "j0014",
+  "j0002"
+ ],
+ "skor": [
+  {
+   "jalan": "j0011",
+   "rank_terlihat": 1.0,
+   "rank_rms": 1.0,
+   "rank_ruas": 1.0,
+   "skor": 3.0
+  },
+  {
+   "jalan": "j0010",
+   "rank_terlihat": 2.0,
+   "rank_rms": 4.0,
+   "rank_ruas": 2.0,
+   "skor": 8.0
+  },
+  {
+   "jalan": "j0008",
+   "rank_terlihat": 4.0,
+   "rank_rms": 3.0,
+   "rank_ruas": 3.0,
+   "skor": 10.0
+  },
+  {
+   "jalan": "j0009",
+   "rank_terlihat": 6.0,
+   "rank_rms": 2.0,
+   "rank_ruas": 3.0,
+   "skor": 11.0
+  },
+  {
+   "jalan": "j0014",
+   "rank_terlihat": 3.0,
+   "rank_rms": 5.0,
+   "rank_ruas": 6.0,
+   "skor": 14.0
+  },
+  {
+   "jalan": "j0002",
+   "rank_terlihat": 5.0,
+   "rank_rms": 6.0,
+   "rank_ruas": 5.0,
+   "skor": 16.0
+  }
+ ],
+ "tunggal": {
+  "garis_terlihat_tertinggi": "j0011",
+  "rms_terendah": "j0011",
+  "ruas_terpanjang": "j0011",
+  "terlama": "j0005"
+ },
+ "n_semua": 4225
+}

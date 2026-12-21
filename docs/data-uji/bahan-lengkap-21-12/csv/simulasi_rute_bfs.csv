@@ -1,0 +1,12 @@
+rute,awal,menghadap,tujuan,simpang_dilewati,simpang_bfs_manual,sama_dengan_bfs,waktu_s,error_berhenti_mm,hasil,pwm_rute_simulator,program_robot_padanannya_PWM65,sumber
+1,"(0,0)",timur,"(3,3)",6,6,ya,7.191,2.5,LULUS,120,P1,simulasi/uji-sasaran/hasil.json
+2,"(0,0)",utara,"(3,3)",6,6,ya,7.189,2.34,LULUS,120,P2,simulasi/uji-sasaran/hasil.json
+3,"(3,0)",utara,"(0,3)",6,6,ya,7.191,2.57,LULUS,120,P1,simulasi/uji-sasaran/hasil.json
+4,"(0,3)",timur,"(3,0)",6,6,ya,7.188,2.39,LULUS,120,P2,simulasi/uji-sasaran/hasil.json
+5,"(3,3)",barat,"(0,0)",6,6,ya,7.189,2.33,LULUS,120,P1,simulasi/uji-sasaran/hasil.json
+6,"(1,0)",utara,"(3,2)",4,4,ya,5.232,1.61,LULUS,120,P3,simulasi/uji-sasaran/hasil.json
+7,"(0,1)",timur,"(3,3)",5,5,ya,6.213,3.4,LULUS,120,P4,simulasi/uji-sasaran/hasil.json
+8,"(2,0)",barat,"(0,3)",5,5,ya,6.209,3.0,LULUS,120,P5,simulasi/uji-sasaran/hasil.json
+9,"(3,1)",utara,"(0,2)",4,4,ya,5.221,1.43,LULUS,120,P6,simulasi/uji-sasaran/hasil.json
+10,"(0,0)",timur,"(2,3)",5,5,ya,6.204,1.35,LULUS,120,P7,simulasi/uji-sasaran/hasil.json
+jumlah,,,,53,53,,,rata 2.3 / maks 3.4,10 dari 10,,,simulasi/uji-sasaran/hasil.txt

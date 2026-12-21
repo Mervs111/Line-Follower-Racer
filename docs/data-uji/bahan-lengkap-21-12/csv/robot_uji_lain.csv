@@ -1,0 +1,22 @@
+tanggal,uji,hasil,catatan,sumber
+17/12/2026,Ikut garis sampai finish dengan senter,5 dari 5,"Kp 0,07 Kd 3,5 PWM 65, baterai 7,4 V",docs/log-kerja.md (17/12)
+17/12/2026,Ikut garis sampai finish tanpa senter,5 dari 5,"lintasan 60, 45, 30, 50, 65 cm; waktu tidak dicatat",docs/log-kerja.md (17/12) ; docs/presentasi-akhir/naskah-bicara.md slide 23
+17/12/2026,Simpang benar,2 dari 3 (67%),percobaan 1 salah,docs/log-kerja.md (17/12)
+17/12/2026,Garis hilang ke berhenti (video HP),"0,10 / 0,12 / 0,11 s",TIDAK ANDAL: batas firmware 1.000 ms; kemungkinan bug millis()|1,"docs/log-kerja.md (17/12, 19/12) ; docs/data-uji/panduan-uji-sasaran.md Uji D"
+17/12/2026,Beda hitam-putih kalibrasi dengan senter,1.545-2.574,batas OK 1.000; angka per sensor hanya di Google Doc Tabel 2.25,docs/presentasi-akhir/tanya-jawab.md no. 12
+17/12/2026,"Rekaman web 02.54-02.55 (2 berkas, 66 baris)","S6=S2, S11=S7, S12=S8 (beda rata-rata 10-13 dari 4095)",mux kaki 14-15 masih terhubung,docs/log-kerja.md (17/12) ; docs/data-uji/2026-12-17/
+16/12/2026,Ikut garis 1 kali,"berhenti sendiri, garis hilang 1 s",,docs/log-kerja.md (16/12)
+16/12/2026,Uji kanal mux pasangan beda bit S2,8 dari 8 pasang hampir sama (mis. 8/12 = 2581/2578),bukti MUX_S2 macet 0,docs/log-kerja.md (16/12)
+16/12/2026,Baterai terbaca,"7,3-7,8 V",,docs/log-kerja.md (16/12)
+tanggal rekam tidak tercatat (dikirim 21/12),Video 1 arena (START 1 ke FINISH 1),"+-15,6 s, benar","+-0,3 s",docs/data-uji/video-arena-21-12.md
+tanggal rekam tidak tercatat (dikirim 21/12),Video 2 arena (path planning belok kiri di simpang 2),"benar, diam +-12,0 s",,docs/data-uji/video-arena-21-12.md
+tanggal rekam tidak tercatat (dikirim 21/12),Video 3 arena,"belok kiri di simpang 1, program tidak diketahui",,docs/data-uji/video-arena-21-12.md
+tanggal rekam tidak tercatat (dikirim 21/12),Kecepatan dari video,"+-0,05-0,1 m/s","skala panjang robot 206,6 mm, meleset +-30%",docs/data-uji/video-arena-21-12.md
+malam sebelum 21/12,Konsol web: peringatan baterai lemah,"20 kali, 6,59-6,79 V","3,30-3,40 V/sel; program Kamis",docs/data-uji/konsol-web-diterima-21-12.txt ; docs/log-kerja.md (21/12)
+malam sebelum 21/12,Konsol web sesi 3: jalan,"13 kali: 5 garis hilang 1 s, 2 STOP web, 6 masih jalan",,docs/log-kerja.md (21/12)
+malam sebelum 21/12,Konsol web sesi 1: kalibrasi putih,"10 dari 13 gagal ""loncat-loncat""",,docs/log-kerja.md (21/12)
+21/12/2026,Baterai sesudah upload (USB COM7),"7,83 / 7,81 V",,docs/data-uji/konsol-usb-sesudah-upload-21-12.txt
+21/12/2026,Baterai saat ambil kotak hitam,"7,57 / 7,56 V",,docs/data-uji/kotak-2026-12-21_1240/status.txt
+21/12/2026,Rekam simpang s0001-s0003,10 s tiap rekaman; 371 / 380 / 373 sampel tiap 10 ms,belum diolah untuk pemicu baru,docs/data-uji/kotak-2026-12-21_1240/ringkasan-jalan.txt
+20/12/2026,Crash Wi-Fi: flash 80 MHz lalu 40 MHz,"10 dari 15 crash, lalu 0 dari 15","siap +-0,8 s, sinyal hotspot 86%",docs/log-kerja.md (20/12)
+19/12/2026,Hitungan encoder kanan / kiri,82.848 / 39.082,dugaan kiri hilang separuh,docs/log-kerja.md (19/12)

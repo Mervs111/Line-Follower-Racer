@@ -1,0 +1,30 @@
+kelompok,item,jumlah,satuan,harga_satuan_rp,subtotal_rp,sumber
+Electrical,ESP32 DevKit WiFi Bluetooth CH340 Type-C,1,pcs,65900,65900,docs/charter.md bagian 8
+Electrical,"OLED 0.96"" 128x64 I2C",1,pcs,36500,36500,docs/charter.md bagian 8
+Electrical,Sensor reflektif QRE1113GR SMD (tanpa cadangan),12,pcs,15000,180000,docs/charter.md bagian 8
+Electrical,IC mux CD74HC4067M SOP-24 (WKH Electronic),1,pcs,20000,20000,docs/charter.md bagian 8
+Electrical,Modul driver motor TB6612FNG,1,pcs,50000,50000,docs/charter.md bagian 8
+Electrical,Motor N20 6V 500 RPM + encoder,2,pcs,55000,110000,docs/charter.md bagian 8
+Electrical,Push button tactile 12x12 mm,3,pcs,1000,3000,docs/charter.md bagian 8
+Electrical,Resistor SMD 0805 (220 ohm dan 10 kohm),30,pcs,100,3000,docs/charter.md bagian 8
+Electrical,"Buzzer aktif 12 x 9,5 mm",1,pcs,3000,3000,docs/charter.md bagian 8
+Electrical,Baterai Li-ion 18650 3000 mAh (paket isi 2),1,paket,94990,94990,docs/charter.md bagian 8
+Electrical,Holder baterai 2x 18650,1,pcs,8000,8000,docs/charter.md bagian 8
+Electrical,Modul BMS 2S,1,pcs,10000,10000,docs/charter.md bagian 8
+Electrical,Modul charger 2S USB-C,1,pcs,25000,25000,docs/charter.md bagian 8
+Electrical,Modul buck 5 V (MP1584),1,pcs,10000,10000,docs/charter.md bagian 8
+Electrical,Saklar on/off,1,pcs,3000,3000,docs/charter.md bagian 8
+Electrical,Konektor JST XH 6 pin + header (motor encoder),2,set,5000,10000,docs/charter.md bagian 8
+Electrical,Konektor JST XH 8 pin + kabel,1,set,5000,5000,docs/charter.md bagian 8
+Electrical,Fabrikasi PCB (utama + sensor) + ongkir (perkiraan),1,paket,200000,200000,docs/charter.md bagian 8
+Electrical,"Komponen pendukung minsys (header, socket, kapasitor, 1N5819, resistor THT)",1,paket,25000,25000,docs/charter.md bagian 8
+Mechanical,Roda N20 34 mm,1,pasang,25000,25000,docs/charter.md bagian 8
+Mechanical,Ball caster,1,pcs,10000,10000,docs/charter.md bagian 8
+Mechanical,"Baut, mur, spacer",1,paket,15000,15000,docs/charter.md bagian 8
+Lain-lain,Timah solder + flux,1,paket,25000,25000,docs/charter.md bagian 8
+subtotal Electrical,,,,,862390,docs/charter.md bagian 8
+subtotal Mechanical,,,,,50000,docs/charter.md bagian 8
+subtotal Lain-lain,,,,,25000,docs/charter.md bagian 8
+TOTAL,,,,,937390,docs/charter.md bagian 8
+batas anggaran,,,,,1000000,docs/charter.md bagian 8
+sisa,,,,,62610,docs/charter.md bagian 8

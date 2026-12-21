@@ -1,0 +1,53 @@
+besaran,nilai,satuan,rumus_atau_dasar,versi,sumber
+Kecepatan maksimum teoritis,"0,94",m/s,"v = pi*D*n/60 = pi*0,036*500/60",15/12 (roda 36 mm),docs/laporan/rincian-perhitungan.md
+Kecepatan maksimum teoritis,"0,89",m/s,"pi*0,034*500/60",27/10 (roda 34 mm),docs/perhitungan-motor.md
+"Putaran untuk 0,5 m/s",265 (53%),RPM,"0,5*60/(pi*0,036)",15/12,docs/laporan/rincian-perhitungan.md
+"Putaran untuk 0,5 m/s",281 (56%),RPM,"0,5*60/(pi*0,034)",27/10,docs/perhitungan-motor.md
+Kecepatan pada beban rated 300 RPM,"0,57",m/s,"pi*0,036*300/60",15/12,docs/laporan/rincian-perhitungan.md
+Kecepatan pada beban rated 300 RPM,"0,53",m/s,"pi*0,034*300/60",27/10,docs/perhitungan-motor.md
+"PWM maks baterai penuh 8,4 V","71,4% = 182/255",,"6,0/Vbat",sama di kedua versi,docs/laporan/rincian-perhitungan.md
+"PWM maks baterai nominal 7,4 V","81,1% = 207/255",,"6,0/Vbat",sama,docs/laporan/rincian-perhitungan.md
+"PWM maks batas bawah 6,4 V","93,8% = 239/255",,"6,0/Vbat",sama,docs/laporan/rincian-perhitungan.md
+PWM 65 sebagai duty dan tegangan,"25,5% = 1,53",V,65/255*6,17/12,docs/presentasi-akhir/naskah-bicara.md slide 13
+"PWM teori untuk 0,5 m/s",136,PWM,"0,5/0,94*255 (tanpa beban)",17/12,docs/presentasi-akhir/naskah-bicara.md slide 13
+Massa dengan pemberat (dibulatkan),"0,34",kg,"jumlah perkiraan 335,3 g",15/12,docs/laporan/rincian-perhitungan.md
+Massa desain (lama),"0,30",kg,jumlah perkiraan +-290 g,27/10,docs/perhitungan-motor.md
+Percepatan rancangan,"1,8",m/s2,"0 ke 0,9 m/s dalam 0,5 s",sama,docs/laporan/rincian-perhitungan.md
+Gaya percepatan,"0,612",N,"m*a = 0,34*1,8",15/12,docs/laporan/rincian-perhitungan.md
+Hambatan gulir,"0,067",N,"Crr*m*g = 0,02*0,34*9,81 (Crr asumsi)",15/12,docs/laporan/rincian-perhitungan.md
+Torsi rancangan per roda (SF 2),"12,22 N.mm = 0,125",kgf.cm,"SF*(Fa+Frr)*r/2, r 18 mm",15/12,docs/laporan/rincian-perhitungan.md
+Torsi rancangan per roda (SF 2),"10,2 N.mm = 0,10",kgf.cm,"m 0,30 kg, r 17 mm",27/10,docs/perhitungan-motor.md
+Torsi rated / stall N20 (listing),"0,20 / 0,45",kgf.cm,listing MTR-0239,sama,docs/laporan/rincian-perhitungan.md
+Rasio torsi rated / rancangan,"1,6x (15/12) ; 1,9x (27/10)",,,,docs/laporan/rincian-perhitungan.md ; docs/perhitungan-motor.md
+Massa tanpa / dengan pemberat (perkiraan),"314,5 / 335,3",g,jumlah Tabel 2.8,15/12,docs/laporan/rincian-perhitungan.md
+Titik berat yG tanpa / dengan pemberat,"-0,6 / 5,2",mm,sum(m*y)/sum(m),15/12,docs/laporan/rincian-perhitungan.md
+Titik berat zG,"19,9",mm,sum(m*z)/sum(m),15/12,docs/laporan/rincian-perhitungan.md
+Percepatan hidung terangkat tanpa / dengan pemberat,"0 / 2,5",m/s2,a = g*yG/zG,15/12,docs/laporan/rincian-perhitungan.md
+"Faktor keamanan terhadap batas firmware 0,8 m/s2","3,2",,"2,5/0,8 (pemberat 4 mur M8)",15/12,docs/laporan/rincian-perhitungan.md
+Optimasi pemberat: n mur M8 optimum / dipilih,6 / 4,mur,maks amaks dengan M <= 350 g,15/12,docs/laporan/rincian-perhitungan.md bagian L
+CPR encoder,840,hitungan per putaran roda,7 PPR (asumsi) * 30 * 4,sama,docs/laporan/rincian-perhitungan.md
+Jarak per hitungan,"0,135",mm,pi*36/840,15/12,docs/laporan/rincian-perhitungan.md
+Hitungan per belok 90 derajat,572,hitungan,"(pi/2)*(98/2)/0,135",15/12,docs/laporan/rincian-perhitungan.md
+Resolusi sudut belok,"0,16",derajat per hitungan,90/572,sama,docs/laporan/rincian-perhitungan.md
+Laju hitungan encoder pada 500 RPM,7.000,per detik per roda,500/60*840,sama,docs/laporan/rincian-perhitungan.md
+Satuan posisi garis,"0,041",mm,"41,39/1000",sama,docs/laporan/rincian-perhitungan.md
+Akurasi 2 mm dalam satuan posisi,+-48,satuan,"2/0,041",sama,docs/laporan/rincian-perhitungan.md
+Waktu baca 12 sensor lewat mux,"0,36",ms,12 * +-30 us,sama,docs/laporan/rincian-perhitungan.md
+"Jarak tempuh per siklus 1 ms pada 0,5 m/s","0,5",mm,,sama,docs/laporan/rincian-perhitungan.md
+"Arus LED IR sensor (rel 5,0 V)","17,3",mA,"(5,0-1,2)/220",Tabel 2.12 (nilai rancangan lama),docs/laporan/rincian-perhitungan.md
+"Arus LED IR sensor (rel 4,66 V)","15,7",mA,"(4,66-1,2)/220",Tabel 2.13 (16/12),docs/laporan/rincian-perhitungan.md
+Daya resistor LED,66,mW,I^2*R,15/12,docs/laporan/rincian-perhitungan.md
+"Tegangan ADC baterai 8,4 / 7,4 / 6,4 V","0,76 / 0,67 / 0,58",V,Vbat*10/110,sama,docs/laporan/rincian-perhitungan.md
+Resolusi baca baterai,+-8,mV per langkah,"3,1/4095/(10/110)",15/12,docs/laporan/rincian-perhitungan.md
+Arus basis buzzer,"2,53",mA,"(3,3-0,7)/1k - 0,7/10k",15/12,docs/laporan/rincian-perhitungan.md
+Arus rel 5 V ringan / berat,308 / 448,mA,datasheet,16/12,docs/laporan/rincian-perhitungan.md Tabel 2.13
+Daya total ringan / berat,"2,53 / 4,67",W,"rel 5 V/0,85 + motor",16/12,docs/laporan/rincian-perhitungan.md Tabel 2.13
+Daya total (lama),"3,1-4,1",W,asumsi,27/10,docs/perhitungan-motor.md
+Energi baterai terpakai,20,Wh,"7,4*3*0,9",sama,docs/laporan/rincian-perhitungan.md
+Lama pakai berjalan terus,"4,3-7,9",jam,"20/4,67 ; 20/2,53",16/12,docs/laporan/rincian-perhitungan.md
+Lama pakai berjalan terus (lama),"3,3-6,5",jam,"13,3 Wh/4,1 W ; 20/3,1",27/10,docs/perhitungan-motor.md
+Kapasitas minimal untuk 3 jam beban berat,"2,1",Ah,"4,67*3/(7,4*0,9)",16/12,docs/laporan/rincian-perhitungan.md
+Waktu cas (adaptor 5 V 2 A),"3-3,5",jam,efisiensi 85% asumsi,sama,docs/laporan/rincian-perhitungan.md
+"Jarak / waktu rem dari 0,5 m/s","2,8 / 0,11",cm / s,"v^2/2a ; v/a, a 4,5 m/s2",27/10,docs/perhitungan-motor.md bagian 3
+Percepatan maks tanpa selip,"4,5",m/s2,"mu*g*0,77 (mu 0,6 asumsi)",27/10,docs/perhitungan-motor.md
+Kecepatan tikungan R 5 / 10 / 20 cm,"0,54 / 0,77 / 1,08",m/s,sqrt(mu*g*R),27/10,docs/perhitungan-motor.md

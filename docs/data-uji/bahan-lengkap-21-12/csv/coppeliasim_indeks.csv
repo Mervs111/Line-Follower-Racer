@@ -1,0 +1,15 @@
+skenario,waktu_s,kejadian,sumber
+slide,0.0,Indeks 1: jika cabang kiri lakukan belok kiri,simulasi/hasil/coppeliasim_slide.json
+slide,1.415,Indeks 2: jika persimpangan lakukan belok kanan,simulasi/hasil/coppeliasim_slide.json
+slide,2.875,Indeks 3: jika persimpangan lakukan belok kiri,simulasi/hasil/coppeliasim_slide.json
+slide,4.36,Indeks 4: jika persimpangan lakukan belok kanan,simulasi/hasil/coppeliasim_slide.json
+slide,5.835,Indeks 5: jika persimpangan lakukan belok kiri,simulasi/hasil/coppeliasim_slide.json
+slide,7.315,Indeks 6: jika persimpangan lakukan berhenti,simulasi/hasil/coppeliasim_slide.json
+slide,8.3,Selesai: berhenti di tujuan,simulasi/hasil/coppeliasim_slide.json
+bfs,0.0,Indeks 1: jika persimpangan lakukan maju,simulasi/hasil/coppeliasim_bfs.json
+bfs,0.595,Indeks 2: jika persimpangan lakukan maju,simulasi/hasil/coppeliasim_bfs.json
+bfs,1.42,Indeks 3: jika persimpangan lakukan belok kanan,simulasi/hasil/coppeliasim_bfs.json
+bfs,3.06,Indeks 4: jika persimpangan lakukan maju,simulasi/hasil/coppeliasim_bfs.json
+bfs,3.705,Indeks 5: jika persimpangan lakukan maju,simulasi/hasil/coppeliasim_bfs.json
+bfs,4.53,Indeks 6: jika persimpangan lakukan berhenti,simulasi/hasil/coppeliasim_bfs.json
+bfs,5.69,Selesai: berhenti di tujuan,simulasi/hasil/coppeliasim_bfs.json

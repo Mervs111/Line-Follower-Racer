@@ -1,0 +1,109 @@
+﻿rekaman,keterangan,sensor,n,rata,min,maks,simpangan_baku,pct_4095
+rekam-sensor-2026-12-16T195456.csv,"halaman web 17/12 dini hari, mentah ADC",S1,33,1696.6,1092,3051,664.4,0.0
+rekam-sensor-2026-12-16T195456.csv,"halaman web 17/12 dini hari, mentah ADC",S2,33,2230.2,1664,4095,881.8,15.2
+rekam-sensor-2026-12-16T195456.csv,"halaman web 17/12 dini hari, mentah ADC",S3,33,1815.0,1178,3243,639.4,0.0
+rekam-sensor-2026-12-16T195456.csv,"halaman web 17/12 dini hari, mentah ADC",S4,33,1931.6,1435,3241,576.9,0.0
+rekam-sensor-2026-12-16T195456.csv,"halaman web 17/12 dini hari, mentah ADC",S5,33,1612.4,1123,2821,538.8,0.0
+rekam-sensor-2026-12-16T195456.csv,"halaman web 17/12 dini hari, mentah ADC",S6,33,2230.6,1644,4095,883.5,15.2
+rekam-sensor-2026-12-16T195456.csv,"halaman web 17/12 dini hari, mentah ADC",S7,33,2698.8,1805,4095,1005.9,30.3
+rekam-sensor-2026-12-16T195456.csv,"halaman web 17/12 dini hari, mentah ADC",S8,33,2870.0,2130,4095,842.5,30.3
+rekam-sensor-2026-12-16T195456.csv,"halaman web 17/12 dini hari, mentah ADC",S9,33,2090.0,1439,4095,882.3,9.1
+rekam-sensor-2026-12-16T195456.csv,"halaman web 17/12 dini hari, mentah ADC",S10,33,2419.7,1968,4095,561.8,6.1
+rekam-sensor-2026-12-16T195456.csv,"halaman web 17/12 dini hari, mentah ADC",S11,33,2696.2,1829,4095,1009.3,30.3
+rekam-sensor-2026-12-16T195456.csv,"halaman web 17/12 dini hari, mentah ADC",S12,33,2870.7,2154,4095,841.7,30.3
+rekam-sensor-2026-12-16T195517.csv,"halaman web 17/12 dini hari, mentah ADC",S1,33,1538.2,1067,3071,571.1,0.0
+rekam-sensor-2026-12-16T195517.csv,"halaman web 17/12 dini hari, mentah ADC",S2,33,2323.3,1671,4095,879.9,9.1
+rekam-sensor-2026-12-16T195517.csv,"halaman web 17/12 dini hari, mentah ADC",S3,33,1842.1,1298,3102,597.6,0.0
+rekam-sensor-2026-12-16T195517.csv,"halaman web 17/12 dini hari, mentah ADC",S4,33,1943.0,1423,3062,538.5,0.0
+rekam-sensor-2026-12-16T195517.csv,"halaman web 17/12 dini hari, mentah ADC",S5,33,1622.1,1112,2638,503.9,0.0
+rekam-sensor-2026-12-16T195517.csv,"halaman web 17/12 dini hari, mentah ADC",S6,33,2324.7,1662,4095,883.0,9.1
+rekam-sensor-2026-12-16T195517.csv,"halaman web 17/12 dini hari, mentah ADC",S7,33,2404.0,1815,4095,888.3,21.2
+rekam-sensor-2026-12-16T195517.csv,"halaman web 17/12 dini hari, mentah ADC",S8,33,2579.1,2160,4095,678.9,12.1
+rekam-sensor-2026-12-16T195517.csv,"halaman web 17/12 dini hari, mentah ADC",S9,33,2012.1,1457,4095,852.3,12.1
+rekam-sensor-2026-12-16T195517.csv,"halaman web 17/12 dini hari, mentah ADC",S10,33,2534.9,1980,4095,777.6,18.2
+rekam-sensor-2026-12-16T195517.csv,"halaman web 17/12 dini hari, mentah ADC",S11,33,2398.9,1828,4095,890.9,21.2
+rekam-sensor-2026-12-16T195517.csv,"halaman web 17/12 dini hari, mentah ADC",S12,33,2577.0,2143,4095,684.3,12.1
+sensor-mentah-21-12-a.txt,"baterai mati, 0-85 s diam lalu dipegang/disenter (kalibrasi-putih-21-12.md)",S1,1485,3299.5,792,4095,340.0,0.9
+sensor-mentah-21-12-a.txt,"baterai mati, 0-85 s diam lalu dipegang/disenter (kalibrasi-putih-21-12.md)",S2,1485,2969.5,951,4095,407.9,0.9
+sensor-mentah-21-12-a.txt,"baterai mati, 0-85 s diam lalu dipegang/disenter (kalibrasi-putih-21-12.md)",S3,1485,2976.6,1600,4095,279.2,0.9
+sensor-mentah-21-12-a.txt,"baterai mati, 0-85 s diam lalu dipegang/disenter (kalibrasi-putih-21-12.md)",S4,1485,3153.6,2211,4095,166.2,0.9
+sensor-mentah-21-12-a.txt,"baterai mati, 0-85 s diam lalu dipegang/disenter (kalibrasi-putih-21-12.md)",S5,1485,2978.1,2709,4095,117.1,0.8
+sensor-mentah-21-12-a.txt,"baterai mati, 0-85 s diam lalu dipegang/disenter (kalibrasi-putih-21-12.md)",S6,1485,3653.7,1891,4095,325.4,0.8
+sensor-mentah-21-12-a.txt,"baterai mati, 0-85 s diam lalu dipegang/disenter (kalibrasi-putih-21-12.md)",S7,1485,3980.1,1727,4095,409.1,92.3
+sensor-mentah-21-12-a.txt,"baterai mati, 0-85 s diam lalu dipegang/disenter (kalibrasi-putih-21-12.md)",S8,1485,3982.3,1603,4095,422.5,92.3
+sensor-mentah-21-12-a.txt,"baterai mati, 0-85 s diam lalu dipegang/disenter (kalibrasi-putih-21-12.md)",S9,1485,2699.6,171,4095,309.1,0.7
+sensor-mentah-21-12-a.txt,"baterai mati, 0-85 s diam lalu dipegang/disenter (kalibrasi-putih-21-12.md)",S10,1485,2817.4,1502,4095,184.0,0.7
+sensor-mentah-21-12-a.txt,"baterai mati, 0-85 s diam lalu dipegang/disenter (kalibrasi-putih-21-12.md)",S11,1485,3066.6,2440,4095,163.0,1.7
+sensor-mentah-21-12-a.txt,"baterai mati, 0-85 s diam lalu dipegang/disenter (kalibrasi-putih-21-12.md)",S12,1485,1773.2,288,4095,343.5,1.3
+sensor-mentah-21-12-b.txt,"0-78 s diutak-atik, 80-120 s diam di putih baterai 7,81 V (kalibrasi-putih-21-12.md)",S1,1185,2577.1,317,4095,1037.1,0.3
+sensor-mentah-21-12-b.txt,"0-78 s diutak-atik, 80-120 s diam di putih baterai 7,81 V (kalibrasi-putih-21-12.md)",S2,1185,2726.5,373,4095,438.6,0.2
+sensor-mentah-21-12-b.txt,"0-78 s diutak-atik, 80-120 s diam di putih baterai 7,81 V (kalibrasi-putih-21-12.md)",S3,1185,2369.5,114,4095,994.4,0.1
+sensor-mentah-21-12-b.txt,"0-78 s diutak-atik, 80-120 s diam di putih baterai 7,81 V (kalibrasi-putih-21-12.md)",S4,1185,3056.9,710,4095,776.9,0.3
+sensor-mentah-21-12-b.txt,"0-78 s diutak-atik, 80-120 s diam di putih baterai 7,81 V (kalibrasi-putih-21-12.md)",S5,1185,3183.7,1082,4095,728.5,33.8
+sensor-mentah-21-12-b.txt,"0-78 s diutak-atik, 80-120 s diam di putih baterai 7,81 V (kalibrasi-putih-21-12.md)",S6,1185,2921.5,80,4095,1015.8,33.7
+sensor-mentah-21-12-b.txt,"0-78 s diutak-atik, 80-120 s diam di putih baterai 7,81 V (kalibrasi-putih-21-12.md)",S7,1185,2573.5,145,3521,521.6,0.0
+sensor-mentah-21-12-b.txt,"0-78 s diutak-atik, 80-120 s diam di putih baterai 7,81 V (kalibrasi-putih-21-12.md)",S8,1185,2648.9,831,3891,577.5,0.0
+sensor-mentah-21-12-b.txt,"0-78 s diutak-atik, 80-120 s diam di putih baterai 7,81 V (kalibrasi-putih-21-12.md)",S9,1185,2079.7,112,3645,413.7,0.0
+sensor-mentah-21-12-b.txt,"0-78 s diutak-atik, 80-120 s diam di putih baterai 7,81 V (kalibrasi-putih-21-12.md)",S10,1185,2733.5,1052,3961,292.4,0.0
+sensor-mentah-21-12-b.txt,"0-78 s diutak-atik, 80-120 s diam di putih baterai 7,81 V (kalibrasi-putih-21-12.md)",S11,1185,3120.6,2095,4056,238.9,0.0
+sensor-mentah-21-12-b.txt,"0-78 s diutak-atik, 80-120 s diam di putih baterai 7,81 V (kalibrasi-putih-21-12.md)",S12,1185,1921.0,118,3856,773.5,0.0
+sensor-mentah-21-12-b.txt [85-123 s],segmen putih untuk cek silang kalibrasi-putih-21-12.md,S1,351,3111.3,2955,3184,13.6,0.0
+sensor-mentah-21-12-b.txt [85-123 s],segmen putih untuk cek silang kalibrasi-putih-21-12.md,S2,351,2763.6,2651,2961,17.2,0.0
+sensor-mentah-21-12-b.txt [85-123 s],segmen putih untuk cek silang kalibrasi-putih-21-12.md,S3,351,2716.7,2686,2784,12.6,0.0
+sensor-mentah-21-12-b.txt [85-123 s],segmen putih untuk cek silang kalibrasi-putih-21-12.md,S4,351,2802.4,2688,2874,15.4,0.0
+sensor-mentah-21-12-b.txt [85-123 s],segmen putih untuk cek silang kalibrasi-putih-21-12.md,S5,351,2589.8,2422,2737,18.4,0.0
+sensor-mentah-21-12-b.txt [85-123 s],segmen putih untuk cek silang kalibrasi-putih-21-12.md,S6,351,2219.5,2122,2320,15.7,0.0
+sensor-mentah-21-12-b.txt [85-123 s],segmen putih untuk cek silang kalibrasi-putih-21-12.md,S7,351,2449.9,2348,2549,12.3,0.0
+sensor-mentah-21-12-b.txt [85-123 s],segmen putih untuk cek silang kalibrasi-putih-21-12.md,S8,351,2821.7,2727,3093,19.4,0.0
+sensor-mentah-21-12-b.txt [85-123 s],segmen putih untuk cek silang kalibrasi-putih-21-12.md,S9,351,1921.4,1863,2177,17.7,0.0
+sensor-mentah-21-12-b.txt [85-123 s],segmen putih untuk cek silang kalibrasi-putih-21-12.md,S10,351,2736.8,2626,2848,13.5,0.0
+sensor-mentah-21-12-b.txt [85-123 s],segmen putih untuk cek silang kalibrasi-putih-21-12.md,S11,351,3160.4,3036,3280,16.2,0.0
+sensor-mentah-21-12-b.txt [85-123 s],segmen putih untuk cek silang kalibrasi-putih-21-12.md,S12,351,1994.7,1934,2233,17.5,0.0
+sensor-mentah-21-12-c-mux-s2.txt,"sesudah upload paket baru, MUX_S2 rusak (log-kerja 21/12)",S1,96,3437.4,2835,4095,617.7,46.9
+sensor-mentah-21-12-c-mux-s2.txt,"sesudah upload paket baru, MUX_S2 rusak (log-kerja 21/12)",S2,96,3487.7,2658,4095,703.4,57.3
+sensor-mentah-21-12-c-mux-s2.txt,"sesudah upload paket baru, MUX_S2 rusak (log-kerja 21/12)",S3,96,2897.9,2454,3568,468.9,0.0
+sensor-mentah-21-12-c-mux-s2.txt,"sesudah upload paket baru, MUX_S2 rusak (log-kerja 21/12)",S4,96,2844.1,2377,3403,446.2,0.0
+sensor-mentah-21-12-c-mux-s2.txt,"sesudah upload paket baru, MUX_S2 rusak (log-kerja 21/12)",S5,96,3565.0,2837,4095,613.8,57.3
+sensor-mentah-21-12-c-mux-s2.txt,"sesudah upload paket baru, MUX_S2 rusak (log-kerja 21/12)",S6,96,3650.6,2658,4095,659.2,68.8
+sensor-mentah-21-12-c-mux-s2.txt,"sesudah upload paket baru, MUX_S2 rusak (log-kerja 21/12)",S7,96,3452.2,3105,4095,381.8,26.0
+sensor-mentah-21-12-c-mux-s2.txt,"sesudah upload paket baru, MUX_S2 rusak (log-kerja 21/12)",S8,96,2820.1,2528,4095,591.5,17.7
+sensor-mentah-21-12-c-mux-s2.txt,"sesudah upload paket baru, MUX_S2 rusak (log-kerja 21/12)",S9,96,2971.8,2798,3761,254.9,0.0
+sensor-mentah-21-12-c-mux-s2.txt,"sesudah upload paket baru, MUX_S2 rusak (log-kerja 21/12)",S10,96,2831.8,2673,3467,216.7,0.0
+sensor-mentah-21-12-c-mux-s2.txt,"sesudah upload paket baru, MUX_S2 rusak (log-kerja 21/12)",S11,96,3382.4,3117,4095,325.0,16.7
+sensor-mentah-21-12-c-mux-s2.txt,"sesudah upload paket baru, MUX_S2 rusak (log-kerja 21/12)",S12,96,2665.1,2529,4095,387.8,6.2
+sensor-mentah-21-12-d-sesudah-upload-rekam.txt,"sesudah upload paket rekam, MUX_S2 masih rusak (log-kerja 21/12)",S1,96,3015.8,1948,4095,859.0,19.8
+sensor-mentah-21-12-d-sesudah-upload-rekam.txt,"sesudah upload paket rekam, MUX_S2 masih rusak (log-kerja 21/12)",S2,96,3125.9,1951,4095,1007.5,41.7
+sensor-mentah-21-12-d-sesudah-upload-rekam.txt,"sesudah upload paket rekam, MUX_S2 masih rusak (log-kerja 21/12)",S3,96,2326.4,1686,3470,517.0,0.0
+sensor-mentah-21-12-d-sesudah-upload-rekam.txt,"sesudah upload paket rekam, MUX_S2 masih rusak (log-kerja 21/12)",S4,96,2318.6,1665,3275,423.0,0.0
+sensor-mentah-21-12-d-sesudah-upload-rekam.txt,"sesudah upload paket rekam, MUX_S2 masih rusak (log-kerja 21/12)",S5,96,3187.1,1948,4095,861.4,20.8
+sensor-mentah-21-12-d-sesudah-upload-rekam.txt,"sesudah upload paket rekam, MUX_S2 masih rusak (log-kerja 21/12)",S6,96,3278.7,1953,4095,981.0,50.0
+sensor-mentah-21-12-d-sesudah-upload-rekam.txt,"sesudah upload paket rekam, MUX_S2 masih rusak (log-kerja 21/12)",S7,96,3223.2,2354,4095,731.9,38.5
+sensor-mentah-21-12-d-sesudah-upload-rekam.txt,"sesudah upload paket rekam, MUX_S2 masih rusak (log-kerja 21/12)",S8,96,2348.4,673,4095,1453.8,39.6
+sensor-mentah-21-12-d-sesudah-upload-rekam.txt,"sesudah upload paket rekam, MUX_S2 masih rusak (log-kerja 21/12)",S9,96,2783.9,2019,3556,588.8,0.0
+sensor-mentah-21-12-d-sesudah-upload-rekam.txt,"sesudah upload paket rekam, MUX_S2 masih rusak (log-kerja 21/12)",S10,96,2676.8,1985,3409,529.8,0.0
+sensor-mentah-21-12-d-sesudah-upload-rekam.txt,"sesudah upload paket rekam, MUX_S2 masih rusak (log-kerja 21/12)",S11,96,3055.7,2345,4095,663.6,26.0
+sensor-mentah-21-12-d-sesudah-upload-rekam.txt,"sesudah upload paket rekam, MUX_S2 masih rusak (log-kerja 21/12)",S12,96,1809.1,670,4095,1208.0,20.8
+sensor-mentah-21-12-e-mux-macet-tetap.txt,MUX_S2 macet tetap (log-kerja 21/12),S1,95,3525.1,3488,3555,13.6,0.0
+sensor-mentah-21-12-e-mux-macet-tetap.txt,MUX_S2 macet tetap (log-kerja 21/12),S2,95,3172.9,3154,3197,8.1,0.0
+sensor-mentah-21-12-e-mux-macet-tetap.txt,MUX_S2 macet tetap (log-kerja 21/12),S3,95,2843.7,2815,2864,7.0,0.0
+sensor-mentah-21-12-e-mux-macet-tetap.txt,MUX_S2 macet tetap (log-kerja 21/12),S4,95,2474.2,2428,2489,8.2,0.0
+sensor-mentah-21-12-e-mux-macet-tetap.txt,MUX_S2 macet tetap (log-kerja 21/12),S5,95,3523.4,3502,3545,7.3,0.0
+sensor-mentah-21-12-e-mux-macet-tetap.txt,MUX_S2 macet tetap (log-kerja 21/12),S6,95,3172.7,3152,3190,7.1,0.0
+sensor-mentah-21-12-e-mux-macet-tetap.txt,MUX_S2 macet tetap (log-kerja 21/12),S7,95,3604.1,3571,3626,10.2,0.0
+sensor-mentah-21-12-e-mux-macet-tetap.txt,MUX_S2 macet tetap (log-kerja 21/12),S8,95,3107.6,3044,3138,13.8,0.0
+sensor-mentah-21-12-e-mux-macet-tetap.txt,MUX_S2 macet tetap (log-kerja 21/12),S9,95,2951.1,2924,2963,7.5,0.0
+sensor-mentah-21-12-e-mux-macet-tetap.txt,MUX_S2 macet tetap (log-kerja 21/12),S10,95,2523.9,2467,2544,10.2,0.0
+sensor-mentah-21-12-e-mux-macet-tetap.txt,MUX_S2 macet tetap (log-kerja 21/12),S11,95,3603.3,3569,3632,9.1,0.0
+sensor-mentah-21-12-e-mux-macet-tetap.txt,MUX_S2 macet tetap (log-kerja 21/12),S12,95,3107.0,3041,3136,14.2,0.0
+sensor-mentah-21-12-f-sesudah-abaikan.txt,sesudah user memutuskan MUX diabaikan (log-kerja 21/12),S1,47,3527.6,3505,3546,10.5,0.0
+sensor-mentah-21-12-f-sesudah-abaikan.txt,sesudah user memutuskan MUX diabaikan (log-kerja 21/12),S2,47,3174.1,3162,3184,5.1,0.0
+sensor-mentah-21-12-f-sesudah-abaikan.txt,sesudah user memutuskan MUX diabaikan (log-kerja 21/12),S3,47,2828.1,2819,2835,4.3,0.0
+sensor-mentah-21-12-f-sesudah-abaikan.txt,sesudah user memutuskan MUX diabaikan (log-kerja 21/12),S4,47,2433.8,2417,2444,4.9,0.0
+sensor-mentah-21-12-f-sesudah-abaikan.txt,sesudah user memutuskan MUX diabaikan (log-kerja 21/12),S5,47,3527.9,3516,3542,5.4,0.0
+sensor-mentah-21-12-f-sesudah-abaikan.txt,sesudah user memutuskan MUX diabaikan (log-kerja 21/12),S6,47,3173.1,3162,3181,4.6,0.0
+sensor-mentah-21-12-f-sesudah-abaikan.txt,sesudah user memutuskan MUX diabaikan (log-kerja 21/12),S7,47,3843.3,3448,4095,200.8,10.6
+sensor-mentah-21-12-f-sesudah-abaikan.txt,sesudah user memutuskan MUX diabaikan (log-kerja 21/12),S8,47,3106.5,3094,3116,5.0,0.0
+sensor-mentah-21-12-f-sesudah-abaikan.txt,sesudah user memutuskan MUX diabaikan (log-kerja 21/12),S9,47,2884.4,2772,2932,42.4,0.0
+sensor-mentah-21-12-f-sesudah-abaikan.txt,sesudah user memutuskan MUX diabaikan (log-kerja 21/12),S10,47,2439.8,2348,2486,34.7,0.0
+sensor-mentah-21-12-f-sesudah-abaikan.txt,sesudah user memutuskan MUX diabaikan (log-kerja 21/12),S11,47,3605.1,3598,3617,4.6,0.0
+sensor-mentah-21-12-f-sesudah-abaikan.txt,sesudah user memutuskan MUX diabaikan (log-kerja 21/12),S12,47,3106.7,3094,3118,4.2,0.0

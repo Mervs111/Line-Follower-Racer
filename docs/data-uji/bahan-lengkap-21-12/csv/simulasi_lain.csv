@@ -1,0 +1,29 @@
+alat,sasaran_terkait,uji,besaran,nilai,satuan,catatan,sumber
+simulator web (WASM),1,"Akurasi posisi diam, 27 bacaan (-20..+20 mm, 3 seed)",error maks / rata-rata,0.43 / 0.19,mm,"library asli, fisika model",simulasi/uji-sasaran/hasil.txt
+simulator web (WASM),2,maju 1500 mm PWM 200,kecepatan / waktu / jarak,0.504 / 2.97 / 1495.4,m/s / s / mm,,simulasi/uji-sasaran/hasil.txt
+simulator web (WASM),2,maju 1500 mm PWM 230,kecepatan / waktu / jarak,0.554 / 2.69 / 1492.0,m/s / s / mm,,simulasi/uji-sasaran/hasil.txt
+simulator web (WASM),-,"Arena IARC rute 0: Start merah ke lingkaran 10 poin, 10 seed",waktu rata / sb / jarak,4.610 / 0.002 / 0.940,s / s / m,semua sampai objek,simulasi/uji-sasaran/hasil.txt
+simulator web (WASM),-,"Arena IARC rute 1: Start merah ke hexagon 50 poin, 10 seed",waktu rata / sb / jarak,10.553 / 0.002 / 2.871,s / s / m,10 dari 10 (log 16/12),simulasi/uji-sasaran/hasil.txt
+simulator web (WASM),7,"Garis putus, 3 mode x PWM 65-255 x 5 seed, batas 350 ms",roda diam sesudah garis habis,409-427,ms,uji_berhenti.mjs; komentar kode masih menulis batas lama <=500 ms,docs/log-kerja.md (19/12)
+simulator web (WASM),8,Pemutus baterai,motor mati di,6.4,V,"turun sesaat 0,3 s ke 6,0 V tidak mematikan motor",docs/log-kerja.md (19/12)
+simulator web (WASM),-,"Penyesuaian sensor otomatis (uji_sesuai), cahaya jauh lebih redup / terang sebelah",lulus tanpa -> dengan penyesuaian,0/10 -> 10/10,jalan,perubahan cahaya = model,docs/log-kerja.md (19/12)
+simulator web (WASM),-,"Penyesuaian otomatis, robot ditaruh sembarangan 630 kali",disesuaikan / pakai kalibrasi tersimpan,414 / 216,kali,11 kasus pinggir: putih terbaca s.d. 209/1000 (tersimpan s.d. 433),docs/log-kerja.md (19/12)
+simulator web (WASM),-,Penghalus PID PWM 65: mati / saringan D / D + zona mati,sentakan ; simpangan rms,"26,6;1,73 mm / 1,4;1,76 mm / 0,8;2,44 mm",PWM per ms ; mm,"oval, 5 percobaan, derau 40 ADC",docs/log-kerja.md (19/12)
+simulator web (WASM),-,Penghalus PID PWM 120: mati / saringan D / D + zona mati,sentakan ; simpangan rms,"35,2;4,87 mm / 2,7;4,89 mm / 3,6;5,10 mm",PWM per ms ; mm,"oval, 5 percobaan",docs/log-kerja.md (19/12)
+simulator web (WASM),4,"Saringan noise median-3 + BRANCH_CONFIRM, lonjakan 0,02%/bacaan, 6 rute x 10",lulus lama -> baru,20/60 -> 60/60,jalan,,docs/log-kerja.md (16/12) ; docs/presentasi-akhir/naskah-bicara.md slide 15
+simulator web (WASM),7,"Bug millis()|1, garis putus 3 cm, PWM 120 dan 200",lulus lama -> dibetulkan,21/40 -> 40/40,jalan,PWM 65 0/40 di kedua versi (robot berbelok dulu),docs/log-kerja.md (19/12)
+simulator web (WASM),5,"Rem di cabang, 10 rute grid PWM 65 / 120",melenceng di belokan lama -> baru,"9,2 -> 3,3 / 9,5 -> 4,1",mm,waktu tempuh +39% / +16%,docs/log-kerja.md (17/12)
+simulator web (WASM),5,"Rem di cabang, gesekan motor besar (1,3 V)",lulus lama -> baru,0/10 -> 10/10,rute,,docs/log-kerja.md (17/12)
+simulator web (WASM),-,"Geser lantai (lantai/hitam dari 5 rekaman 20/12), 7 program x 10",kombinasi lulus lama -> baru,24/35 -> 29/35,kombinasi,arena IARC gagal di 3 keadaan,docs/log-kerja.md (20/12)
+simulator web (WASM),5,Encoder kiri menghitung separuh,rute grid,gagal 10 dari 10,rute,ikut garis tidak terganggu,docs/log-kerja.md (19/12)
+simulator web (WASM),-,Firmware Kamis vs 19/12: 10 kondisi x oval/kotak x PWM 65/100/150 x 8,hasil,"sama persis, semua finish",,simulator tidak meniru beban Wi-Fi / kabel rusak,docs/log-kerja.md (19/12)
+simulator web (WASM),-,"Resistor 6,8k dengan kalibrasi lama (12k), kotak PWM 120",lulus,0/8 (kalibrasi ulang 8/8; PWM 65 8/8),jalan,,docs/log-kerja.md (19/12)
+simulator web (WASM),4-6,"Program uji C (P1-P7) PWM 65, program_robot.mjs",sampai / error maks / kecepatan,"50/50 / 2,8 / 0,14",jalan / mm / m/s,,"docs/log-kerja.md (19/12, panduan 10 sasaran)"
+simulator web (WASM),2,Perkiraan kecepatan rata-rata lintasan lurus 2 m termasuk percepatan,PWM 65 / 180 / 200 / 220,"0,14 / 0,48 / 0,53 / 0,57",m/s,"ikuti 220 1400 = 0,53 m/s",docs/data-uji/panduan-uji-sasaran.md
+simulator web (model),2,Model kecepatan tunak tab Model robot,PWM 100 / 150 / 200 / 255,266 / 445 / 623 / 820,mm/s,"nilai model, bukan ukur",docs/checklist-uji-data.md (S1-S4)
+simulator web (WASM),-,Program LFM-X1 baru (pengganti) di simulasi,posisi maks / rute / berhenti / pemutus,"0,66 mm / 8 dari 8 (10 rute, 53 simpang) / 456 ms (PWM 65) / 3,19 V per sel",,"program lain, skala 1000 = 44 mm",docs/log-kerja.md (19/12)
+simulator web (WASM),-,10 contoh program bawaan simulator (uji.mjs),lulus,10/10,contoh,dijalankan ulang 16/12,docs/presentasi-akhir/naskah-bicara.md slide 16
+uji 2D (Python),5-6,Rute slide 8 (6 indeks),waktu / jarak ke T,"8,2 / 9",s / mm,"kinematika + model sensor, 26/10",simulasi/README.md
+uji 2D (Python),2,"Kecepatan 0,3/0,4/0,5/0,6/0,7 m/s x 5 seed derau",lulus,25/25,jalan,,simulasi/README.md
+uji 2D (Python),5,Rute terpendek dengan dan tanpa simpul terhalang,hasil,lulus,,,simulasi/README.md
+Wokwi,-,Firmware asli + custom chip tiruan robot,hasil angka,tidak ada angka hasil tersimpan,,"alat cek, bukan data",simulasi/wokwi-firmware/README.md
