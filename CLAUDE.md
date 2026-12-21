@@ -389,7 +389,7 @@ odejs` ke PATH.
 - **Program di paket upload robot (21/12) = versi Kamis + `firmware/tambalan/kamis-geser-lantai-kotak-hitam.patch`**: kalibrasi dikunci (dikembalikan tiap robot menyala; **putih S1–S7 dinaikkan 21/12**, `docs/data-uji/kalibrasi-putih-21-12.md`),
   geseran cahaya / tinggi hidung dibuang sendiri (`updateFloorShift()`, 20/12, user: "sensornya udah aman"), **kotak hitam** (`src/Kotak.cpp`, LittleFS: riwayat konsol +
   sebab tiap menyala ulang + baterai tiap 60 s + rekaman 40 s tiap jalan; serial `kotak`, ambil dengan `firmware/tools/ambil_kotak.ps1`), pemutus baterai 6,4 V
-  (port dari 19/12), **bug `millis() | 1` dibetulkan, garis hilang 350 ms, `ENC_R_INVERT = false`** (21/12). Belum dites di robot; kalau terbukti,
+  (port dari 19/12), **bug `millis() | 1` dibetulkan, garis hilang 350 ms, `ENC_R_INVERT = false`** (21/12), **perintah `rekam` = rekam simpang** (21/12 siang, `docs/data-uji/panduan-rekam-simpang.md`; tujuan user: robot membedakan perempatan vs pertigaan, pemicu baru belum dibuat). Belum dites di robot; kalau terbukti,
   baru dimasukkan ke `firmware/`.
 - **SEMENTARA (19/12 malam, permintaan user "balikin aja dulu kodenya ke versi kamis"): folder `firmware/` = versi Kamis 17/12 (`a4b1e71`).** Versi terbaru
   ada di `617ab2d`; pasang lagi **hanya kalau user minta**: `git restore --source 617ab2d --staged --worktree -- firmware`. Selama versi Kamis dipakai,

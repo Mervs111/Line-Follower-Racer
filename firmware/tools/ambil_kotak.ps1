@@ -3,7 +3,8 @@
 # Pakai:  & "C:\ITS\Line-Follower-Racer\firmware\tools\ambil_kotak.ps1"            (port COM7)
 #         & "...\ambil_kotak.ps1" -Port COM5
 #         & "...\ambil_kotak.ps1" -DariBerkas semua.txt                            (uji: pecah berkas tanpa robot)
-# Hasil: status.txt (info, bat, calshow), daftar.txt, konsol.txt (+ konsol-lama.txt), jNNNN.csv tiap jalan,
+# Hasil: status.txt (info, bat, calshow), daftar.txt, konsol.txt (+ konsol-lama.txt), jNNNN.csv tiap jalan, sNNNN.csv +
+#        sNNNN.png tiap rekam simpang (perintah robot "rekam", digambar firmware\tools\gambar_simpang.py),
 #        ringkasan-jalan.txt, semua.txt (keluaran mentah).
 param(
   [string]$Port = 'COM7',
@@ -61,7 +62,7 @@ if ($semua -match 'kotak hitam mati|hentikan robot dulu|tidak dikenal') {
 # pecah per bagian "##### <nama> ..." sampai "##### akhir"
 $daftar = New-Object System.Collections.Generic.List[string]
 $ringkas = New-Object System.Collections.Generic.List[string]
-$nama = $null; $isi = $null; $jalan = 0
+$nama = $null; $isi = $null; $jalan = 0; $simpang = 0
 foreach ($baris in ($semua -split "`r?`n")) {
   if ($baris -match '^##### selesai semua') { break }
   if ($baris -match '^##### akhir') {
@@ -70,7 +71,9 @@ foreach ($baris in ($semua -split "`r?`n")) {
   }
   if ($baris -match '^##### (\S+)\s*(.*)$') {
     $n = $Matches[1]; $ket = $Matches[2]
-    if ($n -match '^(j\d{4})\.bin$') { $nama = "$($Matches[1]).csv"; $ringkas.Add("$($Matches[1]): $ket"); $jalan++ } else { $nama = $n }
+    if ($n -match '^(j\d{4})\.bin$') { $nama = "$($Matches[1]).csv"; $ringkas.Add("$($Matches[1]): $ket"); $jalan++ }
+    elseif ($n -match '^(s\d{4})\.bin$') { $nama = "$($Matches[1]).csv"; $ringkas.Add("$($Matches[1]): $ket"); $simpang++ }
+    else { $nama = $n }
     $isi = New-Object System.Collections.Generic.List[string]
     continue
   }
@@ -82,5 +85,10 @@ foreach ($baris in ($semua -split "`r?`n")) {
 $menyala = @(Select-String -Path (Join-Path $Keluar 'konsol*.txt') -Pattern '===== menyala' -ErrorAction SilentlyContinue)
 Write-Host "Tersimpan di $Keluar"
 Write-Host "  rekaman jalan: $jalan berkas CSV"
+Write-Host "  rekam simpang: $simpang berkas CSV"
+if ($simpang -gt 0) {
+  $gambar = Join-Path $PSScriptRoot 'gambar_simpang.py'
+  foreach ($f in (Get-ChildItem -Path $Keluar -Filter 's????.csv')) { & python $gambar $f.FullName }
+}
 Write-Host "  robot menyala: $($menyala.Count) kali tercatat"
 foreach ($m in ($menyala | Where-Object { $_.Line -match 'BROWNOUT|PANIC|WATCHDOG' })) { Write-Host "  PERHATIKAN: $($m.Line.Trim())" }

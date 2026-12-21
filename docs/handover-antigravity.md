@@ -1,6 +1,6 @@
 # Handover singkat untuk Antigravity
 
-**Terakhir diperbarui: Senin 21/12/2026 ±11.05 WIB** (Claude Code).
+**Terakhir diperbarui: Senin 21/12/2026 ±11.13 WIB** (Claude Code).
 
 Dokumen hidup: Claude Code memperbaruinya tiap selesai satu pekerjaan, supaya user bisa pindah ke Antigravity kapan saja
 (permintaan user 21/12, kalau limit Claude habis). Antigravity: baca file ini dulu, lalu `CLAUDE.md` (memori proyek), lalu
@@ -13,6 +13,10 @@ entri teratas `docs/log-kerja.md`. Kalau Antigravity mengerjakan sesuatu, perbar
 - **Sesudah MUX beres:** colok USB, baca `raw` 10 detik, pastikan S7 ≠ S11 dan S8 ≠ S12 dan tidak ada yang mentok 4095 di lantai putih.
   Lalu jalankan program index yang sudah tersimpan (`prog jalan`).
 - **Belum dikerjakan:** ambil 13 jalan dari kotak hitam, Uji A–E.
+- **Baru (21/12 ±11.13): perintah `rekam` (rekam simpang)** di paket upload, **belum diupload / belum dites**. Tujuan user: robot bisa
+  membedakan **2 macam simpang** (perempatan + vs pertigaan / cabang Y di arena latihan). Langkah: upload paket, rekam 3× tiap jenis
+  (`docs/data-uji/panduan-rekam-simpang.md`), ambil dengan `ambil_kotak.ps1` (otomatis jadi PNG), lalu susun aturan pembeda +
+  pemicu `indeks perempatan/pertigaan` (**belum dibuat**, tunggu data dan persetujuan user).
 - **Bukti terbaru di repo:** `docs/data-uji/konsol-usb-sesudah-upload-21-12.txt` (info, calshow, program, daftar kotak hitam) dan
   `docs/data-uji/sensor-mentah-21-12-c-mux-s2.txt` (10 s data mentah saat MUX_S2 rusak).
 
@@ -31,13 +35,13 @@ sesudah garis hilang) dilonggarkan jadi **≤ 1 s** pada 21/12 di charter, lapor
 | Yang mana | Isi |
 |---|---|
 | `firmware/` di repo | **Versi Kamis 17/12** (`a4b1e71`). Versi pengembangan terbaru ada di `617ab2d`; pasang lagi **hanya kalau user minta**. |
-| **Program yang ada di robot** (diupload user 21/12 ±10.45 WIB) | Kamis + `firmware/tambalan/kamis-geser-lantai-kotak-hitam.patch`: kalibrasi terkunci (dikembalikan tiap menyala; **putih S1–S7 dinaikkan 21/12**, lihat `docs/data-uji/kalibrasi-putih-21-12.md`), geser lantai otomatis, **kotak hitam** (LittleFS), pemutus baterai 6,4 V, garis hilang 350 ms, bug `millis() \| 1` sudah dibetulkan (`lfStampMs()`), `ENC_R_INVERT = false`. |
+| **Program yang ada di robot** (diupload user 21/12 ±10.45 WIB) | Kamis + `firmware/tambalan/kamis-geser-lantai-kotak-hitam.patch`: kalibrasi terkunci (dikembalikan tiap menyala; **putih S1–S7 dinaikkan 21/12**, lihat `docs/data-uji/kalibrasi-putih-21-12.md`), geser lantai otomatis, **kotak hitam** (LittleFS), pemutus baterai 6,4 V, garis hilang 350 ms, bug `millis() \| 1` sudah dibetulkan (`lfStampMs()`), `ENC_R_INVERT = false`. Paket di laptop sudah ditambah `rekam` (21/12 siang), robot belum. |
 
 Paket upload siap pakai ada di `kirim/upload-lama/` (di-gitignore, hanya ada di laptop). Upload: **tahan tombol BOOT**, lalu
 `& "C:\ITS\Line-Follower-Racer\kirim\upload-lama\upload.cmd" COM7`.
 
 Membuat ulang paket: `git archive a4b1e71 firmware` → `git apply` tambalan → `pio run -e x1` → salin
-`.pio/build/x1/firmware.bin` jadi `kirim/upload-lama/program.bin`. Hasil 21/12: Flash 76,1%, RAM 34,1%. Pada 21/12 sudah dicek bahwa
+`.pio/build/x1/firmware.bin` jadi `kirim/upload-lama/program.bin`. Hasil 21/12 siang: core 2 Flash 76,4% / RAM 34,1%, core 4 Flash 97,6% / RAM 36,3%, tanpa warning. Buffer rekam (36 KB) dari heap: DRAM statis penuh. Pada 21/12 sudah dicek bahwa
 Kamis + tambalan sama persis dengan sumber paket. Kalau tambalan diubah, ubah juga paketnya, dan sebaliknya.
 
 ## Keadaan robot (21/12 ±11.00 WIB)

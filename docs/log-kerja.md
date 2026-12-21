@@ -6,6 +6,16 @@ Entri terbaru di atas.
 
 ## 21/12/2026
 
+- **Rekam simpang** (permintaan user, dengan gambar arena Mini Cobot HIMATRB ITS 2024: "simpang" = perempatan; tujuannya robot bisa
+  membedakan 2 macam simpang). Paket upload + tambalan: perintah `rekam [detik] | rekam stop` (`src/Kotak.cpp`): 12 sensor ternormalisasi,
+  encoder, posisi, pola, cabang kiri/kanan terkonfirmasi, fase rute, mode, PWM, paling rapat 10 ms, 1000 sampel (buffer 36 KB dari heap
+  sekali saja; DRAM statis kurang 23 KB). Jalan saat didorong tangan maupun saat ikut garis / rute / `prog jalan` (diambil juga lewat
+  pemeriksa batal, karena loop() berhenti selama perintah yang menunggu). Disimpan `/sNNNN.bin` (8 terakhir), ikut `kotak semua`, dicetak
+  `kotak simpang <n>`. Library: aksesor tanpa baca ulang (`lastBranchLeft()` dst., `routePhase()`). Laptop: `firmware/tools/gambar_simpang.py`
+  (CSV jadi PNG "lintasan seperti terlihat sensor" + posisi/PWM), `ambil_kotak.ps1` menyimpan `sNNNN.csv` dan langsung menggambarnya.
+  Dicek dengan data tiruan (bukan data robot). Build core 2 76,4% / core 4 97,6% tanpa warning; tambalan dibuat ulang lewat git (akhir baris
+  CRLF dipertahankan), Kamis + tambalan = sumber paket. Panduan: `docs/data-uji/panduan-rekam-simpang.md`. Belum diupload ke robot. Catatan:
+  kotak hitam `jNNNN` tidak merekam `prog jalan` (mode tetap diam selama perintah yang menunggu), hanya ikut garis / rute / motor.
 - **Handover jadi dokumen hidup** (permintaan user, supaya bisa pindah ke Antigravity saat limit habis): `docs/handover-antigravity.md` diberi
   jam "Terakhir diperbarui" + bagian "Status terakhir" (yang ditunggu dari user, langkah berikutnya), keterangan "malam" dibetulkan (sebenarnya ±11.00 WIB);
   aturannya masuk `CLAUDE.md` bagian Workflow. Konsol USB sesudah upload disimpan: `data-uji/konsol-usb-sesudah-upload-21-12.txt`.
