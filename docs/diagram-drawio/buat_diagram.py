@@ -43,7 +43,7 @@ def bw_html(value: str) -> str:
 
 
 def load_b64(img_path: pathlib.Path, max_px=300) -> tuple[str, Image.Image]:
-    im = Image.open(img_path).convert("LA" if HITAM_PUTIH else "RGBA").convert("RGBA")
+    im = Image.open(img_path).convert("RGBA")  # foto komponen tetap berwarna (user 21/12)
     im.thumbnail((max_px, max_px), Image.LANCZOS)
     buf = io.BytesIO()
     im.save(buf, format="PNG", optimize=True)
@@ -352,11 +352,11 @@ def build_arsitektur_simple() -> DrawioDiagram:
     d.add_box(366, 480, 828, 198, "<b>Sistem Catu Daya</b>",
               fill="#FEFCE8", stroke="#EAB308", font_color="#854D0E",
               align="left", valign="top", spacing_top=8, font_size=12.5)
-    d.add_photo_card(390, 514, 232, 148, "baterai",
+    d.add_photo_card(676, 514, 232, 148, "baterai",
                      "Baterai 2S 18650 (7,4 V)",
                      "+ BMS 2S 8A &amp; Charger USB-C",
                      fill="#FFFFFF", stroke="#EA580C", img_h=82)
-    d.add_photo_card(682, 514, 226, 148, "mp1584",
+    d.add_photo_card(390, 514, 226, 148, "mp1584",
                      "Buck MP1584 (5 V)",
                      "Penurun tegangan ke +5 V",
                      fill="#FFFFFF", stroke="#DC2626", img_h=82)
@@ -381,16 +381,16 @@ def build_arsitektur_simple() -> DrawioDiagram:
     d.add_edge([(1109, 224), (1109, 178), (690, 178), (690, 224)], stroke="#059669",
                label="Umpan balik encoder A/B (ke ESP32)", label_pos=(955, 164), label_w=230, label_bg="none")
     # ESP32 -> Indikator
-    d.add_edge([(540, 402), (540, 434), (169, 434), (169, 514)], stroke="#7C3AED",
+    d.add_edge([(510, 402), (510, 434), (169, 434), (169, 514)], stroke="#7C3AED",
                label="I2C OLED &amp; Buzzer", label_pos=(320, 420), label_w=130, label_bg="none")
     # Power chain inside Catu Daya
-    d.add_edge([(622, 588), (682, 588)], stroke="#EA580C", stroke_width=2.2)
-    d.add_edge([(908, 588), (964, 588)], stroke="#DC2626", stroke_width=2.2)
+    d.add_edge([(676, 588), (616, 588)], stroke="#EA580C", stroke_width=2.2)
+    d.add_edge([(908, 588), (964, 588)], stroke="#EA580C", stroke_width=2.2)
     # Power connections UP from Catu Daya to ESP32, TB6612, and Sensor!
-    d.add_edge([(506, 514), (506, 456), (909, 456), (909, 402)], stroke="#EA580C", stroke_width=2.2,
-               label="VBAT 7,4 V ke Motor &amp; Cek Baterai", label_pos=(652, 444), label_w=210, label_bg="none")
-    d.add_edge([(795, 514), (795, 426), (620, 426), (620, 402)], stroke="#DC2626", stroke_width=2.2,
-               label="+5 V ke ESP32", label_pos=(716, 415), label_w=96, label_bg="#FFFFFF")
+    d.add_edge([(880, 514), (880, 402)], stroke="#EA580C", stroke_width=2.2,
+               label="VBAT 7,4 V<br>ke driver motor", label_pos=(950, 446), label_w=110, label_bg="none")
+    d.add_edge([(600, 514), (600, 402)], stroke="#DC2626", stroke_width=2.2,
+               label="+5 V ke ESP32", label_pos=(662, 446), label_w=96, label_bg="none")
 
     # Legend
     d.add_box(30, 694, 1164, 32,
@@ -476,8 +476,8 @@ def build_wiring_foto() -> DrawioDiagram:
     # MP1584 (+5V) -> ESP32 VIN & PCB Sensor (+5V)
     d.add_edge([(428, 520), (428, 444), (520, 444)], stroke="#DC2626", stroke_width=2.6,
                label="+5 V → ESP32 VIN", label_pos=(486, 496), label_w=108, label_bg="none")
-    d.add_edge([(428, 444), (72, 444), (72, 292)], stroke="#DC2626", stroke_width=2.2,
-               label="+5 V → LED Sensor", label_pos=(120, 430), label_w=120, label_bg="#FFFFFF")
+    d.add_edge([(520, 280), (312, 280)], stroke="#DC2626", stroke_width=2.2,
+               label="+5 V &amp; 3,3 V → Sensor", label_pos=(416, 298), label_w=150, label_bg="none")
     # VBAT (7,4V) -> TB6612 VM cleanly along bottom & right edge!
     d.add_edge([(154, 706), (154, 738), (1340, 738), (1340, 193), (1322, 193)], stroke="#EA580C", stroke_width=2.6,
                label="VBAT (6,4–8,4 V) → VM Driver Motor TB6612FNG", label_pos=(740, 726), label_w=310, label_bg="#FFFFFF")
