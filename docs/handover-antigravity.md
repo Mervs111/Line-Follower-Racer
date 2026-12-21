@@ -1,6 +1,6 @@
 # Handover singkat untuk Antigravity
 
-**Terakhir diperbarui: Selasa 22/12/2026 ±00.12 WIB** (Antigravity).
+**Terakhir diperbarui: Selasa 22/12/2026 ±00.31 WIB** (Antigravity).
 
 Dokumen hidup: Claude Code memperbaruinya tiap selesai satu pekerjaan, supaya user bisa pindah ke Antigravity kapan saja
 (permintaan user 21/12, kalau limit Claude habis). Antigravity: baca file ini dulu, lalu `CLAUDE.md` (memori proyek), lalu
@@ -8,12 +8,14 @@ entri teratas `docs/log-kerja.md`. Kalau Antigravity mengerjakan sesuatu, perbar
 
 ## Status terakhir (baca ini dulu)
 
-### MULAI DI SINI (ringkas, 22/12 ±00.12)
+### MULAI DI SINI (ringkas, 22/12 ±00.31)
 
 **Keadaan sekarang**
-- **PPT Presentasi Akhir Canva (`DAHd57qvFCQ`) SUDAH SELESAI DISINKRONKAN & DIPADATKAN (Opsi A, 100% bisa diedit langsung di Canva):**
+- **PPT Presentasi Akhir Canva (`DAHd57qvFCQ`) SUDAH SELESAI DISINKRONKAN PENUH (TEKS, 4 DIAGRAM LAPORAN, & 2 VIDEO BUKTI) + DIPADATKAN (Opsi A, 100% bisa diedit langsung di Canva):**
   - 10 slide utama diselaraskan penuh dengan Laporan Akhir Google Docs (bahasa mahasiswa yang ringkas, menonjolkan **5 LULUS / 4 GAGAL / 1 BELUM TERBUKTI**, massa timbang asli **270 g**, hasil uji 21/12 `12/12` berhenti 352–419 ms & `5/6` path planning, pengadaan oleh departemen < Rp1 juta, WBS `100%`, pemutus baterai `6,4 V` terpasang, dan slide kesimpulan dua kolom **Yang berhasil vs Yang gagal & solusi ke depan**).
-  - Susunan slide dipadatkan menjadi **18 slide presentasi utama + Slide 19 TERIMAKASIH**; 11 slide teknis (`Flowchart`, `Spesifikasi Lengkap`, `Perhitungan Torsi/PWM/Daya`, `Kendala PCB & Debug Sensor 16/12`, `Tabel WBS 1/2–2/2`) dipindah ke belakang sebagai cadangan Q&A (`Slide 20–30`) sebelum Lampiran RAB (`Slide 31–33`), seluruh nomor halaman (`8–18` dan `20–30`) serta rujukan silang (`slide 12` → `slide 22`) sudah dirapikan. Jumlah total tetap 33 slide (0 slide baru ditambah).
+  - **4 diagram & istilah disamakan 100% dengan laporan:** Slide 6 memakai **Gambar 1.2 Arsitektur Sistem berfoto komponen asli**, Slide 7 memakai **Gambar 1.1 Diagram Blok Kendali** + *weighted average*, Slide 21 (Q&A) memakai **Gambar 1.3a & 1.3b Flowchart tajam >430 DPI**, ditambah pembaruan istilah (`Filter noise`, `noise`, status sensor 16/12 & `Sudah dicetak` hijau di Analisis Bahaya).
+  - **Disisipkan 1 slide baru (Slide 15 — Video Demo & Bukti Pengujian)** tepat setelah Slide 14 (Hasil Uji Robot) dengan 2 video MP4 H.264 siap putar langsung di Canva: demo jalan & *path planning* (klip 2:09–2:57 Video v6) + rekaman asli uji lapangan `j0008` Start 2 (Arena Mini Cobot ITS).
+  - Susunan akhir (**34 slide total**): **Slide 1–19 presentasi inti** + **Slide 20 TERIMAKASIH** + **Slide 21–31 Cadangan Q&A** (11 slide teknis) + **Slide 32–34 Lampiran RAB**; seluruh nomor halaman dan rujukan silang (`slide 22` → `slide 23`) sudah dirapikan.
 - Robot: paket `kirim/upload-lama/` (Kamis + `firmware/tambalan/kamis-geser-lantai-kotak-hitam.patch`), kalibrasi terkunci, *data logger*, berhenti 350 ms
   sesudah garis hilang, pemutus baterai 6,4 V, perintah `rekam`. **Berat timbang aktual robot = 270 g** (dikonfirmasi user 21/12, 80 g di bawah batas 350 g; menggantikan perkiraan CAD ±315 g). USB biasanya **COM7**. Upload: tahan BOOT, flash 40 MHz. MUX_S2 kadang kembar: **user minta diabaikan**, jangan diungkit lagi tanpa bukti baru.
 - **Laporan Akhir Google Doc (`1jJWna7Vc0ub0q4MTs9M4CJD_HfcoXtCYEEGHKtOeSAA`) SUDAH DIREVISI SESUAI SEMUA 13 KOMENTAR USER & MASUKAN DOSEN:**
@@ -45,6 +47,9 @@ entri teratas `docs/log-kerja.md`. Kalau Antigravity mengerjakan sesuatu, perbar
 
 ### Riwayat status (terbaru di atas)
 
+- **22/12 ±00.31 (Antigravity): SINKRONISASI 4 DIAGRAM LAPORAN + SISIPKAN SLIDE VIDEO BUKTI DI PPT CANVA (`DAHd57qvFCQ`)**:
+  - Mengganti diagram lama di Slide 6 (**Gambar 1.2 Arsitektur Sistem berfoto komponen asli**), Slide 7 (**Gambar 1.1 Diagram Blok Kendali** + *weighted average*), dan Slide 21 Q&A (**Gambar 1.3a & 1.3b Flowchart tajam >430 DPI**), serta merapikan istilah (`Filter noise`, `noise`, baris Sensor 16/12, `Sudah dicetak` hijau).
+  - Menyisipkan 1 slide baru (**Slide 15 — Video Demo dan Bukti Pengujian**) bertema sama (header ITS + 2 kartu *dark navy*) berisi 2 video MP4 H.264 720p siap putar langsung di Canva (potongan demo jalan v6 2:09–2:57 dan rekaman asli uji lapangan Start 2 `j0008`), serta menomori ulang Slide 16–34 dan rujukan `slide 22` → `slide 23` (total 34 slide: 19 inti + Slide 20 Terima Kasih + 11 Q&A + 3 RAB).
 - **22/12 ±00.12 (Antigravity): SINKRONISASI & PEMADATAN PPT CANVA (`DAHd57qvFCQ`)**:
   - Memperbarui 10 slide secara *native* di Canva agar selaras dengan Laporan Akhir Google Docs (tanggal 21/12, massa timbang `270 g`, evaluasi pusat massa, hasil uji 21/12 `12/12` berhenti 352–419 ms & `5/6` path planning, tabel Status Sasaran **5 LULUS / 4 GAGAL / 1 BELUM TERBUKTI**, WBS `100%` + pengadaan departemen LULUS, Analisis Bahaya baterai `Terpasang`, dan Kesimpulan 2 kolom **Yang berhasil vs Yang gagal & solusi ke depan**).
   - Memadatkan alur presentasi sesuai Opsi A pilihan user: presentasi utama jadi **18 slide + Slide 19 TERIMAKASIH**, sementara 11 slide teknis dipindah ke belakang sebagai cadangan Q&A (`Slide 20–30`) sebelum Lampiran RAB (`31–33`), lengkap dengan penomoran ulang halaman `8–18` & `20–30` serta perbaikan rujukan `slide 12` → `slide 22`.
