@@ -1,4 +1,4 @@
-"""Grafik posisi garis 3 ulangan (j0008-j0010), hitam putih untuk laporan (Gambar 2.7)."""
+"""Grafik posisi garis 3 ulangan (j0008-j0010), berwarna untuk laporan (Gambar 2.7)."""
 import csv
 from pathlib import Path
 import matplotlib
@@ -8,11 +8,11 @@ import matplotlib.pyplot as plt
 DASAR = Path(__file__).resolve().parent.parent
 KOTAK = DASAR.parent / "kotak-2026-12-21_1240"
 MM = 41.39 / 1000  # 1 satuan posisi = 0,04139 mm (lebar busur sensor)
-GAYA = {"j0008": ("-", "black"), "j0009": ("--", "black"), "j0010": (":", "dimgray")}
+GAYA = {"j0008": ("-", "#1f77b4"), "j0009": ("-", "#d62728"), "j0010": ("-", "#2ca02c")}
 
 plt.rcParams.update({"font.family": "Arial", "font.size": 10})
 fig, ax = plt.subplots(figsize=(8, 3.6), dpi=200)
-ax.axhspan(-10, 10, color="0.9", zorder=0, label="±10 mm")
+ax.axhspan(-10, 10, color="#fff2cc", zorder=0, label="±10 mm")
 for i, (j, (ls, c)) in enumerate(GAYA.items(), 1):
     t, y = [], []
     for r in csv.DictReader(open(KOTAK / f"{j}.csv", encoding="utf-8")):
