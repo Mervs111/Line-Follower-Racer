@@ -1,6 +1,6 @@
 # Handover singkat untuk Antigravity
 
-**Terakhir diperbarui: Senin 21/12/2026 ±12.32 WIB** (Claude Code).
+**Terakhir diperbarui: Senin 21/12/2026 ±12.33 WIB** (Claude Code).
 
 Dokumen hidup: Claude Code memperbaruinya tiap selesai satu pekerjaan, supaya user bisa pindah ke Antigravity kapan saja
 (permintaan user 21/12, kalau limit Claude habis). Antigravity: baca file ini dulu, lalu `CLAUDE.md` (memori proyek), lalu
@@ -20,6 +20,9 @@ entri teratas `docs/log-kerja.md`. Kalau Antigravity mengerjakan sesuatu, perbar
   (selisih bacaan 1–4), rentang tiap sensor ≤ 95 (tidak loncat lagi). Bit MUX_S2 terkunci di satu level (kemungkinan nyambung ke GND lewat
   kaki 15 = E̅). Hanya 6 sensor yang membaca kanalnya sendiri. `docs/data-uji/sensor-mentah-21-12-e-mux-macet-tetap.txt`. Robot ditahan
   `mux 4` lagi untuk diukur: kaki 14 harus 3,3 V; cek bunyi kaki 14–15 (baterai mati). **Rekam simpang belum boleh dimulai.**
+- ±12.33 **PENYEBAB KETEMU (ukur user): kaki 14 IC mux 0 V saat `mux 4`, kaki 14–15 BUNYI** = jembatan timah MUX_S2 ke E̅ (GND),
+  sama dengan 16/12. User diminta mencabut daya (GPIO33 sedang HIGH ke GND), membuang jembatan (flux + solder wick / ujung solder bersih),
+  lalu cek: 14–15 tidak bunyi, 14 ke pin 5 J1 tetap bunyi. Sesudah itu Claude cek `raw`: kembar harus 0%.
 - **Sedang ditunggu dari user:** membetulkan sambungan **MUX_S2** (cara cek di bagian Keadaan robot). Robot **jangan dijalankan** sebelum
   itu: separuh sensor membaca kanal yang salah.
 - **Sesudah MUX beres:** colok USB, baca `raw` 10 detik, pastikan S7 ≠ S11 dan S8 ≠ S12 dan tidak ada yang mentok 4095 di lantai putih.

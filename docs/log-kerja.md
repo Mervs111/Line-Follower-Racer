@@ -6,6 +6,7 @@ Entri terbaru di atas.
 
 ## 21/12/2026
 
+- **MUX_S2: penyebab ketemu (ukur user ±12.33)**: kaki 14 IC mux 0 V saat `mux 4`, kaki 14–15 bunyi = jembatan timah ke E̅/GND (kambuh dari 16/12). Langkah buang jembatan diberikan; belum dicek ulang.
 - **Sesudah MUX "dibetulkan" user (±12.32)**: bar OLED tenang, tetapi S1=S5, S2=S6, S7=S11, S8=S12 kembar **100%** (dulu 80–92% dan loncat) = MUX_S2 sekarang macet tetap, bukan mengambang. Rekaman `data-uji/sensor-mentah-21-12-e-mux-macet-tetap.txt`; robot ditahan `mux 4` untuk ukur kaki 14 dan cek bunyi kaki 14–15.
 - **Kalibrasi tidak sengaja ditekan user (±12.30)**: robot menyala ulang saat COM7 dibuka (menyala ke-14, POWERON), `lockCalibration()` mengembalikan kunci 21/12; `calshow` dicek sama. `mux 4` ikut hilang.
 - **Bar sensor OLED kedip naik-turun (user, ±12.17)**: sebabnya MUX_S2 mengambang / putus-sambung (kanal kadang benar, kadang kanal ±4), bukan `mux 4`. Disarankan goyang kabel JST 8 pin sambil melihat OLED, lalu ukur kaki 14 IC mux.
