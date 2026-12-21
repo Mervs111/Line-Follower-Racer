@@ -1,6 +1,6 @@
 # Handover singkat untuk Antigravity
 
-**Terakhir diperbarui: Senin 21/12/2026 ±22.03 WIB** (Antigravity).
+**Terakhir diperbarui: Senin 21/12/2026 ±22.07 WIB** (Antigravity).
 
 Dokumen hidup: Claude Code memperbaruinya tiap selesai satu pekerjaan, supaya user bisa pindah ke Antigravity kapan saja
 (permintaan user 21/12, kalau limit Claude habis). Antigravity: baca file ini dulu, lalu `CLAUDE.md` (memori proyek), lalu
@@ -47,6 +47,7 @@ entri teratas `docs/log-kerja.md`. Kalau Antigravity mengerjakan sesuatu, perbar
 
 ### Riwayat status (terbaru di atas)
 
+- **±22.07: grafik Gambar 2.7 berwarna lagi** (Google Doc sudah diganti).
 - **±22.03: diagram: foto komponen berwarna, garis hitam putih, tidak ada jalur bersilangan**; Gambar 1.2 + L.6 di Google Doc sudah versi ini (grafik 2.7 tetap hitam putih).
 - **±22.00: DIAGRAM + GRAFIK HITAM PUTIH**: `docs/diagram-drawio/buat_diagram.py` (`HITAM_PUTIH = True`) dan `docs/data-uji/bahan-lengkap-21-12/skrip/grafik_3_ulangan.py`; Gambar 1.1/1.2/2.7/L.6 di Google Doc sudah diganti versi hitam putih.
 - **±21.57: LAPORAN DIREVISI SESUAI MASUKAN DOSEN** (Google Doc): Ringkasan + Kata Kunci dihapus, sitasi [n] diganti sebutan sumber di kalimat, massa 270 g, Tabel 2.16/2.17/2.26 diisi, Tabel 2.29–2.31 + Gambar 2.7 baru di 2.2.20, Bab III diselaraskan, diagram Draw.io baru di Gambar 1.1/1.2/L.6. **Daftar Isi belum di-refresh** (harus manual di Google Docs). Data video (Tabel 2.16 waktu, Tabel 2.30) diambil dari draf Antigravity, tidak bisa dicek ulang dari repo.
