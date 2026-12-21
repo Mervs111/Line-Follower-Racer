@@ -6,6 +6,9 @@ Entri terbaru di atas.
 
 ## 21/12/2026
 
+- **Paket `rekam` diupload user (±12.14), MUX_S2 masih rusak.** `info`/`calshow`/`rekam ?` benar, baterai 0 V (hanya USB). Sensor berbeda 4
+  kanal kembar (S1≈S5 89%, S2≈S6 92%, S7≈S11 84%, S8≈S12 80%) = bit MUX_S2 macet di 0. Rekaman `data-uji/sensor-mentah-21-12-d-sesudah-upload-rekam.txt`.
+  Robot ditahan `mux 4` (S2 = 1) untuk diukur user: kaki 14 IC mux → pin 5 konektor PCB utama → GPIO33.
 - **Jenis simpang dikonfirmasi user**: perempatan + (garis start memotong garis tegak biru/coklat) dan pertigaan / cabang Y di ujung kanan arena latihan. Dicatat di panduan rekam simpang + handover.
 - **Rekam simpang** (permintaan user, dengan gambar arena Mini Cobot HIMATRB ITS 2024: "simpang" = perempatan; tujuannya robot bisa
   membedakan 2 macam simpang). Paket upload + tambalan: perintah `rekam [detik] | rekam stop` (`src/Kotak.cpp`): 12 sensor ternormalisasi,
