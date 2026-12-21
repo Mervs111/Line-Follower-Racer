@@ -6,6 +6,7 @@ Entri terbaru di atas.
 
 ## 21/12/2026
 
+- **Istilah laporan diganti bahasa umum / Inggris miring** (dosen melingkari istilah aneh): 39 tempat di Google Doc, mis. pratinjau → *preview*, kotak hitam → *data logger*, saringan → *filter*, penguatan → *gain*, pemicu → *trigger*, galat → *error*, peramban → *browser*, berkas → *file*, rata-rata berbobot → *weighted average*, mengambang → *floating*. "Peredam" tidak ditemukan di laporan versi sekarang. Diagram arsitektur: "Kotak Hitam" → "Data Logger" (Gambar 1.2 diganti).
 - **Grafik 3 ulangan berwarna lagi** (permintaan user): biru/merah/hijau per ulangan, pita ±10 mm kuning muda; Gambar 2.7 di Google Doc diganti.
 - **Diagram: foto komponen berwarna lagi + jalur tidak bersilangan** (permintaan user): garis/kotak tetap hitam putih; arsitektur: posisi baterai dan MP1584 ditukar (VBAT naik lurus ke driver, +5 V lurus ke ESP32); wiring: +5 V dan 3,3 V ke sensor digambar dari sisi ESP32 (lewat konektor PCB utama) supaya tidak memotong jalur VBAT. Gambar 1.2 dan L.6 di Google Doc diganti.
 - **Diagram + grafik laporan jadi hitam putih** (permintaan user: "biar nggak keliatan AI"): `buat_diagram.py` mode `HITAM_PUTIH` (kotak putih bergaris hitam tanpa sudut bulat, foto komponen abu-abu, judul di dalam gambar dibuang karena sudah ada caption, jalur daya = garis tebal, sinyal = garis tipis, gerak fisik = putus-putus); grafik 3 ulangan dibuat ulang hitam putih (`skrip/grafik_3_ulangan.py`, gaya garis beda per ulangan). Gambar 1.1, 1.2, 2.7, L.6 di Google Doc sudah diganti.
