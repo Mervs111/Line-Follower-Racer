@@ -280,14 +280,15 @@
      robot.stop();
      mode = MODE_IDLE;
      if (!motorQuiet) Out.println(F("motor berhenti (waktu habis)"));
-@@ -359,9 +376,26 @@
+@@ -359,9 +376,27 @@
  }
  
  // ---------------------------------------------------------------- setup & loop
 +// Kalibrasi dikunci (permintaan user 20/12): putih = nilai tertinggi dari 3 kali ukur putih 20/12, hitam 3900: tiap robot menyala nilainya dikembalikan ke sini.
++// 21/12: S1-S7 dinaikkan ke ukur putih 21/12 (persentil 99, robot diam di lantai, baterai 7,8 V): sisi kiri membaca lantai lebih gelap dari 20/12.
 +// Kalibrasi baru hanya berlaku sampai robot dimatikan. NVS ditulis hanya kalau isinya berbeda.
 +static void lockCalibration() {
-+  static const uint16_t MN[12] = {2727, 2294, 1535, 1833, 2161, 1594, 2239, 2876, 2287, 2992, 3388, 2890};
++  static const uint16_t MN[12] = {3136, 2819, 2743, 2836, 2613, 2303, 2480, 2876, 2287, 2992, 3388, 2890};
 +  static const uint16_t MX[12] = {3900, 3900, 3900, 3900, 3900, 3900, 3900, 3900, 3900, 3900, 3900, 3900};
 +  uint16_t mn[12] = {0}, mx[12] = {0};
 +  Preferences p;

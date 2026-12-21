@@ -6,6 +6,10 @@ Entri terbaru di atas.
 
 ## 21/12/2026
 
+- **Sensor "fluktuasi" + kalibrasi S1–S6 (keluhan user)**: dibaca lewat USB, nilai tidak bergoyang (simpangan baku 12–19). Dengan baterai mati
+  S6–S8 mentok 4095; sesudah robot ditaruh ulang + baterai nyala (7,81 V) semua normal, tapi kiri lebih gelap dari kunci 20/12 (S3 terbaca 656/1000 di putih).
+  Kunci putih S1–S7 dinaikkan ke ukur 21/12 (persentil 99), S8–S12 tetap: `data-uji/kalibrasi-putih-21-12.md` + 2 rekaman mentah. Paket
+  `kirim/upload-lama/` dibuat ulang (x1 SUCCESS, Flash 76,1%, nilai baru dicek ada di program.bin), tambalan ikut (dicek: Kamis + tambalan = sumber paket).
 - **PPT Canva ikut sasaran 7 ≤ 1 s** (jawaban user "Ganti juga"): https://www.canva.com/design/DAHd57qvFCQ/edit slide 24 kolom target
   `≤ 500 ms` jadi `≤ 1 s`, slide 29 langkah berikutnya jadi "Turunkan waktu berhenti saat garis hilang ke ≤ 1 s." (bukti dan status tetap,
   catatan pembicara kosong). Bahan pendamping disamakan: `presentasi-akhir/naskah-bicara.md` (dasar angka 50 cm), `tanya-jawab.md` no. 23 dan 24,

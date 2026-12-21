@@ -386,7 +386,7 @@ odejs` ke PATH.
 - **Flash ESP32 robot ini wajib 40 MHz (20/12)**: bawaan Arduino IDE 80 MHz membuat bacaan flash salah satu bit, lalu crash `IllegalInstruction` saat Wi-Fi
   menyala (beep terus, hotspot tidak muncul). PlatformIO `esp32dev` sudah 40 MHz. Arduino IDE: Tools > Flash Frequency > 40MHz. Upload: tahan tombol BOOT.
   Sesudah diganti 40 MHz: 0 crash dari 15 kali nyala (tadinya 10 dari 15 crash).
-- **Program di paket upload robot (21/12) = versi Kamis + `firmware/tambalan/kamis-geser-lantai-kotak-hitam.patch`**: kalibrasi dikunci (dikembalikan tiap robot menyala),
+- **Program di paket upload robot (21/12) = versi Kamis + `firmware/tambalan/kamis-geser-lantai-kotak-hitam.patch`**: kalibrasi dikunci (dikembalikan tiap robot menyala; **putih S1–S7 dinaikkan 21/12**, `docs/data-uji/kalibrasi-putih-21-12.md`),
   geseran cahaya / tinggi hidung dibuang sendiri (`updateFloorShift()`, 20/12, user: "sensornya udah aman"), **kotak hitam** (`src/Kotak.cpp`, LittleFS: riwayat konsol +
   sebab tiap menyala ulang + baterai tiap 60 s + rekaman 40 s tiap jalan; serial `kotak`, ambil dengan `firmware/tools/ambil_kotak.ps1`), pemutus baterai 6,4 V
   (port dari 19/12), **bug `millis() | 1` dibetulkan, garis hilang 350 ms, `ENC_R_INVERT = false`** (21/12). Belum dites di robot; kalau terbukti,
