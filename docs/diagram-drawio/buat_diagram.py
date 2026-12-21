@@ -33,8 +33,17 @@ if SCRATCH_LAP.exists() and not (KOMP_DIR / "pcb_sensor.png").exists():
         (KOMP_DIR / f"pcb_sensor.{m.group(1)}").write_bytes(base64.b64decode(m.group(2)))
 
 
+# Mode hitam putih (21/12, permintaan user: gaya laporan polos, tanpa warna).
+HITAM_PUTIH = True
+DAYA = {"#EA580C", "#DC2626", "#D97706"}  # warna lama jalur daya -> garis tebal
+
+
+def bw_html(value: str) -> str:
+    return re.sub(r"color:#[0-9A-Fa-f]{6}", "color:#000000", value) if HITAM_PUTIH else value
+
+
 def load_b64(img_path: pathlib.Path, max_px=300) -> tuple[str, Image.Image]:
-    im = Image.open(img_path).convert("RGBA")
+    im = Image.open(img_path).convert("LA" if HITAM_PUTIH else "RGBA").convert("RGBA")
     im.thumbnail((max_px, max_px), Image.LANCZOS)
     buf = io.BytesIO()
     im.save(buf, format="PNG", optimize=True)
@@ -71,6 +80,10 @@ class DrawioDiagram:
                 font_color="#0F172A", font_size=12, rounded=True, dashed=False,
                 stroke_width=1.5, align="center", valign="middle", bold=False,
                 arc_size=10, spacing_top=6):
+        if HITAM_PUTIH:
+            fill = "none" if fill == "none" else "#FFFFFF"
+            stroke, font_color, rounded, value = "#000000", "#000000", False, bw_html(value)
+            stroke_width = min(stroke_width, 1.3)
         cid = self._id()
         parts = [
             f"rounded={'1' if rounded else '0'}", "whiteSpace=wrap", "html=1",
@@ -95,6 +108,8 @@ class DrawioDiagram:
 
     def add_ellipse(self, x, y, w, h, value: str, fill="#FFFFFF", stroke="#1E3A5F",
                     font_color="#0F172A", font_size=22, stroke_width=2.0):
+        if HITAM_PUTIH:
+            fill, stroke, font_color, stroke_width = "#FFFFFF", "#000000", "#000000", 1.3
         cid = self._id()
         style = (
             f"ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor={fill};"
@@ -132,6 +147,11 @@ class DrawioDiagram:
 
     def add_text(self, x, y, w, h, value: str, font_size=12, font_color="#0F172A",
                  bold=False, align="left", valign="middle", bg="none"):
+        if HITAM_PUTIH:
+            if y < 70:  # judul + subjudul tidak digambar: judul ada di caption laporan
+                return None
+            font_color, value = "#000000", bw_html(value)
+            bg = "none" if bg == "none" else "#FFFFFF"
         cid = self._id()
         style = (
             f"text;html=1;strokeColor=none;fillColor={bg};align={align};verticalAlign={valign};"
@@ -149,6 +169,9 @@ class DrawioDiagram:
     def add_edge(self, pts, stroke="#1D4ED8", stroke_width=2.0, dashed=False,
                  end_arrow="block", start_arrow="none", label="", label_pos=None,
                  label_w=160, label_bg="#FFFFFF", label_color=None):
+        if HITAM_PUTIH:
+            stroke_width = 2.6 if stroke.upper() in DAYA else 1.4
+            stroke = label_color = "#000000"
         cid = self._id()
         parts = [
             f"endFill={'1' if end_arrow != 'none' else '0'}", f"endArrow={end_arrow}",
@@ -276,9 +299,8 @@ def build_kendali_simple() -> DrawioDiagram:
     # Simple legend
     d.add_box(30, 448, 1114, 34,
               "<span style='font-size:11px;color:#334155'>"
-              "<b style='color:#1D4ED8'>———</b> Sinyal kendali &amp; sensor &nbsp;&nbsp;|&nbsp;&nbsp; "
-              "<b style='color:#059669'>———</b> Umpan balik encoder &nbsp;&nbsp;|&nbsp;&nbsp; "
-              "<b style='color:#64748B'>- - -</b> Gerak &amp; pantulan fisik &nbsp;&nbsp;|&nbsp;&nbsp; "
+              "<b>———</b> Sinyal listrik &nbsp;&nbsp;|&nbsp;&nbsp; "
+              "<b>- - -</b> Gerak &amp; pantulan fisik &nbsp;&nbsp;|&nbsp;&nbsp; "
               "e = r − y (error posisi)</span>",
               fill="#F8FAFC", stroke="#E2E8F0", font_size=11)
     return d
@@ -301,7 +323,7 @@ def build_arsitektur_simple() -> DrawioDiagram:
 
     # Center: ESP32 with photo
     d.add_photo_card(490, 224, 240, 178, "esp32",
-                     "ESP32 DevKit (Otak Robot)",
+                     "ESP32 DevKit",
                      "Kendali PD 1 kHz · Path Planning<br>Wi-Fi LFM-X1 · Kotak Hitam",
                      fill="#F8FAFC", stroke="#1E3A5F", img_h=96, stroke_width=2.2)
 
@@ -373,11 +395,8 @@ def build_arsitektur_simple() -> DrawioDiagram:
     # Legend
     d.add_box(30, 694, 1164, 32,
               "<span style='font-size:11px;color:#334155'>"
-              "<b style='color:#2563EB'>———</b> Wi-Fi / Sensor &nbsp;&nbsp;|&nbsp;&nbsp; "
-              "<b style='color:#059669'>———</b> Motor &amp; Encoder &nbsp;&nbsp;|&nbsp;&nbsp; "
-              "<b style='color:#7C3AED'>———</b> OLED &amp; Buzzer &nbsp;&nbsp;|&nbsp;&nbsp; "
-              "<b style='color:#EA580C'>———</b> Daya Baterai 7,4 V &nbsp;&nbsp;|&nbsp;&nbsp; "
-              "<b style='color:#DC2626'>———</b> Daya +5 V</span>",
+              "Garis tipis: sinyal data dan kendali &nbsp;&nbsp;|&nbsp;&nbsp; "
+              "Garis tebal: jalur daya (baterai 7,4 V dan +5 V)</span>",
               fill="#F8FAFC", stroke="#E2E8F0", font_size=11)
     return d
 
@@ -488,12 +507,9 @@ def build_wiring_foto() -> DrawioDiagram:
     # Legend bar
     d.add_box(30, 766, 1300, 36,
               "<span style='font-size:11px;color:#334155'>"
-              "<b style='color:#EA580C'>———</b> Daya VBAT 7,4 V &nbsp;&nbsp;|&nbsp;&nbsp; "
-              "<b style='color:#DC2626'>———</b> Daya +5 V &nbsp;&nbsp;|&nbsp;&nbsp; "
-              "<b style='color:#0284C7'>———</b> Jalur Sensor Garis &nbsp;&nbsp;|&nbsp;&nbsp; "
-              "<b style='color:#059669'>———</b> Kontrol Driver &amp; Encoder &nbsp;&nbsp;|&nbsp;&nbsp; "
-              "<b style='color:#7C3AED'>———</b> OLED &amp; Buzzer &nbsp;&nbsp;|&nbsp;&nbsp; "
-              "<b>Catatan:</b> Semua jalur GND (hitam) terhubung ke ground bersama PCB</span>",
+              "Garis tebal: jalur daya (VBAT dan +5 V) &nbsp;&nbsp;|&nbsp;&nbsp; "
+              "Garis tipis: jalur sinyal &nbsp;&nbsp;|&nbsp;&nbsp; "
+              "Semua GND tersambung ke ground bersama di PCB</span>",
               fill="#F8FAFC", stroke="#E2E8F0", font_size=11)
     return d
 
@@ -648,6 +664,13 @@ def render_png(d: DrawioDiagram, stem: str):
                 draw.rounded_rectangle([x, y, x + w, y + h], radius=6, fill=bg)
             draw_lines(x, y, w, h, c["value"], m)
 
+    if HITAM_PUTIH:
+        from PIL import ImageChops
+        bb = ImageChops.difference(img, Image.new("RGB", img.size, "#FFFFFF")).getbbox()
+        if bb:
+            pad = 16 * S
+            img = img.crop((max(0, bb[0] - pad), max(0, bb[1] - pad),
+                            min(img.width, bb[2] + pad), min(img.height, bb[3] + pad)))
     img.save(png_path, "PNG")
     print(f"Rendered {png_path.name} ({png_path.stat().st_size // 1024} KB)")
 
