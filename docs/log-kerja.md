@@ -6,6 +6,11 @@ Entri terbaru di atas.
 
 ## 21/12/2026
 
+- **3 video robot di arena** (dikirim user 08.26, tanggal rekam tidak tercatat), rangkuman di `docs/data-uji/video-arena-21-12.md` (video tidak masuk repo):
+  video 1 START 1 sampai FINISH 1 lewat tikungan S, 3 simpang, dan simpang Y dalam ±15,6 s; video 2 dan 3 belok kiri di simpang + lalu diam,
+  layar OLED masih menyala sesudah diam (motor berhenti, robot tidak mati). Kecepatan perkiraan kasar ±0,05–0,1 m/s. User menduga berhenti karena
+  baterai lemah dan bertanya apakah sasaran 8 tercapai: **belum** (program Kamis tidak punya pemutus baterai, log 3,30–3,40 V per sel di atas batas
+  3,2 V, log belum tentu malam yang sama); buktinya lewat pemutus + kotak hitam di paket baru.
 - **Info user: sesudah geser lantai diupload (20/12 malam), "sensornya udah aman sekarang".**
 - **Log konsol web semalam** (ditempel user, disimpan apa adanya di `docs/data-uji/konsol-web-diterima-21-12.txt`; jam tidak tercatat): 3 sesi dipisah 2 kali "robot menyala
   ulang"; peringatan baterai lemah 20 kali, 6,59-6,79 V (3,30-3,40 V per sel, di bawah batas peringatan 6,8 V). Sesi 1: 10 dari 13 kalibrasi putih gagal "loncat-loncat", lalu
