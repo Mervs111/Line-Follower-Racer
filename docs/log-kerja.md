@@ -6,6 +6,14 @@ Entri terbaru di atas.
 
 ## 21/12/2026
 
+- **Perbaikan di paket upload `kirim/upload-lama/`** (tambalan `kamis-geser-lantai-kotak-hitam.patch` diperbarui, belum diupload):
+  - **Bug `millis() | 1` versi Kamis** (sudah diperbaiki 19/12 di versi baru, belum di versi Kamis): di `stepFollow()` dan 2 tempat di `LfRoute.cpp`.
+    Garis hilang sesaat di milidetik genap membuat robot langsung berhenti (peluang 50%). Kemungkinan besar penyebab robot di video 2 dan 3 berhenti
+    tepat sesudah belok di simpang (layar masih menyala, ada beep berhenti). Diganti `lfStampMs()`.
+  - Batas garis hilang 1.000 ms (ikut garis) dan 1.500 ms (rute, program blok) jadi **350 ms** (sasaran 7, disetujui user 19/12).
+  - **`ENC_R_INVERT = false`** (hasil tes user 18/12: dengan `true` roda kanan maju terbaca minus; versi Kamis masih `true`, jadi jarak dan sudut
+    belok encoder salah).
+  - Build `x1` tanpa warning, simulator 10/10, uji jalan 35 kombinasi sama persis dengan sebelumnya.
 - **3 video robot di arena** (dikirim user 08.26, tanggal rekam tidak tercatat), rangkuman di `docs/data-uji/video-arena-21-12.md` (video tidak masuk repo):
   video 1 START 1 sampai FINISH 1 lewat tikungan S, 3 simpang, dan simpang Y dalam ±15,6 s; video 2 dan 3 belok kiri di simpang + lalu diam,
   layar OLED masih menyala sesudah diam (motor berhenti, robot tidak mati). Kecepatan perkiraan kasar ±0,05–0,1 m/s. User menduga berhenti karena

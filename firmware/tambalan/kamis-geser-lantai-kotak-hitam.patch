@@ -1,5 +1,14 @@
 --- a/firmware/lib/LineFollower/src/RobotConfig.h
 +++ b/firmware/lib/LineFollower/src/RobotConfig.h
+@@ -21,7 +21,7 @@
+ constexpr bool MOTOR_R_INVERT = false;
+ // Sesudah motor benar, "enc" saat maju harus naik di kedua roda; kalau turun, balik flag encodernya.
+ constexpr bool ENC_L_INVERT = false;
+-constexpr bool ENC_R_INVERT = true;         // motor kanan terpasang cermin terhadap kiri (UKUR)
++constexpr bool ENC_R_INVERT = false;        // 18/12 diuji user: dengan true, roda kanan maju terbaca minus (dipasang 21/12)
+ // "raw" sambil menggeser garis dari kiri ke kanan: S1 harus bereaksi duluan. Kalau terbalik, set true.
+ constexpr bool SENSOR_REVERSED = false;
+ 
 @@ -39,6 +39,13 @@
  constexpr uint16_t SENSOR_CACHE_US = 500;   // bacaan sensor dipakai ulang kalau umurnya di bawah ini
  constexpr uint16_t LINE_THRESHOLD = 500;    // nilai ternormalisasi (0-1000) yang dianggap "lihat garis"
@@ -14,6 +23,15 @@
  constexpr uint16_t LOST_SUM = 300;          // jumlah nilai di atas NOISE_FLOOR di bawah ini = garis hilang
  // Penyaring noise (16/12): tiap sensor memakai nilai tengah 3 bacaan terakhir (satu lonjakan terbuang, telat 1 bacaan),
  // dan cabang kiri/kanan baru diakui sesudah terlihat sekian bacaan berturut-turut (1 bacaan = 1 ms di follow()/rute).
+@@ -80,7 +87,7 @@
+ constexpr float UTURN_MIN_DEG = 150.0f;
+ constexpr float TURN_MAX_DEG = 200.0f;      // lebih dari ini garis dianggap tidak ketemu
+ constexpr float UTURN_MAX_DEG = 300.0f;
+-constexpr uint16_t LOST_FAIL_MS = 1500;     // garis hilang selama ini saat ikut garis = rute gagal
++constexpr uint16_t LOST_FAIL_MS = 350;      // garis hilang selama ini saat ikut garis = rute gagal (21/12: 1500 -> 350, sasaran 7 <= 500 ms)
+ // Melambat di cabang / tikungan tajam (17/12, permintaan user): rem aktif sampai kecepatan CORNER_PWM, jalan pelan, dan
+ // di rute berhenti dulu sebelum berputar. Diatur lewat serial / web "rem <pwm>|off" (0 = mati, perilaku lama).
+ constexpr uint8_t CORNER_PWM = 70;          // PWM pelan paling besar; robot yang jalan pelan memakai 80% kecepatannya
 @@ -98,6 +105,11 @@
  constexpr uint16_t VBAT_LOW_MV = 6800;          // 3,4 V per sel: peringatan
  constexpr uint16_t VBAT_FULL_MV = 8400;
@@ -28,7 +46,21 @@
  
 --- a/firmware/lib/LineFollower/src/LineFollower.h
 +++ b/firmware/lib/LineFollower/src/LineFollower.h
-@@ -106,6 +106,9 @@
+@@ -9,6 +9,13 @@
+ #include "Pins.h"
+ #include "RobotConfig.h"
+ 
++// Catatan waktu mulai (ms) untuk penghitung yang memakai 0 = "belum mulai". Jangan memakai millis() | 1: pada milidetik genap
++// hasilnya 1 ms di depan, selisih tak bertandanya meluap, dan batas waktu langsung dianggap lewat (ditemukan 19/12, dipasang 21/12).
++inline uint32_t lfStampMs() {
++  const uint32_t t = millis();
++  return t ? t : 1;
++}
++
+ #define LF_VERSION "0.1.0"
+ 
+ // Nomor tombol board interface, urut kiri -> kanan.
+@@ -106,6 +113,9 @@
    uint16_t sensorValue(uint8_t n);
    // Array 12 nilai ternormalisasi dari bacaan terakhir (tanpa membaca ulang).
    const uint16_t* sensorValues() const { return val_; }
@@ -38,7 +70,7 @@
    // Bit i = 1 kalau sensor S(i+1) melihat garis (nilai >= 500).
    uint16_t sensorPattern();
    // Posisi garis -1000..1000: 0 = tengah, + = garis di kanan robot, -1000/1000 = di bawah S1/S12.
-@@ -252,6 +255,8 @@
+@@ -252,6 +262,8 @@
    uint16_t batteryMillivolts();
    // true kalau baterai terpasang dan di bawah 6,8 V (3,4 V per sel): segera cas.
    bool batteryLow();
@@ -47,7 +79,7 @@
  
   private:
    void driveRaw(int left, int right);
-@@ -319,6 +324,8 @@
+@@ -319,6 +331,8 @@
    uint16_t vbatMv_ = 0;
    uint32_t vbatReadMs_ = 0;
    bool vbatHave_ = false;
@@ -56,7 +88,7 @@
  
    // PID
    bool followStarted_ = false;
-@@ -345,6 +352,10 @@
+@@ -345,6 +359,10 @@
    bool haveCal_ = false;   // calMin_/calMax_ berisi hasil kalibrasi (bukan rentang bawaan 0-4095)
    bool calibrationEnd(bool any, bool save);
    bool sensorReversed_ = Config::SENSOR_REVERSED;
@@ -150,6 +182,26 @@
    lastLeft_ = constrain(left, -255, 255);
    lastRight_ = constrain(right, -255, 255);
    basePwm_ = (float)(lastLeft_ + lastRight_) * 0.5f;
+--- a/firmware/lib/LineFollower/src/LfRoute.cpp
++++ b/firmware/lib/LineFollower/src/LfRoute.cpp
+@@ -206,7 +206,7 @@
+     if (lineSeen_) {
+       lostSinceMs_ = 0;
+     } else if (lostSinceMs_ == 0) {
+-      lostSinceMs_ = millis() | 1;
++      lostSinceMs_ = lfStampMs();
+     } else if (millis() - lostSinceMs_ >= Config::LOST_FAIL_MS) {
+       routeFail("Gagal: garis hilang");
+     }
+@@ -506,7 +506,7 @@
+     if (lineSeen_) {
+       lost = 0;
+     } else if (lost == 0) {
+-      lost = millis() | 1;
++      lost = lfStampMs();
+     } else if (millis() - lost >= Config::LOST_FAIL_MS) {
+       stop();
+       aborted_ = true;
 --- a/firmware/src/main.cpp
 +++ b/firmware/src/main.cpp
 @@ -10,6 +10,7 @@
@@ -160,6 +212,15 @@
  #include "Routes.h"
  
  LineFollower robot;
+@@ -33,7 +34,7 @@
+ static bool motorQuiet = false;  // kemudi manual web: tidak mencetak "motor berhenti" tiap tombol dilepas
+ static const uint32_t MANUAL_DEADMAN_MS = 400;
+ static uint32_t lostSince = 0;
+-static const uint32_t FOLLOW_LOST_STOP_MS = 1000;
++static const uint32_t FOLLOW_LOST_STOP_MS = 350;  // 21/12: 1000 -> 350 (sasaran 7: berhenti <= 500 ms termasuk mengerem)
+ 
+ // ---------------------------------------------------------------- pengaturan
+ float cfgKp() { return cfg.kp1000 / 1000.0f; }
 @@ -303,11 +304,23 @@
      uiRouteFinished();
    }
@@ -192,7 +253,7 @@
    robot.beep(s == ROUTE_DONE ? 250 : 700);
    Out.printf("%s, %lu.%02lu s, indeks %u/%u\n", runMessage, (unsigned long)(runTimeMs / 1000),
               (unsigned long)(runTimeMs % 1000 / 10), runIndexReached, robot.routeCount());
-@@ -327,6 +341,7 @@
+@@ -327,13 +341,14 @@
  }
  
  static void stepFollow() {
@@ -200,6 +261,15 @@
    robot.followCorner(cfgSpeedPwm(), cfgKp(), cfgKd());
    if (robot.lineDetected()) {
      lostSince = 0;
+   } else if (lostSince == 0) {
+-    lostSince = millis() | 1;
++    lostSince = lfStampMs();
+   } else if (millis() - lostSince >= FOLLOW_LOST_STOP_MS) {
+-    stopAll("garis hilang 1 s");
++    stopAll("garis hilang 350 ms");
+     robot.beep(300);
+   }
+ }
 @@ -351,7 +366,9 @@
  }
  
@@ -263,6 +333,15 @@
    Out.println(F("  m <ki> <ka> [ms]   motor -255..255 (+ maju), berhenti sendiri sesudah ms (default 1500, 0 = terus)"));
    Out.println(F("  stop | lepas       rem / lepas motor (juga menghentikan rute dan ikut garis)"));
    Out.println(F("  enc [0]            stream encoder, jarak, sudut; enc 0 = reset"));
+@@ -88,7 +90,7 @@
+   Out.println(F("  acc <mm/s2>        batas percepatan maju supaya hidung tidak terangkat (0 = mati)"));
+   Out.println(F("  rem <pwm>|off      mengerem lalu pelan sebesar ini di cabang / sebelum belok (bawaan 70, diingat)"));
+   Out.println(F("  simpan             simpan kp/kd/spd/acc/warna/rute ke NVS"));
+-  Out.println(F("  jalan              ikuti garis sampai stop (berhenti sendiri kalau garis hilang 1 s)"));
++  Out.println(F("  jalan              ikuti garis sampai stop (berhenti sendiri kalau garis hilang 350 ms)"));
+   Out.println(F("--- gerak terukur & path planning (tombol apa pun = batal)"));
+   Out.println(F("  maju <mm> [pwm]    maju lurus (encoder), negatif = mundur"));
+   Out.println(F("  putar <deg> [pwm]  putar di tempat, + = kiri"));
 @@ -263,6 +265,8 @@
    } else if (!strcmp(c, "simpan")) {
      saveSettings();
