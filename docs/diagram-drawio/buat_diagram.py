@@ -324,7 +324,7 @@ def build_arsitektur_simple() -> DrawioDiagram:
     # Center: ESP32 with photo
     d.add_photo_card(490, 224, 240, 178, "esp32",
                      "ESP32 DevKit",
-                     "Kendali PD 1 kHz · Path Planning<br>Wi-Fi LFM-X1 · Kotak Hitam",
+                     "Kendali PD 1 kHz · Path Planning<br>Wi-Fi LFM-X1 · Data Logger",
                      fill="#F8FAFC", stroke="#1E3A5F", img_h=96, stroke_width=2.2)
 
     # Left: PCB Sensor with photo
