@@ -149,8 +149,9 @@ menjalankan aksinya; selain itu, robot terus mengikuti garis.
 
 **Asal angka:**
 - 1.000 dan 1.500 milidetik: "Batas yang sekarang tertulis di firmware."
-- Sasaran 500 milidetik: "Pada 0,5 meter per detik, robot maju 25 sentimeter dalam setengah detik. Itu lebih pendek dari
-  jarak antarsimpang terdekat, sekitar 30 sentimeter menurut perkiraan dari gambar arena. Jadi batas di firmware masih harus kami turunkan."
+- Sasaran 1 detik: "Pada 0,5 meter per detik, robot maju paling jauh 50 sentimeter dalam satu detik, seperempat jarak dua jalur
+  panjang arena, sekitar 2 meter menurut perkiraan dari gambar arena. Mode ikut garis sudah tepat di batas, mode rute yang 1,5 detik masih harus kami turunkan."
+  (Sasaran ini dulu 500 milidetik, dilonggarkan jadi 1 detik pada 21/12.)
 
 ## Slide 9
 
@@ -369,7 +370,7 @@ yang sama, padahal jaraknya 32 milimeter dan garisnya cuma 20 milimeter.
 **Asal angka:**
 - 1,04, 0,99, dan 0,99 detik: "Dicatat robot sendiri, muncul di halaman web setiap rute selesai."
 - 5 milidetik: "Dari log konsol robot pada percobaan pertama."
-- 1 detik: "Pesan robot 'stop, garis hilang 1 detik'. Batasnya memang 1.000 milidetik di firmware, sasarannya 500."
+- 1 detik: "Pesan robot 'stop, garis hilang 1 detik'. Batasnya memang 1.000 milidetik di firmware, sasarannya paling lama 1 detik."
 - 32 milimeter: "S7 ke S11 ada empat jarak, masing-masing 8 milimeter."
 - 0 sampai 1000: "Nilai sesudah kalibrasi. Nol berarti putih, seribu berarti hitam."
 

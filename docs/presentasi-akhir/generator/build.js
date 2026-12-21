@@ -93,7 +93,7 @@ img(s, 'rute_iarc.png', 8.4, 1.5, 4.3, 2.75, true, 'Rute per indeks di arena IAR
 card(s, 8.4, 4.35, 4.3, 1.5, 'Rute per indeks di arena IARC', '1 dan 2: lewati cabang kanan. 3: belok kanan. 4: garis habis, berhenti di hexagon 50 poin. Belok diukur encoder.', { bs: 14 });
 
 // 8 (simbol flowchart standar, tata letak di alir.js)
-s = S('DIAGRAM ALIR PROGRAM', '1 ms = siklus tetap di firmware. Garis dianggap hilang setelah 1.000 ms (1.500 ms saat menjalankan rute), angka dari firmware. Targetnya 500\u00a0ms, jadi masih perlu diturunkan.');
+s = S('DIAGRAM ALIR PROGRAM', '1 ms = siklus tetap di firmware. Garis dianggap hilang setelah 1.000 ms (1.500 ms saat menjalankan rute), angka dari firmware. Targetnya ≤ 1\u00a0s, jadi batas mode rute masih perlu diturunkan.');
 box(s, 0.6, 1.5, 12.1, 4.4, '12263F');
 const alir = require('./alir.js');
 const SIMBOL = { terminator: 'flowChartTerminator', preparation: 'flowChartPreparation', io: 'flowChartInputOutput', decision: 'flowChartDecision', process: 'flowChartProcess', predefined: 'flowChartPredefinedProcess', connector: 'flowChartConnector' };
@@ -204,7 +204,7 @@ s = S('STATUS SASARAN', 'Target dari Project Charter. −Rp62.610 = Rp937.390 �
 const B = { t: 'Mulai diuji, belum lulus', c: WA, b: 1 };
 table(s, [['Sasaran', 'Target', 'Bukti sampai sekarang', 'Status'], ['Akurasi posisi garis', '≤ 2 mm', 'Hasil awal belum bagus karena kendala sensor', B], ['Kecepatan rata-rata', '≥ 0,5 m/s', 'Hitungan maks. 0,94 m/s; uji 2D stabil 0,3–0,7 m/s', B],
  ['Keterulangan waktu', 'Simpangan ≤ 5%', 'Perlu 10 putaran setelah sensor diperbaiki', B], ['Deteksi persimpangan', '≥ 95%', 'Uji awal: simpang palsu 5 ms setelah mulai', B], ['Path planning', '10 dari 10', 'CoppeliaSim 2 dari 2, uji 2D 25 dari 25', B],
- ['Ketepatan berhenti', '≤ 30 mm', 'CoppeliaSim 12,6 mm dan 11,2 mm', B], ['Berhenti saat garis hilang', '≤ 500 ms', 'Uji awal: berhenti otomatis pada 1.000 ms', B], ['Baterai lemah', '< 3,2 V per sel', 'Peringatan 3,4 V per sel, pemutusan oleh BMS', B],
+ ['Ketepatan berhenti', '≤ 30 mm', 'CoppeliaSim 12,6 mm dan 11,2 mm', B], ['Berhenti saat garis hilang', '≤ 1 s', 'Uji awal: berhenti otomatis pada 1.000 ms', B], ['Baterai lemah', '< 3,2 V per sel', 'Peringatan 3,4 V per sel, pemutusan oleh BMS', B],
  ['Total biaya', '≤ Rp1.000.000', 'RAB Rp937.390, selisih −Rp62.610', { t: 'Tercapai (RAB)', c: OK, b: 1 }],
  ['Dokumentasi', 'Lengkap', 'Laporan, logbook, dan manual masih dilengkapi', { t: 'Berjalan', c: WA, b: 1 }]], { x: 0.6, y: 1.52, w: 12.1, cw: [2.75, 1.75, 5.0, 2.6], rh: 0.392, fs: 14, b0: true });
 
@@ -245,7 +245,7 @@ s.addText([{ text: 'S', options: { bold: true, color: HI } }, { text: ' = sebera
 // 25
 s = S('KESIMPULAN DAN LANGKAH BERIKUTNYA', 'Rp937.390 dari RAB, 47% dari harga kit, 0,94 m/s dan 4,3 jam dari perhitungan, 11,2–12,6 mm dari simulasi CoppeliaSim.');
 card(s, 0.6, 1.55, 5.95, 4.32, 'Yang sudah tercapai', bl(['Robot dirancang dari nol dengan RAB Rp937.390, 47% harga kit.', 'Ketiga PCB sudah dicetak dan robot sudah dirakit.', 'Firmware, halaman kontrol web, 29 blok, dan simulator web selesai ditulis.', 'Hitungan memenuhi target: maks. 0,94 m/s, baterai minimal 4,3 jam.', 'Path planning lulus di simulasi, berhenti 11,2–12,6 mm dari tujuan.']), { bs: 17, hs: 20, hc: OK, hh: 0.45 });
-card(s, 6.75, 1.55, 5.95, 4.32, 'Langkah berikutnya', bl(['Hilangkan hubung singkat di multiplexer, lalu kalibrasi ulang 12 sensor.', 'Jalan tiga kali berturut-turut di lintasan tanpa perbaikan.', 'Ulangi uji kecepatan, akurasi, dan ketepatan berhenti.', 'Turunkan waktu berhenti saat garis hilang menjadi 500 ms.', 'Siapkan rute arena untuk lomba IARC, 9–10 Januari 2027.']), { bs: 17, hs: 20, hc: WA, hh: 0.45 });
+card(s, 6.75, 1.55, 5.95, 4.32, 'Langkah berikutnya', bl(['Hilangkan hubung singkat di multiplexer, lalu kalibrasi ulang 12 sensor.', 'Jalan tiga kali berturut-turut di lintasan tanpa perbaikan.', 'Ulangi uji kecepatan, akurasi, dan ketepatan berhenti.', 'Turunkan waktu berhenti saat garis hilang ke ≤ 1 s.', 'Siapkan rute arena untuk lomba IARC, 9–10 Januari 2027.']), { bs: 17, hs: 20, hc: WA, hh: 0.45 });
 
 // 26
 s = p.addSlide({ masterName: 'TUTUP' }); no.n++; note(s);

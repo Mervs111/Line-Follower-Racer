@@ -6,6 +6,10 @@ Entri terbaru di atas.
 
 ## 21/12/2026
 
+- **PPT Canva ikut sasaran 7 ≤ 1 s** (jawaban user "Ganti juga"): https://www.canva.com/design/DAHd57qvFCQ/edit slide 24 kolom target
+  `≤ 500 ms` jadi `≤ 1 s`, slide 29 langkah berikutnya jadi "Turunkan waktu berhenti saat garis hilang ke ≤ 1 s." (bukti dan status tetap,
+  catatan pembicara kosong). Bahan pendamping disamakan: `presentasi-akhir/naskah-bicara.md` (dasar angka 50 cm), `tanya-jawab.md` no. 23 dan 24,
+  `audit-susah-dijelaskan.md` no. 2, `generator/build.js` (3 teks). Angka firmware 1.000 / 1.500 ms tidak diubah. `pitching-rab/` tetap (sejarah 27/10).
 - **Sasaran 7 dilonggarkan dari ≤ 500 ms jadi ≤ 1 s** (permintaan user: "biar gampang daripada butuh ngetes lagi"):
   - `docs/charter.md` (tujuan 4, kriteria 7), `charter-docx/gen_charter.js`, `Project_Charter_PJBL.docx` dibuat ulang.
   - Laporan Google Doc, 8 tempat lewat `replaceAllText` (hanya angka sasaran 7): Tabel 1.2 target + dasar angka (sekarang 0,5 m/s × 1 s = 50 cm,
@@ -15,7 +19,7 @@ Entri terbaru di atas.
   - Claude Doc laporan (salinan lama, https://claude.ai/artifact/XeqLrKohAxSagsoDYoNi93): 6 tempat yang sama.
   - `data-uji/panduan-uji-sasaran.md` (Uji D: 1 s = 240 gambar; perintah `hilang 300` dibuang, tidak ada di paket upload),
     `panduan-uji-program-baru.md`, `perhitungan-motor.md`.
-  - Tidak diubah: PPT Canva dan bahan presentasi 17/12 (`presentasi-akhir/`, `pitching-rab/`), `laporan/gen_laporan.py` (versi lama).
+  - Tidak diubah: `pitching-rab/`, `laporan/gen_laporan.py` (versi lama). PPT Canva + `presentasi-akhir/` menyusul (entri di atas).
 - **Video 2 arena ternyata benar** (info user): program path planning belok kiri di persimpangan; robot lurus di simpang 1, belok kiri di simpang 2,
   lalu berhenti karena programnya selesai. Video 3 belok kiri di simpang pertama (video 2 lurus di simpang itu), programnya belum diketahui.
   `data-uji/video-arena-21-12.md` dan entri bug di bawah dibetulkan.

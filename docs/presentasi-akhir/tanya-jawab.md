@@ -257,14 +257,14 @@ ada, dan blok Mind+ belum dicoba di aplikasinya.
 
 Satu dari sepuluh, yaitu biaya, dan itu berdasarkan RAB. Delapan sasaran kinerja belum terbukti: ujinya sudah
 dimulai dan robot sudah sampai finish 10 dari 10 jalan, tetapi kecepatan dan akurasinya belum terukur, dan simpangnya baru 2 dari 3 yang benar. Dokumentasi masih dilengkapi. Dua hal di firmware juga harus diubah dulu: berhenti saat
-garis hilang masih 1.000–1.500 ms dari sasaran 500 ms, dan motor belum diputus di bawah 3,2 V per sel.
+garis hilang di mode rute masih 1.500 ms, di atas sasaran ≤ 1 s, dan motor belum diputus di bawah 3,2 V per sel.
 
 **Berkas bukti:** Tabel 2.1, Tabel 2.10, `docs/checklist-uji-data.md` (27 data, 34 uji).
 
 ### 24. Kenapa angka sasarannya sebesar itu?
 
 Akurasi 2 mm adalah 10% lebar garis 20 mm dan seperempat jarak sensor 8 mm. Kecepatan 0,5 m/s adalah ±53% dari kecepatan maksimum, supaya ada
-cadangan untuk koreksi. Berhenti 500 ms berarti robot maju paling jauh 25 cm, lebih pendek dari jarak antarsimpang. Batas 30 mm dipilih karena
+cadangan untuk koreksi. Berhenti ≤ 1 s berarti pada 0,5 m/s robot maju paling jauh 50 cm, seperempat jarak dua jalur panjang arena (±2 m). Sasaran ini dulu 500 ms, dilonggarkan jadi 1 s pada 21/12. Batas 30 mm dipilih karena
 lebih kecil dari kubus lomba 40 mm. Dasar angka keterulangan 5% dan deteksi simpang 95% belum kami tulis di laporan.
 
 **Berkas bukti:** Tabel 1.2 (kolom dasar angka), `docs/charter.md` bagian 6.

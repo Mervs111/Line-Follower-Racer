@@ -19,8 +19,8 @@ mengukurnya.
 
 - **Kenapa susah:** robot tidak mungkin berhenti 0,11 detik kalau programnya menunggu 1 detik. Pada 16/12 pun tercatat 1 detik.
 - **Jawab:** "Angka 0,11 detik dibaca dari video HP dan belum cocok dengan batas di firmware, jadi belum kami nyatakan lulus. Ujinya kami ulang, dan batas
-  di firmware akan kami turunkan ke 500 milidetik."
-- **Jangan bilang:** "sudah lulus, 0,11 di bawah 0,5".
+  di firmware akan kami turunkan supaya di bawah sasaran 1 detik."
+- **Jangan bilang:** "sudah lulus, 0,11 di bawah 1 detik".
 - **Bukti:** slide 23 dan 24, Tabel 2.1 baris 7, Tabel 2.23.
 
 ### 3. Kecepatannya berapa, dan lintasannya sepanjang apa?
