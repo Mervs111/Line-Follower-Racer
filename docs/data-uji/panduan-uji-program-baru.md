@@ -10,7 +10,7 @@ Catat apa adanya. **GAGAL dengan data lengkap tetap sah**, jadi percobaan yang g
 | A | 1 akurasi posisi | ≤ 2 mm | selisih paling besar 45 satuan |
 | B | 2 kecepatan, 3 keterulangan | ≥ 0,5 m/s, simpangan baku ≤ 5% | 10 jalan sampai finish |
 | C | 4 simpang, 5 rute, 6 titik berhenti | ≥ 95%, 10 dari 10, ≤ 30 mm | minimal 51 dari 53 simpang |
-| D | 7 garis hilang | ≤ 500 ms | paling banyak 120 gambar di video 240 fps |
+| D | 7 garis hilang | ≤ 1 s | paling banyak 240 gambar di video 240 fps |
 | E | 8 baterai lemah | < 3,2 V per sel | motor mati di bawah 6,4 V |
 | - | 9 biaya, 10 dokumen | ≤ Rp1.000.000, lengkap | tanpa robot: nota belanja dan logbook |
 
@@ -79,7 +79,7 @@ Robot berbelok lebih atau kurang 90° terus: ubah `jejak` di Atur. Robot berhent
 `pwm` **65**. Jalankan **Ikuti garis saja** (kolom mm dikosongkan) sampai ujung garis lurus. HP gerak lambat **240 fps** dari samping, setinggi lantai, sensor dan roda terlihat.
 Cukup kirim videonya; waktunya dihitung dari jumlah gambar sejak deret sensor melewati ujung garis sampai roda diam. Perkiraan simulasi: 456 ms.
 
-Lebih dari 500 ms: di **Atur** turunkan `hilang` dari 300 ke 200, lalu ulangi ketiganya.
+Lebih dari 1 s: di **Atur** turunkan `hilang` dari 300 ke 200, lalu ulangi ketiganya.
 
 ## Uji E: baterai lemah, 3 ulangan (butuh power supply lab)
 

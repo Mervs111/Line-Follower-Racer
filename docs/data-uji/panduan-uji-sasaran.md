@@ -14,7 +14,7 @@ percobaan yang gagal.
 | 4 | Deteksi simpang | ≥ 95% dari ≥ 40 simpang | Uji C | ya, kedua encoder harus sudah beres |
 | 5 | Path planning | 10 dari 10 | Uji C (jalan yang sama) | ya, sama |
 | 6 | Error berhenti | ≤ 30 mm | Uji C (jalan yang sama) | ya, sama |
-| 7 | Berhenti sesudah garis hilang | ≤ 500 ms | Uji D | ya, dengan firmware 19/12 ke atas |
+| 7 | Berhenti sesudah garis hilang | ≤ 1 s | Uji D | ya, dengan firmware 19/12 ke atas |
 | 8 | Motor mati saat baterai lemah | < 3,2 V per sel | Uji E | ya, dengan firmware 19/12 ke atas + power supply lab |
 | 9 | Biaya | ≤ Rp1.000.000 | nota belanja | ya, tanpa robot |
 | 10 | Dokumentasi | lengkap | logbook pekan 1–3, manual, laporan | ya, tanpa robot |
@@ -191,9 +191,9 @@ indeks simpang berhenti 65 80
 ## Uji D: garis hilang (sasaran 7), 3 ulangan
 
 Robot berjalan di garis yang ujungnya putus (bukan T), **Ikuti garis saja**. HP mode gerak lambat 240 fps dari samping, setinggi lantai, sensor dan
-roda terlihat. Hitung gambar dari saat deret sensor melewati ujung garis sampai roda berhenti: waktu = jumlah gambar / 240. 500 ms = 120 gambar.
-Perkiraan simulator: 409–427 ms (batas firmware 350 ms + mengerem). Kalau di robot lebih dari 500 ms, ketik `hilang 300` di Konsol lalu
-ulangi ketiganya.
+roda terlihat. Hitung gambar dari saat deret sensor melewati ujung garis sampai roda berhenti: waktu = jumlah gambar / 240. 1 s = 240 gambar.
+Perkiraan simulator: 409–427 ms (batas firmware 350 ms + mengerem), jauh di bawah 1 s. Sasaran ini dulu ≤ 500 ms, dilonggarkan jadi ≤ 1 s
+(21/12, permintaan user).
 
 Video 17/12 (0,10–0,12 s) jangan dipakai: firmware waktu itu punya bug penghitung waktu yang membuat robot sering berhenti seketika,
 kemungkinan besar itu yang terekam. Ukur ulang dengan firmware baru.

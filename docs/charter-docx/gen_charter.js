@@ -133,7 +133,7 @@ const tujuan = [
     "dituliskan sebagai urutan indeks; pada tiap indeks robot menunggu pola sensor pemicu, menjalankan aksi " +
     "(maju, belok kiri, belok kanan, berhenti) dengan jarak dan sudut dari encoder, lalu kembali mengikuti " +
     "garis. Pada lintasan grid, urutan indeks dapat dihitung otomatis sebagai rute terpendek menuju titik tujuan.",
-  "Menerapkan fitur keamanan berupa berhenti ≤ 500 ms setelah garis tidak terdeteksi dan pemutusan saat " +
+  "Menerapkan fitur keamanan berupa berhenti ≤ 1 s setelah garis tidak terdeteksi dan pemutusan saat " +
     "tegangan baterai < 3,2 V per sel.",
   "Mengembangkan platform block coding berbasis web (Blockly), termasuk blok aksi per indeks dan blok rute " +
     "terpendek menuju titik tujuan.",
@@ -209,7 +209,7 @@ const kriteria = [
     "yang dihitung otomatis dibandingkan dengan rute terpendek hasil hitung manual. Alat ukur: log serial dan video."],
   ["Ketepatan berhenti di titik tujuan dengan error ≤ 30 mm.", " Jarak pusat robot ke titik tujuan diukur " +
     "setelah robot berhenti, pada 10 rute di poin 5. Alat ukur: penggaris/meteran."],
-  ["Robot berhenti ≤ 500 ms setelah garis tidak terdeteksi.", " Garis diputus, lalu waktu dihitung dari " +
+  ["Robot berhenti ≤ 1 s setelah garis tidak terdeteksi.", " Garis diputus, lalu waktu dihitung dari " +
     "rekaman video slow-motion. Alat ukur: video HP 240 fps."],
   ["Motor mati saat tegangan baterai < 3,2 V per sel.", " Baterai diganti power supply, lalu tegangan " +
     "diturunkan perlahan dan dicatat saat motor mati. Alat ukur: power supply dan multimeter."],

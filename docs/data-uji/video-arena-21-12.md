@@ -2,26 +2,30 @@
 
 Tiga video HP (464 × 832, 60 fps). Videonya tidak masuk repo (repo publik, ada tangan dan kaki orang); salinan ada di laptop user
 (`Pictures\Whatsapp\WhatsApp Video 2026-12-21 at 08.26.02 / 08.26.07 / 08.26.14.mp4`). **Tanggal rekam tidak tercatat** (metadata kosong), jadi
-belum bisa dipastikan sama malamnya dengan `konsol-web-diterima-21-12.txt`. Program di robot saat itu juga tidak diketahui pasti.
+belum bisa dipastikan sama malamnya dengan `konsol-web-diterima-21-12.txt`. Program di robot: video 2 = path planning yang belok kiri di
+persimpangan (info user 21/12); video 1 dan 3 belum diketahui.
 
 Waktu dibaca dari potongan gambar tiap 0,25–0,5 s, jadi ketelitiannya ±0,3 s.
 
 | Video | Lama | Yang terlihat | Waktu |
 |---|---|---|---|
 | 1 (08.26.02) | 21,6 s | Mulai di START 1, lewat tikungan S, lurus melewati 3 simpang, ambil cabang kiri di simpang Y, sampai palang FINISH 1 (bintang ungu) | mulai jalan ±4,5 s, sampai palang ±20,1 s → **±15,6 s** |
-| 2 (08.26.07) | 13,6 s | Mulai di START 2, lurus melewati simpang pertama, **belok kiri di simpang kedua** (seharusnya lurus), lalu diam | lewat simpang 1 ±5,1 s, mulai belok ±10,4 s, diam ±12,0 s |
-| 3 (08.26.14) | 21,9 s | Diam di START 2, jalan lurus, **belok kiri di simpang pertama**, lalu diam | mulai jalan ±8,5 s, mulai belok ±18,3 s, diam ±20 s |
+| 2 (08.26.07) | 13,6 s | Mulai di START 2, lurus melewati simpang pertama, belok kiri di simpang kedua, lalu diam. **Program path planning belok kiri di persimpangan (info user 21/12): hasilnya benar**, diamnya = program selesai | lewat simpang 1 ±5,1 s, mulai belok ±10,4 s, diam ±12,0 s |
+| 3 (08.26.14) | 21,9 s | Diam di START 2, jalan lurus, **belok kiri di simpang pertama** (video 2 lurus di simpang ini), lalu diam. Programnya belum diketahui | mulai jalan ±8,5 s, mulai belok ±18,3 s, diam ±20 s |
 
 ## Yang bisa disimpulkan
 
-- **Ikut garis di arena berhasil 1 dari 3** (video 1). Video 2 dan 3 salah di simpang + (belok, padahal mode ikut garis seharusnya lurus): data untuk
-  sasaran 4 (deteksi simpang), bukan sasaran 8.
+- **Video 1 dan 2 benar**: video 1 sampai FINISH 1 (lurus di 3 simpang, cabang kiri di simpang Y), video 2 menjalankan path planning sampai selesai
+  (lurus di simpang 1, belok kiri di simpang 2). **Video 3 belum jelas**: dari START yang sama robot belok kiri di simpang pertama; kalau programnya
+  sama dengan video 2, belok itu satu simpang terlalu awal. Ketiganya bukti pendukung sasaran 4 dan 5, bukan pengganti Uji C (bukan 10 rute di grid,
+  jarak berhenti tidak diukur), dan bukan data sasaran 8.
 - **Kecepatan sangat rendah**: perkiraan kasar ±0,05–0,1 m/s (jarak antar simpang diukur dengan panjang robot 206,6 mm sebagai skala di gambar,
   kamera bergerak, jadi bisa meleset ±30%). Jauh di bawah sasaran 0,5 m/s; cocok dengan PWM 60–65 dari 255.
 - **Sesudah berhenti, layar OLED robot kelihatan masih menyala** (video 2 detik 12,1–13,5; video 3 detik 20,2–21,7). Jadi robot tidak mati listrik,
-  motornya yang berhenti. Di video 2 ada bunyi nada 4,8 kHz (nada buzzer robot) ±0,3 s sesudah robot diam; program versi Kamis berbunyi begitu saat
-  berhenti sendiri karena garis hilang 1 s. Kemungkinan besar: waktu berputar di simpang sensornya kehilangan garis, lalu program menghentikan motor.
-  Suara tidak bisa dijadikan bukti pasti: nada 4,8 kHz yang sama juga terdengar saat robot masih jalan (perintah `beep` dari laptop atau robot lain).
+  motornya yang berhenti. Video 2 berhenti karena programnya selesai (info user). Kalau video 3 yang dimaksud user sebagai "berbelok lalu mati padahal
+  seharusnya masih jalan" (dugaan user: baterai lemah): versi Kamis belum punya pemutus baterai, jadi kemungkinan lain bug `millis() | 1` versi Kamis
+  (garis hilang sesaat waktu berputar di simpang membuat robot langsung berhenti, peluang 50%), sudah dibetulkan di paket upload 21/12. Nada 4,8 kHz
+  di video 2 ±0,3 s sesudah robot diam bukan bukti: nada yang sama juga terdengar saat robot masih jalan.
 
 ## Sasaran 8 (motor mati saat baterai < 3,2 V per sel): belum bisa diklaim
 

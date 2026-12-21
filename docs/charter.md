@@ -48,7 +48,7 @@ instalasi aplikasi.
    (maju, belok kiri, belok kanan, berhenti) dengan jarak dan sudut dari encoder, lalu kembali mengikuti
    garis. Pada lintasan grid, urutan indeks dapat dihitung otomatis sebagai rute terpendek menuju titik
    tujuan.
-4. Menerapkan fitur keamanan berupa berhenti ≤ 500 ms setelah garis tidak terdeteksi dan pemutusan
+4. Menerapkan fitur keamanan berupa berhenti ≤ 1 s setelah garis tidak terdeteksi dan pemutusan
    saat tegangan baterai < 3,2 V per sel.
 5. Mengembangkan platform block coding berbasis web (Blockly), termasuk blok aksi per indeks dan blok rute
    terpendek menuju titik tujuan.
@@ -107,7 +107,7 @@ Lintasan uji path planning berupa grid garis 4 × 4 titik persimpangan dengan ja
 4. **Deteksi persimpangan benar ≥ 95%.** Robot melewati minimal 40 persimpangan, lalu catatan deteksi robot dibandingkan dengan jumlah persimpangan sebenarnya. Alat ukur: log serial dan video.
 5. **Path planning dengan peta indeks benar pada 10 dari 10 percobaan.** Diuji pada 10 pasang titik awal dan tujuan yang berbeda; robot harus menjalankan seluruh aksi indeks tanpa salah belok, dan rute yang dihitung otomatis dibandingkan dengan rute terpendek hasil hitung manual. Alat ukur: log serial dan video.
 6. **Ketepatan berhenti di titik tujuan dengan error ≤ 30 mm.** Jarak pusat robot ke titik tujuan diukur setelah robot berhenti, pada 10 rute di poin 5. Alat ukur: penggaris/meteran.
-7. **Robot berhenti ≤ 500 ms setelah garis tidak terdeteksi.** Garis diputus, lalu waktu dihitung dari rekaman video slow-motion, 3 kali ulangan. Alat ukur: video HP 240 fps.
+7. **Robot berhenti ≤ 1 s setelah garis tidak terdeteksi.** Garis diputus, lalu waktu dihitung dari rekaman video slow-motion, 3 kali ulangan. Alat ukur: video HP 240 fps.
 8. **Motor mati saat tegangan baterai < 3,2 V per sel.** Baterai diganti power supply, lalu tegangan diturunkan perlahan dan dicatat saat motor mati, 3 kali ulangan. Alat ukur: power supply dan multimeter.
 9. **Total biaya proyek ≤ Rp 1.000.000.** Dihitung dari jumlah RAB, dan setiap harga disertai tautan toko. Alat ukur: daftar harga.
 10. **Seluruh proses dan hasil pengujian terdokumentasi** dalam laporan mingguan dan laporan akhir PJBL.

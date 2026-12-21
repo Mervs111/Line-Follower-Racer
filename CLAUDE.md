@@ -416,6 +416,7 @@ odejs` ke PATH.
 - **Berhenti saat garis hilang + pemutus baterai (19/12, disetujui user)**: garis hilang `LOST_STOP_MS` 350 ms (`setLostStopMs()`, serial
   `hilang`) untuk ikut garis, rute, dan blok; `batteryCut()` mematikan motor di bawah 6,4 V selama 0,5 s sampai di atas 7,0 V (`bat <volt>`
   mengoreksi bacaan, NVS `vtrim`). Simulator: diam 409–427 ms sesudah garis habis (`simulasi/uji-sasaran/uji_berhenti.mjs`). Belum dites di robot.
+  **Sasaran 7 di charter + laporan dilonggarkan jadi ≤ 1 s (21/12, permintaan user; dulu ≤ 500 ms)**; paket upload tetap 350 ms.
   **Jangan pakai `millis() | 1`** sebagai catatan waktu mulai (meluap di milidetik genap, robot berhenti seketika); pakai `lfStampMs()`.
 - `follow()` jalan di rate tetap (mis. 1 kHz, cek pakai `micros()`). Kalau dipanggil lebih cepat, langsung return.
   Nggak boleh ada `delay()`.

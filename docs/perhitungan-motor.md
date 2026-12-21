@@ -15,7 +15,7 @@ Semua angka dihitung ulang dengan skrip, bukan dengan tangan.
 | Torsi desain per roda (SF 2) | 10,2 N·mm ≈ 0,10 kg·cm | torsi rated N20 0,20 kg·cm (listing) | memenuhi (1,9×) |
 | Kecepatan pada beban rated (300 RPM) | 0,53 m/s | ≥ 0,5 m/s | memenuhi |
 | Massa robot | ±0,25 kg tanpa 3D print, ±0,29 kg lengkap | desain 0,30 kg | memenuhi |
-| Jarak dan waktu rem dari 0,5 m/s | 2,8 cm, 0,11 s | berhenti ≤ 500 ms (sasaran 7) | memenuhi |
+| Jarak dan waktu rem dari 0,5 m/s | 2,8 cm, 0,11 s | berhenti ≤ 1 s (sasaran 7) | memenuhi |
 | Daya total saat berjalan | 3,1–4,1 W | | |
 | Lama pakai (berjalan terus) | 3,3–6,5 jam | klaim "±3 jam" di charter | memenuhi (batas bawah) |
 | Waktu cas | ±3–3,5 jam (adaptor 5 V 2 A) | | |
@@ -99,7 +99,7 @@ terguling.
 
 Pengereman dibatasi traksi (4,5 m/s², motor di-*short brake* oleh TB6612). Dari 0,5 m/s:
 t = v / a = **0,11 s**, jarak = v² / 2a = **2,8 cm**. Ditambah waktu memastikan garis hilang (±20 ms), total
-±0,13 s, jauh di bawah batas 500 ms.
+±0,13 s, jauh di bawah batas 1 s.
 
 ## 4. Anggaran massa
 

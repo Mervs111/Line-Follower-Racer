@@ -6,10 +6,24 @@ Entri terbaru di atas.
 
 ## 21/12/2026
 
+- **Sasaran 7 dilonggarkan dari ≤ 500 ms jadi ≤ 1 s** (permintaan user: "biar gampang daripada butuh ngetes lagi"):
+  - `docs/charter.md` (tujuan 4, kriteria 7), `charter-docx/gen_charter.js`, `Project_Charter_PJBL.docx` dibuat ulang.
+  - Laporan Google Doc, 8 tempat lewat `replaceAllText` (hanya angka sasaran 7): Tabel 1.2 target + dasar angka (sekarang 0,5 m/s × 1 s = 50 cm,
+    seperempat jarak dua jalur panjang arena ±2 m; dasar lama 25 cm < jarak antarsimpang tidak berlaku lagi karena 50 cm bisa lebih dari 0,3 m),
+    Tabel 2.1 target + selisih (+500 ms jadi 0 ms terhadap pesan robot 1.000 ms), tabel rencana vs realisasi, FMEA no. 10, pembahasan garis hilang,
+    saran. Status sasaran 7 tetap BELUM TERBUKTI.
+  - Claude Doc laporan (salinan lama, https://claude.ai/artifact/XeqLrKohAxSagsoDYoNi93): 6 tempat yang sama.
+  - `data-uji/panduan-uji-sasaran.md` (Uji D: 1 s = 240 gambar; perintah `hilang 300` dibuang, tidak ada di paket upload),
+    `panduan-uji-program-baru.md`, `perhitungan-motor.md`.
+  - Tidak diubah: PPT Canva dan bahan presentasi 17/12 (`presentasi-akhir/`, `pitching-rab/`), `laporan/gen_laporan.py` (versi lama).
+- **Video 2 arena ternyata benar** (info user): program path planning belok kiri di persimpangan; robot lurus di simpang 1, belok kiri di simpang 2,
+  lalu berhenti karena programnya selesai. Video 3 belok kiri di simpang pertama (video 2 lurus di simpang itu), programnya belum diketahui.
+  `data-uji/video-arena-21-12.md` dan entri bug di bawah dibetulkan.
+
 - **Perbaikan di paket upload `kirim/upload-lama/`** (tambalan `kamis-geser-lantai-kotak-hitam.patch` diperbarui, belum diupload):
   - **Bug `millis() | 1` versi Kamis** (sudah diperbaiki 19/12 di versi baru, belum di versi Kamis): di `stepFollow()` dan 2 tempat di `LfRoute.cpp`.
-    Garis hilang sesaat di milidetik genap membuat robot langsung berhenti (peluang 50%). Kemungkinan besar penyebab robot di video 2 dan 3 berhenti
-    tepat sesudah belok di simpang (layar masih menyala, ada beep berhenti). Diganti `lfStampMs()`.
+    Garis hilang sesaat di milidetik genap membuat robot langsung berhenti (peluang 50%). Mungkin penyebab robot di video 3 berhenti tepat
+    sesudah belok (video 2 berhenti karena programnya selesai, info user). Diganti `lfStampMs()`.
   - Batas garis hilang 1.000 ms (ikut garis) dan 1.500 ms (rute, program blok) jadi **350 ms** (sasaran 7, disetujui user 19/12).
   - **`ENC_R_INVERT = false`** (hasil tes user 18/12: dengan `true` roda kanan maju terbaca minus; versi Kamis masih `true`, jadi jarak dan sudut
     belok encoder salah).
