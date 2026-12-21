@@ -1,5 +1,7 @@
 # Line Follower ESP32 + Block Programming
 
+> **Status Akhir PjBL (22/12/2026):** Robot **LFM X1** selesai dirakit & diuji (**massa timbang aktual `270 g`**). Hasil akhir 10 sasaran: **5 LULUS** (error berhenti `±18–22 mm`, garis hilang `12/12` dalam `352–419 ms`, proteksi baterai lemah multimeter `3,25–3,31 V/sel` di ambang `6,4 V`, biaya dibelikan departemen mengacu RAB `Rp937.390`, dokumentasi lengkap), **4 GAGAL** (kecepatan `±0,08–0,1 m/s` akibat pusat massa berat ke belakang, keterulangan `12,4%`, deteksi simpang di lintasan tak rata, *path planning* `5/6` di demo), **1 BELUM TERBUKTI** (uji statis kertas milimeter). Laporan Akhir Google Docs & PPT Canva (`DAHd57qvFCQ`, 34 slide + 4 diagram baru + 2 video bukti) sudah sinkron 100%. Ringkasan terkini selalu di [`docs/handover-antigravity.md`](docs/handover-antigravity.md).
+
 ## Tujuan
 Robot line follower yang murah tapi performanya bagus, bisa diprogram pakai blok (Mind+ user extension, MicroBlocks opsional).
 Arsitektur 3 lapis:

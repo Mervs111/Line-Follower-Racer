@@ -1,145 +1,144 @@
-# Line Follower ESP32 + Block Programming
+# LFM X1 — Robot Line Follower Micro ESP32 + Block Programming
 
-Proyek PjBL Semester 5: robot line follower edukasi yang murah tapi performanya bagus, dan bisa diprogram pakai
-blok (user extension Mind+). Target lomba: IARC XII Smart Robotics (9–10/01/2027). Anggaran maks Rp1.000.000 (naik dari Rp900.000 pada 26/10/2026).
+Proyek **PjBL Semester 5 — Departemen Teknik Elektro Otomasi ITS (Kelompok P01-5)**, dibimbing oleh **Fira Aulia, S.Tr.T., M.Tr.T.**
 
-> **Untuk anggota kelompok:** baca bagian [Status terkini](#status-terkini-05122026) dan
-> [Yang harus dilakukan](#yang-harus-dilakukan-berikutnya) dulu. Catatan kerja harian ada di
-> [`docs/log-kerja.md`](docs/log-kerja.md); detail rancangan lengkap (pin map, keputusan, aturan) di
-> [`CLAUDE.md`](CLAUDE.md).
+**LFM X1** adalah robot *line tracer* edukasi berbasis ESP32 yang dirancang dari nol (elektronik, 2 PCB cetak sendiri, sasis & velg cetak 3D, *firmware* kendali PD 1 kHz + *path planning* per indeks, halaman kontrol web lewat Wi-Fi, *extension* blok Mind+ V2, serta simulator web Blockly berbasis WebAssembly) dengan anggaran di bawah **Rp1.000.000** sebagai alternatif edukatif dari kit komersial seharga ±Rp2 juta.
 
-## Status terkini (05/12/2026)
+> **Dokumentasi & catatan kerja:**
+> - Status & handover terbaru: [`docs/handover-antigravity.md`](docs/handover-antigravity.md)
+> - Log kerja harian: [`docs/log-kerja.md`](docs/log-kerja.md)
+> - Memori teknis lengkap (pin map, riwayat keputusan, aturan firmware & PCB): [`CLAUDE.md`](CLAUDE.md)
 
-Robot yang dikerjakan untuk PjBL = **LFM X1** (versi modul). Lomba IARC XII: **9–10 Januari 2027**.
+---
 
-| Bagian | Status | Di mana |
+## Ringkasan Akhir Proyek (22 Desember 2026)
+
+| Bagian | Status Akhir | Lokasi di Repo |
 |---|---|---|
-| Charter & RAB | RAB resmi **Rp937.390** (27/10), sisa Rp62.610 dari Rp1.000.000. **Belum dihitung ulang** sesudah perubahan desain (holder 18650, board interface, resistor SMD PCB utama, cetak ulang PCB sensor dan PCB utama) | `docs/charter.md`, `docs/Project_Charter_PJBL.docx` |
-| Perhitungan | Diperbarui 27/10 (kecepatan, torsi, massa, daya, baterai, rangkaian; spesifikasi motor MTR-0239) | `docs/perhitungan-motor.md` |
-| PCB sensor | **Sudah dicetak ulang, rev D (ber-PTH)**, jangan diubah lagi | `hardware/sensor-garis/` |
-| Board interface | **Sudah dicetak** (versi lama ber-PTH, rev B 20/11). Tangga tombol: R1 1k, R2 3,9k, **R3 10k**, R4 18k, R5 39k. Revisi tanpa PTH 04/12 dibatalkan (arsip) | `hardware/board-interface/` |
-| PCB utama | **Versi tanpa PTH dicetak ulang di ELMECH (request 05/12, diambil 08/12), sudah terpasang di robot**: trapesium 86,6/62 × 58 mm, DRC 0, 51 via (= kawat solder atas-bawah), R1–R5 SMD 0805 di sisi bawah, SW1 MSK-12D19 | `hardware/pcb-utama/tanpa-pth/` (PDF cetak di `jadi/pdf-cetak/`) |
-| Komponen | Sudah ada: ESP32, QRE ×12, CD74HC4067M, motor N20 ×2, OLED, TB6612, MP1584, 2× 18650, charger, BMS, resistor THT, kapasitor 100 nF, tombol 6×6, MSK-12D19, header, elco 100 µF (50 V), S8050, 1N5819, buzzer, holder 2× 18650, resistor SMD 0805 (07/12; 13/12: PCB utama R2/R4/R5 10k, 12k hanya di pull-up PCB sensor, firmware sudah ikut) | `docs/log-kerja.md` 30/11–04/12 |
-| Mekanik | Sasis cetak X1 (skid plate 3D print) untuk **holder 2× 18650** + charger/BMS + kantong pemberat, velg Ø34 + ban TPU; printer Bambu Lab A1. Belum dicetak versi 18650 | `mechanical/cetak-x1/`, konsep `mechanical/konsep-v19/` |
-| Firmware | M0–M7 **ditulis 28/11**, lolos build core 2.0.17 dan 4.0.0. **Tes hardware pertama 04/12: ESP32 + OLED (0x3C) jalan.** Pin TB6612 sudah mengikuti PCB utama tanpa PTH | `firmware/`, urutan tes `docs/firmware-uji.md` |
-| Extension Mind+ | M6–M7 ditulis 28/11 (Mind+ V2, 29 blok). Belum dibangun dengan builder resmi dan belum dicoba di Mind+ | `mindplus-ext/`, `docs/panduan-blok.md` |
-| Simulasi | CoppeliaSim (rute contoh 8,3 s, berhenti 12,6 mm dari tujuan), Wokwi (firmware asli), pratinjau menu OLED | `simulasi/` |
-| LFM X2 | Side project full SMD (dana sendiri, di luar RAB): 4 papan sudah dirouting | `hardware/lfm-x2/` |
+| **Robot fisik LFM X1** | **Selesai dirakit & diuji** (dimensi `206,6 × 117 × ±37 mm`, **massa timbang aktual `270 g`** — 80 g di bawah batas lomba `350 g`) | `hardware/`, `mechanical/cetak-x1/` |
+| **Anggaran (RAB)** | **Rp937.390** (47% harga kit pembanding, sisa Rp62.610 dari batas Rp1 juta); seluruh komponen dibelikan departemen (**LULUS**) | `docs/charter.md`, `docs/Project_Charter_PJBL.docx` |
+| **PCB** | PCB sensor rev D (12× QRE1113GR + mux CD74HC4067) & PCB utama tanpa PTH (86,6 × 58 mm, 51 via kawat, DRC 0) sudah dicetak & terpasang | `hardware/sensor-garis/`, `hardware/pcb-utama/tanpa-pth/` |
+| **Firmware & Web UI** | Kendali PD 1 kHz, PWM 20 kHz, kalibrasi terkunci, *filter noise*, pemutus baterai `6,4 V`, berhenti garis hilang `350 ms`, *data logger* LittleFS, hotspot web `192.168.4.1` | `firmware/`, `firmware/tambalan/` |
+| **Pemrograman Blok & Simulator** | 29 blok Bahasa Indonesia (Mind+ V2) + 18 blok simulator web Blockly menggunakan *library* C++ yang sama (WebAssembly); uji 2D `25/25` & CoppeliaSim `11,2–12,6 mm` lulus | `mindplus-ext/`, `simulasi/simulator-web/`, `simulasi/` |
+| **Data Uji Asli & Grafik** | 34 rekaman jalan ikut garis (pagi + sore, total 472,9 s), 6 uji rute, Excel rekap terpadu, dan 4 grafik resolusi 300 DPI | `docs/data-uji/bahan-lengkap-21-12/` |
+| **Diagram Laporan (Draw.io)** | 5 diagram siap cetak 300–450 DPI (Diagram Blok Kendali, Arsitektur Sistem berfoto komponen, Wiring Diagram, Flowchart 1 & 2) | `docs/diagram-drawio/` |
+| **Laporan & Presentasi Akhir** | Laporan Akhir Google Docs (seragam Times New Roman 12 pt, 5 diagram baru, 4 grafik 300 DPI) & PPT Canva (34 slide: 19 inti + Terima Kasih + 11 Cadangan Q&A + 3 RAB + 2 video bukti) — **sinkron 100%** | `docs/presentasi-akhir/`, `docs/laporan/` |
+| **Pengembangan Lanjut (LFM X2)** | *Side project* 4 PCB *full SMD* (di luar RAB PjBL), seluruh papan sudah dirouting (ERC 0, DRC 0) | `hardware/lfm-x2/`, `mechanical/lfm-x2/` |
 
-### Lihat hasilnya (artifact claude.ai)
+---
 
-- Badan cetak X1: https://claude.ai/artifact/PNojYiuq8fW5ogUY8qWuLw · Konsep mekanik v18/v19: https://claude.ai/artifact/Q4KdmPtV6vY7v5J78FXZrm
-- Pratinjau menu OLED: https://claude.ai/artifact/5214jvQaMXbjTbSZEzdqfG
-- Wiring diagram per blok: https://claude.ai/artifact/Enb11oGXVb5YkwQmU6DhJY
-- Diagram blok sistem: https://claude.ai/artifact/VgPaH3FbRFSDaHB658YTcT
-- Arsitektur sistem: https://claude.ai/artifact/9dNV7sB3TdaNBcSojbtzAa · Flowchart: https://claude.ai/artifact/EMfY1GGrPrx9etNHpKmhEi
+## Arsitektur Sistem & Diagram Blok
 
-Artifact bersifat privat. Kalau link tidak bisa dibuka, minta pemiliknya membagikan lewat menu Share.
+![Arsitektur Sistem LFM X1](docs/diagram-drawio/pratinjau/2-arsitektur-sistem-simple.png)
 
-## Yang harus dilakukan berikutnya
+<details>
+<summary>Lihat Diagram Blok Kendali (Gambar 1.1) dan Wiring Diagram (Gambar L.5)</summary>
 
-Urut dari yang paling mendesak. Lomba 9–10/01/2027.
+![Diagram Blok Kendali LFM X1](docs/diagram-drawio/pratinjau/1-diagram-blok-kendali.png)
 
-### 1. Sambil menunggu PCB utama dari ELMECH
+![Wiring Diagram LFM X1](docs/diagram-drawio/pratinjau/3-wiring-diagram-foto.png)
 
-- [x] Beli **resistor SMD 0805** (07/12): 100k, 1k, 220 Ω, **12k** (10k dan 33k tidak ada). Pasang R1 100k, R2 12k, R3 1k,
-      R4 12k, R5 12k di PCB utama (13/12: yang terpasang R2/R4/R5 = 10k, 12k habis untuk PCB sensor); 220 Ω ×12 dan **12k ×12** (pull-up) di PCB sensor.
-- [ ] Opsional: elco 10 µF EN–GND ESP32 (upload tanpa menahan BOOT).
-- [ ] Cetak sasis versi holder 18650 + potongan uji dulu (`mechanical/cetak-x1/`).
-- [ ] Rakit dan tes PCB sensor + board interface lebih dulu (tes per bagian di `docs/firmware-uji.md`).
-- [ ] Atur keluaran MP1584 ke **5,35 V** sebelum disambung (kompensasi dioda D1).
+Sumber Draw.io gabungan 5 tab (termasuk Flowchart 1 & 2): [`docs/diagram-drawio/LFM-X1-semua-diagram.drawio`](docs/diagram-drawio/LFM-X1-semua-diagram.drawio).
 
-### 2. Saat PCB utama datang
+</details>
 
-- [ ] **51 via tanpa PTH**: masukkan kawat dan solder di kedua sisi. Kaki THT yang tertutup badan komponen hanya
-      tersambung di sisi bawah. Detail di `hardware/pcb-utama/tanpa-pth/README.md`.
-- [ ] Ada via ML_P di bawah plastik header TB6612: lepas spacer plastik header saat merakit.
-- [ ] Saklar SW1 = MSK-12D19 (3 kaki 2,5 mm). Geser saklar hanya saat robot diam (rating saklar mini ±0,5 A).
-- [ ] Ujung kabel motor diberi housing XH 6 pin: urutan pin 1 Motor+, 2 VCC encoder, 3 A, 4 B, 5 GND, 6 Motor−
-      (ikuti label di PCB encoder motor, bukan warna kabel).
+---
 
-### 3. Tes dan penyetelan (Merv)
+## Spesifikasi Akhir LFM X1
 
-- [ ] Tes firmware berurutan mengikuti `docs/firmware-uji.md` (M0 → M5), ukur konstanta bertanda (UKUR) di
-      `RobotConfig.h`, lalu centang milestone di bawah.
-- [ ] Buat rute arena IARC di `firmware/src/Routes.cpp` setelah ukuran arena asli diketahui.
-
-### 4. Lomba dan dokumen PjBL
-
-- [ ] **Program onsite IARC wajib Ardublock (Day 2)**: belum dibahas terhadap rencana Mind+. Cek guidebook
-      `docs/GUIDEBOOK SD.pdf` dan tanyakan panitia.
-- [ ] Cek batas lomba: berat robot ±318 g (batas 350 g), ukuran 207 × 115 × 51 mm (batas 25 × 20 × 10 cm), baterai.
-- [ ] Hitung ulang RAB dengan barang yang benar-benar dibeli.
-- [ ] **Analisis bahaya (FMEA) ≥ 8 mode kegagalan** untuk G3, belum ada di repo.
-- [ ] Logbook mingguan: isi `docs/logbook/logbook-utama.md` dengan kegiatan tim yang benar-benar terjadi.
-- [ ] Laporan akhir: draf `docs/laporan/Laporan-PjBL-P01-Kel5.docx` (dibuat ulang dengan `gen_laporan.py`); isi bagian
-      yang ditandai kuning dan hasil uji.
-- [ ] Bangun extension dengan builder resmi dan coba di Mind+ V2 (`mindplus-ext/README.md`).
-
-## Rancangan singkat
-
-| Bagian | Pilihan |
+| Bagian | Spesifikasi Aktual |
 |---|---|
-| MCU | ESP32 DevKit 30 pin (ESP32 biasa, CH340), di socket di atas PCB utama |
-| Sensor | 12× QRE1113GR + mux CD74HC4067 (SOIC-24) di PCB sensor bentuk jangkar, kabel JST XH 8 pin ke PCB utama |
-| Driver motor | Modul TB6612FNG + motor N20 6V 500 RPM dengan encoder, roda Ø34 |
-| Daya | 2× 18650 (2S) + BMS 2S + charger USB-C → buck MP1584 5 V |
-| UI | Board interface: OLED 0,96" I2C + 5 tombol 6×6 (tangga resistor ke GPIO34); buzzer aktif di PCB utama |
-| Mekanik | Sasis = skid plate 3D print (PCB sensor, PCB utama, rangka board interface, holder 18650, charger/BMS), velg Ø34 cetak + ban TPU |
+| **Dimensi & Massa** | `206,6 × 117 × ±37 mm` · **270 g** (hasil timbang langsung; batas lomba 250 × 200 × 100 mm, 350 g) |
+| **Mikrokontroler** | ESP32 DevKit 30 pin (dual-core 240 MHz, Wi-Fi, ADC1 12-bit, flash **40 MHz**) |
+| **Sensor Garis** | 12× QRE1113GR (jarak 8 mm, lebar PCB 95 mm) lewat multiplexer CD74HC4067M (cukup **5 pin** ESP32) |
+| **Penggerak** | 2× Motor N20 6 V 500 RPM + *encoder* + driver TB6612FNG (PWM 20 kHz) + ban silikon Ø36 × 19 mm |
+| **Catu Daya** | 2× baterai 18650 (7,4 V nominal, 3.000 mAh, 22,2 Wh) + BMS 2S + charger USB-C + buck MP1584 5 V |
+| **Kendali & Fitur** | PD `1 kHz` (`Kp = 0,07`, `Kd = 3,5`), *path planning* per indeks, *data logger* 25 sampel/detik, pemutus baterai `6,4 V`, berhenti garis hilang `350 ms` |
+| **Antarmuka & Blok** | Halaman kontrol web lewat Wi-Fi (`192.168.4.1`), 29 blok Mind+ V2, 18 blok simulator web Blockly |
 
-Arsitektur perangkat lunak 3 lapis:
+---
 
-1. **Library C++ `LineFollower`** (`firmware/lib/LineFollower/`): logika utama, ditulis dan dites duluan.
-2. **Desain blok**: 1 blok = 1 fungsi library.
-3. **Extension Mind+** (`mindplus-ext/`): blok menghasilkan kode C++ yang memanggil library, di-compile native
-   sehingga loop PID tetap cepat.
+## Hasil Pengujian Akhir (21 Desember 2026)
 
-## Struktur repo
+Seluruh angka berasal langsung dari *data logger* ESP32 (34 jalan ikut garis pagi + sore di Arena Mini Cobot HIMATRB ITS), rekaman video demo 30/60 fps, dan pengukuran multimeter — **tanpa data tiruan**.
 
+**Rekap 10 Sasaran Project Charter: 5 LULUS · 4 GAGAL · 1 BELUM TERBUKTI**
+
+| No | Sasaran | Target | Hasil Pengujian Aktual | Status |
+|---:|---|---|---|---|
+| 1 | Akurasi posisi garis | ≤ 2 mm | Uji statis di kertas milimeter belum dilakukan | **BELUM TERBUKTI** |
+| 2 | Kecepatan rata-rata | ≥ 0,5 m/s | ±0,08–0,1 m/s (pusat massa berat ke belakang → hidung terangkat saat PWM dinaikkan) | **GAGAL** |
+| 3 | Keterulangan waktu | Simpangan ≤ 5% | Program sama 12,4%; ruas lurus 3× ulangan 2,7% (belum 10× penuh) | **GAGAL** |
+| 4 | Deteksi persimpangan | ≥ 95% | Sensor sensitif & lintasan latihan tidak datar/lurus, masih terjadi salah deteksi | **GAGAL** |
+| 5 | *Path planning* | 10 dari 10 | Berjalan di video demo (`5/6` selesai, 83%), belum mencapai 10 kali uji | **GAGAL** |
+| 6 | Ketepatan berhenti | ≤ 30 mm | Robot berhenti ±18–22 mm dari titik target | **LULUS** |
+| 7 | Berhenti saat garis hilang | ≤ 1 s | **12 dari 12** kali berhenti otomatis dalam **352–419 ms** (±0,4 s) | **LULUS** |
+| 8 | Proteksi baterai lemah | < 3,2 V/sel | Ukur multimeter `3,25–3,31 V/sel` (fluktuasi beban → motor nyala-mati di ambang `6,4 V`) | **LULUS** |
+| 9 | Total biaya | ≤ Rp1.000.000 | RAB **Rp937.390**, seluruh komponen dibelikan departemen (< Rp1 juta) | **LULUS** |
+| 10 | Dokumentasi | Lengkap | Logbook pekan 4–16 (pekan 1–3 pembelajaran awal), laporan, repo, & video demo lengkap | **LULUS** |
+
+<details>
+<summary>Lihat Grafik Bukti Data Asli (300 DPI)</summary>
+
+![Waktu Berhenti Saat Garis Hilang 12/12](docs/data-uji/bahan-lengkap-21-12/grafik/grafik-berhenti-garis-hilang.png)
+
+![Respons PD Percobaan Terbaik j0011](docs/data-uji/bahan-lengkap-21-12/grafik/grafik-respon-pd-j0011.png)
+
+Data mentah dan rekap lengkap tersedia di [`docs/data-uji/bahan-lengkap-21-12/bahan-data-lengkap-LFM-X1.xlsx`](docs/data-uji/bahan-lengkap-21-12/bahan-data-lengkap-LFM-X1.xlsx).
+
+</details>
+
+### Evaluasi & Rencana Pengembangan Ke Depan
+1. **Redesain pusat massa sasis:** geser posisi baterai 2× 18650 lebih ke depan/tengah (atau gunakan LiPo 2S lebih ringan) agar hidung robot tidak terangkat saat kecepatan dinaikkan.
+2. **Perbaikan pembacaan sensor & simpang:** tambahkan LED penerang lantai yang merata (atau cetak PCB sensor cadangan `hardware/sensor-tht/`), pakai alas lintasan yang rata/lurus, dan sempurnakan *filter* pembeda perempatan vs pertigaan.
+3. **Kelengkapan pengujian:** lengkapi 10× uji *path planning*, 10× uji keterulangan, 40 deteksi simpang, serta uji statis kertas milimeter.
+4. **Pengembangan LFM X2:** lanjutkan fabrikasi versi *full SMD* (`hardware/lfm-x2/`) agar bobot lebih ringan dan distribusi massa lebih seimbang.
+
+---
+
+## Struktur Repo
+
+```text
+Line-Follower-Racer/
+├── README.md                 ringkasan proyek, spesifikasi, dan hasil akhir
+├── CLAUDE.md                 memori teknis lengkap (pin map, keputusan desain, aturan kerja)
+├── firmware/                 proyek PlatformIO (library LineFollower, web UI, tambalan data logger)
+├── hardware/                 KiCad 10: sensor-garis/, pcb-utama/ (+ tanpa-pth/), board-interface/,
+│                             sensor-tht/, lfm-x2/ (side project full SMD), ltm-lib/, tools/
+├── mechanical/               cetak-x1/ (STL sasis & velg siap cetak), konsep-v18/v19/, lfm-x2/
+├── mindplus-ext/             extension blok Mind+ V2 (29 blok Bahasa Indonesia)
+├── simulasi/                 uji 2D, CoppeliaSim, Wokwi, pratinjau OLED, dan simulator-web/ (Blockly WASM)
+├── docs/
+│   ├── handover-antigravity.md   ringkasan status terkini & handover
+│   ├── log-kerja.md              catatan pengerjaan harian
+│   ├── charter.md                Project Charter & RAB resmi
+│   ├── diagram-drawio/           5 diagram laporan Draw.io + PNG 300–450 DPI
+│   ├── data-uji/                 rekaman data logger 21/12 (pagi & sore), Excel terpadu, & 4 grafik 300 DPI
+│   ├── logbook/                  logbook mingguan & logbook utama
+│   ├── laporan/                  draf & skrip pendukung laporan
+│   └── presentasi-akhir/         naskah bicara & bahan Q&A presentasi
+└── arsip/                    file versi lama yang sudah digantikan
 ```
-├── CLAUDE.md        rancangan lengkap, pin map, riwayat keputusan, aturan kerja
-├── firmware/        proyek PlatformIO (library LineFollower + program uji)
-├── mindplus-ext/    extension Mind+
-├── hardware/        KiCad: sensor-garis/ (PCB sensor), pcb-utama/ (+ tanpa-pth/ = versi yang dicetak),
-│                    board-interface/, lfm-x2/ (side project), ltm-lib/ (footprint modul), tools/ (generator, router)
-├── mechanical/      cetak-x1/ (STL sasis + velg siap cetak), konsep-v18/ dan v19/, model v16
-├── simulasi/        logika kendali, uji 2D, CoppeliaSim, Wokwi, pratinjau menu OLED
-├── docs/            charter, RAB, wiring diagram, diagram blok, aturan cetak PCB, logbook, log kerja
-└── arsip/           file yang sudah digantikan rancangan terbaru
-```
 
-## Cara ikut mengerjakan
+---
 
-1. `git pull` dulu sebelum mulai, supaya dapat versi terbaru.
-2. Buka file KiCad pakai **KiCad 10** (KiCad 8 tidak bisa membuka file versi ini).
-3. File cetak 3D: STL di `mechanical/cetak-x1/`; model lain lewat link artifact.
-4. Sesudah mengerjakan sesuatu, tulis ringkasannya di `docs/log-kerja.md` (per hari), lalu commit dengan pesan
-   Bahasa Indonesia.
+## Build Firmware & Menjalankan Simulator
 
-## Build firmware
-
+### Firmware ESP32 (PlatformIO)
 ```bash
 cd firmware
-pio run            # compile (env x1 = Arduino-ESP32 core 2.x)
-pio run -t upload  # flash
-pio device monitor # serial 115200, ketik "help"
+pio run             # compile (env x1 = Arduino-ESP32 core 2.x, flash 40 MHz)
+pio run -t upload   # flash (tahan tombol BOOT pada ESP32 bila diperlukan)
+pio device monitor  # serial 115200 baud, ketik "help"
+```
+> **Penting:** Untuk ESP32 robot LFM X1, frekuensi flash wajib **40 MHz** (80 MHz menyebabkan *boot crash* saat Wi-Fi aktif). Sebelum lomba, wajib matikan Wi-Fi lewat perintah `wifi off`.
+
+### Mengambil Data Logger dari Robot
+```powershell
+.\firmware\tools\ambil_kotak.ps1 -Port COM7
 ```
 
-Env `x1_terbaru` (core 3.x/4.x, pioarduino) dipakai untuk mengecek kompatibilitas; jalankan dari PowerShell, bukan
-Git Bash.
-
-## Progres firmware
-
-Semua milestone sudah **ditulis dan lolos build** (28/11/2026). Di hardware baru ESP32 + OLED yang dites (04/12, sketch
-tes `firmware/uji-oled/`). Centang
-diisi sesudah lulus tes di hardware (`docs/firmware-uji.md`).
-
-- [ ] M0: setup PlatformIO, serial jalan, tanda hidup lewat OLED/buzzer
-- [ ] M1: driver motor + perintah serial `m <kiri> <kanan>`
-- [ ] M2: baca 12 sensor mentah lewat mux, stream ke serial
-- [ ] M3: kalibrasi + posisi + simpan/muat NVS
-- [ ] M4: PID `follow()` + tuning lewat serial
-- [ ] M5: persimpangan, tombol, buzzer, baterai + peringatan baterai lemah; path planning per indeks, gerak
-      terukur encoder, rute terpendek, menu OLED
-- [ ] M6: extension Mind+ V2 (`mindplus-ext/`)
-- [ ] M7: contoh program + panduan blok (`mindplus-ext/contoh/`, `docs/panduan-blok.md`)
+### Arsitektur Perangkat Lunak 3 Lapis
+1. **Library C++ `LineFollower`** (`firmware/lib/LineFollower/`): inti pembacaan sensor, PD 1 kHz, *encoder* PCNT, dan *path planning* per indeks.
+2. **Interpreter Program Blok** (`LfProgram`): dipakai bersama di robot ESP32 dan di simulator web (WebAssembly).
+3. **Antarmuka Blok** (`mindplus-ext/` & `simulasi/simulator-web/`): 1 blok berbahasa Indonesia memetakan langsung ke fungsi *library* tanpa mengorbankan kecepatan *loop* kendali.
