@@ -1,6 +1,6 @@
 # Handover singkat untuk Antigravity
 
-**Terakhir diperbarui: Senin 21/12/2026 ±12.30 WIB** (Claude Code).
+**Terakhir diperbarui: Senin 21/12/2026 ±12.32 WIB** (Claude Code).
 
 Dokumen hidup: Claude Code memperbaruinya tiap selesai satu pekerjaan, supaya user bisa pindah ke Antigravity kapan saja
 (permintaan user 21/12, kalau limit Claude habis). Antigravity: baca file ini dulu, lalu `CLAUDE.md` (memori proyek), lalu
@@ -16,6 +16,10 @@ entri teratas `docs/log-kerja.md`. Kalau Antigravity mengerjakan sesuatu, perbar
   bukan karena `mux 4` (penahan kanal hanya dipakai halaman web). Uji cepat: goyang kabel JST 8 pin sambil melihat OLED.
 - ±12.30: user tidak sengaja menekan kalibrasi; robot menyala ulang (menyala ke-14) dan kalibrasi kunci kembali sendiri (`calshow` = MN 21/12).
   `mux 4` ikut hilang. **Kalibrasi tidak perlu diulang: cukup matikan-nyalakan robot.**
+- ±12.32: user bilang MUX sudah dibetulkan, OLED tenang. **Data: masih salah, sekarang macet TETAP**: S1=S5, S2=S6, S7=S11, S8=S12 **100%**
+  (selisih bacaan 1–4), rentang tiap sensor ≤ 95 (tidak loncat lagi). Bit MUX_S2 terkunci di satu level (kemungkinan nyambung ke GND lewat
+  kaki 15 = E̅). Hanya 6 sensor yang membaca kanalnya sendiri. `docs/data-uji/sensor-mentah-21-12-e-mux-macet-tetap.txt`. Robot ditahan
+  `mux 4` lagi untuk diukur: kaki 14 harus 3,3 V; cek bunyi kaki 14–15 (baterai mati). **Rekam simpang belum boleh dimulai.**
 - **Sedang ditunggu dari user:** membetulkan sambungan **MUX_S2** (cara cek di bagian Keadaan robot). Robot **jangan dijalankan** sebelum
   itu: separuh sensor membaca kanal yang salah.
 - **Sesudah MUX beres:** colok USB, baca `raw` 10 detik, pastikan S7 ≠ S11 dan S8 ≠ S12 dan tidak ada yang mentok 4095 di lantai putih.
