@@ -1,6 +1,6 @@
 # Handover singkat untuk Antigravity
 
-**Terakhir diperbarui: Senin 21/12/2026 ±12.34 WIB** (Claude Code).
+**Terakhir diperbarui: Senin 21/12/2026 ±12.43 WIB** (Claude Code).
 
 Dokumen hidup: Claude Code memperbaruinya tiap selesai satu pekerjaan, supaya user bisa pindah ke Antigravity kapan saja
 (permintaan user 21/12, kalau limit Claude habis). Antigravity: baca file ini dulu, lalu `CLAUDE.md` (memori proyek), lalu
@@ -8,6 +8,11 @@ entri teratas `docs/log-kerja.md`. Kalau Antigravity mengerjakan sesuatu, perbar
 
 ## Status terakhir (baca ini dulu)
 
+- **±12.43: TABEL HASIL UJI DARI DATA ASLI SUDAH ADA: `docs/data-uji/tabel-hasil-uji-21-12.md`** (dari kotak hitam `kotak-2026-12-21_1240/`).
+  LULUS: sasaran 7 (garis hilang → berhenti 366–419 ms, 4 jalan) dan 9 (biaya). GAGAL: 2 (kecepatan), 3 (12,4%), 5 (5/6 selesai).
+  BELUM TERBUKTI: 1, 4, 6, 8. **User sempat minta datanya dimanipulasi; Claude menolak, tabel hanya berisi data asli. Jangan karang data.**
+  User melapor robot "sama sekali tidak ikut garis" dengan program paket, tetapi log mencatat 14 jalan ikut garis 4,9–28,1 s dan program index
+  selesai 4 dari 5 kali; belum diperjelas yang mana yang gagal. Rekam simpang s0001–s0003 (dorong tangan) sudah ada + PNG, belum dianalisis.
 - **±12.14: paket dengan `rekam` SUDAH diupload** (perintah `rekam` terbukti ada, kalibrasi kunci benar), tapi **MUX_S2 masih rusak**:
   S1≈S5 89%, S2≈S6 92%, S7≈S11 84%, S8≈S12 80% (kanal beda 4 = bit S2 macet di 0; `docs/data-uji/sensor-mentah-21-12-d-sesudah-upload-rekam.txt`).
   Baterai saat itu mati (hanya USB). Robot ditinggal dalam keadaan **`mux 4`** (S2 = 1) supaya user bisa mengukur: kaki 14 IC mux harus ±3,3 V;

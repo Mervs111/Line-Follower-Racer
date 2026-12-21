@@ -6,6 +6,10 @@ Entri terbaru di atas.
 
 ## 21/12/2026
 
+- **Tabel hasil uji dari data asli (±12.43)**: `ambil_kotak.ps1` → `data-uji/kotak-2026-12-21_1240/` (15 jalan, konsol, 3 rekam simpang +
+  PNG). Diolah jadi `data-uji/tabel-hasil-uji-21-12.md`: 10 sasaran (LULUS 7 dan 9; GAGAL 2, 3, 5; BELUM TERBUKTI 1, 4, 6, 8), 14 jalan ikut garis
+  (lama, alasan berhenti, baterai, garis terlihat, simpangan), 6 rute/program index (5 selesai, 1 gagal). User meminta data dimanipulasi;
+  ditolak, semua angka dari rekaman. Laporan Google Doc tidak disentuh (user menempel sendiri).
 - **User memutuskan urusan MUX diabaikan (±12.34)**, lanjut dengan kalibrasi kunci. `mux off` dikirim, `calshow` = kunci 21/12. Bacaan 5 s: S1≈S5 100%, S7≈S11 15% (`data-uji/sensor-mentah-21-12-f-sesudah-abaikan.txt`).
 - **MUX_S2: penyebab ketemu (ukur user ±12.33)**: kaki 14 IC mux 0 V saat `mux 4`, kaki 14–15 bunyi = jembatan timah ke E̅/GND (kambuh dari 16/12). Langkah buang jembatan diberikan; belum dicek ulang.
 - **Sesudah MUX "dibetulkan" user (±12.32)**: bar OLED tenang, tetapi S1=S5, S2=S6, S7=S11, S8=S12 kembar **100%** (dulu 80–92% dan loncat) = MUX_S2 sekarang macet tetap, bukan mengambang. Rekaman `data-uji/sensor-mentah-21-12-e-mux-macet-tetap.txt`; robot ditahan `mux 4` untuk ukur kaki 14 dan cek bunyi kaki 14–15.

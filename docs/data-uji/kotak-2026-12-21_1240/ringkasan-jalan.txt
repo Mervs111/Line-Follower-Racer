@@ -1,0 +1,18 @@
+j0001: menyala ke-1, rute, 16.223 s, baterai 7434 -> min 7044 mV, alasan: Selesai: berhenti di tujuan
+j0002: menyala ke-1, ikut garis, 22.956 s, baterai 7442 -> min 7233 mV, alasan: web
+j0003: menyala ke-1, ikut garis, 16.939 s, baterai 7403 -> min 7267 mV, alasan: garis hilang 350 ms
+j0004: menyala ke-1, ikut garis, 4.868 s, baterai 7453 -> min 7257 mV, alasan: garis hilang 350 ms
+j0005: menyala ke-1, ikut garis, 28.055 s, baterai 7454 -> min 7185 mV, alasan: web
+j0006: menyala ke-1, ikut garis, 14.816 s, baterai 7406 -> min 7229 mV, alasan: web
+j0007: menyala ke-1, ikut garis, 18.767 s, baterai 7415 -> min 7302 mV, alasan: garis hilang 350 ms
+j0008: menyala ke-1, ikut garis, 15.641 s, baterai 7447 -> min 7224 mV, alasan: web
+j0009: menyala ke-1, ikut garis, 18.664 s, baterai 7417 -> min 7246 mV, alasan: web
+j0010: menyala ke-1, ikut garis, 15.768 s, baterai 7425 -> min 7254 mV, alasan: web
+j0011: menyala ke-1, ikut garis, 13.623 s, baterai 7455 -> min 7296 mV, alasan: web
+j0012: menyala ke-1, ikut garis, 16.415 s, baterai 7463 -> min 7257 mV, alasan: web
+j0013: menyala ke-1, ikut garis, 8.464 s, baterai 7375 -> min 7232 mV, alasan: web
+j0014: menyala ke-13, ikut garis, 15.343 s, baterai 7385 -> min 6981 mV, alasan: garis hilang 350 ms
+j0015: menyala ke-13, ikut garis, 6.398 s, baterai 7377 -> min 7140 mV, alasan: web
+s0001: menyala ke-15, rekam simpang 10.000 s, 371 sampel tiap 10 ms
+s0002: menyala ke-15, rekam simpang 10.000 s, 380 sampel tiap 10 ms
+s0003: menyala ke-15, rekam simpang 10.000 s, 373 sampel tiap 10 ms

@@ -1,0 +1,21 @@
+kotak hitam: 356 KB terpakai dari 1408 KB, menyala ke-16
+  j0001.bin  menyala ke-1, rute 16.2 s, baterai 7434 -> min 7044 mV, Selesai: berhenti di tujuan
+  j0002.bin  menyala ke-1, ikut garis 22.9 s, baterai 7442 -> min 7233 mV, web
+  j0003.bin  menyala ke-1, ikut garis 16.9 s, baterai 7403 -> min 7267 mV, garis hilang 350 ms
+  j0004.bin  menyala ke-1, ikut garis 4.8 s, baterai 7453 -> min 7257 mV, garis hilang 350 ms
+  j0005.bin  menyala ke-1, ikut garis 28.0 s, baterai 7454 -> min 7185 mV, web
+  j0006.bin  menyala ke-1, ikut garis 14.8 s, baterai 7406 -> min 7229 mV, web
+  j0007.bin  menyala ke-1, ikut garis 18.7 s, baterai 7415 -> min 7302 mV, garis hilang 350 ms
+  j0008.bin  menyala ke-1, ikut garis 15.6 s, baterai 7447 -> min 7224 mV, web
+  j0009.bin  menyala ke-1, ikut garis 18.6 s, baterai 7417 -> min 7246 mV, web
+  j0010.bin  menyala ke-1, ikut garis 15.7 s, baterai 7425 -> min 7254 mV, web
+  j0011.bin  menyala ke-1, ikut garis 13.6 s, baterai 7455 -> min 7296 mV, web
+  j0012.bin  menyala ke-1, ikut garis 16.4 s, baterai 7463 -> min 7257 mV, web
+  j0013.bin  menyala ke-1, ikut garis 8.4 s, baterai 7375 -> min 7232 mV, web
+  j0014.bin  menyala ke-13, ikut garis 15.3 s, baterai 7385 -> min 6981 mV, garis hilang 350 ms
+  j0015.bin  menyala ke-13, ikut garis 6.3 s, baterai 7377 -> min 7140 mV, web
+  konsol.txt  42449 byte
+  s0001.bin  menyala ke-15, rekam simpang 10.0 s, 371 sampel
+  s0002.bin  menyala ke-15, rekam simpang 10.0 s, 380 sampel
+  s0003.bin  menyala ke-15, rekam simpang 10.0 s, 373 sampel
+[ 23502][E][vfs_api.cpp:105] open(): /littlefs/konsol-lama.txt does not exist, no permits for creation

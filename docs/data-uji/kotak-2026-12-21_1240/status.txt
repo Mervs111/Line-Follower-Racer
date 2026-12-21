@@ -1,0 +1,8 @@
+> info
+LFM X1 firmware 0.1.0, Arduino-ESP32 core 2.x, kalibrasi ada, baterai 7.57 V, tombol mati, OLED ada
+> bat
+baterai 7.56 V
+> calshow
+min: 3136 2819 2743 2836 2613 2303 2480 2876 2287 2992 3388 2890 
+max: 3900 3900 3900 3900 3900 3900 3900 3900 3900 3900 3900 3900 
+terkalibrasi: ya
