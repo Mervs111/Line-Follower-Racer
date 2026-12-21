@@ -6,6 +6,7 @@ Entri terbaru di atas.
 
 ## 21/12/2026
 
+- **Handover singkat untuk Antigravity** (permintaan user): `docs/handover-antigravity.md` (keadaan robot, dua versi firmware, MUX_S2, program index, kotak hitam, aturan, langkah berikutnya).
 - **Sesudah upload paket baru (user, COM7): MUX_S2 rusak lagi.** Upload berhasil, kunci putih baru + program index (simpang 1 kiri, 2 kanan,
   3 berhenti, PWM 70) ada di robot, baterai 7,8 V. Tapi S7 = S11 di 88% bacaan dan S8 = S12 di 85% (siang tadi 0%), S2/S5/S6 mentok 4095,
   S3/S4 loncat: tanda bit MUX_S2 (kaki 14 mux / pin 5 kabel J1) tidak sampai, sama dengan 16–17/12. Rekaman `data-uji/sensor-mentah-21-12-c-mux-s2.txt`.

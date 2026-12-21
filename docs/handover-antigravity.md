@@ -1,0 +1,75 @@
+# Handover singkat untuk Antigravity (21/12/2026 malam)
+
+Ringkasan keadaan proyek. Rincian lengkap ada di `CLAUDE.md` (memori proyek, wajib dibaca) dan riwayat harian
+di `docs/log-kerja.md` (entri terbaru paling atas).
+
+## Proyek
+
+Robot line follower **LFM X1** (ESP32 DevKit, 12× QRE1113GR lewat mux CD74HC4067, TB6612, motor N20 + encoder,
+2× 18650) untuk PjBL ITS kelompok P01-5. Repo publik: https://github.com/Mervs111/Line-Follower-Racer.
+
+**Masalah utama sekarang:** presentasi akhir 17/12 **tidak diterima karena tidak ada data uji**. Tugasnya:
+robot jalan, lalu ambil data untuk 10 sasaran sesuai `docs/data-uji/panduan-uji-sasaran.md` (Uji A–E). Status
+sampai 21/12: hanya sasaran 9 (biaya, dari RAB) yang tercapai, sisanya **BELUM TERBUKTI**. Sasaran 7 (berhenti
+sesudah garis hilang) dilonggarkan jadi **≤ 1 s** pada 21/12 di charter, laporan, dan PPT.
+
+## Firmware: dua versi, jangan tertukar
+
+| Yang mana | Isi |
+|---|---|
+| `firmware/` di repo | **Versi Kamis 17/12** (`a4b1e71`). Versi pengembangan terbaru ada di `617ab2d`; pasang lagi **hanya kalau user minta**. |
+| **Program yang ada di robot** (diupload user 21/12 malam) | Kamis + `firmware/tambalan/kamis-geser-lantai-kotak-hitam.patch`: kalibrasi terkunci (dikembalikan tiap menyala; **putih S1–S7 dinaikkan 21/12**, lihat `docs/data-uji/kalibrasi-putih-21-12.md`), geser lantai otomatis, **kotak hitam** (LittleFS), pemutus baterai 6,4 V, garis hilang 350 ms, bug `millis() \| 1` sudah dibetulkan (`lfStampMs()`), `ENC_R_INVERT = false`. |
+
+Paket upload siap pakai ada di `kirim/upload-lama/` (di-gitignore, hanya ada di laptop). Upload: **tahan tombol BOOT**, lalu
+`& "C:\ITS\Line-Follower-Racer\kirim\upload-lama\upload.cmd" COM7`.
+
+Membuat ulang paket: `git archive a4b1e71 firmware` → `git apply` tambalan → `pio run -e x1` → salin
+`.pio/build/x1/firmware.bin` jadi `kirim/upload-lama/program.bin`. Hasil 21/12: Flash 76,1%, RAM 34,1%. Pada 21/12 sudah dicek bahwa
+Kamis + tambalan sama persis dengan sumber paket. Kalau tambalan diubah, ubah juga paketnya, dan sebaliknya.
+
+## Keadaan robot 21/12 malam
+
+- Robot tersambung USB di **COM7** (115200). Port sering berganti nomor (COM6/COM7) tiap kabel dicolok ulang. Membuka port kadang
+  membuat robot menyala ulang; itu tidak apa-apa.
+- **Rusak sekarang: jalur MUX_S2 tidak sampai ke mux.** S7 terbaca sama dengan S11 di 88% bacaan, S8 sama dengan S12 di 85%, S2/S5/S6
+  mentok 4095 (siang tadi 0%). Gejalanya sama dengan 16–17/12. User diminta: (1) cabut-pasang kabel JST 8 pin di kedua ujung
+  (MUX_S2 = pin 5); (2) multimeter mode bunyi: kaki 14 dan 15 IC mux harus **tidak** bunyi, pin 5 J5 ke kaki 14 harus bunyi
+  (`hardware/sensor-garis/cek-mux-s2.png`). Sesudah dibetulkan, cek ulang dengan `raw`: S7 harus beda dari S11.
+- **Program index tersimpan di robot** (NVS `lfm_prog`): `pid 0.07 3.5`, `indeks simpang kiri 70 80`, `indeks simpang kanan 70 80`,
+  `indeks simpang berhenti 70 0`, `berhenti`. Artinya simpang 1 kiri, simpang 2 kanan, simpang 3 berhenti. Jalankan sesudah MUX beres:
+  cabut USB, sambungkan laptop ke Wi-Fi `LFM-X1` (sandi lfmx1234), buka http://192.168.4.1, ketik `prog jalan` di konsol (STOP untuk berhenti).
+- **Kotak hitam berisi 13 jalan yang belum diambil.** Di antaranya j0001 rute 16,2 s "berhenti di tujuan" dan 3 jalan yang berhenti
+  karena "garis hilang 350 ms" (bahan sasaran 5 dan 7). Ambil dengan
+  `& "C:\ITS\Line-Follower-Racer\firmware\tools\ambil_kotak.ps1" -Port COM7`; hasilnya masuk ke `docs/data-uji/kotak-<tanggal>/`.
+- Perintah serial yang sering dipakai: `info`, `bat`, `calshow`, `raw` / `pos` (aliran data, ketik lagi untuk berhenti), `prog`, `kotak`.
+- **Jangan pakai `cal putih` untuk sebagian sensor** kalau ada sensor yang gelap. Sensor yang terlalu gelap dibuat 0/0 (mati), dan robot
+  menolak jalan (terjadi 21/12). Cara memulihkannya: nyalakan ulang robot, kalibrasi kunci kembali sendiri.
+
+## Dokumen
+
+- Charter: `docs/charter.md` + `docs/Project_Charter_PJBL.docx` (dibuat ulang dengan `docs/charter-docx/gen_charter.js`).
+- Laporan: Google Doc kelompok `1jJWna7Vc0ub0q4MTs9M4CJD_HfcoXtCYEEGHKtOeSAA`. **Anggota lain sedang mengisinya, jangan diubah tanpa
+  izin user.**
+- PPT: Canva https://www.canva.com/design/DAHd57qvFCQ/edit (33 slide). Bahan pendamping di `docs/presentasi-akhir/`.
+- Video arena 21/12: `docs/data-uji/video-arena-21-12.md`. Video 2 = path planning yang benar (info user). Video dan foto orang tidak
+  masuk repo.
+
+## Aturan kerja (dari user)
+
+- Dokumen, komentar, dan pesan commit dalam **Bahasa Indonesia**; nama kode tetap Inggris. Tiap selesai kerja: tulis entri di
+  `docs/log-kerja.md`, commit, push ke `main`.
+- **Jangan commit** perubahan lokal milik user: `hardware/PDF CETAK/pcb_utama.pdf`, `hardware/pcb-utama/pcb-utama.kicad_pro`,
+  `hardware/pcb-utama/tanpa-pth/jadi/pcb-utama.kicad_pcb`, `hardware/sensor-garis/sensor-garis.kicad_pro`, `firmware/.gitignore`,
+  `firmware/sebelum-merge/`, `firmware/uji-oled/.gitignore`. Stage file satu per satu, jangan `git add -A`.
+- Data uji **tidak boleh dikarang**. Setiap angka harus ada asalnya. GAGAL dengan data lengkap tetap sah.
+- User capek kalibrasi: **jangan menyuruh kalibrasi ulang tanpa alasan konkret.** Flash dan tes robot dilakukan user.
+- Firmware: tanpa `delay()` di loop, tanpa `String` / alokasi dinamis di loop, harus lolos core 2.x dan 3.x/4. Jangan pakai
+  `millis() | 1`. Flash ESP32 robot ini harus 40 MHz (Arduino IDE: Tools > Flash Frequency > 40MHz).
+- PCB sensor `hardware/sensor-garis/` sudah dicetak, jangan diubah.
+
+## Langkah berikutnya (urut)
+
+1. Betulkan MUX_S2, lalu cek `raw`: tidak boleh ada sensor kembar.
+2. Ambil isi kotak hitam (13 jalan) dan catat di `docs/data-uji/`.
+3. Jalankan program index di lintasan. Uji D (sasaran 7): 3× "Ikuti garis saja" sampai ujung garis, direkam video HP.
+4. Lanjutkan Uji A–E sesuai `docs/data-uji/panduan-uji-sasaran.md`, lalu isi hasilnya ke laporan **setelah izin user**.
