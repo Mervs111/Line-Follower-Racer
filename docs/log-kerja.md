@@ -6,6 +6,9 @@ Entri terbaru di atas.
 
 ## 21/12/2026
 
+- **Handover jadi dokumen hidup** (permintaan user, supaya bisa pindah ke Antigravity saat limit habis): `docs/handover-antigravity.md` diberi
+  jam "Terakhir diperbarui" + bagian "Status terakhir" (yang ditunggu dari user, langkah berikutnya), keterangan "malam" dibetulkan (sebenarnya ±11.00 WIB);
+  aturannya masuk `CLAUDE.md` bagian Workflow. Konsol USB sesudah upload disimpan: `data-uji/konsol-usb-sesudah-upload-21-12.txt`.
 - **Handover singkat untuk Antigravity** (permintaan user): `docs/handover-antigravity.md` (keadaan robot, dua versi firmware, MUX_S2, program index, kotak hitam, aturan, langkah berikutnya).
 - **Sesudah upload paket baru (user, COM7): MUX_S2 rusak lagi.** Upload berhasil, kunci putih baru + program index (simpang 1 kiri, 2 kanan,
   3 berhenti, PWM 70) ada di robot, baterai 7,8 V. Tapi S7 = S11 di 88% bacaan dan S8 = S12 di 85% (siang tadi 0%), S2/S5/S6 mentok 4095,

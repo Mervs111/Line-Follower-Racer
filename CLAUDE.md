@@ -515,6 +515,8 @@ Line-Follower-Racer/
 - FreeRouting mentok: cari leher botol (celah antar baris kaki) daripada menambah passes.
 
 ## Workflow dengan Claude Code
+- **Handover pindah alat (21/12, permintaan user): `docs/handover-antigravity.md` = dokumen hidup.** Perbarui bagian "Status terakhir"
+  + jam "Terakhir diperbarui" tiap selesai satu pekerjaan (bersama log kerja), supaya user bisa pindah ke Antigravity kapan saja saat limit habis.
 - **PCB sensor THT baru (14/12 malam, permintaan user): `docs/handover-pcb-sensor-tht.md`** (batasan + keputusan terbuka; user minta LED menghadap ke bawah, diputuskan LED + fototransistor terpisah, cetak Shelter PCB Surabaya tanpa PTH + via minimal).
 - **Handover terbaru: `docs/handover.md` (14/12)**: keadaan robot, link artifact, langkah berikutnya, cara kerja
   laptop/cloud, jebakan. Setup laptop + MCP KiCad tetap di `docs/handover-claude-lokal.md` (22/10).

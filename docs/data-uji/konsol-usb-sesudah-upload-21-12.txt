@@ -1,0 +1,37 @@
+# Konsol USB robot sesudah upload paket 21/12 (±10.50 WIB, COM7). Salinan apa adanya; data sensor ada di sensor-mentah-21-12-c-mux-s2.txt
+> info
+[   979][E][Preferences.cpp:50] begin(): nvs_open failed: NOT_FOUND
+Wi-Fi: hotspot "LFM-X1" (sandi lfmx1234), buka http://192.168.4.1 di laptop
+
+LFM X1 firmware 0.1.0 siap. Kalibrasi: ada. Tombol: mati. Ketik help.
+LFM X1 firmware 0.1.0, Arduino-ESP32 core 2.x, kalibrasi ada, baterai 7.83 V, tombol mati, OLED ada
+> bat
+baterai 7.81 V
+> calshow
+min: 3136 2819 2743 2836 2613 2303 2480 2876 2287 2992 3388 2890 
+max: 3900 3900 3900 3900 3900 3900 3900 3900 3900 3900 3900 3900 
+terkalibrasi: ya
+> prog
+program tersimpan (170 huruf):
+  1  # rute 21/12: simpang 1 kiri, simpang 2 kanan, simpang 3 berhenti
+  2  pid 0.07 3.5
+  3  indeks simpang kiri 70 80
+  4  indeks simpang kanan 70 80
+  5  indeks simpang berhenti 70 0
+  6  berhenti
+> kotak
+kotak hitam: 248 KB terpakai dari 1408 KB, menyala ke-3
+  j0001.bin  menyala ke-1, rute 16.2 s, baterai 7434 -> min 7044 mV, Selesai: berhenti di tujuan
+  j0002.bin  menyala ke-1, ikut garis 22.9 s, baterai 7442 -> min 7233 mV, web
+  j0003.bin  menyala ke-1, ikut garis 16.9 s, baterai 7403 -> min 7267 mV, garis hilang 350 ms
+  j0004.bin  menyala ke-1, ikut garis 4.8 s, baterai 7453 -> min 7257 mV, garis hilang 350 ms
+  j0005.bin  menyala ke-1, ikut garis 28.0 s, baterai 7454 -> min 7185 mV, web
+  j0006.bin  menyala ke-1, ikut garis 14.8 s, baterai 7406 -> min 7229 mV, web
+  j0007.bin  menyala ke-1, ikut garis 18.7 s, baterai 7415 -> min 7302 mV, garis hilang 350 ms
+  j0008.bin  menyala ke-1, ikut garis 15.6 s, baterai 7447 -> min 7224 mV, web
+  j0009.bin  menyala ke-1, ikut garis 18.6 s, baterai 7417 -> min 7246 mV, web
+  j0010.bin  menyala ke-1, ikut garis 15.7 s, baterai 7425 -> min 7254 mV, web
+  j0011.bin  menyala ke-1, ikut garis 13.6 s, baterai 7455 -> min 7296 mV, web
+  j0012.bin  menyala ke-1, ikut garis 16.4 s, baterai 7463 -> min 7257 mV, web
+  j0013.bin  menyala ke-1, ikut garis 8.4 s, baterai 7375 -> min 7232 mV, web
+  konsol.txt  6170 byte
