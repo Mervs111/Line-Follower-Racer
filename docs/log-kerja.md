@@ -6,6 +6,7 @@ Entri terbaru di atas.
 
 ## 21/12/2026
 
+- **Bar sensor OLED kedip naik-turun (user, ±12.17)**: sebabnya MUX_S2 mengambang / putus-sambung (kanal kadang benar, kadang kanal ±4), bukan `mux 4`. Disarankan goyang kabel JST 8 pin sambil melihat OLED, lalu ukur kaki 14 IC mux.
 - **Paket `rekam` diupload user (±12.14), MUX_S2 masih rusak.** `info`/`calshow`/`rekam ?` benar, baterai 0 V (hanya USB). Sensor berbeda 4
   kanal kembar (S1≈S5 89%, S2≈S6 92%, S7≈S11 84%, S8≈S12 80%) = bit MUX_S2 macet di 0. Rekaman `data-uji/sensor-mentah-21-12-d-sesudah-upload-rekam.txt`.
   Robot ditahan `mux 4` (S2 = 1) untuk diukur user: kaki 14 IC mux → pin 5 konektor PCB utama → GPIO33.

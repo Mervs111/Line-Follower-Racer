@@ -1,6 +1,6 @@
 # Handover singkat untuk Antigravity
 
-**Terakhir diperbarui: Senin 21/12/2026 ±12.14 WIB** (Claude Code).
+**Terakhir diperbarui: Senin 21/12/2026 ±12.17 WIB** (Claude Code).
 
 Dokumen hidup: Claude Code memperbaruinya tiap selesai satu pekerjaan, supaya user bisa pindah ke Antigravity kapan saja
 (permintaan user 21/12, kalau limit Claude habis). Antigravity: baca file ini dulu, lalu `CLAUDE.md` (memori proyek), lalu
@@ -12,6 +12,8 @@ entri teratas `docs/log-kerja.md`. Kalau Antigravity mengerjakan sesuatu, perbar
   S1≈S5 89%, S2≈S6 92%, S7≈S11 84%, S8≈S12 80% (kanal beda 4 = bit S2 macet di 0; `docs/data-uji/sensor-mentah-21-12-d-sesudah-upload-rekam.txt`).
   Baterai saat itu mati (hanya USB). Robot ditinggal dalam keadaan **`mux 4`** (S2 = 1) supaya user bisa mengukur: kaki 14 IC mux harus ±3,3 V;
   kalau 0 V, ukur pin 5 konektor di PCB utama dan GPIO33 ESP32. Sesudah selesai ketik `mux off` (atau nyalakan ulang).
+  User melihat bar sensor di OLED **kedip naik-turun** (±12.17): cocok dengan MUX_S2 mengambang / putus-sambung (kembar 80–92%, bukan 100%),
+  bukan karena `mux 4` (penahan kanal hanya dipakai halaman web). Uji cepat: goyang kabel JST 8 pin sambil melihat OLED.
 - **Sedang ditunggu dari user:** membetulkan sambungan **MUX_S2** (cara cek di bagian Keadaan robot). Robot **jangan dijalankan** sebelum
   itu: separuh sensor membaca kanal yang salah.
 - **Sesudah MUX beres:** colok USB, baca `raw` 10 detik, pastikan S7 ≠ S11 dan S8 ≠ S12 dan tidak ada yang mentok 4095 di lantai putih.
