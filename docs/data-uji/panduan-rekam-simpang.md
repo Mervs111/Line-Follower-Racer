@@ -1,7 +1,7 @@
 # Panduan rekam simpang (21/12)
 
 **Tujuan (user, 21/12):** supaya robot bisa **mengenali jenis simpang**. Arena latihan (Arena Mini Cobot HIMATRB ITS 2024)
-punya dua macam simpang:
+punya dua macam simpang (**dikonfirmasi user 21/12**):
 
 1. **perempatan (+)**: garis start memotong dua garis tegak (titik biru / coklat), garis lurus tetap berlanjut;
 2. **pertigaan / cabang Y**: di ujung kanan garis start, garis terbelah ke serong atau bertemu garis penghubung, tanpa lurus.

@@ -1,6 +1,6 @@
 # Handover singkat untuk Antigravity
 
-**Terakhir diperbarui: Senin 21/12/2026 ±11.13 WIB** (Claude Code).
+**Terakhir diperbarui: Senin 21/12/2026 ±12.12 WIB** (Claude Code).
 
 Dokumen hidup: Claude Code memperbaruinya tiap selesai satu pekerjaan, supaya user bisa pindah ke Antigravity kapan saja
 (permintaan user 21/12, kalau limit Claude habis). Antigravity: baca file ini dulu, lalu `CLAUDE.md` (memori proyek), lalu
@@ -14,7 +14,7 @@ entri teratas `docs/log-kerja.md`. Kalau Antigravity mengerjakan sesuatu, perbar
   Lalu jalankan program index yang sudah tersimpan (`prog jalan`).
 - **Belum dikerjakan:** ambil 13 jalan dari kotak hitam, Uji A–E.
 - **Baru (21/12 ±11.13): perintah `rekam` (rekam simpang)** di paket upload, **belum diupload / belum dites**. Tujuan user: robot bisa
-  membedakan **2 macam simpang** (perempatan + vs pertigaan / cabang Y di arena latihan). Langkah: upload paket, rekam 3× tiap jenis
+  membedakan **2 macam simpang**: perempatan + (memotong garis biru/coklat) vs pertigaan / cabang Y di ujung kanan arena latihan (dikonfirmasi user). Langkah: upload paket, rekam 3× tiap jenis
   (`docs/data-uji/panduan-rekam-simpang.md`), ambil dengan `ambil_kotak.ps1` (otomatis jadi PNG), lalu susun aturan pembeda +
   pemicu `indeks perempatan/pertigaan` (**belum dibuat**, tunggu data dan persetujuan user).
 - **Bukti terbaru di repo:** `docs/data-uji/konsol-usb-sesudah-upload-21-12.txt` (info, calshow, program, daftar kotak hitam) dan

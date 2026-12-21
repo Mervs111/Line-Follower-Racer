@@ -6,6 +6,7 @@ Entri terbaru di atas.
 
 ## 21/12/2026
 
+- **Jenis simpang dikonfirmasi user**: perempatan + (garis start memotong garis tegak biru/coklat) dan pertigaan / cabang Y di ujung kanan arena latihan. Dicatat di panduan rekam simpang + handover.
 - **Rekam simpang** (permintaan user, dengan gambar arena Mini Cobot HIMATRB ITS 2024: "simpang" = perempatan; tujuannya robot bisa
   membedakan 2 macam simpang). Paket upload + tambalan: perintah `rekam [detik] | rekam stop` (`src/Kotak.cpp`): 12 sensor ternormalisasi,
   encoder, posisi, pola, cabang kiri/kanan terkonfirmasi, fase rute, mode, PWM, paling rapat 10 ms, 1000 sampel (buffer 36 KB dari heap
