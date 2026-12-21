@@ -6,6 +6,10 @@ Entri terbaru di atas.
 
 ## 21/12/2026
 
+- **Sesudah upload paket baru (user, COM7): MUX_S2 rusak lagi.** Upload berhasil, kunci putih baru + program index (simpang 1 kiri, 2 kanan,
+  3 berhenti, PWM 70) ada di robot, baterai 7,8 V. Tapi S7 = S11 di 88% bacaan dan S8 = S12 di 85% (siang tadi 0%), S2/S5/S6 mentok 4095,
+  S3/S4 loncat: tanda bit MUX_S2 (kaki 14 mux / pin 5 kabel J1) tidak sampai, sama dengan 16–17/12. Rekaman `data-uji/sensor-mentah-21-12-c-mux-s2.txt`.
+  Kotak hitam robot sudah berisi 13 jalan (j0001 rute 16,2 s "berhenti di tujuan", 3 jalan berhenti "garis hilang 350 ms"), belum diambil.
 - **Sensor "fluktuasi" + kalibrasi S1–S6 (keluhan user)**: dibaca lewat USB, nilai tidak bergoyang (simpangan baku 12–19). Dengan baterai mati
   S6–S8 mentok 4095; sesudah robot ditaruh ulang + baterai nyala (7,81 V) semua normal, tapi kiri lebih gelap dari kunci 20/12 (S3 terbaca 656/1000 di putih).
   Kunci putih S1–S7 dinaikkan ke ukur 21/12 (persentil 99), S8–S12 tetap: `data-uji/kalibrasi-putih-21-12.md` + 2 rekaman mentah. Paket
