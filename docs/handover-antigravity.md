@@ -1,6 +1,6 @@
 # Handover singkat untuk Antigravity
 
-**Terakhir diperbarui: Senin 21/12/2026 ±22.15 WIB** (Antigravity).
+**Terakhir diperbarui: Senin 21/12/2026 ±22.40 WIB** (Antigravity).
 
 Dokumen hidup: Claude Code memperbaruinya tiap selesai satu pekerjaan, supaya user bisa pindah ke Antigravity kapan saja
 (permintaan user 21/12, kalau limit Claude habis). Antigravity: baca file ini dulu, lalu `CLAUDE.md` (memori proyek), lalu
@@ -8,32 +8,29 @@ entri teratas `docs/log-kerja.md`. Kalau Antigravity mengerjakan sesuatu, perbar
 
 ## Status terakhir (baca ini dulu)
 
-### MULAI DI SINI (ringkas, 21/12 ±21.30)
+### MULAI DI SINI (ringkas, 21/12 ±22.40)
 
 **Keadaan sekarang**
-- Robot: paket `kirim/upload-lama/` (Kamis + `firmware/tambalan/kamis-geser-lantai-kotak-hitam.patch`), kalibrasi terkunci, kotak hitam, berhenti 350 ms
+- Robot: paket `kirim/upload-lama/` (Kamis + `firmware/tambalan/kamis-geser-lantai-kotak-hitam.patch`), kalibrasi terkunci, *data logger*, berhenti 350 ms
   sesudah garis hilang, pemutus baterai 6,4 V, perintah `rekam`. **Berat timbang aktual robot = 270 g** (dikonfirmasi user 21/12, 80 g di bawah batas 350 g; menggantikan perkiraan CAD ±315 g). USB biasanya **COM7**. Upload: tahan BOOT, flash 40 MHz. MUX_S2 kadang kembar: **user minta diabaikan**, jangan diungkit lagi tanpa bukti baru.
-- Data asli (jangan dikarang/dimanipulasi — user sempat minta data dummy lagi 21/12 17.10, ditolak; dipakai data asli lengkap + video):
-  - Pagi: `docs/data-uji/kotak-2026-12-21_1240/` (j0001–j0015, 3 rekam simpang) + `tabel-hasil-uji-21-12.md` (Tabel 1–3, sudah di laporan 2.2.20).
-  - Sore: `docs/data-uji/kotak-2026-12-21_1644/` (j0016–j0035) + `ringkasan-21-12-sore.md` (Tabel 4). **Belum masuk laporan.** Total gabungan = **34 jalan ikut garis (472,9 s)** + 6 rute/program index; garis hilang → berhenti **12/12 LULUS (352–418 ms, rata 374 ms)**.
-  - Video percobaan (Drive *Bukti Jalan*, 31 `.MOV` + 1 `.JPG`, tidak masuk repo publik) & *Demo Robot Line Follower v6.mp4* (4 klip 2:09–2:57) sudah dianalisis *frame-by-frame*:
-    - 23 video percobaan jalan (7 pagi 10.40–10.43 WIB 60 fps + 16 sore 14.50–14.59 WIB 30 fps; 20 otonom + 3 dibantu tangan di tikungan/simpang: `IMG_4424`, `4452`, awal `4457`), 7 B-roll fisik, 1 persiapan diam (`IMG_4420`), 1 foto OLED (`IMG_4432.JPG`: `R5 Terpendek 4x4`, `7.39V`, `Kal: OK`).
-    - Cocok berpasangan langsung dengan kotak hitam: `IMG_4418`–`4422` ↔ `j0008`–`j0011` (3 ulangan berturut-turut di ruas sama Start 2 → Simpang 2: **8,2 / 8,6 / 8,6 s**, kecepatan perkiraan **±0,08 m/s**, tanpa perbaikan → siap isi Tabel 2.16!).
-    - Validasi visual garis hilang 30 fps (`IMG_4450`/`j0028`, `IMG_4451`/`j0029`, `IMG_4453`/`j0031`): berhenti sendiri **±0,4 s**, cocok dengan kotak hitam **353–383 ms**.
-  - **Diagram Draw.io baru (21/12 malam)**: `docs/diagram-drawio/` — 3 file terpisah + 1 file gabungan 3 tab `LFM-X1-semua-diagram.drawio` + pratinjau PNG (`pratinjau/`), memakai **foto komponen asli tertanam** (`komponen/`):
-    1. `1-diagram-blok-kendali.drawio` (simpel, PD 1 kHz, 2 kanal TB6612 + encoder + sensor)
-    2. `2-arsitektur-sistem-simple.drawio` (simpel, foto komponen + panah daya tersambung)
-    3. `3-wiring-diagram-foto.drawio` (wiring diagram pakai foto komponen, pin akurat `Pins.h` PCB tanpa PTH)
-  - Semua data Excel gabungan: `docs/data-uji/bahan-lengkap-21-12/bahan-data-lengkap-LFM-X1.xlsx`. Bahan video demo: `docs/bahan-video-demo.md`.
-- Status 10 sasaran: LULUS 7 (garis hilang → berhenti 12/12, 352–418 ms; video ±0,4 s) dan 9 (biaya). GAGAL 2 (kecepatan ±0,08 m/s), 3 (program index 12,4%; 3 ulangan ruas lurus sama 2,7% tapi belum 10×), 5 (program index 5/6). BELUM TERBUKTI 1, 4, 6, 8 (baterai min gabungan 6,85 V). Sasaran 10 dari dokumen.
+- **Laporan Akhir Google Doc (`1jJWna7Vc0ub0q4MTs9M4CJD_HfcoXtCYEEGHKtOeSAA`) SUDAH DIREVISI & DIVERIFIKASI:**
+  - `RINGKASAN` + `Kata Kunci` dihapus; seluruh 47 sitasi kotak `[1]`–`[24]` bersih (diganti sebutan sumber alami di kalimat, Daftar Pustaka `1.`–`24.`); 39 istilah teknis kaku diganti Inggris miring (*data logger*, *preview*, *filter*, *gain*, *trigger*, *error*, dll.).
+  - Massa diperbarui ke **270 g**; Tabel 2.16, 2.17, 2.26, 2.29–2.31 + Gambar 2.7 (berwarna) + Bab III sudah selaras.
+  - **Verifikasi video ↔ log (Antigravity ±22.21):** semua angka **Tabel 2.16** (`j0008`–`j0010` ↔ `IMG_4418`/`4419`/`4421`, 8,2/8,6/8,6 s, ±0,08 m/s) dan **Tabel 2.30** (5 baris video demo sore `IMG_4445`–`4457` ↔ `j0023`–`j0035`) sudah dicocokkan ulang dan **100% akurat**.
+  - **5 Diagram di Google Doc diperjelas resolusi & ukuran hurufnya (Antigravity ±22.40):** semua dirender di `≤ 2048 px` (307–450 DPI, bebas kompresi *downscale* Google Docs) dengan huruf **~2× lebih besar (~6,5–8 pt di kertas A4)**, garis hitam putih tanpa persilangan, foto komponen berwarna tajam (`docs/diagram-drawio/` + `LFM-X1-semua-diagram.drawio`):
+    1. Gambar 1.1 (`1-diagram-blok-kendali.png`, 2043×987 px, 15,0×7,2 cm, 346 DPI)
+    2. Gambar 1.2 (`2-arsitektur-sistem-simple.png`, 2040×1602 px, 15,0×11,8 cm, 345 DPI)
+    3. Gambar 1.3a & 1.3b (`4-flowchart-ltm-a.png` 1393×1596 px & `5-flowchart-ltm-b.png` 1581×1404 px, >430 DPI — gambar ulang tajam dari tangkapan layar lama 126 DPI)
+    4. Gambar L.6 (`3-wiring-diagram-foto.png`, 1812×2038 px, format potret-seimbang 15,0×16,9 cm, 307 DPI, semua pin GPIO terbaca lega tanpa zoom)
+- Data asli (jangan dikarang/dimanipulasi):
+  - Pagi: `docs/data-uji/kotak-2026-12-21_1240/` (j0001–j0015, 3 rekam simpang). Sore: `docs/data-uji/kotak-2026-12-21_1644/` (j0016–j0035). Total gabungan = **34 jalan ikut garis (472,9 s)** + 6 rute/program index; garis hilang → berhenti **12/12 LULUS (352–418 ms, rata 374 ms)**.
+  - Excel gabungan: `docs/data-uji/bahan-lengkap-21-12/bahan-data-lengkap-LFM-X1.xlsx`. Bahan video demo: `docs/bahan-video-demo.md`.
+- Status 10 sasaran: LULUS 7 (garis hilang → berhenti 12/12, 352–418 ms; video ±0,4 s) dan 9 (biaya). GAGAL 2 (±0,08 m/s), 3 (program index 12,4%; 3 ulangan ruas lurus sama 2,7% tapi belum 10×), 5 (5/6). BELUM TERBUKTI 1, 4, 6, 8 (baterai min gabungan 6,85 V). Sasaran 10 dari dokumen.
 
-**Yang menunggu eksekusi / keputusan user (Google Doc BELUM diubah)**
-1. **Revisi Laporan Google Doc** (`1jJWna7Vc0ub0q4MTs9M4CJD_HfcoXtCYEEGHKtOeSAA`) — draf ringkas gaya mahasiswa (mengikuti gaya laporan referensi kelas, tanpa jargon berat) sudah disetujui user arahnya, tinggal konfirmasi terakhir sebelum ditulis ke Doc:
-   - **Hapus bagian `RINGKASAN` + `Kata Kunci`** di awal (arahan dosen).
-   - **Revisi 73 sitasi kurung siku `[1]`–`[24]`** (arahan dosen: tidak suka sitasi "kotak-kotak") → **belum dikonfirmasi user** mau ganti ke APA `(Penulis, Tahun)` atau dihapus dari teks/tabel & Daftar Pustaka bernomor `1., 2., ...`.
-   - Masukkan update data asli 21/12 (berat **270 g**, Tabel 2.16 & 2.17, Bab 2.2.20 + rekap pagi/sore 34 jalan + rekap Video Demo v6 + 1 grafik 3 percobaan + Tabel Penyebab Sasaran Belum Tercapai, dan selaraskan Bab III).
-   - Ganti Gambar 1.1 & 1.2 (dan tambah wiring foto bila mau) di Google Doc dari `docs/diagram-drawio/pratinjau/` setelah user cek/edit file `.drawio`-nya.
-2. Uji khusus sasaran 1, 4, 6, 8 (`docs/data-uji/panduan-uji-sasaran.md`) dan pemicu perempatan vs pertigaan kalau masih sempat.
+**Yang masih tersisa (ringan / opsional)**
+1. **Manual oleh user di Google Docs:** klik ikon **Refresh (`↻`)** di Daftar Isi (karena `2.2.20` belum masuk TOC dan nomor halaman bergeser; `RINGKASAN` sudah hilang dari TOC).
+2. **Kosmetik opsional** (belum diubah, tunggu bila user minta): ganti teks pojok kanan bawah Gambar 2.7 (`kotak hitam` → `data logger` di `grafik_3_ulangan.py`), tebalkan keterangan `Gambar L.6`, ubah `2.2.3` ke *Heading* agar masuk TOC, tambah sebut `kotak-2026-12-21_1644` di 2.2.20, dan cek tanggal Lembar Pengesahan (`16 Desember 2026`).
+3. Uji khusus sasaran 1, 4, 6, 8 (`docs/data-uji/panduan-uji-sasaran.md`) kalau masih sempat.
 
 **Aturan penting**
 - **Gaya bahasa laporan (permintaan user 21/12 20.40):** pakai bahasa mahasiswa yang sederhana, ringkas, dan gampang dipahami — **jangan terlalu detail/teknis kayak tesis**, hindari jargon berat (CV, RMS, homografi, tabel mentah 20 baris penuh).
@@ -47,6 +44,9 @@ entri teratas `docs/log-kerja.md`. Kalau Antigravity mengerjakan sesuatu, perbar
 
 ### Riwayat status (terbaru di atas)
 
+- **±22.40 (Antigravity): 5 DIAGRAM LAPORAN DIPERJELAS RESOLUSI & HURUFNYA + VERIFIKASI VIDEO↔LOG**:
+  - Verifikasi 100% cocok untuk Tabel 2.16 (`j0008`–`j0010` ↔ `IMG_4418`/`4419`/`4421`) dan Tabel 2.30 (5 baris video demo sore) terhadap video asli & konsol ESP32; cek Daftar Isi (`RINGKASAN` sudah hilang, tapi `2.2.20` belum masuk sehingga tetap perlu 1 klik Refresh manual).
+  - Menanggapi masukan dosen soal resolusi & keterbacaan diagram: `docs/diagram-drawio/buat_diagram.py` diperbarui agar semua PNG dirender tepat di `≤ 2048 px` (307–450 DPI, bebas blur *downscale* Google Docs) dengan ukuran huruf ~2× lebih besar (~6,5–8 pt pada kertas A4 15 cm), tata letak Gambar L.6 dibuat potret-seimbang (15×16,9 cm) tanpa persilangan kabel, foto komponen di dalam diagram dipertajam, dan Flowchart Gambar 1.3a/1.3b digambar ulang tajam (>430 DPI, sebelumnya 126 DPI buram). Semua 5 diagram (Gambar 1.1, 1.2, 1.3a, 1.3b, L.6) sudah diganti langsung di Google Doc & Draw.io gabungan 5 tab diperbarui.
 - **±22.15: istilah aneh di laporan diganti Inggris miring** (preview, data logger, filter, gain, trigger, dll.; 39 tempat). Istilah teknis baru di laporan: pakai Inggris miring, jangan terjemahan kaku.
 - **±22.07: grafik Gambar 2.7 berwarna lagi** (Google Doc sudah diganti).
 - **±22.03: diagram: foto komponen berwarna, garis hitam putih, tidak ada jalur bersilangan**; Gambar 1.2 + L.6 di Google Doc sudah versi ini (grafik 2.7 tetap hitam putih).
