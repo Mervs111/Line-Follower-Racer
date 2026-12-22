@@ -1,6 +1,6 @@
 # Handover singkat untuk Antigravity
 
-**Terakhir diperbarui: Selasa 22/12/2026 ±00.40 WIB** (Antigravity).
+**Terakhir diperbarui: Selasa 22/12/2026 ±09.52 WIB** (Antigravity).
 
 Dokumen hidup: Claude Code memperbaruinya tiap selesai satu pekerjaan, supaya user bisa pindah ke Antigravity kapan saja
 (permintaan user 21/12, kalau limit Claude habis). Antigravity: baca file ini dulu, lalu `CLAUDE.md` (memori proyek), lalu
@@ -8,9 +8,13 @@ entri teratas `docs/log-kerja.md`. Kalau Antigravity mengerjakan sesuatu, perbar
 
 ## Status terakhir (baca ini dulu)
 
-### MULAI DI SINI (ringkas, 22/12 ±00.40)
+### MULAI DI SINI (ringkas, 22/12 ±09.52)
 
 **Keadaan sekarang**
+- **Revisi pasca-presentasi Laporan Akhir Google Docs (`1jJWna7Vc0ub0q4MTs9M4CJD_HfcoXtCYEEGHKtOeSAA`) SUDAH DITERAPKAN (3 butir masukan dosen):**
+  1. **Repeat header tabel:** properti *pinned header row* (`pinTableHeaderRows: 1`) diaktifkan pada **Tabel 1.1 (Hasil reverse engineering)** serta seluruh 33 tabel data lainnya (`T02`–`T35`) agar baris judul tabel otomatis muncul ulang saat tabel terpotong ke halaman berikutnya.
+  2. **Gambar 1.1 Diagram Blok Kendali (`1-diagram-blok-kendali`):** blok `2× Encoder Motor` dan umpan baliknya dihapus dari loop kendali PD (sesuai masukan dosen: kendali PD garis hanya menerima umpan balik posisi 12 sensor garis) — diganti langsung di Google Docs & diperbarui di Draw.io/PNG.
+  3. **Gambar 1.2 Arsitektur Sistem (`2-arsitektur-sistem-simple`):** aliran daya, sinyal kendali, dan data/umpan balik dibedakan tegas dari **warna, jenis garis, ketebalan, serta bentuk & arah panah** (merah tebal utuh panah penuh = Aliran Daya `7,4 V` & `+5 V`; biru putus-putus panah terbuka V = Sinyal Kendali dari ESP32; hijau titik-putus panah berongga = Data & Umpan Balik + panah dua arah Wi-Fi/USB-C) lengkap dengan legenda visual — diganti langsung di Google Docs & diperbarui di Draw.io/PNG (`1a28f19`). *(Catatan: PPT Canva Slide 6 & 7 belum diganti ke versi baru ini kecuali user minta.)*
 - **Audit akhir repo & `README.md` SUDAH SELESAI:** `README.md` diperbarui penuh dari versi lama 05/12 menjadi dokumentasi akhir 22/12/2026 (spesifikasi aktual `270 g`, pratinjau 3 diagram + 2 grafik 300 DPI dari repo, tabel hasil 10 sasaran **5 LULUS / 4 GAGAL / 1 BELUM TERBUKTI**, evaluasi & rencana LFM X2, struktur repo terbaru, serta catatan flash ESP32 40 MHz), dan `CLAUDE.md` diberi ringkasan status akhir di bagian atas. Audit privasi repo publik bersih: **0 tautan Drive pribadi, 0 video mentah, 0 foto pribadi** di berkas ter-track git.
 - **PPT Presentasi Akhir Canva (`DAHd57qvFCQ`) SUDAH SELESAI DISINKRONKAN PENUH (TEKS, 4 DIAGRAM LAPORAN, & 2 VIDEO BUKTI) + DIPADATKAN (Opsi A, 100% bisa diedit langsung di Canva):**
   - 10 slide utama diselaraskan penuh dengan Laporan Akhir Google Docs (bahasa mahasiswa yang ringkas, menonjolkan **5 LULUS / 4 GAGAL / 1 BELUM TERBUKTI**, massa timbang asli **270 g**, hasil uji 21/12 `12/12` berhenti 352–419 ms & `5/6` path planning, pengadaan oleh departemen < Rp1 juta, WBS `100%`, pemutus baterai `6,4 V` terpasang, dan slide kesimpulan dua kolom **Yang berhasil vs Yang gagal & solusi ke depan**).
@@ -48,6 +52,10 @@ entri teratas `docs/log-kerja.md`. Kalau Antigravity mengerjakan sesuatu, perbar
 
 ### Riwayat status (terbaru di atas)
 
+- **22/12 ±09.52 (Antigravity): REVISI LAPORAN PASCA-PRESENTASI (3 MASUKAN DOSEN)**:
+  - Mengaktifkan *pinned/repeat header row* (`pinTableHeaderRows: 1`) pada Tabel 1.1 Hasil *reverse engineering* beserta seluruh 34 tabel data (`T02`–`T35`) di Laporan Akhir Google Docs.
+  - Merevisi **Gambar 1.1 Diagram Blok Kendali** (`docs/diagram-drawio/buat_diagram.py`, `.drawio`, & PNG 300 DPI) dengan menghapus blok `2× Encoder Motor` dari loop kendali PD agar murni *single-loop PD* umpan balik 12 sensor garis.
+  - Merevisi **Gambar 1.2 Arsitektur Sistem** agar membedakan tegas Aliran Daya (merah tebal utuh, panah penuh), Sinyal Kendali (biru putus-putus, panah terbuka V), dan Data/Umpan Balik (hijau titik-putus, panah berongga + dua arah Wi-Fi/USB-C) lengkap dengan legenda visual; kedua gambar sudah dipasang langsung ke Google Docs (`1a28f19`).
 - **22/12 ±00.40 (Antigravity): AUDIT AKHIR REPO & PEMBARUAN `README.md` + `CLAUDE.md`**:
   - Mengaudit seluruh 1.066 berkas ter-track git: bersih dari tautan Google Drive pribadi, video mentah, maupun foto pribadi; perubahan lokal user di `hardware/` dan berkas untracked `firmware/` tetap tidak disentuh.
   - Memperbarui total `README.md` (sebelumnya masih 05/12/2026) ke status akhir 22/12/2026 lengkap dengan tabel ringkasan akhir, pratinjau diagram & grafik 300 DPI, spesifikasi aktual `270 g`, tabel 10 sasaran (5 LULUS / 4 GAGAL / 1 BELUM TERBUKTI), evaluasi LFM X2, struktur repo terbaru, dan panduan build/data logger; menambahkan ringkasan status akhir PjBL di bagian atas `CLAUDE.md`.

@@ -6,6 +6,10 @@ Entri terbaru di atas.
 
 ## 22/12/2026
 
+- **Revisi Laporan Akhir Google Docs & Diagram Bab 1 sesuai masukan dosen (Antigravity, ±09.52)**:
+  - Mengaktifkan *repeat header row* (`pinTableHeaderRows: 1`) pada **Tabel 1.1 Hasil *reverse engineering*** dan seluruh 34 tabel data (`T02`–`T35`) di Google Docs agar header otomatis muncul ulang di halaman lanjutan.
+  - Merevisi **Gambar 1.1 Diagram Blok Kendali** (`docs/diagram-drawio/buat_diagram.py`, `.drawio`, & PNG 2043×952 px): menghapus blok `2× Encoder Motor` dan jalur umpan baliknya dari loop kendali PD sehingga murni *single-loop PD* dengan umpan balik 12 sensor garis.
+  - Merevisi **Gambar 1.2 Arsitektur Sistem** (`2042×1625 px`): membedakan tegas warna, jenis garis, ketebalan, serta bentuk & arah panah antara **Aliran Daya** (merah tebal utuh, panah segitiga penuh), **Sinyal Kendali** (biru putus-putus, panah terbuka V searah keluar ESP32), dan **Data & Umpan Balik** (hijau titik-putus, panah berongga masuk ESP32 & dua arah untuk Wi-Fi/USB-C), lengkap dengan legenda visual. Kedua diagram sudah diperbarui di Draw.io gabungan 5 tab dan dipasang langsung ke Google Docs (lebar 15 cm, bebas *cropping*).
 - **Audit akhir repo & pembaruan `README.md` + `CLAUDE.md` (Antigravity, ±00.40)**:
   - Mengaudit seluruh berkas ter-track di repo publik (1.066 berkas): terverifikasi 0 tautan Drive pribadi, 0 video mentah pengujian, dan 0 foto pribadi; perubahan lokal user di `hardware/` dan berkas untracked `firmware/` tidak disentuh.
   - Memperbarui `README.md` secara menyeluruh dari status lama 05/12 menjadi dokumentasi akhir 22/12/2026 (ringkasan seluruh deliverable, pratinjau langsung Diagram Arsitektur/Blok/Wiring dan grafik 300 DPI, spesifikasi aktual massa `270 g`, tabel hasil akhir 10 sasaran **5 LULUS / 4 GAGAL / 1 BELUM TERBUKTI**, evaluasi pengembangan LFM X2, struktur folder terbaru, dan panduan build flash 40 MHz + *data logger*). Menambahkan blok ringkasan Status Akhir PjBL di bagian atas `CLAUDE.md`.
