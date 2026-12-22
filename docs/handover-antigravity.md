@@ -1,6 +1,6 @@
 # Handover singkat untuk Antigravity
 
-**Terakhir diperbarui: Selasa 22/12/2026 ±11.25 WIB** (Antigravity).
+**Terakhir diperbarui: Selasa 22/12/2026 ±14.00 WIB** (Antigravity).
 
 Dokumen hidup: Claude Code memperbaruinya tiap selesai satu pekerjaan, supaya user bisa pindah ke Antigravity kapan saja
 (permintaan user 21/12, kalau limit Claude habis). Antigravity: baca file ini dulu, lalu `CLAUDE.md` (memori proyek), lalu
@@ -8,9 +8,11 @@ entri teratas `docs/log-kerja.md`. Kalau Antigravity mengerjakan sesuatu, perbar
 
 ## Status terakhir (baca ini dulu)
 
-### MULAI DI SINI (ringkas, 22/12 ±11.25)
+### MULAI DI SINI (ringkas, 22/12 ±14.00)
 
 **Keadaan sekarang**
+- **AUDIT KONSISTENSI MENYELURUH LAPORAN AKHIR GOOGLE DOCS (`1jJWna7Vc0ub0q4MTs9M4CJD_HfcoXtCYEEGHKtOeSAA`) SELESAI 100% & BERSIH TOTAL (`26/26` gambar urut `[img=1]`, `33/33` tabel urut `1.1–1.2` & `2.1–2.31` `[pinned=1]`, `0` rujukan rusak, `0` font non-Times New Roman, `0` heading tanpa `keepWithNext`):**
+  - **12 ketidaksesuaian antar-bagian yang ditemukan & diselaraskan (`116` op batch):** (1) narasi Flowchart Bab 1 `P[56]` diselaraskan dari *"kontroler PID + encoder sebagai umpan balik kecepatan motor"* menjadi **kendali PD pada posisi garis tanpa encoder di lingkar PD**; (2) Tujuan (`P[61]`) & Cakupan (`P[71]`) diseragamkan ke **kendali PD**; (3) sisa rujukan lama `Bab II bagian G`, `bagian G`, dan `Subbab 2.2.17 dan S` dibersihkan menjadi `Subbab 2.2.7` / `Subbab 2.2.17, 2.2.19, dan 2.2.20`; (4) rata-rata waktu berhenti garis hilang pada **Tabel 2.1 baris 7** dikoreksi dari `374 ms` → **`378 ms`** (sesuai rata-rata eksak 12 data logger `4535/12 = 377,9 ms`, `Gambar 2.10`, dan `2.2.20 G`); (5) **Tabel 2.2** diperbarui dari `per 17 Desember 2026` → `per 21 Desember 2026` (prototipe, firmware, lintasan uji Arena Mini Cobot `Gambar 2.8`, 34 data logger + 23 video, laporan akhir); (6) `2.2.1` diperjelas batas garis hilang `350 ms` pada mode ikut garis versi 21/12; (7) `2.2.3` & `2.2.12` disinkronkan bahwa massa aktual hasil timbang adalah **`270 g`** (sedangkan `0,34 kg` adalah massa desain konservatif awal); (8) `2.2.5 Mekanik` diperbarui bahwa velg `Ø3,3 mm` berusuk penjepit **sudah dicetak dan dipasang**; (9) `2.2.6` diseragamkan `BFS` → `Dijkstra` (cocok dengan Bab 1 & `LfRoute.cpp`); (10–11) **Tabel Penyimpangan Charter** & **Tabel Analisis Bahaya (FMEA)** + paragraf bawahnya diselaraskan ke status akhir 21/12 (pemutus baterai `6,4 V`, velg `Ø3,3 mm`, dan berhenti garis hilang `350 ms` sudah terpasang & lulus uji); (12) penomoran tabel yang sebelumnya melompat (`Tabel 2.19` terselip di antara `Tabel 2.7` dan `Tabel 2.8`) **dinomori ulang urut penuh `Tabel 2.8–2.19`** di seluruh judul tabel maupun rujukan teks/sel tabel.
 - **REVISI CATATAN SIDANG PJBL + PETA ARENA PENGUJIAN (`Gambar 2.8`) SUDAH 100% MASUK DI LAPORAN AKHIR GOOGLE DOCS (`1jJWna7Vc0ub0q4MTs9M4CJD_HfcoXtCYEEGHKtOeSAA`) & TERVERIFIKASI (`26/26` gambar urut, `0` font non-Times New Roman):**
   1. **Peta Arena Pengujian Fisik (`docs/laporan/gambar/peta-arena-uji-lfm.png`, `6d7e9d3`):** diputar tegak dan **dikoreksi bagian Finish 2** sehingga sesuai arena asli (heksagon hijau + palang T tepat di tengah di atas Start 2 dengan **3 jalur cabang bertemu di Finish 2** dari Start 1, Start 2 lurus, dan Start 3; palang horizontal keliru dihapus). Disisipkan di **`2.2.20 A. Kondisi uji`** sebagai **Gambar 2.8**, dan grafik uji berikutnya otomatis digeser rapi ke **Gambar 2.9–2.12** (termasuk rujukan di `2.2.15`).
   2. **Dasar kecepatan `0,1–0,5 m/s` sesuai aturan resmi IARC XII (`Tabel 1.2` baris 2 & `Subbab 2.2.3 A`):** dijelaskan merujuk langsung *Guidebook IARC XII Smart Robotics SD* (arena `4 × 3 m`, waktu pertandingan `5 menit / 300 s`, batas massa `350 g` tanpa kipas penyedot, wajib *retry* dari *start* tanpa reset waktu jika keluar garis; pada `0,5 m/s` satu rute misi `±6 m` selesai `±12 s` dengan cadangan waktu *retry*, sedangkan `±0,1 m/s` untuk mode penyetelan awal yang aman diamati siswa SD; secara mekanis `0,5 m/s = ±53%` dari `0,94 m/s`).
