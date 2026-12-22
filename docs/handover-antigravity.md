@@ -1,6 +1,6 @@
 # Handover singkat untuk Antigravity
 
-**Terakhir diperbarui: Selasa 22/12/2026 ±10.05 WIB** (Antigravity).
+**Terakhir diperbarui: Selasa 22/12/2026 ±11.25 WIB** (Antigravity).
 
 Dokumen hidup: Claude Code memperbaruinya tiap selesai satu pekerjaan, supaya user bisa pindah ke Antigravity kapan saja
 (permintaan user 21/12, kalau limit Claude habis). Antigravity: baca file ini dulu, lalu `CLAUDE.md` (memori proyek), lalu
@@ -8,9 +8,15 @@ entri teratas `docs/log-kerja.md`. Kalau Antigravity mengerjakan sesuatu, perbar
 
 ## Status terakhir (baca ini dulu)
 
-### MULAI DI SINI (ringkas, 22/12 ±10.05)
+### MULAI DI SINI (ringkas, 22/12 ±11.25)
 
 **Keadaan sekarang**
+- **REVISI CATATAN SIDANG PJBL + PETA ARENA PENGUJIAN (`Gambar 2.8`) SUDAH 100% MASUK DI LAPORAN AKHIR GOOGLE DOCS (`1jJWna7Vc0ub0q4MTs9M4CJD_HfcoXtCYEEGHKtOeSAA`) & TERVERIFIKASI (`26/26` gambar urut, `0` font non-Times New Roman):**
+  1. **Peta Arena Pengujian Fisik (`docs/laporan/gambar/peta-arena-uji-lfm.png`, `6d7e9d3`):** diputar tegak dan **dikoreksi bagian Finish 2** sehingga sesuai arena asli (heksagon hijau + palang T tepat di tengah di atas Start 2 dengan **3 jalur cabang bertemu di Finish 2** dari Start 1, Start 2 lurus, dan Start 3; palang horizontal keliru dihapus). Disisipkan di **`2.2.20 A. Kondisi uji`** sebagai **Gambar 2.8**, dan grafik uji berikutnya otomatis digeser rapi ke **Gambar 2.9–2.12** (termasuk rujukan di `2.2.15`).
+  2. **Dasar kecepatan `0,1–0,5 m/s` sesuai aturan resmi IARC XII (`Tabel 1.2` baris 2 & `Subbab 2.2.3 A`):** dijelaskan merujuk langsung *Guidebook IARC XII Smart Robotics SD* (arena `4 × 3 m`, waktu pertandingan `5 menit / 300 s`, batas massa `350 g` tanpa kipas penyedot, wajib *retry* dari *start* tanpa reset waktu jika keluar garis; pada `0,5 m/s` satu rute misi `±6 m` selesai `±12 s` dengan cadangan waktu *retry*, sedangkan `±0,1 m/s` untuk mode penyetelan awal yang aman diamati siswa SD; secara mekanis `0,5 m/s = ±53%` dari `0,94 m/s`).
+  3. **Penegasan PD di posisi garis (bukan PID motor) & peran terpisah encoder (`Bab 1` narasi Gambar 1.1 & `Subbab 2.2.2`):** dipertegas bahwa kendali PD diterapkan pada **posisi garis** (`PWM_kiri = PWM_dasar + u`, `PWM_kanan = PWM_dasar − u`, tanpa lingkar PID kecepatan motor), sedangkan **encoder tidak masuk ke lingkar PD** melainkan dibaca terpisah lewat PCNT ESP32 khusus untuk odometri *path planning* (jarak maju ke tengah simpang, sudut belok, gerak lurus, dan pengereman di cabang).
+  4. **Penurunan rumus posisi garis `−1000` sampai `+1000` (`Subbab 1.3.2` & `Subbab 2.2.2`):** ditulis lengkap sesuai firmware `LineFollower.cpp` & `RobotConfig.h`: normalisasi sensor `sᵢ = ((rawᵢ − minᵢ) / (maxᵢ − minᵢ)) × 1000` (`NOISE_FLOOR = 150`), rata-rata berbobot terhadap koordinat fisik lateral `xᵢ` (`S1..S12 = −41,39` s.d. `+41,39 mm`), lalu dibagi `x_maks = 41,39 mm` dan dikali `1000` (`posisi = [(Σ sᵢ·xᵢ / Σ sᵢ) / x_maks] × 1000`), sehingga tengah `S6–S7 = 0`, `S1 = −1000`, `S12 = +1000`, dan bila garis hilang (`Σ sᵢ < 300`) nilai ujung terakhir `±1000` dipertahankan.
+- **Tugas Mata Kuliah Teknik Perawatan & Perbaikan (Preventive Maintenance Checklist LFM X1):** dibuatkan Google Sheets (`1bZJC9WTXO7Y0br4Srs4HN7GzDtCZP7UZpKfPR0_K-JQ`, 2 tab: `Checklist PM` + `Deskripsi & Jadwal`, Times New Roman polos, 14 item uji coba) serta salinan lokal `docs/Checklist_Preventive_Maintenance_LFM_X1_Mararevi.{docx,xlsx}` (tidak di-commit ke repo publik).
 - **SELURUH 12 HALAMAN CORETAN DOSEN PADA LAPORAN AKHIR GOOGLE DOCS (`1jJWna7Vc0ub0q4MTs9M4CJD_HfcoXtCYEEGHKtOeSAA`) SUDAH 100% DITERAPKAN & TERVERIFIKASI (`0` font non-Times New Roman, `34/34` header tabel berulang):**
   1. **Repeat header tabel:** `pinTableHeaderRows: 1` aktif pada **Tabel 1.1 (Hasil reverse engineering)** & seluruh **34 tabel data** (`T02`–`T35`).
   2. **Gambar 1.1 Diagram Blok Kendali:** blok `2× Encoder Motor` & umpan baliknya dihapus dari loop kendali PD (*single-loop PD* murni, `1a28f19`).
