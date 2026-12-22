@@ -681,6 +681,154 @@ def build_flowchart_1b() -> DrawioDiagram:
     return d
 
 
+# ==============================================================================
+# 6. FLOWCHART LTM GABUNGAN (GAMBAR 1.3) — TANPA KONEKTOR [1] & [2] (REVISI DOSEN)
+# ==============================================================================
+def build_flowchart_gabungan() -> DrawioDiagram:
+    # Unified vertical flowchart: Top = Inisialisasi & Menu, Bottom = Control Loop
+    # Direct connection: Loop Control -> Baca Sensor Garis (no connector 1)
+    # Direct outer-left return: Matikan Motor -> Display OLED (no connector 2)
+    d = DrawioDiagram("flowchart-gabungan", "Flowchart LTM (Gabungan)", 760, 1270, bw_mode=True)
+
+    # --- TOP HALF: INISIALISASI & MENU (center spine x=230) ---
+    d.add_box(170, 14, 120, 44, "START", shape="stadium", font_size=16, bold=True)
+    d.add_box(146, 82, 168, 60, "Inisialisasi<br>Sistem", shape="hexagon", font_size=15.5)
+    d.add_box(142, 174, 176, 58, "Display OLED", shape="parallelogram", font_size=15.5)
+    d.add_box(142, 260, 176, 56, "Push Button", shape="parallelogram", font_size=15.5)
+    d.add_box(120, 344, 220, 108, "Tombol Navigasi", shape="diamond", font_size=15.5)
+    d.add_box(146, 488, 168, 60, "Aktifkan Sensor Garis", shape="rect", font_size=15.5)
+    d.add_box(146, 576, 168, 56, "Loop Control", shape="predefined", font_size=15.5)
+
+    # Right calibration branch
+    d.add_box(426, 366, 162, 64, "Kalibrasi Sensor", shape="rect", font_size=15.5)
+    d.add_box(430, 236, 154, 94, "Kalibrasi<br>Berhasil?", shape="diamond", font_size=15)
+
+    # Top edges
+    d.add_edge([(230, 58), (230, 82)])
+    d.add_edge([(230, 142), (230, 174)])
+    d.add_edge([(230, 232), (230, 260)])
+    d.add_edge([(230, 316), (230, 344)])
+
+    # Tidak ditekan -> Display OLED (inner-left at x=84)
+    d.add_edge([(120, 398), (84, 398), (84, 214), (146, 214)],
+               label="Tidak<br>ditekan", label_pos=(52, 306), label_w=64, label_bg="none", label_size=13.5, label_bold=False)
+
+    # Tombol Kalibrasi -> Kalibrasi Sensor -> Kalibrasi Berhasil?
+    d.add_edge([(340, 398), (426, 398)],
+               label="Tombol<br>Kalibrasi", label_pos=(383, 368), label_w=78, label_bg="none", label_size=13.5, label_bold=False)
+    d.add_edge([(507, 366), (507, 330)])
+    d.add_edge([(507, 236), (507, 203), (308, 203)],
+               label="Simpan hasil kalibrasi", label_pos=(426, 184), label_w=172, label_bg="none", label_size=14, label_bold=False)
+    d.add_text(426, 224, 74, 22, "Berhasil", font_size=14, align="right")
+    d.add_edge([(584, 283), (620, 283), (620, 398), (588, 398)])
+    d.add_text(552, 320, 62, 42, "Gagal,<br>ulangi", font_size=13.5, align="center")
+
+    # Tombol start -> Aktifkan Sensor Garis -> Loop Control -> DIRECTLY to Baca Sensor Garis!
+    d.add_edge([(230, 452), (230, 488)],
+               label="Tombol<br>start", label_pos=(272, 469), label_w=66, label_bg="none", label_size=14, label_bold=False)
+    d.add_edge([(230, 548), (230, 576)])
+    d.add_edge([(230, 632), (230, 672)])
+
+    # --- BOTTOM HALF: CONTROL LOOP (shifted cleanly down by dy=570, x shifted +80 for clean outer return rail!) ---
+    # Row 1 of loop (y center = 706)
+    d.add_box(152, 672, 156, 68, "Baca Sensor<br>Garis", shape="parallelogram", font_size=16)
+    d.add_box(344, 672, 162, 68, "Hitung Posisi<br>&amp; Error", shape="rect", font_size=16)
+    d.add_box(540, 658, 132, 96, "Kondisi<br>Garis?", shape="diamond", font_size=15.5)
+
+    # 3 condition nodes (H, S, T) — shifted cleanly left of Normal vertical rail (x=726) for ZERO crossings!
+    d.add_ellipse(422, 830, 42, 42, "H", font_size=16, bold=False)
+    d.add_text(354, 830, 64, 42, "Garis<br>hilang", font_size=14, align="right")
+
+    d.add_ellipse(522, 830, 42, 42, "S", font_size=16, bold=False)
+    d.add_text(481, 876, 124, 24, "Persimpangan", font_size=14, align="center")
+
+    d.add_ellipse(622, 830, 42, 42, "T", font_size=16, bold=False)
+    d.add_text(600, 876, 86, 40, "Titik<br>Tujuan", font_size=13.5, align="center")
+
+    # Lower loop row (y center = 984)
+    d.add_box(602, 950, 146, 68, "Hitung PD", shape="rect", font_size=16)
+    d.add_box(446, 950, 130, 68, "Baca<br>Encoder", shape="parallelogram", font_size=15.5)
+    d.add_box(286, 950, 134, 68, "Hitung PWM", shape="rect", font_size=16)
+    d.add_box(112, 950, 148, 68, "Kirim ke<br>Driver", shape="parallelogram", font_size=16)
+
+    # Bottom row (y center = 1102)
+    d.add_box(112, 1068, 148, 68, "Baca Baterai", shape="parallelogram", font_size=16)
+    d.add_box(306, 1054, 152, 96, "Stop atau<br>Baterai Low?", shape="diamond", font_size=14.5)
+    d.add_box(516, 1068, 156, 68, "Matikan<br>Motor", shape="parallelogram", font_size=16)
+
+    # Loop edges
+    d.add_edge([(298, 706), (344, 706)])
+    d.add_edge([(506, 706), (540, 706)])
+    d.add_edge([(606, 754), (606, 788), (543, 788), (543, 830)])  # S
+    d.add_edge([(606, 788), (443, 788), (443, 830)])  # H
+    d.add_edge([(606, 788), (643, 788), (643, 830)])  # T
+
+    # Normal -> Hitung PD (routes cleanly at x=716 completely OUTSIDE H/S/T — ZERO CROSSINGS!)
+    d.add_edge([(672, 706), (716, 706), (716, 950)],
+               label="Normal", label_pos=(716, 686), label_w=68, label_bg="none", label_size=14.5, label_bold=False)
+
+    # Hitung PD -> Baca Encoder -> Hitung PWM -> Kirim ke Driver
+    d.add_edge([(602, 984), (566, 984)])
+    d.add_edge([(456, 984), (420, 984)])
+    d.add_edge([(286, 984), (250, 984)])
+
+    # Kirim ke Driver -> Baca Baterai -> Stop atau Baterai Low?
+    d.add_edge([(186, 1018), (186, 1068)])
+    d.add_edge([(250, 1102), (306, 1102)])
+
+    # Ya -> Matikan Motor
+    d.add_edge([(458, 1102), (524, 1102)],
+               label="Ya", label_pos=(486, 1082), label_w=36, label_bg="none", label_size=15, label_bold=False)
+
+    # tidak, ulangi -> inner-left return at x=64 back to Baca Sensor Garis!
+    d.add_edge([(382, 1150), (382, 1184), (64, 1184), (64, 706), (160, 706)],
+               label="tidak, ulangi", label_pos=(224, 1166), label_w=112, label_bg="none", label_size=14.5, label_bold=False)
+
+    # Matikan Motor -> outer-most left rail at x=20 ALL THE WAY UP directly to Display OLED (NO connector 2!)
+    d.add_edge([(594, 1136), (594, 1236), (20, 1236), (20, 194), (154, 194)],
+               label="kembali ke menu utama", label_pos=(320, 1218), label_w=200, label_bg="none", label_size=14, label_bold=False)
+    return d
+
+
+def build_pcb_interface_composite():
+    """Gabungkan render tampak atas & tampak bawah PCB Board Interface rev B dalam 1 gambar 300 DPI."""
+    bi_dir = OUT_DIR.parent.parent / "hardware" / "board-interface"
+    top_im = Image.open(bi_dir / "render-atas.png").convert("RGBA")
+    bot_im = Image.open(bi_dir / "render-bawah.png").convert("RGBA")
+
+    # Normalize both to identical height ~760 px
+    th = 760
+    def fit_h(im):
+        w = int(round(im.width * th / im.height))
+        return im.resize((w, th), Image.LANCZOS)
+
+    top_im, bot_im = fit_h(top_im), fit_h(bot_im)
+    gap, pad, cap_h = 80, 48, 56
+    W = pad * 2 + top_im.width + gap + bot_im.width
+    H = pad * 2 + th + cap_h
+    canvas = Image.new("RGB", (W, H), "#FFFFFF")
+    canvas.paste(top_im, (pad, pad), top_im)
+    canvas.paste(bot_im, (pad + top_im.width + gap, pad), bot_im)
+
+    draw = ImageDraw.Draw(canvas)
+    try:
+        font = ImageFont.truetype(r"C:\Windows\Fonts\arialbd.ttf", 34)
+    except Exception:
+        font = ImageFont.load_default()
+
+    for label, cx in [("(a) Tampak Atas (OLED & 5 Tombol)", pad + top_im.width // 2),
+                      ("(b) Tampak Bawah (Konektor J1)", pad + top_im.width + gap + bot_im.width // 2)]:
+        bb = draw.textbbox((0, 0), label, font=font)
+        tw = bb[2] - bb[0]
+        draw.text((cx - tw // 2, pad + th + 12), label, font=font, fill="#000000")
+
+    if max(canvas.size) > 1800:
+        canvas.thumbnail((1800, 1800), Image.LANCZOS)
+    out = PREV_DIR / "pcb-board-interface.png"
+    canvas.save(out, "PNG", dpi=(300, 300), optimize=True)
+    print(f"Rendered {out.name:36s} | {canvas.size[0]:4d}x{canvas.size[1]:<4d} px | {out.stat().st_size // 1024:3d} KB")
+
+
 def save_drawio(diagrams, out_path: pathlib.Path):
     mxfile = ET.Element("mxfile", {
         "host": "app.diagrams.net", "agent": "LFM-X1 Generator", "version": "24.7.0",
@@ -942,16 +1090,20 @@ if __name__ == "__main__":
     d3 = build_wiring_foto()
     d4 = build_flowchart_1a()
     d5 = build_flowchart_1b()
+    d6 = build_flowchart_gabungan()
 
     save_drawio([d1], OUT_DIR / "1-diagram-blok-kendali.drawio")
     save_drawio([d2], OUT_DIR / "2-arsitektur-sistem-simple.drawio")
     save_drawio([d3], OUT_DIR / "3-wiring-diagram-foto.drawio")
     save_drawio([d4], OUT_DIR / "4-flowchart-ltm-a.drawio")
     save_drawio([d5], OUT_DIR / "5-flowchart-ltm-b.drawio")
-    save_drawio([d1, d2, d3, d4, d5], OUT_DIR / "LFM-X1-semua-diagram.drawio")
+    save_drawio([d6], OUT_DIR / "4-flowchart-ltm-gabungan.drawio")
+    save_drawio([d1, d2, d3, d6], OUT_DIR / "LFM-X1-semua-diagram.drawio")
 
     render_png(d1, "1-diagram-blok-kendali", target_max_px=2048)
     render_png(d2, "2-arsitektur-sistem-simple", target_max_px=2048)
     render_png(d3, "3-wiring-diagram-foto", target_max_px=2048)
     render_png(d4, "4-flowchart-ltm-a", target_max_px=1600)
     render_png(d5, "5-flowchart-ltm-b", target_max_px=1600)
+    render_png(d6, "4-flowchart-ltm-gabungan", target_max_px=2048)
+    build_pcb_interface_composite()
