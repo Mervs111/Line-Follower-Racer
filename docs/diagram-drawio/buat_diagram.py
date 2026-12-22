@@ -48,11 +48,12 @@ PHOTOS = {
 
 
 class DrawioDiagram:
-    def __init__(self, diag_id: str, name: str, width: int, height: int):
+    def __init__(self, diag_id: str, name: str, width: int, height: int, bw_mode: bool = None):
         self.diag_id = diag_id
         self.name = name
         self.width = width
         self.height = height
+        self.bw_mode = HITAM_PUTIH if bw_mode is None else bw_mode
         self.cells = []
         self._next_id = 2
 
@@ -65,7 +66,7 @@ class DrawioDiagram:
                 font_color="#000000", font_size=16, rounded=False, dashed=False,
                 stroke_width=1.8, align="center", valign="middle", bold=False,
                 arc_size=10, spacing_top=6, shape="rect"):
-        if HITAM_PUTIH:
+        if self.bw_mode:
             fill = "none" if fill == "none" else "#FFFFFF"
             stroke, font_color, value = "#000000", "#000000", bw_html(value)
             if shape == "rect":
@@ -137,7 +138,7 @@ class DrawioDiagram:
 
     def add_text(self, x, y, w, h, value: str, font_size=16, font_color="#000000",
                  bold=False, align="left", valign="middle", bg="none"):
-        if HITAM_PUTIH:
+        if self.bw_mode:
             font_color, value = "#000000", bw_html(value)
             bg = "none" if bg == "none" else "#FFFFFF"
         cid = self._id()
@@ -155,23 +156,36 @@ class DrawioDiagram:
         return cid
 
     def add_edge(self, pts, stroke="#1D4ED8", stroke_width=1.8, dashed=False,
-                 end_arrow="block", start_arrow="none", label="", label_pos=None,
+                 line_style=None, end_arrow="block", start_arrow="none", label="", label_pos=None,
                  label_w=180, label_bg="#FFFFFF", label_color=None,
                  label_size=15.5, label_bold=True):
-        if HITAM_PUTIH:
+        if line_style is None:
+            line_style = "dashed" if dashed else "solid"
+        if self.bw_mode:
             stroke_width = 3.0 if stroke.upper() in DAYA else 1.8
             stroke = label_color = "#000000"
         cid = self._id()
-        parts = [
-            f"endFill={'1' if end_arrow != 'none' else '0'}", f"endArrow={end_arrow}",
-            f"startArrow={start_arrow}", f"startFill={'1' if start_arrow != 'none' else '0'}",
+
+        def _arrow_xml(kind, prefix):
+            if kind == "none":
+                return [f"{prefix}Arrow=none", f"{prefix}Fill=0"]
+            if kind == "open":
+                return [f"{prefix}Arrow=open", f"{prefix}Fill=0", f"{prefix}Size=7"]
+            if kind == "block_hollow":
+                return [f"{prefix}Arrow=block", f"{prefix}Fill=0", f"{prefix}Size=7"]
+            return [f"{prefix}Arrow={kind}", f"{prefix}Fill=1", f"{prefix}Size=7"]
+
+        parts = _arrow_xml(end_arrow, "end") + _arrow_xml(start_arrow, "start") + [
             f"strokeColor={stroke}", f"strokeWidth={stroke_width}", "rounded=0", "html=1",
         ]
-        if dashed:
-            parts += ["dashed=1", "dashPattern=8 5"]
+        if line_style == "dashed":
+            parts += ["dashed=1", "dashPattern=10 5"]
+        elif line_style == "dashdot":
+            parts += ["dashed=1", "dashPattern=10 4 2 4"]
         self.cells.append({
             "kind": "edge", "id": cid, "pts": pts, "style": ";".join(parts) + ";",
-            "meta": dict(stroke=stroke, stroke_width=stroke_width, dashed=dashed,
+            "meta": dict(stroke=stroke, stroke_width=stroke_width,
+                         dashed=(line_style != "solid"), line_style=line_style,
                          end_arrow=end_arrow, start_arrow=start_arrow),
         })
         if label and label_pos:
@@ -222,70 +236,62 @@ class DrawioDiagram:
 
 
 # ==============================================================================
-# 1. DIAGRAM BLOK KENDALI (GAMBAR 1.1) — HURUF BESAR (~7-8 pt DI A4)
+# 1. DIAGRAM BLOK KENDALI (GAMBAR 1.1) — SINGLE-LOOP PD MURNI (TANPA ENCODER)
 # ==============================================================================
 def build_kendali_simple() -> DrawioDiagram:
-    d = DrawioDiagram("kendali-simple", "Diagram Blok Kendali", 1060, 520)
+    d = DrawioDiagram("kendali-simple", "Diagram Blok Kendali", 1060, 496, bw_mode=True)
 
-    # Forward path (y center = 212)
-    d.add_box(16, 160, 120, 104,
+    # Forward path (y center = 200)
+    d.add_box(16, 148, 120, 104,
               "<b>Setpoint</b><br><span style='font-size:15px'>Garis tengah<br>(posisi = 0)</span>",
               font_size=18)
-    d.add_ellipse(174, 186, 52, 52, "Σ", font_size=28)
-    d.add_text(156, 170, 22, 22, "+", font_size=19, bold=True, align="center")
-    d.add_text(170, 238, 22, 22, "−", font_size=22, bold=True, align="center")
+    d.add_ellipse(174, 174, 52, 52, "Σ", font_size=28)
+    d.add_text(156, 158, 22, 22, "+", font_size=19, bold=True, align="center")
+    d.add_text(170, 226, 22, 22, "−", font_size=22, bold=True, align="center")
 
-    d.add_box(258, 152, 188, 120,
+    d.add_box(258, 140, 188, 120,
               "<b>Kontroler PD</b><br><span style='font-size:15px'>(ESP32)<br>u = Kp·e + Kd·Δe<br>1 kHz · PWM motor</span>",
               font_size=18)
 
-    d.add_box(492, 156, 160, 112,
+    d.add_box(492, 144, 160, 112,
               "<b>Driver Motor</b><br><span style='font-size:15px'>TB6612FNG<br>2 kanal (20 kHz)<br>Kiri &amp; Kanan</span>",
               font_size=18)
 
-    d.add_box(690, 156, 156, 112,
+    d.add_box(690, 144, 156, 112,
               "<b>2× Motor N20</b><br><span style='font-size:15px'>+ Roda Silikon<br>6 V · 500 RPM<br>Ban Ø36 mm</span>",
               font_size=18)
 
-    d.add_box(896, 156, 148, 112,
+    d.add_box(896, 144, 148, 112,
               "<b>Robot di<br>Lintasan</b><br><span style='font-size:15px'>Arah &amp; posisi<br>ikut garis hitam</span>",
               font_size=18)
 
-    # Top row: Encoder & Gangguan
-    d.add_box(675, 22, 186, 76,
-              "<b>2× Encoder Motor</b><br><span style='font-size:15px'>Jarak &amp; sudut belok</span>",
-              font_size=17.5)
-    d.add_box(884, 22, 160, 76,
+    # Top-right: Gangguan (masuk ke plant Robot di Lintasan)
+    d.add_box(884, 18, 160, 76,
               "<b>Gangguan</b><br><span style='font-size:15px'>Tikungan, selip,<br>cahaya luar</span>",
               dashed=True, font_size=17.5)
 
-    # Bottom row: Sensor Garis
-    d.add_box(454, 344, 344, 92,
+    # Bottom row: Sensor Garis (umpan balik posisi ke Σ)
+    d.add_box(454, 326, 344, 92,
               "<b>Sensor Garis (12× QRE1113GR + Mux)</b><br>"
               "<span style='font-size:15px'>ADC1 GPIO36 → Posisi garis (−1000..+1000)</span>",
               font_size=17.5)
 
     # Forward edges
-    d.add_edge([(136, 212), (174, 212)], label="r", label_pos=(150, 196), label_w=24, label_bg="none", label_size=15.5)
-    d.add_edge([(226, 212), (258, 212)], label="e", label_pos=(242, 194), label_w=24, label_bg="none", label_size=15.5)
-    d.add_edge([(446, 212), (492, 212)], label="PWM", label_pos=(469, 194), label_w=54, label_bg="none", label_size=15)
-    d.add_edge([(652, 212), (690, 212)], label="A/B", label_pos=(671, 194), label_w=42, label_bg="none", label_size=15)
-    d.add_edge([(846, 212), (896, 212)], dashed=True, label="gerak", label_pos=(871, 194), label_w=54, label_bg="none", label_size=14.5)
-    d.add_edge([(970, 98), (970, 156)], dashed=True)
+    d.add_edge([(136, 200), (174, 200)], label="r", label_pos=(150, 184), label_w=24, label_bg="none", label_size=15.5)
+    d.add_edge([(226, 200), (258, 200)], label="e", label_pos=(242, 182), label_w=24, label_bg="none", label_size=15.5)
+    d.add_edge([(446, 200), (492, 200)], label="PWM", label_pos=(469, 182), label_w=54, label_bg="none", label_size=15)
+    d.add_edge([(652, 200), (690, 200)], label="A/B", label_pos=(671, 182), label_w=42, label_bg="none", label_size=15)
+    d.add_edge([(846, 200), (896, 200)], dashed=True, label="gerak", label_pos=(871, 182), label_w=54, label_bg="none", label_size=14.5)
+    d.add_edge([(970, 94), (970, 144)], dashed=True)
 
-    # Inner loop: Encoder -> Kontroler PD
-    d.add_edge([(768, 156), (768, 98)], dashed=True, label="putaran", label_pos=(810, 127), label_w=74, label_bg="none", label_size=15)
-    d.add_edge([(675, 60), (352, 60), (352, 152)],
-               label="Umpan balik encoder (PCNT)", label_pos=(514, 42), label_w=255, label_bg="none", label_size=15.5)
-
-    # Outer loop: Robot -> Sensor -> Σ
-    d.add_edge([(970, 268), (970, 390), (798, 390)], dashed=True,
-               label="pantulan IR garis", label_pos=(884, 368), label_w=155, label_bg="none", label_size=15)
-    d.add_edge([(454, 390), (200, 390), (200, 238)],
-               label="y = posisi garis terukur", label_pos=(328, 368), label_w=215, label_bg="none", label_size=15.5)
+    # Feedback loop: Robot -> Sensor Garis -> Σ (-)
+    d.add_edge([(970, 256), (970, 372), (798, 372)], dashed=True,
+               label="pantulan IR garis", label_pos=(884, 350), label_w=155, label_bg="none", label_size=15)
+    d.add_edge([(454, 372), (200, 372), (200, 226)],
+               label="y = posisi garis terukur", label_pos=(328, 350), label_w=215, label_bg="none", label_size=15.5)
 
     # Legend
-    d.add_box(16, 462, 1028, 42,
+    d.add_box(16, 440, 1028, 42,
               "<span style='font-size:15px'>"
               "Garis utuh: sinyal listrik &nbsp;&nbsp;|&nbsp;&nbsp; "
               "Garis putus-putus: gerak &amp; pantulan fisik &nbsp;&nbsp;|&nbsp;&nbsp; "
@@ -295,105 +301,140 @@ def build_kendali_simple() -> DrawioDiagram:
 
 
 # ==============================================================================
-# 2. ARSITEKTUR SISTEM SIMPLE (GAMBAR 1.2) — HURUF BESAR & FOTO KOMPONEN TAJAM
+# 2. ARSITEKTUR SISTEM (GAMBAR 1.2) — BEDA WARNA, GARIS, & BENTUK/ARAH PANAH
+#    Merah tebal utuh (block)      = Aliran Daya (7,4 V & +5 V)
+#    Biru putus-putus (open V)     = Sinyal Kendali (output ESP32)
+#    Hijau titik-putus (hollow)    = Sinyal Data / Umpan Balik (↔ dua arah)
 # ==============================================================================
 def build_arsitektur_simple() -> DrawioDiagram:
-    d = DrawioDiagram("arsitektur-simple", "Arsitektur Sistem (Simple)", 1046, 826)
+    d = DrawioDiagram("arsitektur-simple", "Arsitektur Sistem (Simple)", 1072, 856, bw_mode=False)
+
+    COL_PWR = "#C62828"   # Merah tua tegas — Aliran Daya
+    COL_CTL = "#1565C0"   # Biru tua tegas  — Sinyal Kendali (output ESP32)
+    COL_FB  = "#2E7D32"   # Hijau tua tegas — Data / Umpan Balik & Komunikasi
 
     # Top: Laptop / HP
-    d.add_box(246, 18, 520, 86,
+    d.add_box(252, 18, 520, 86,
               "<b>Laptop / HP Pengguna</b><br>"
               "<span style='font-size:15px'>Halaman Web (192.168.4.1) · Simulator Blockly · Mind+ V2</span>",
-              font_size=18.5, stroke_width=2.0)
+              stroke="#1E293B", font_size=18.5, stroke_width=2.0)
 
     # Middle row: 4 photo cards
     d.add_photo_card(16, 206, 228, 210, "pcb_sensor",
                      "PCB Sensor Garis",
                      "12× QRE1113GR + Mux<br>Baca garis &amp; simpang",
-                     img_h=102, title_size=17.5, sub_size=14.5)
+                     stroke="#1E293B", img_h=102, title_size=17.5, sub_size=14.5)
 
-    d.add_photo_card(372, 206, 232, 210, "esp32",
+    d.add_photo_card(376, 206, 230, 210, "esp32",
                      "ESP32 DevKit",
                      "Kendali PD 1 kHz · Rute<br>Wi-Fi · Data Logger",
-                     img_h=102, stroke_width=2.2, title_size=17.5, sub_size=14.5)
+                     stroke="#1E293B", img_h=102, stroke_width=2.3, title_size=17.5, sub_size=14.5)
 
-    d.add_photo_card(686, 206, 158, 210, "tb6612",
+    d.add_photo_card(684, 206, 156, 210, "tb6612",
                      "TB6612FNG",
                      "Driver 2 motor<br>PWM 20 kHz",
-                     img_h=102, title_size=17.5, sub_size=14.5)
+                     stroke="#1E293B", img_h=102, title_size=17.5, sub_size=14.5)
 
-    d.add_photo_card(870, 206, 160, 210, "motor",
+    d.add_photo_card(896, 206, 160, 210, "motor",
                      "2× Motor N20",
                      "500 RPM + Enc<br>Ban Ø36 mm",
-                     img_h=102, title_size=17.5, sub_size=14.5)
+                     stroke="#1E293B", img_h=102, title_size=17.5, sub_size=14.5)
 
     # Bottom-left: Indikator
     d.add_box(16, 546, 228, 140,
               "<b>Tampilan &amp; Indikator</b><br>"
               "<span style='font-size:15px'>• OLED 0,96\" (I2C)<br>• Buzzer Aktif<br>&nbsp;&nbsp;(alarm &amp; beep)</span>",
-              font_size=17.5)
+              stroke="#1E293B", font_size=17.5)
 
     # Bottom-right: Sistem Catu Daya container
-    d.add_box(282, 506, 748, 240, "<b>Sistem Catu Daya</b>",
-              align="left", valign="top", spacing_top=8, font_size=17.5)
+    d.add_box(282, 506, 774, 240, "<b>Sistem Catu Daya</b>",
+              stroke="#991B1B", align="left", valign="top", spacing_top=8, font_size=17.5, stroke_width=1.8)
 
     d.add_photo_card(300, 548, 210, 182, "mp1584",
                      "Buck MP1584",
                      "Penurun ke +5 V",
-                     img_h=96, title_size=17, sub_size=14.5)
+                     stroke="#991B1B", img_h=96, title_size=17, sub_size=14.5)
 
-    d.add_photo_card(544, 548, 218, 182, "baterai",
+    d.add_photo_card(560, 548, 218, 182, "baterai",
                      "Baterai 2S 18650",
                      "7,4 V + BMS 2S 8A<br>&amp; Charger USB-C",
-                     img_h=86, title_size=17, sub_size=14)
+                     stroke="#991B1B", img_h=86, title_size=17, sub_size=14)
 
-    d.add_box(792, 554, 224, 170,
+    d.add_box(804, 554, 236, 170,
               "<b>Distribusi Tegangan</b><br><span style='font-size:14px'>"
               "• 7,4 V → Driver Motor<br>"
               "• +5 V → ESP32 &amp; Sensor<br>"
               "• +3,3 V → Mux, Encoder,<br>&nbsp;&nbsp;dan OLED</span>",
-              align="left", font_size=16.5)
+              stroke="#64748B", dashed=True, align="left", font_size=16.5, stroke_width=1.4)
 
-    # Arrows (ZERO CROSSINGS, ZERO BOX COLLISIONS!)
-    # Laptop <-> ESP32
-    d.add_edge([(446, 104), (446, 206)], start_arrow="block", end_arrow="block",
-               label="Wi-Fi Hotspot LFM-X1<br>atau USB-C", label_pos=(334, 152), label_w=198, label_bg="none", label_size=14.5)
+    # ================= 1. ALIRAN DAYA (MERAH TEBAL UTUH, PANAH PENUH) =================
+    # Baterai -> Buck MP1584 (7,4 V)
+    d.add_edge([(560, 639), (510, 639)], stroke=COL_PWR, stroke_width=3.6,
+               line_style="solid", end_arrow="block",
+               label="7,4 V", label_pos=(535, 617), label_w=46, label_bg="none", label_color=COL_PWR, label_size=13.5)
+    # Buck MP1584 -> ESP32 (+5 V)
+    d.add_edge([(488, 548), (488, 416)], stroke=COL_PWR, stroke_width=3.6,
+               line_style="solid", end_arrow="block",
+               label="+5 V ke ESP32", label_pos=(556, 466), label_w=124, label_bg="none", label_color=COL_PWR, label_size=14.5)
+    # Baterai -> TB6612FNG (VBAT 7,4 V)
+    d.add_edge([(732, 548), (732, 416)], stroke=COL_PWR, stroke_width=3.6,
+               line_style="solid", end_arrow="block",
+               label="VBAT 7,4 V<br>ke driver motor", label_pos=(808, 464), label_w=136, label_bg="none", label_color=COL_PWR, label_size=14.5)
+    # ESP32 -> PCB Sensor (+5 V & 3,3 V) — parallel lower track
+    d.add_edge([(376, 384), (244, 384)], stroke=COL_PWR, stroke_width=3.6,
+               line_style="solid", end_arrow="block",
+               label="+5 V &amp; 3,3 V", label_pos=(310, 404), label_w=118, label_bg="none", label_color=COL_PWR, label_size=13.5)
+    # TB6612FNG -> 2x Motor N20 (daya motor PWM 7,4 V)
+    d.add_edge([(840, 312), (896, 312)], stroke=COL_PWR, stroke_width=3.6,
+               line_style="solid", end_arrow="block",
+               label="Daya<br>motor", label_pos=(868, 282), label_w=56, label_bg="none", label_color=COL_PWR, label_size=13.5)
 
-    # Encoder feedback Motor -> ESP32 cleanly over top-right
-    d.add_edge([(950, 206), (950, 156), (562, 156), (562, 206)],
-               label="Umpan balik encoder A/B (ke ESP32)", label_pos=(780, 136), label_w=295, label_bg="none", label_size=15)
+    # ================= 2. SINYAL KENDALI (BIRU PUTUS-PUTUS, PANAH TERBUKA V) =================
+    # ESP32 -> TB6612FNG (PWM & Arah)
+    d.add_edge([(606, 312), (684, 312)], stroke=COL_CTL, stroke_width=2.3,
+               line_style="dashed", end_arrow="open",
+               label="PWM &amp;<br>Arah", label_pos=(645, 282), label_w=72, label_bg="none", label_color=COL_CTL, label_size=14.5)
+    # ESP32 -> PCB Sensor (Pilih kanal S0-S3) — middle track
+    d.add_edge([(376, 318), (244, 318)], stroke=COL_CTL, stroke_width=2.3,
+               line_style="dashed", end_arrow="open",
+               label="Pilih kanal S0–S3", label_pos=(310, 338), label_w=126, label_bg="none", label_color=COL_CTL, label_size=13.5)
+    # ESP32 -> Indikator (I2C OLED & Buzzer)
+    d.add_edge([(410, 416), (410, 464), (130, 464), (130, 546)], stroke=COL_CTL, stroke_width=2.3,
+               line_style="dashed", end_arrow="open",
+               label="I2C OLED &amp; Buzzer", label_pos=(264, 446), label_w=172, label_bg="none", label_color=COL_CTL, label_size=14.5)
 
-    # Sensor <-> ESP32 (wide 128 px gap)
-    d.add_edge([(244, 286), (372, 286)],
-               label="Data 12 sensor<br>(ADC1)", label_pos=(308, 256), label_w=122, label_bg="none", label_size=14)
-    d.add_edge([(372, 344), (244, 344)],
-               label="Pilih kanal<br>S0–S3", label_pos=(308, 374), label_w=116, label_bg="none", label_size=14)
+    # ================= 3. DATA / UMPAN BALIK & KOMUNIKASI (HIJAU TITIK-PUTUS, PANAH BERONGGA) =================
+    # PCB Sensor -> ESP32 (Data 12 sensor ADC1) — top track
+    d.add_edge([(244, 250), (376, 250)], stroke=COL_FB, stroke_width=2.3,
+               line_style="dashdot", end_arrow="block_hollow",
+               label="Data 12 sensor<br>(ADC1)", label_pos=(310, 224), label_w=124, label_bg="none", label_color=COL_FB, label_size=13.5)
+    # Motor Encoder -> ESP32 (Umpan balik encoder A/B)
+    d.add_edge([(976, 206), (976, 156), (566, 156), (566, 206)], stroke=COL_FB, stroke_width=2.3,
+               line_style="dashdot", end_arrow="block_hollow",
+               label="Umpan balik encoder A/B (ke ESP32)", label_pos=(788, 136), label_w=295, label_bg="none", label_color=COL_FB, label_size=14.5)
+    # Laptop / HP <-> ESP32 (Komunikasi 2 arah Wi-Fi / USB-C)
+    d.add_edge([(450, 104), (450, 206)], stroke=COL_FB, stroke_width=2.3,
+               line_style="dashdot", start_arrow="block_hollow", end_arrow="block_hollow",
+               label="Wi-Fi Hotspot / USB-C<br>(dua arah)", label_pos=(330, 154), label_w=204, label_bg="none", label_color=COL_FB, label_size=14.5)
 
-    # ESP32 -> TB6612 -> Motor
-    d.add_edge([(604, 312), (686, 312)],
-               label="PWM &amp;<br>Arah", label_pos=(645, 282), label_w=76, label_bg="none", label_size=14.5)
-    d.add_edge([(844, 312), (870, 312)])
-
-    # ESP32 -> Indikator (leaves ESP32 bottom at x=410, routes cleanly BELOW PCB Sensor!)
-    d.add_edge([(406, 416), (406, 460), (130, 460), (130, 546)],
-               label="I2C OLED &amp; Buzzer", label_pos=(264, 442), label_w=172, label_bg="none", label_size=14.5)
-
-    # Power arrows inside Catu Daya (thick)
-    d.add_edge([(544, 639), (510, 639)], stroke="#EA580C")
-    d.add_edge([(762, 639), (792, 639)], stroke="#EA580C")
-
-    # Power UP: Buck +5V -> ESP32 (x=488, cleanly RIGHT of 'Sistem Catu Daya' title!), Baterai -> TB6612
-    d.add_edge([(488, 548), (488, 416)], stroke="#DC2626",
-               label="+5 V ke ESP32", label_pos=(560, 466), label_w=128, label_bg="none", label_size=14.5)
-    d.add_edge([(732, 548), (732, 416)], stroke="#EA580C",
-               label="VBAT 7,4 V<br>ke driver motor", label_pos=(808, 464), label_w=136, label_bg="none", label_size=14.5)
-
-    # Legend
-    d.add_box(16, 766, 1014, 42,
-              "<span style='font-size:15px'>"
-              "Garis tipis: sinyal data &amp; kendali &nbsp;&nbsp;|&nbsp;&nbsp; "
-              "Garis tebal: jalur daya (baterai 7,4 V &amp; +5 V)</span>",
-              font_size=15)
+    # ================= LEGENDA VISUAL LENGKAP =================
+    d.add_box(16, 766, 1040, 74, "", stroke="#1E293B", stroke_width=1.6)
+    # Item 1: Aliran Daya
+    d.add_edge([(36, 803), (104, 803)], stroke=COL_PWR, stroke_width=3.6, line_style="solid", end_arrow="block")
+    d.add_text(114, 774, 240, 58,
+               "<b>Aliran Daya</b><br><span style='font-size:13.5px'>Garis tebal utuh · 7,4 V &amp; +5 V</span>",
+               font_size=15, font_color=COL_PWR, align="left")
+    # Item 2: Sinyal Kendali
+    d.add_edge([(374, 803), (442, 803)], stroke=COL_CTL, stroke_width=2.3, line_style="dashed", end_arrow="open")
+    d.add_text(452, 774, 246, 58,
+               "<b>Sinyal Kendali</b><br><span style='font-size:13.5px'>Garis putus-putus · output ESP32</span>",
+               font_size=15, font_color=COL_CTL, align="left")
+    # Item 3: Data / Umpan Balik
+    d.add_edge([(714, 803), (782, 803)], stroke=COL_FB, stroke_width=2.3, line_style="dashdot",
+               start_arrow="block_hollow", end_arrow="block_hollow")
+    d.add_text(792, 774, 256, 58,
+               "<b>Data &amp; Umpan Balik</b><br><span style='font-size:13.5px'>Titik-putus · sensor &amp; dua arah</span>",
+               font_size=15, font_color=COL_FB, align="left")
     return d
 
 
@@ -702,32 +743,51 @@ def render_png(d: DrawioDiagram, stem: str, target_max_px: int = 2048):
                 font_cache[key] = ImageFont.load_default()
         return font_cache[key]
 
-    def draw_dashed_line(p1, p2, color, width, dash=10, gap=6):
-        dash_px, gap_px = dash * S, gap * S
+    def draw_patterned_line(p1, p2, color, width, pattern_u=(10, 6)):
         x1, y1 = p1
         x2, y2 = p2
         dist = math.hypot(x2 - x1, y2 - y1)
         if dist < 1:
             return
         dx, dy = (x2 - x1) / dist, (y2 - y1) / dist
-        pos = 0.0
+        pat = [v * S for v in pattern_u]
+        pos, idx = 0.0, 0
         while pos < dist:
-            seg = min(dash_px, dist - pos)
-            draw.line([(x1 + dx * pos, y1 + dy * pos), (x1 + dx * (pos + seg), y1 + dy * (pos + seg))],
-                      fill=color, width=width)
-            pos += dash_px + gap_px
+            seg = min(pat[idx % len(pat)], dist - pos)
+            if idx % 2 == 0:
+                draw.line([(x1 + dx * pos, y1 + dy * pos), (x1 + dx * (pos + seg), y1 + dy * (pos + seg))],
+                          fill=color, width=width)
+            pos += seg
+            idx += 1
 
-    def draw_arrowhead(p_from, p_to, color, size_u=8.5):
+    def draw_dashed_line(p1, p2, color, width, dash=10, gap=6):
+        draw_patterned_line(p1, p2, color, width, (dash, gap))
+
+    def draw_arrowhead(p_from, p_to, color, kind="block", sw=3, size_u=8.5):
+        if kind == "none":
+            return
         size = size_u * S
         x1, y1 = p_from
         x2, y2 = p_to
         ang = math.atan2(y2 - y1, x2 - x1)
-        poly = [
-            (x2, y2),
-            (x2 + size * math.cos(ang + math.pi - 0.42), y2 + size * math.sin(ang + math.pi - 0.42)),
-            (x2 + size * math.cos(ang + math.pi + 0.42), y2 + size * math.sin(ang + math.pi + 0.42)),
-        ]
-        draw.polygon(poly, fill=color)
+        left = (x2 + size * math.cos(ang + math.pi - 0.44), y2 + size * math.sin(ang + math.pi - 0.44))
+        right = (x2 + size * math.cos(ang + math.pi + 0.44), y2 + size * math.sin(ang + math.pi + 0.44))
+        if kind == "open":
+            # Open V-chevron arrowhead (distinct for control signals)
+            w_arr = max(2, sw)
+            draw.line([left, (x2, y2)], fill=color, width=w_arr)
+            draw.line([right, (x2, y2)], fill=color, width=w_arr)
+        elif kind == "block_hollow":
+            # Hollow white-filled triangle with crisp colored outline (distinct for data/feedback)
+            poly = [(x2, y2), left, right]
+            draw.polygon(poly, fill="#FFFFFF")
+            w_arr = max(2, int(round(sw * 0.9)))
+            draw.line([(x2, y2), left], fill=color, width=w_arr)
+            draw.line([left, right], fill=color, width=w_arr)
+            draw.line([right, (x2, y2)], fill=color, width=w_arr)
+        else:
+            # Filled solid triangle (distinct for power flow / standard)
+            draw.polygon([(x2, y2), left, right], fill=color)
 
     def draw_poly_outline(pts, fill, outline, width):
         if fill:
@@ -838,15 +898,19 @@ def render_png(d: DrawioDiagram, stem: str, target_max_px: int = 2048):
             pts = [(px * S, py * S) for px, py in c["pts"]]
             col = m["stroke"]
             sw = max(2, int(round(m.get("stroke_width", 1.8) * S)))
+            ls = m.get("line_style", "dashed" if m.get("dashed") else "solid")
             for i in range(len(pts) - 1):
-                if m.get("dashed"):
-                    draw_dashed_line(pts[i], pts[i + 1], col, sw)
+                if ls == "dashed":
+                    draw_patterned_line(pts[i], pts[i + 1], col, sw, (11, 6))
+                elif ls == "dashdot":
+                    draw_patterned_line(pts[i], pts[i + 1], col, sw, (11, 4.5, 2.5, 4.5))
                 else:
                     draw.line([pts[i], pts[i + 1]], fill=col, width=sw)
+            sz_u = 10.5 if m.get("stroke_width", 1.8) >= 3.2 else 9.5
             if m["end_arrow"] != "none" and len(pts) >= 2:
-                draw_arrowhead(pts[-2], pts[-1], col)
+                draw_arrowhead(pts[-2], pts[-1], col, kind=m["end_arrow"], sw=sw, size_u=sz_u)
             if m["start_arrow"] != "none" and len(pts) >= 2:
-                draw_arrowhead(pts[1], pts[0], col)
+                draw_arrowhead(pts[1], pts[0], col, kind=m["start_arrow"], sw=sw, size_u=sz_u)
 
         elif c["kind"] == "text":
             m = c["meta"]
