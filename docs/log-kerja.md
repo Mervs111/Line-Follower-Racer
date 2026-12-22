@@ -6,6 +6,10 @@ Entri terbaru di atas.
 
 ## 22/12/2026
 
+- **Penerapan penuh 12 halaman coretan revisi dosen pada Laporan Akhir Google Docs (Antigravity, ±10.05)**:
+  - **Gambar 1.3 Flowchart gabungan (`docs/diagram-drawio/4-flowchart-ltm-gabungan.drawio` & PNG):** menggabungkan Diagram 1 & Diagram 2 menjadi 1 diagram alir utuh tanpa konektor `[1]` dan `[2]` dengan jalur balik `Matikan Motor` langsung naik ke `Display OLED` (0 persilangan jalur), memperbarui caption & narasi Gambar 1.3 di Google Docs (`52123b0`).
+  - **Gambar 2.4 PCB Board Interface (`pcb-board-interface.png`):** menggabungkan render tampak atas & tampak bawah dari `hardware/board-interface/render-*.png`, menyisipkannya di `2.2.4 E. Board interface`, serta menomori ulang seluruh caption dan rujukan `Gambar 2.5–2.11`.
+  - **Formatting & penomoran:** menetapkan `1.2.1 Cakupan yang Dikerjakan`, `1.2.2 Di Luar Cakupan`, `1.2.3 Telaah Acuan`, dan `2.2.3 Perancangan dan perhitungan` ke `HEADING_3`; mengaktifkan `keepWithNext` + `keepLinesTogether` pada 98 judul/tabel/gambar agar tidak ada judul menggantung (seperti `1.3.2`); menambahkan keterangan `(Sumber: ...)` pada **Gambar 1.4–1.9** (1.3 Dasar Teori); menambahkan huruf urut `A.`, `B.`, `C.`, dst. pada seluruh 42 paragraf *bold-lead* di Bab 2 (`2.2.3`, `2.2.4`, `2.2.6`, `2.2.17–2.2.20`); serta membersihkan sisa rujukan lama `bagian Q/S/C` → `Subbab 2.2.17/2.2.19/2.2.3`. Audit akhir: `0` font non-Times New Roman, `34/34` header tabel berulang, `25/25` gambar terverifikasi urut.
 - **Revisi Laporan Akhir Google Docs & Diagram Bab 1 sesuai masukan dosen (Antigravity, ±09.52)**:
   - Mengaktifkan *repeat header row* (`pinTableHeaderRows: 1`) pada **Tabel 1.1 Hasil *reverse engineering*** dan seluruh 34 tabel data (`T02`–`T35`) di Google Docs agar header otomatis muncul ulang di halaman lanjutan.
   - Merevisi **Gambar 1.1 Diagram Blok Kendali** (`docs/diagram-drawio/buat_diagram.py`, `.drawio`, & PNG 2043×952 px): menghapus blok `2× Encoder Motor` dan jalur umpan baliknya dari loop kendali PD sehingga murni *single-loop PD* dengan umpan balik 12 sensor garis.
