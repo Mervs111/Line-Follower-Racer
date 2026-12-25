@@ -1,15 +1,15 @@
 # Logbook mingguan perseorangan: pekan 13
 
-Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian, dan paraf diisi sendiri dan oleh pembimbing lapangan. `[[...]]` = data yang belum ada.
+Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian, dan paraf diisi sendiri dan oleh pembimbing lapangan.
 
 | | |
 |---|---|
 | Nama dan NRP | Mararevi Subagyo (2040241036) |
-| Kelompok dan jalur | P01-5 / |
+| Kelompok dan jalur | P01-5 / Mobile Robot (Track 2) |
 | Pekan ke | 13 (23/11–29/11/2026) |
 | Peran pekan ini | Project Manager; Firmware & kendali; Elektronik & PCB |
 
-**Jam dan capaian praktik** (menit dari 1020, capaian, paraf): menit 1020 dari 1020 (100%), capaian dan paraf diisi sendiri dan pembimbing.
+**Jam dan capaian praktik** (menit dari 1020, capaian, paraf): menit 1020 dari 1020 (100%), capaian: Cetak uji velg/sasis 3D, firmware M0–M7, 29 blok Mind+, dan simulasi Wokwi; paraf diisi pembimbing lapangan.
 
 ## Apa yang saya kerjakan pekan ini
 
@@ -35,5 +35,5 @@ Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian
 
 ## Bukti dokumentasi gambar
 
-- Proyek Wokwi, [[foto hasil cetak velg]], model cetak X1, repositori firmware.
+- Proyek Wokwi, hasil cetak uji velg dan sasis 3D, model cetak X1, repositori firmware.
 - Gambar di Google Doc: [sasis sebelum/sesudah](gambar/2026-11-25-sasis-kantong-tht.png), [library firmware](gambar/2026-11-28-library-firmware.png), [panduan blok](gambar/2026-11-28-panduan-blok.png).

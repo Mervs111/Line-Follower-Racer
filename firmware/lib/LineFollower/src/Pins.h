@@ -1,5 +1,5 @@
 // Pins.h — satu-satunya sumber kebenaran pin map robot LFM X1 (ESP32 DevKit 30 pin).
-// Sumber: tabel pin CLAUDE.md / docs/skematik-v1.md / skematik PCB utama rev B (hardware/tools/gen_sch_utama.py).
+// Sumber: tabel pin ESP32 LFM X1 / docs/skematik-v1.md / skematik PCB utama rev B (hardware/tools/gen_sch_utama.py).
 // Jangan tulis nomor GPIO di file lain; selalu pakai konstanta di sini.
 #pragma once
 

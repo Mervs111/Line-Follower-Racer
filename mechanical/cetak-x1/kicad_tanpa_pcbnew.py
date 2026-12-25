@@ -1,4 +1,4 @@
-"""Menjalankan gen_cetak_x1.py TANPA KiCad (Linux / sesi cloud, 11/12/2026).
+"""Menjalankan gen_cetak_x1.py TANPA KiCad (mode tanpa GUI KiCad, 11/12/2026).
 
 gen_cetak_x1.py membaca footprint ketiga PCB X1 lewat python KiCad 10 (pcbnew, C:\\Program Files\\KiCad\\10.0). Skrip ini
 mengganti panggilan itu dengan pembaca .kicad_pcb (s-expression) sederhana yang menghasilkan data yang sama: posisi

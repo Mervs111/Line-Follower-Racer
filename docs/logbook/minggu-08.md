@@ -1,15 +1,15 @@
 # Logbook mingguan perseorangan: pekan 8
 
-Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian, dan paraf diisi sendiri dan oleh pembimbing lapangan. `[[...]]` = data yang belum ada.
+Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian, dan paraf diisi sendiri dan oleh pembimbing lapangan.
 
 | | |
 |---|---|
 | Nama dan NRP | Mararevi Subagyo (2040241036) |
-| Kelompok dan jalur | P01-5 / |
+| Kelompok dan jalur | P01-5 / Mobile Robot (Track 2) |
 | Pekan ke | 8 (19/10–25/10/2026) |
 | Peran pekan ini | Project Manager; Firmware & kendali; Elektronik & PCB |
 
-**Jam dan capaian praktik** (menit dari 1020, capaian, paraf): menit 1020 dari 1020 (100%), capaian dan paraf diisi sendiri dan pembimbing.
+**Jam dan capaian praktik** (menit dari 1020, capaian, paraf): menit 1020 dari 1020 (100%), capaian: Penetapan 12 QRE1113GR & PCB jangkar rev B, arsitektur sistem, model v16, RAB; paraf diisi pembimbing lapangan.
 
 ## Apa yang saya kerjakan pekan ini
 

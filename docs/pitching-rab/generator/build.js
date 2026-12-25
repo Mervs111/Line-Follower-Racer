@@ -2,7 +2,7 @@
 // Latar diambil dari PDF template (teks, foto stok, titik, kartu dihapus); semua isi = objek PowerPoint asli.
 const path = require("path");
 const pptxgen = require("pptxgenjs");
-const { applyTheme } = require("/root/.claude/skills/synced/c4223730-1661-4c29-8e8c-80c31e264ba0_dc5c5629-cdad-4011-b4ec-4ad2655fbd8e/pptx/scripts/apply_theme.js");
+const { applyTheme } = require("/root/.lokal/skills/synced/c4223730-1661-4c29-8e8c-80c31e264ba0_dc5c5629-cdad-4011-b4ec-4ad2655fbd8e/pptx/scripts/apply_theme.js");
 
 const IMG = (f) => path.join(__dirname, "img", f);
 const OUT = process.argv[2] || path.join(__dirname, "LFM_Pitching_RAB_P01-5.pptx");

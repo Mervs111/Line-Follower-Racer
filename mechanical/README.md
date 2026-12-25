@@ -3,7 +3,7 @@
 ## Konsep v19 (02/12/2026): holder 2× 18650 menggantikan pack 14500
 
 Permintaan user (komentar artifact): "aku jadinya pake baterai 18650 dengan holder". Artifact yang sama dengan v18
-(sudah diperbarui ke v19): https://claude.ai/artifact/Q4KdmPtV6vY7v5J78FXZrm
+(sudah diperbarui ke v19): (viewer lokal di repositori)
 (`konsep-v19/gen_konsep.py` membaca `../konsep-v18/konsep-v18-model.json` + konstanta/fungsi sasis dari
 `../cetak-x1/gen_cetak_x1.py` → `konsep-v19-model.json`; `konsep-v19.html` = halaman v18 dengan teks v19; cara melihat
 lokal sama dengan v18). Urutan jalan: konsep v19 dulu, lalu cetak X1.
@@ -36,12 +36,12 @@ lokal sama dengan v18). Urutan jalan: konsep v19 dulu, lalu cetak X1.
 
 Sasis, tutup klem motor, rangka interface, velg (12/12: untuk ban silikon Ø36, 13/12 lebar 19; ban TPU tidak dicetak lagi), skid
 sensor, dan potongan uji untuk Bambu Lab A1, semua di
-`cetak-x1/stl/` (posisi cetak, tanpa support). Viewer + petunjuk: https://claude.ai/artifact/PNojYiuq8fW5ogUY8qWuLw.
+`cetak-x1/stl/` (posisi cetak, tanpa support). Viewer + petunjuk: (viewer lokal di repositori).
 Penjelasan, setelan, baut, dan hasil cek di `cetak-x1/README.md`.
 
 ## Konsep v18 (14/11/2026): susunan A "ransel" dipilih user, semua PCB punya pengikat
 
-Model 3D yang bisa diputar + gambar urai (tombol **Urai**): https://claude.ai/artifact/Q4KdmPtV6vY7v5J78FXZrm
+Model 3D yang bisa diputar + gambar urai (tombol **Urai**): (viewer lokal di repositori)
 (`konsep-v18/gen_konsep.py` → `konsep-v18.html` + `konsep-v18-model.json` + `interface-rev-b.png`, jalankan dengan `py`;
 untuk melihat lokal, bungkus HTML-nya dengan `<html><body>` dan sajikan foldernya lewat `py -m http.server` karena
 halaman mengambil JSON dengan `fetch`). Model dirakit dari mesh v16 (`viewer/model.json`) + bentuk buatan skrip, tanpa
@@ -69,7 +69,7 @@ CadQuery; belum ada STEP/STL.
 ## Rakitan PCB LFM (24/10/2026): v16 dengan PCB asli dari KiCad
 
 PCB sensor rev B dan PCB utama hasil layout diekspor langsung dari KiCad lalu digabung dengan bagian mekanik v16.
-Viewer dengan garis ukuran dan alat ukur: https://claude.ai/artifact/7JpKSCkUepxGQdxK5ZhVpv. Penjelasan, ukuran, dan
+Viewer dengan garis ukuran dan alat ukur: (viewer lokal di repositori). Penjelasan, ukuran, dan
 cara membuat ulang di `rakitan-pcb/README.md`. `viewer/model.json` = data viewer v16 (dibaca `viewer/v16.html` dan
 skrip rakitan).
 
@@ -80,7 +80,7 @@ posisi komponen PCB sensor **dibaca langsung dari file `.kicad_pcb`**, jadi kala
 ulang skripnya. Roda Ø34, dudukan baterai, dan sayap belakang sama dengan v15. Outline PCB utama diganti ke bentuk
 **"mobil F1"** (22/10, pilihan user): sidepod lebar, pinggang lengkung di antara roda, hidung panjang (100 × 127 mm).
 
-- Model 3D yang bisa diputar: https://claude.ai/artifact/C6BMXLgUPLJN5Aubm8uyx3
+- Model 3D yang bisa diputar: (viewer lokal di repositori)
 - Render: `render/ltm-v16-{iso,atas,bawah,depan,samping,belakang}.png`
 - Sumber: `cadquery/ltm_v16.py` (`python ltm_v16.py <folder>`, `CHECK=1` untuk cek tabrakan: hasil terakhir 107
   bagian, 0 tabrakan). Viewer lokal: `viewer/v16.html` + `model.json` hasil skrip.
@@ -112,7 +112,7 @@ Posisi 12 sensor (dari KiCad; titik 0,0 = tengah tepi depan PCB sensor, Y ke bel
 ## v15 (20/10/2026, digantikan v16): PCB sensor gaya JSumo XLINE
 
 PCB sensor pita 13 mm (tengah lurus + sayap 30°), 12 QRE1113GR jarak 9 mm, IC mux di badan tengah, skid di tab dan
-ujung sayap, kabel pita IDC. Model: https://claude.ai/artifact/AKgsuWNwB9LYzNtRYeSRqo. File tetap di `v15/`,
+ujung sayap, kabel pita IDC. Model: (viewer lokal di repositori). File tetap di `v15/`,
 `cadquery/ltm_v15.py`, `viewer/v15.html`, `render/ltm-v15-*.png`.
 
 ## Versi lama

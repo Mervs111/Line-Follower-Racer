@@ -5,7 +5,6 @@ program **bukan tiruan JavaScript**: library robot asli (`firmware/lib/LineFollo
 ESP32) dikompilasi ke WebAssembly, hanya lapisan hardware-nya yang diganti fisika simulasi. Program yang sama
 lalu dikirim ke robot dan dijalankan interpreter yang sama (`LfProgram`).
 
-- Versi online (artifact, privat): https://claude.ai/artifact/ByWTfeFgAx591Pyo72D8sY
 - Berkas siap buka: `simulator.html` (satu berkas ±860 KB, tanpa internet kecuali font)
 - Rencana dan tahapan: `docs/rencana-simulator-web.md`; data yang harus diambil dari robot: `docs/checklist-uji-data.md`
 
@@ -20,8 +19,7 @@ lalu dikirim ke robot dan dijalankan interpreter yang sama (`LfProgram`).
 6. Tab **Kirim ke robot**:
    - Cara A (selalu bisa): Salin teks → laptop ke Wi-Fi `LFM-X1` → http://192.168.4.1 → panel **Program blok** →
      tempel → Simpan ke robot → Jalankan program.
-   - Cara B: buka `simulator.html` dari laptop (bukan dari claude.ai: browser memblokir halaman https memanggil
-     http robot), sambung ke `LFM-X1`, tombol **Kirim ke robot** lalu **Jalankan di robot**.
+   - Cara B: buka `simulator.html` dari laptop (buka langsung secara lokal di browser), sambung ke `LFM-X1`, tombol **Kirim ke robot** lalu **Jalankan di robot**.
 
 Lintasan bawaan: oval (latihan PID), kotak (belok 90°), grid 4×4 (sama dengan uji CoppeliaSim 26/10), arena IARC XII
 (ukuran dari gambar guidebook, **perkiraan**), dan **lintasan uji lakban** (lurus 1650 mm + simpang T 800 mm) yang

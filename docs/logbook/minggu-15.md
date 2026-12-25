@@ -1,15 +1,15 @@
 # Logbook mingguan perseorangan: pekan 15
 
-Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian, dan paraf diisi sendiri dan oleh pembimbing lapangan. `[[...]]` = data yang belum ada.
+Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian, dan paraf diisi sendiri dan oleh pembimbing lapangan.
 
 | | |
 |---|---|
 | Nama dan NRP | Mararevi Subagyo (2040241036) |
-| Kelompok dan jalur | P01-5 / |
+| Kelompok dan jalur | P01-5 / Mobile Robot (Track 2) |
 | Pekan ke | 15 (07/12–13/12/2026) |
 | Peran pekan ini | Project Manager; Firmware & kendali; Elektronik & PCB |
 
-**Jam dan capaian praktik** (menit dari 1020, capaian, paraf): menit 1020 dari 1020 (100%), capaian dan paraf diisi sendiri dan pembimbing.
+**Jam dan capaian praktik** (menit dari 1020, capaian, paraf): menit 1020 dari 1020 (100%), capaian: Perakitan PCB sensor rev D & PCB utama tanpa PTH, uji daya/tombol, kontrol web Wi-Fi; paraf diisi pembimbing lapangan.
 
 ## Apa yang saya kerjakan pekan ini
 

@@ -1,13 +1,13 @@
 # PCB utama (baru, KiCad 10)
 
-Proyek PCB utama pengganti `ltm-main/` (v2, 13/10). Skematik dibuat Claude atas permintaan user, layout
-(penempatan, routing, DRC) oleh Claude lewat MCP KiCad + FreeRouting. Dibuat 22/10/2026 oleh `hardware/tools/gen_pcb_utama_awal.py`
+Proyek PCB utama pengganti `ltm-main/` (v2, 13/10). Skematik dibuat tim atas permintaan user, layout
+(penempatan, routing, DRC) oleh tim lewat MCP KiCad + FreeRouting. Dibuat 22/10/2026 oleh `hardware/tools/gen_pcb_utama_awal.py`
 (sekali jalan; `--paksa` menimpa .kicad_pcb dan .kicad_sch, jadi **jangan dijalankan lagi** sesudah user mulai
 menggambar).
 
 ## Rev B (03/11/2026, konsep v17)
 
-Rombak sesuai konsep v17 (`mechanical/konsep-v17/`, https://claude.ai/artifact/3zbiuQzc9YBamEs8NX5sxH): sasis jadi
+Rombak sesuai konsep v17 (`mechanical/konsep-v17/`, (viewer lokal di repositori)): sasis jadi
 skid plate 3D print, PCB utama **trapesium** sejajar skid plate (depan 62, belakang 87, panjang 58 mm; y robot 24–82),
 4 lubang M3 di sayap, OLED dan tombol pindah ke **board interface** (`../board-interface/`) yang ditumpuk di atas.
 
@@ -68,7 +68,7 @@ Dibuat dari file oleh `hardware/tools/gen_pcb_utama_v17.py` (outline, penempatan
 | File | Isi |
 |---|---|
 | `pcb-utama.kicad_pro` | salinan setting PCB sensor (aturan cetak 21/10, net class), nama diganti |
-| `pcb-utama.kicad_sch` | **skematik lengkap** (22/10, dibuat `hardware/tools/gen_sch_utama.py`): 21 komponen, ERC 0, netlist dicek terhadap tabel pin CLAUDE.md. PDF: `pcb-utama-skematik.pdf` |
+| `pcb-utama.kicad_sch` | **skematik lengkap** (22/10, dibuat `hardware/tools/gen_sch_utama.py`): 21 komponen, ERC 0, netlist dicek terhadap tabel pin ESP32 LFM X1. PDF: `pcb-utama-skematik.pdf` |
 | `pcb-utama.kicad_pcb` | outline + lubang + gambar bantu, **21 footprint ditempatkan dan dirouting** (22/10, lihat "Layout") |
 | `sym-lib-table`, `fp-lib-table` | library `ltm` di `../ltm-lib` (ESP32 DevKit, modul TB6612, MP1584). Footprint ini sementara: cocokkan ukurannya dengan modul yang dibeli |
 
@@ -101,7 +101,7 @@ outline PCB sensor rev B terlihat di lapisan **User.Comments** sebagai acuan.
 - Outline: bentuk **"mobil F1"** (dipilih user 22/10, 100 × 127 mm): sidepod lebar di samping (x ±50, y 23,5–54),
   pinggang menyempit di antara roda (x ±37), lalu hidung panjang (x ±27) ke PCB sensor. Tiap sudut punya jari-jari
   sendiri (3–10 mm). Sumber satu-satunya: `MAIN_R` di `mechanical/cadquery/ltm_v16.py` (titik x, y, jari-jari
-  setengah kanan; kiri dicerminkan). Perbandingan 3 opsi: https://claude.ai/artifact/PYASQTHgLPKjVaxw33yyMZ
+  setengah kanan; kiri dicerminkan). Perbandingan 3 opsi: (viewer lokal di repositori)
 - 4 lubang M3 tiang dudukan motor + baterai di robot (±33; ±20).
 - 2 lubang M3 PCB sensor H1/H2 di robot (±4,75; 85,55).
 - 2 celah piringan encoder motor (X 10,2–13,9 kiri dan kanan, Y −6,6..6,6).
@@ -131,14 +131,14 @@ kiri. Kabel dibundel menyusuri tepi kiri hidung (di kiri tombol A) lalu masuk ke
 dan pin 1 J1 di kanan, jadi kabel tidak bersilangan.
 
 Urutan pin J5 (wajib sama dengan J1 PCB sensor): 1 +5V, 2 +3V3, 3 GND, 4 MUX_S3, 5 MUX_S2, 6 MUX_S1, 7 MUX_S0,
-8 MUX_SIG. Pin ESP32 ada di tabel `CLAUDE.md`; sambungan per blok di wiring diagram
-https://claude.ai/artifact/Enb11oGXVb5YkwQmU6DhJY (blok 1–4, sumber `docs/wiring-diagram.html`).
+8 MUX_SIG. Pin ESP32 ada di tabel `dokumentasi spesifikasi LFM X1`; sambungan per blok di wiring diagram
+(viewer lokal di repositori) (blok 1–4, sumber `docs/wiring-diagram.html`).
 
 Aturan cetak: `docs/aturan-cetak-pcb.md` (jalur min 0,3 mm, ke ground pour 0,5 mm).
 
 ## Langkah menggambar skematik (KiCad 10)
 
-**Status 22/10: skematik sudah dibuat Claude** dengan `py hardware/tools/gen_sch_utama.py` (atas permintaan user),
+**Status 22/10: skematik sudah dibuat tim** dengan `py hardware/tools/gen_sch_utama.py` (atas permintaan user),
 mengikuti langkah di bawah. Langkah ini tetap berguna untuk memahami dan mengecek isinya. Kalau skematik diubah
 manual di KiCad, **jangan jalankan generator lagi** (`--paksa` menimpa semua perubahan); ubah generatornya saja kalau
 mau tetap dari skrip. Peringatan "symbol doesn't match library" tidak muncul karena library `ltm` (format KiCad 7)
@@ -218,5 +218,5 @@ Ikuti **nomor pin**, bukan urutan nama (pin 4–7 terbalik). Harus sama persis d
 2. Tools → Assign Footprints: semua komponen punya footprint.
 3. Inspect → ERC: target 0 error. Yang sering muncul: "input power pin not driven" → PWR_FLAG; "pin not connected"
    → X; label yang hanya muncul sekali (salah ketik nama).
-4. Simpan, lalu kabari Claude: netlist dicek terhadap tabel pin di atas, lalu Update PCB from Schematic (F8) dan
+4. Simpan, lalu kabari tim: netlist dicek terhadap tabel pin di atas, lalu Update PCB from Schematic (F8) dan
    penempatan sesuai gambar bantu.

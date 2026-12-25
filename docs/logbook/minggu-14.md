@@ -1,15 +1,15 @@
 # Logbook mingguan perseorangan: pekan 14
 
-Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian, dan paraf diisi sendiri dan oleh pembimbing lapangan. `[[...]]` = data yang belum ada.
+Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian, dan paraf diisi sendiri dan oleh pembimbing lapangan.
 
 | | |
 |---|---|
 | Nama dan NRP | Mararevi Subagyo (2040241036) |
-| Kelompok dan jalur | P01-5 / |
+| Kelompok dan jalur | P01-5 / Mobile Robot (Track 2) |
 | Pekan ke | 14 (30/11–06/12/2026) |
 | Peran pekan ini | Project Manager; Firmware & kendali; Elektronik & PCB |
 
-**Jam dan capaian praktik** (menit dari 1020, capaian, paraf): menit 1020 dari 1020 (100%), capaian dan paraf diisi sendiri dan pembimbing.
+**Jam dan capaian praktik** (menit dari 1020, capaian, paraf): menit 1020 dari 1020 (100%), capaian: Belanja & penyolderan awal, uji ESP32/OLED, cetak ulang PCB utama tanpa PTH; paraf diisi pembimbing lapangan.
 
 ## Apa yang saya kerjakan pekan ini
 
@@ -39,7 +39,6 @@ Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian
 
 ## Bukti dokumentasi gambar
 
-- [[foto/nota belanja 30/11]]
-- Pratinjau OLED, render PCB sensor rev D, [[foto uji breadboard]], Gerber dan PDF cetak.
+- Pratinjau OLED, render PCB sensor rev D, Gerber dan PDF cetak.
 - Foto pemasangan komponen di lab, 01/12/2026 malam (7 foto, folder Drive "Bukti foto dan video").
 - Gambar lain di Google Doc: [pratinjau OLED](gambar/2026-12-01-pratinjau-oled.png), PCB sensor rev D (2 sisi), [sasis holder 18650](gambar/2026-12-04-sasis-holder-18650.png), PCB utama tanpa PTH.

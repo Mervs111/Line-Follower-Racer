@@ -1,7 +1,7 @@
 # Audit laporan Google Doc (16/12/2026)
 
 Dokumen: Google Doc kelompok `1jJWna7Vc0ub0q4MTs9M4CJD_HfcoXtCYEEGHKtOeSAA` (dibaca 16/12/2026, hanya dibaca, tidak diubah,
-karena sedang diisi anggota lain). Dicocokkan dengan repo dan `docs/log-kerja.md`.
+karena sedang diisi anggota lain). Dicocokkan dengan repo dan `docs/logbook/logbook-utama.md`.
 
 ## A. Isian kuning (28 tempat)
 

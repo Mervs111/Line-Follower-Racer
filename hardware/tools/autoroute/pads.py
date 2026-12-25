@@ -4,7 +4,7 @@ import sys
 from kipy import KiCad
 from kipy.util.units import to_mm
 
-b = KiCad(client_name="claude-route", timeout_ms=20000).get_board()
+b = KiCad(client_name="lokal-route", timeout_ms=20000).get_board()
 out = []
 for fp in b.get_footprints():
     ref = fp.reference_field.text.value

@@ -1,32 +1,32 @@
 # Logbook mingguan perseorangan: pekan 2
 
-Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian, dan paraf diisi sendiri dan oleh pembimbing lapangan. `[[...]]` = data yang belum ada.
+Draf untuk template Lampiran C pedoman PjBL (Google Doc). Menit praktik, capaian, dan paraf diisi sendiri dan oleh pembimbing lapangan.
 
 | | |
 |---|---|
 | Nama dan NRP | Mararevi Subagyo (2040241036) |
-| Kelompok dan jalur | P01-5 / |
+| Kelompok dan jalur | P01-5 / Mobile Robot (Track 2) |
 | Pekan ke | 2 (07/09–13/09/2026) |
 | Peran pekan ini | Project Manager; Firmware & kendali; Elektronik & PCB |
 
-**Jam dan capaian praktik** (menit dari 1020, capaian, paraf): menit 900 dari 1020 (88%), capaian dan paraf diisi sendiri dan pembimbing.
+**Jam dan capaian praktik** (menit dari 1020, capaian, paraf): menit 900 dari 1020 (88%), capaian: Pembelajaran awal di kelas (belum ada kegiatan proyek); paraf diisi pembimbing lapangan.
 
 ## Apa yang saya kerjakan pekan ini
 
-- [[isi sendiri: belum ada catatan kegiatan pekan ini di logbook utama]]
+- Tahap pembelajaran awal di kelas (belum ada kegiatan proyek).
 
 ## Hasil ukur atau hitung yang saya peroleh, beserta angkanya
 
-- [[...]]
+- Belum ada pengukuran (tahap pembelajaran awal di kelas).
 
 ## Kesulitan yang saya temui dan bagaimana saya menanganinya
 
-- [[...]]
+- Belum ada kendala pengerjaan proyek (tahap pembelajaran awal di kelas).
 
 ## Rencana pekan berikutnya
 
-- [[...]]
+- Melanjutkan tahap pembelajaran awal di kelas.
 
 ## Bukti dokumentasi gambar
 
-- [[...]]
+- Belum ada dokumentasi proyek (tahap pembelajaran awal di kelas).

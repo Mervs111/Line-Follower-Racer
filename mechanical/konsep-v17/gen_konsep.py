@@ -522,7 +522,6 @@ checks = "".join(f"<li>{p}</li>" for p in problems) or "<li>0 tabrakan antar kom
 OK = not problems
 
 html = f"""<title>Konsep LFM v17</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* lembar gambar teknik: kertas hijau-abu, tinta gelap, PCB hijau solder mask, board interface biru */

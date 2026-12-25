@@ -1,4 +1,4 @@
-# Brief untuk Claude Code: Simulator Web Robot Line Follower
+# Brief untuk tim Code: Simulator Web Robot Line Follower
 
 > Referensi: video TikTok **"IDLINEBOT SIMULATOR"** oleh @idrsldev (idrislaode), durasi ±80 detik, diunggah ±12 Des 2026.
 > Link: https://www.tiktok.com/@idrsldev/video/7718009044950289672
@@ -118,7 +118,7 @@ Satu **memori** berisi banyak **plan** (langkah). Satu plan berisi parameter ber
 
 ---
 
-## 6. Tugas untuk Claude Code
+## 6. Tugas untuk tim Code
 
 1. **Baca repo dulu.** Cek apa yang sudah ada (firmware ESP32, editor blok, struktur data program). Simulator harus memakai format program/path plan yang sama dengan firmware.
 2. **Usulkan arsitektur dan rencana bertahap sebelum menulis kode.** Tanyakan hal yang belum jelas, misalnya jumlah sensor robotku, dimensi, dan format data yang ada.

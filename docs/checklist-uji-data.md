@@ -1,7 +1,7 @@
 # Checklist pengambilan data + pengujian LFM X1 (14/12/2026)
 
 Versi isian (spreadsheet, kolom hasil, status, rumus robot vs simulator):
-https://claude.ai/artifact/Buf3U2BRVZcPco8Ak12ip6 (privat sampai dibagikan dari menu Share). Berkas ini salinan
+(viewer lokal di repositori) (privat sampai dibagikan dari menu Share). Berkas ini salinan
 teksnya untuk repo; hasil ukur diisi di spreadsheet, lalu angka yang sudah pasti dipindah ke `RobotConfig.h` /
 NVS robot / tab Model robot simulator.
 

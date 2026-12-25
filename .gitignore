@@ -24,3 +24,13 @@ firmware/src/idf_component.yml*
 # hasil build extension Mind+ (mindplus-ext/build.js)
 mindplus-ext/build/
 simulasi/wokwi-firmware/unggah/
+
+# Paket staging upload lokal & arsip distribusi (diunggah terpisah ke Google Drive)
+docs/Dokumen_Manufaktur_LFM_Kelompok_5/
+docs/SIAP_UPLOAD_FORM/
+docs/DFM_DFA_LFM_X1_P01-5/
+docs/DFM_DFA_LFM_X1_P01-5.zip
+docs/Poster_PjBL_LFM_X1_P01-5.*
+kirim/
+firmware/sebelum-merge/
+firmware/uji-oled/.pio/

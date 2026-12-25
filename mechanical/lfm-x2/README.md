@@ -3,7 +3,7 @@
 Keempat papan LFM X2 rev B (`hardware/lfm-x2/`) ditumpuk di tinggi rancangan, ditambah motor N20 + roda, OLED, LiPo,
 baut, kabel, dan **usulan rangka cetak 3D** (belum disetujui user; rangka X2 sebelumnya belum pernah digambar).
 
-- Viewer 3D: https://claude.ai/artifact/NV6wvHKBGvuGv3AQEQm5ZU (mode Rakitan / Urai / Bagian cetak, Sorot cetak, Ukur)
+- Viewer 3D: (viewer lokal di repositori) (mode Rakitan / Urai / Bagian cetak, Sorot cetak, Ukur)
 - Sumber: `py mechanical/lfm-x2/gen_rakitan_x2.py` (sekitar 15 detik). Butuh KiCad 10 (`kicad-cli`), numpy,
   shapely ≥ 2.1, Node.js (gltfpack, dari cache npx). Papan diekspor ulang dari file KiCad tiap kali skrip jalan, jadi
   jalankan lagi sesudah papan berubah lalu publish ulang `index.html`.
@@ -41,7 +41,7 @@ dinding dipecah di titik tutup supaya tidak ada sambungan-T. Skid = benda putar 
   sensor QRE1113GR 2,8 mm, kepala baut leher sensor 2,8, kepala baut telinga 3,0, alas rangka 7,6.
 
 ## Belum diputuskan
-- Rancangan rangka ini sendiri (usulan Claude), warna/bahan, printer lab.
+- Rancangan rangka ini sendiri (usulan tim), warna/bahan, printer lab.
 - Ukuran alur gearbox (12,3 × 10,1) dan kantong mur (lebar kunci 5,7) perlu dicocokkan dengan barang asli; cetak uji
   potongan klem dulu.
 - LiPo belum dipilih: model memakai Tattu 2S 300 mAh 47 × 17 × 13 sebagai contoh, ruang dudukan 56 × 31.

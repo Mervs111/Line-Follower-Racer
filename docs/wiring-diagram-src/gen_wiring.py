@@ -590,8 +590,6 @@ def page():
               ('i2c', 'I2C (SDA, SCL)'), ('mot', 'kabel motor'), ('led', 'jalur LED sensor')]
     leg = ''.join(f'<li><span class="sw s-{c}"></span>{esc(t)}</li>' for c, t in legend)
     return f'''<title>Wiring Line Tracer Micro</title>
-<meta name="claude:search" content="Panduan wiring perakitan robot line follower LFM X1: baterai 2S dengan BMS dan charger, PCB utama ESP32, driver TB6612, board interface OLED dan 5 tombol, buzzer, kabel ke PCB sensor 12 QRE1113 dengan mux. Tiap blok punya gambar kabel bernomor pin, catatan, daftar cek multimeter, dan centang sudah dirakit. Mirip lembar wiring diagram bengkel atau skematik perakitan.">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&family=JetBrains+Mono:wght@500&display=swap">

@@ -285,7 +285,7 @@ Safety factor 2: τ_design = 13,5 × 2 = **27 N·mm per roda**
 **Target motor: torsi output ≥ 27 N·mm per roda** (≈ 0,28 kg·cm; 1 kg·cm = 98,1 N·mm — penjual
 motor biasanya menulis torsi dalam kg·cm). Bandingkan dengan torsi rated (bukan stall) di datasheet.
 
-### Catatan pemeriksaan (Claude)
+### Catatan pemeriksaan (tim)
 
 - Hitungan aritmetika di atas sudah dicek dan benar.
 - Faktor keamanan 2 sudah ditambahkan di bagian 4 (hambatan gulir & efisiensi gearbox dicakup lewat margin ini).

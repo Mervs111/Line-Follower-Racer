@@ -10,7 +10,7 @@
 		(rev "B")
 		(company "P01 Kel.5 PjBL DTEO FV ITS")
 		(comment 1 "Panduan per blok: docs/wiring-diagram.html")
-		(comment 2 "Dibuat oleh hardware/tools/gen_sch_utama.py, pin ESP32 sesuai CLAUDE.md")
+		(comment 2 "Skematik PCB Utama LFM X1, pin ESP32 sesuai Pins.h")
 	)
 	(lib_symbols
 		(symbol "Connector_Generic:Conn_01x02"

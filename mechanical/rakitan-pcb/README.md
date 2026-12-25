@@ -4,14 +4,14 @@ PCB sensor rev B (`hardware/sensor-garis/`) dan PCB utama hasil layout (`hardwar
 pasangnya, ditambah bagian mekanik model v16 (roda, motor, baterai, modul, kabel, sayap), untuk melihat bentuk dan
 ukuran robot dengan PCB yang sebenarnya.
 
-- Viewer 3D dengan garis ukuran dan alat ukur: https://claude.ai/artifact/7JpKSCkUepxGQdxK5ZhVpv
+- Viewer 3D dengan garis ukuran dan alat ukur: (viewer lokal di repositori)
 - Sumber: `gen_rakitan.py` (`py gen_rakitan.py`, sekitar 30 detik). Butuh KiCad 10 (`kicad-cli`), numpy, dan
   Node.js (`npx gltfpack@1.2.0` untuk kompresi).
 
 | File | Isi |
 |---|---|
 | `LFM_rakitan.glb` | rakitan lengkap (mm, terkuantisasi). Bisa dibuka di Blender atau penampil glTF lain |
-| `LFM_rakitan_web.json` | GLB yang sama dengan kompresi meshopt, di-base64 (artifact claude.ai tidak menyajikan file .glb). Dibaca `index.html` |
+| `LFM_rakitan_web.json` | GLB yang sama dengan kompresi meshopt, di-base64 (artifact browser lokal tidak menyajikan file .glb). Dibaca `index.html` |
 | `index.html` | viewer: tampak Iso/Atas/Samping/Depan/Bawah, garis ukuran per tampak, tombol Ukur (klik dua titik), tabel ukuran |
 | `LFM_rakitan_pcb.step` | STEP kedua PCB + komponen (3,6 MB) untuk Fusion 360 / FreeCAD / SolidWorks. Dibuat `gen_rakitan_step.py` |
 | `LFM_rakitan_pcb_tembaga.step` | sama, + jalur, pour, pad, silkscreen, mask (21 MB, tidak masuk git): `py gen_rakitan_step.py --tembaga` |

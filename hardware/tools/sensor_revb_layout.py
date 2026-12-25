@@ -213,7 +213,7 @@ def vec(p):
 
 
 def get_board():
-    return KiCad(client_name="claude-revb", timeout_ms=30000).get_board()
+    return KiCad(client_name="lokal-revb", timeout_ms=30000).get_board()
 
 
 def place(b):
@@ -225,7 +225,7 @@ def place(b):
         fp.orientation = Angle.from_degrees(a)
     c = b.begin_commit()
     b.update_items(fps)
-    b.push_commit(c, "Claude: rev B penempatan")
+    b.push_commit(c, "tim: rev B penempatan")
     print("dipindah", len(fps))
 
 
@@ -249,7 +249,7 @@ def rip(b):
     items = list(b.get_tracks()) + list(b.get_vias())
     c = b.begin_commit()
     b.remove_items(items)
-    b.push_commit(c, "Claude: bongkar jalur rev A")
+    b.push_commit(c, "tim: bongkar jalur rev A")
     print("dihapus", len(items))
 
 
@@ -277,7 +277,7 @@ def route(b):
         items.append(v)
     c = b.begin_commit()
     b.create_items(items)
-    b.push_commit(c, "Claude: routing rev B")
+    b.push_commit(c, "tim: routing rev B")
     b.refill_zones()
     print("dibuat", len(items), "item")
 
@@ -322,7 +322,7 @@ def silk(b):
         t.attributes.angle = float(a)
     c = b.begin_commit()
     b.update_items(fps)
-    b.push_commit(c, "Claude: teks referensi rev B")
+    b.push_commit(c, "tim: teks referensi rev B")
     print("teks", len(fps))
 
 

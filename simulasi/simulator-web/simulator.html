@@ -1,6 +1,4 @@
 <title>Simulator LFM X1</title>
-<meta name="claude:search" content="Simulator robot line follower di browser: susun program dengan blok (Blockly), tekan Jalankan, dan robot dua roda dengan 12 sensor mengikuti garis hitam di arena yang digambar dari atas. Ada lintasan oval, kotak, grid, dan arena lomba bentuk tangga, papan waktu, bar sensor, teks program, dan pengaturan model motor. Mirip simulator robot pendidikan berbasis blok seperti Scratch.">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
@@ -160,7 +158,7 @@ code{font:14px ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--p
 <ol class="steps">
 <li>Nyalakan robot, sambungkan laptop ke Wi-Fi <b>LFM-X1</b>.</li>
 <li>Cara A: tab Teks program → <b>Salin teks</b>, buka <code>http://192.168.4.1</code>, tempel di panel <b>Program blok</b>, klik <b>Simpan ke robot</b> lalu <b>Jalankan program</b>.</li>
-<li>Cara B (langsung dari sini): buka berkas <code>simulasi/simulator-web/simulator.html</code> dari laptop (bukan dari claude.ai), lalu pakai tombol di bawah.</li>
+<li>Cara B (langsung dari sini): buka berkas <code>simulasi/simulator-web/simulator.html</code> dari laptop (buka langsung secara lokal di browser), lalu pakai tombol di bawah.</li>
 <li>Sebelum menjalankan: robot di garis start, sensor sudah dikalibrasi (<code>cal 3000 putar</code>).</li>
 </ol>
 <div class="tools" style="margin-top:14px"><input id="ip" value="192.168.4.1" aria-label="Alamat robot" style="width:11em">
@@ -3783,7 +3781,7 @@ function showFixed() {
 // ---------------------------------------------------------------- kirim ke robot (hanya dari berkas lokal)
 const online = location.protocol === 'http:' || location.protocol === 'file:';
 if (!online) for (const id of ['rSend', 'rRun', 'rStop']) $(id).disabled = true;
-$('rMsg').textContent = online ? '' : 'Dari claude.ai (https) browser memblokir alamat http robot: pakai Cara A, atau buka simulator.html dari laptop.';
+$('rMsg').textContent = online ? '' : 'Jika dibuka lewat HTTPS, browser memblokir alamat HTTP robot: gunakan Cara A, atau buka simulator.html langsung dari komputer.';
 async function rGet(p, t = 2000) {
   const c = new AbortController(), h = setTimeout(() => c.abort(), t);
   try { const r = await fetch('http://' + $('ip').value.trim() + p, { signal: c.signal, cache: 'no-store' }); return await r.json(); }
@@ -3833,8 +3831,8 @@ async function start(hot) {
   await makePreview(); sizeStage();
   requestAnimationFrame((t) => { lastT = t; frame(t); });
 }
-window.claude?.hot?.snapshot?.(() => ({ track: track.id, ws: ws ? Bk.serialization.workspaces.save(ws) : null }));
+window.lokal?.hot?.snapshot?.(() => ({ track: track.id, ws: ws ? Bk.serialization.workspaces.save(ws) : null }));
 const boot = (d) => start(d || {}).catch((e) => { $('result').textContent = 'Gagal memuat simulator: ' + (e.message || e); });
-window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+window.lokal?.hot?.ready ? window.lokal.hot.ready(boot) : boot(window.lokal?.hot?.data ?? {});
 })();
 </script>

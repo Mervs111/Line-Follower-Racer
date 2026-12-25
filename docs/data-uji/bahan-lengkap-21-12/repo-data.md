@@ -31,13 +31,13 @@ kotak hitam 21/12 memakai **versi Kamis + tambalan 21/12** (garis hilang 350 ms,
 | A | malam sebelum 21/12 | `docs/data-uji/konsol-web-diterima-21-12.txt` | Konsol web ditempel user: kalibrasi, `jalan`, peringatan baterai | 20 peringatan 6,59–6,79 V; 5× "garis hilang 1 s" | Sedang: jam/tanggal per baris tidak tercatat, awal terpotong |
 | A | 21/12 (rekam tak tercatat) | `docs/data-uji/video-arena-21-12.md` | 3 video HP robot di arena Mini Cobot HIMATRB | video 1 ±15,6 s sampai FINISH 1; kecepatan ±0,05–0,1 m/s | Rendah–sedang: tanggal rekam & program video 1/3 tidak diketahui, skala ±30% |
 | A | 17/12 | `docs/data-uji/2026-12-17/rekam-sensor-2026-12-16T195456.csv`, `…195517.csv` | Rekaman web 12 sensor + posisi, 33 baris tiap berkas | S6=S2, S11=S7, S12=S8 (beda rata-rata 9–15) | Tinggi sebagai bukti mux; pemakaian senter tidak dicatat |
-| A | 17/12 | `docs/log-kerja.md` (17/12), `docs/presentasi-akhir/naskah-bicara.md` slide 23, `tanya-jawab.md` | Uji jalan 17/12: finish, simpang, garis hilang (video) | 10/10 finish (5 senter + 5 tanpa); simpang 2/3; 0,10–0,12 s | Sedang: dicatat dari laporan lisan user; waktu & per-jalan tidak dicatat; 0,10–0,12 s **tidak andal** |
-| A | 16/12 | `docs/log-kerja.md` (16/12) | Uji kanal mux, rute "Uji simpang", kalibrasi geser 30 s | 8/8 pasang kanal kembar; rute 1,04/0,99/0,99 s (simpang palsu 5 ms) | Tinggi untuk diagnosis, bukan kinerja |
-| A | 11–20/12 | `docs/log-kerja.md` (11/12–20/12) | Ukur komponen: MP1584, R2, charger, ban, encoder, crash Wi-Fi | MP1584 5,8→1,7 V; charger ±9 V; ban Ø dalam 25, lebar 33 mm; crash 10/15 → 0/15 | Sedang (ukur user, dicatat di log) |
+| A | 17/12 | `docs/logbook/logbook-utama.md` (17/12), `docs/presentasi-akhir/naskah-bicara.md` slide 23, `tanya-jawab.md` | Uji jalan 17/12: finish, simpang, garis hilang (video) | 10/10 finish (5 senter + 5 tanpa); simpang 2/3; 0,10–0,12 s | Sedang: dicatat dari laporan lisan user; waktu & per-jalan tidak dicatat; 0,10–0,12 s **tidak andal** |
+| A | 16/12 | `docs/logbook/logbook-utama.md` (16/12) | Uji kanal mux, rute "Uji simpang", kalibrasi geser 30 s | 8/8 pasang kanal kembar; rute 1,04/0,99/0,99 s (simpang palsu 5 ms) | Tinggi untuk diagnosis, bukan kinerja |
+| A | 11–20/12 | `docs/logbook/logbook-utama.md` (11/12–20/12) | Ukur komponen: MP1584, R2, charger, ban, encoder, crash Wi-Fi | MP1584 5,8→1,7 V; charger ±9 V; ban Ø dalam 25, lebar 33 mm; crash 10/15 → 0/15 | Sedang (ukur user, dicatat di log) |
 | B | 17/12 | `simulasi/uji-sasaran/hasil.json`, `hasil.txt`, kode `uji_sasaran.mjs` | Simulator web, firmware asli: posisi, oval PWM 120–200, 10 rute grid, maju 1500, 2 rute IARC | posisi maks 0,43 mm; oval PWM 200 0,579 m/s sb 0,073%; 53/53 simpang; error maks 3,4 mm | Logika = firmware asli, fisika = model (tanpa slip, baterai tetap) |
-| B | 19/12 | `simulasi/uji-sasaran/uji_berhenti.mjs` (hasil di `docs/log-kerja.md` 19/12) | Garis hilang & pemutus baterai | 409–427 ms; motor mati 6,4 V | Model; hasil tidak disimpan ke berkas, hanya di log |
+| B | 19/12 | `simulasi/uji-sasaran/uji_berhenti.mjs` (hasil di `docs/logbook/logbook-utama.md` 19/12) | Garis hilang & pemutus baterai | 409–427 ms; motor mati 6,4 V | Model; hasil tidak disimpan ke berkas, hanya di log |
 | B | 19/12 | `simulasi/uji-sasaran/uji_sesuai.mjs` (hasil di log 19/12) | Penyesuaian sensor otomatis | 0/10 → 10/10; 630 penempatan: 414 disesuaikan / 216 tersimpan | Perubahan cahaya = model |
-| B | 16–20/12 | `docs/log-kerja.md` (`simulator-web/uji_halus.mjs`, `program_robot.mjs`, dll.) | Penghalus PID, saringan noise, rem cabang, geser lantai, bug millis | 20/60 → 60/60; sentakan 26,6 → 1,4 | Model; hasil hanya di log |
+| B | 16–20/12 | `docs/logbook/logbook-utama.md` (`simulator-web/uji_halus.mjs`, `program_robot.mjs`, dll.) | Penghalus PID, saringan noise, rem cabang, geser lantai, bug millis | 20/60 → 60/60; sentakan 26,6 → 1,4 | Model; hasil hanya di log |
 | B | 26/10 | `simulasi/hasil/coppeliasim_slide.json`, `coppeliasim_bfs.json`, `.mp4`, `.png`, `simulasi/README.md` | CoppeliaSim Edu 4.10, fisika Bullet, rute 6 indeks & rute terpendek + 3 kubus | 8,30 s / 12,6 mm; 5,69 s / 11,2 mm | Fisika 3D nyata, tetapi logika Python (`lfm_control.py`), bukan firmware; massa 0,22 kg, roda Ø34, jarak ban 91 |
 | B | 26/10 | `simulasi/test_2d.py`, `simulasi/hasil/uji2d_*.png/.mp4`, `simulasi/README.md` | Uji 2D kinematika | rute slide 8,2 s / 9 mm; 0,3–0,7 m/s 25/25 | Paling sederhana (kinematika) |
 | B | – | `simulasi/wokwi-firmware/` | Firmware asli di Wokwi + chip tiruan | tidak ada angka hasil | Alat cek, bukan data |
@@ -103,29 +103,29 @@ Sumber: `docs/data-uji/kalibrasi-putih-21-12.md`, `sensor-mentah-21-12-*.txt`. C
 - Hitung katalog (jendela 85–123 s rekaman b, 351 bacaan): rata-rata berbeda ≤ 2 ADC dari tabel resmi; tabel resmi menulis 381 bacaan.
 - Kembar (hitung katalog, |beda| ≤ 50 ADC): c (sesudah upload) S1/S5 89,6%, S2/S6 88,5%, S7/S11 87,5%, S8/S12 85,4%; d 89,6 / 91,7 / 85,4 / 80,2%;
   e (macet tetap) 100% keempatnya; f (sesudah `mux off`) 100 / 100 / 19,1 / 100%. Log menulis angka hampir sama (d: 89/92/84/80%; f: S7≈S11 15%).
-  Penyebab: jembatan timah kaki 14–15 IC mux (MUX_S2 ke GND), `docs/log-kerja.md` 21/12.
+  Penyebab: jembatan timah kaki 14–15 IC mux (MUX_S2 ke GND), `docs/logbook/logbook-utama.md` 21/12.
 
 ### A4. Konsol web malam sebelum 21/12 (versi Kamis)
 
-Sumber: `docs/data-uji/konsol-web-diterima-21-12.txt`, rangkuman `docs/log-kerja.md` 21/12. 3 sesi; **20 peringatan baterai lemah 6,59–6,79 V**
+Sumber: `docs/data-uji/konsol-web-diterima-21-12.txt`, rangkuman `docs/logbook/logbook-utama.md` 21/12. 3 sesi; **20 peringatan baterai lemah 6,59–6,79 V**
 (3,30–3,40 V/sel); sesi 1: 10 dari 13 kalibrasi putih gagal "loncat-loncat"; sesi 3: 13× `jalan` → 5 "stop (garis hilang 1 s)", 2 STOP web,
 6 masih jalan. Setelan di log: kp 0,070, kd 3,5, spd 60, acc 800, rem cabang PWM 55.
 
 ### A5. Uji 17/12 dan 16/12
 
-- 17/12 pagi (`docs/log-kerja.md` 17/12; `naskah-bicara.md` slide 23): Kp 0,07 / Kd 3,5 / PWM 65, baterai 7,4 V; **ikut garis sampai finish 5/5 dengan senter
+- 17/12 pagi (`docs/logbook/logbook-utama.md` 17/12; `naskah-bicara.md` slide 23): Kp 0,07 / Kd 3,5 / PWM 65, baterai 7,4 V; **ikut garis sampai finish 5/5 dengan senter
   dan 5/5 tanpa senter**, lintasan 60, 45, 30, 50, 65 cm (urutan tidak dicatat), **waktu tidak dicatat**; **simpang 2 dari 3 benar**;
   garis hilang 0,10 / 0,12 / 0,11 s dari video HP (**tidak andal**: firmware waktu itu 1.000 ms; dugaan bug `millis() | 1`; panduan Uji D melarang memakainya);
   beda hitam−putih kalibrasi dengan senter 1.545–2.574 (`tanya-jawab.md` no. 12; per sensor hanya di Google Doc Tabel 2.25).
 - 17/12 rekaman web (`docs/data-uji/2026-12-17/`, 2 × 33 baris): hitung katalog beda rata-rata |S2−S6| 11,8 / 14,2, |S7−S11| 10,9 / 10,1,
   |S8−S12| 8,8 / 14,6 → mux masih rusak; kolom garis=1 di 18/33 dan 23/33 baris; posisi −1000…+1000. CSV: `csv/rekam_sensor_17_12.csv`.
-- 16/12 (`docs/log-kerja.md` 16/12): uji kanal mux 8/8 pasang beda bit S2 bernilai hampir sama (0/4 498–625 dan 614, 1/5 999/991, 2/6 113/132,
+- 16/12 (`docs/logbook/logbook-utama.md` 16/12): uji kanal mux 8/8 pasang beda bit S2 bernilai hampir sama (0/4 498–625 dan 614, 1/5 999/991, 2/6 113/132,
   3/7 108/82, 8/12 2581/2578, 9/13 2402/2406, 10/14 1520/1517, 11/15 1386/1391); rute "Uji simpang" 1,04 / 0,99 / 0,99 s (simpang palsu 5 ms);
   ikut garis 1× berhenti "garis hilang 1 s"; baterai 7,3–7,8 V; kalibrasi geser 30 s ke-12 sensor (beda terkecil 1.924 di S5).
 
 ### A6. Ukur perangkat keras (dari log)
 
-Sumber `docs/log-kerja.md`, CSV `csv/ukuran_spesifikasi.csv`, `csv/robot_uji_lain.csv`: MP1584 keluaran 5,8 V lalu 1,7 V (trimpot rusak; R6 1–2
+Sumber `docs/logbook/logbook-utama.md`, CSV `csv/ukuran_spesifikasi.csv`, `csv/robot_uji_lain.csv`: MP1584 keluaran 5,8 V lalu 1,7 V (trimpot rusak; R6 1–2
 18,1 kΩ, 1–3 18,22 kΩ), diganti modul fixed 5 V 15/12; baterai terbaca 6,7 V padahal 8 V karena R2 = 10k (13/12); charger tanpa baterai ±9 V;
 BMS yang dibeli 3S (60 × 20 mm), charger 40 × 20 mm; ban silikon lebar 33 mm (dipotong 19), Ø dalam 25 mm; 13/12 kelima tombol lulus;
 14/12 putih mentah 621/42/5/47/629/50/64/50/45/2293/75/42, hitam S1–S6 3233–4094; 19/12 encoder kanan 82.848 vs kiri 39.082;
@@ -261,7 +261,7 @@ buatan saya** (kemungkinan agen yang mengolah CSV kotak hitam).
 2. **Garis hilang 17/12 0,10–0,12 s** (video) bertentangan dengan batas firmware 1.000 ms → tidak andal (dugaan bug `millis() | 1`). Data 21/12
    366–419 ms yang dipakai.
 3. **Massa**: 0,22 kg (CoppeliaSim), ±0,29 / desain 0,30 kg (`perhitungan-motor.md` 27/10), ±314,5 / 335,3 g (`rincian-perhitungan.md` 15/12),
-   ±336 / ±357 g berpemberat (CLAUDE.md konsep v19 13/12; `checklist-uji-data.md` R1 ±336). Naskah memakai 315 dan 335 g. Belum pernah ditimbang.
+   ±336 / ±357 g berpemberat (dokumentasi spesifikasi LFM X1 konsep v19 13/12; `checklist-uji-data.md` R1 ±336). Naskah memakai 315 dan 335 g. Belum pernah ditimbang.
    Guidebook: 350 g (butir C) vs 500 g (butir A).
 4. **Kecepatan**: teori 0,89 m/s (roda 34, charter & 27/10) vs 0,94 m/s (roda 36, 15/12; `MOTOR_MAX_MM_S` 942). Simulasi: CoppeliaSim 0,4 m/s;
    oval PWM 200 0,579 m/s; maju 1500 PWM 200 0,504 m/s; panduan "PWM 200 = 0,53"; model checklist PWM 200 = 623 mm/s; PWM 65 = 0,14 m/s.
@@ -279,7 +279,7 @@ buatan saya** (kemungkinan agen yang mengolah CSV kotak hitam).
     berbagai tahap; tinggi ±37 mm (rincian, tanpa OLED) vs 52,4 mm (checklist R2).
 11. **RAB tidak mengikuti barang nyata**: masih OLED, 3 push button 12×12 (robot 5 tombol 6×6, OLED + interface dilepas 13/12), roda Ø34
     (dipakai ban silikon Ø36), BMS 2S Rp10.000 (yang dibeli 3S, diganti 2S 8A), MP1584 trimpot (diganti fixed), PCB Rp200.000 perkiraan (cetak ulang
-    tanpa PTH belum dihitung). RAB lama: Rp887.000 / Rp902.000 (CLAUDE.md riwayat) → Rp937.390.
+    tanpa PTH belum dihitung). RAB lama: Rp887.000 / Rp902.000 (dokumentasi spesifikasi LFM X1 riwayat) → Rp937.390.
 12. **Sasaran 5 vs 4**: 21/12 path planning 5/6 = 83% (kotak hitam) sementara 17/12 simpang 2/3 = 67% (log); beda uji, jangan digabung.
 13. **Kalibrasi hitam**: firmware `WHITE_CAL_BLACK_RAW` 3200, user memakai 3700 / 4095, kunci 20–21/12 memakai 3900.
 14. **ENC_R_INVERT**: `RobotConfig.h` di folder `firmware/` (versi Kamis) `true`, paket upload 21/12 `false` (hasil tes user 18/12). Jarak/sudut
@@ -287,7 +287,7 @@ buatan saya** (kemungkinan agen yang mengolah CSV kotak hitam).
 15. **Jumlah bacaan putih 21/12**: `kalibrasi-putih-21-12.md` menulis 381 bacaan (85–120 s + 3 s); hitung katalog 85–123 s hanya 351 bacaan
     (rata-rata tetap selisih ≤ 2 ADC).
 16. **PID simulator tidak seragam**: oval PWM 200 memakai Kp 0,09 / Kd 4,5, lainnya 0,07 / 3,5; CoppeliaSim memakai satuan lain (Kp 0,006 (m/s)/mm).
-17. **Skala posisi**: firmware kita 1000 = 41,39 mm; program LFM-X1 baru 1000 = 44 mm (`CLAUDE.md`, `panduan-uji-program-baru.md`).
+17. **Skala posisi**: firmware kita 1000 = 41,39 mm; program LFM-X1 baru 1000 = 44 mm (`dokumentasi spesifikasi LFM X1`, `panduan-uji-program-baru.md`).
 18. **Baterai**: konsol web semalam 6,59–6,79 V (peringatan) vs kotak hitam 21/12 6,98–7,46 V; Google Doc Tabel 2.1 baris 8 pernah "3.3 V Lulus"
     (diisi anggota) padahal firmware saat itu hanya peringatan 3,4 V/sel (log 17/12).
 19. **Status sasaran**: PPT/naskah 17/12 "1 dari 10 lulus, 8 belum terbukti" vs tabel 21/12 "2 lulus (7, 9), 3 gagal (2, 3, 5), 4 belum terbukti".

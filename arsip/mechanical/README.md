@@ -8,7 +8,7 @@ Keputusan kelompok 20/10: sensor garis dirombak dari TCRT5000 ke **LED superbrig
 keduanya SMD 1206**, tetap 12 titik di PCB sensor bentuk capit (posisi 15/10). MCP23017 + 12 LED indikator
 dihapus (bacaan sensor tampil sebagai bar di OLED). Roda kembali **Ø34** sesuai RAB. PCB utama sama dengan v13.
 
-- Model 3D yang bisa diputar: https://claude.ai/artifact/5zf7kFLtjenLFpFJ7Ukids (tombol "Masker sensor" dan
+- Model 3D yang bisa diputar: (viewer lokal di repositori) (tombol "Masker sensor" dan
   "Sayap belakang")
 - Perbandingan siluet dengan foto Ichiduino: `render/ltm-v14-banding-ichiduino.png`
 - Sumber: `cadquery/ltm_v14.py` (`python ltm_v14.py <folder>`, `CHECK=1` untuk cek tabrakan: hasil terakhir 0)
@@ -54,7 +54,7 @@ Permintaan kelompok: bentuk dibuat semirip mungkin dengan Ichiduino Pro (foto pr
 RAB sekarang, OLED diganti 0,96". PCB-nya dirancang kelompok sesudah ini; model ini memberi outline, lubang, dan
 ruang untuk tiap komponen.
 
-- Model 3D yang bisa diputar: https://claude.ai/artifact/MPiswHWgW5SBjHc9BhH8u4 (tombol "Pelindung cahaya" dan
+- Model 3D yang bisa diputar: (viewer lokal di repositori) (tombol "Pelindung cahaya" dan
   "Sayap belakang" untuk melihat bagian di bawahnya)
 - Perbandingan siluet dengan foto Ichiduino: `render/ltm-v13-banding-ichiduino.png`
 - Sumber: `cadquery/ltm_v13.py` (parametrik; `python ltm_v13.py <folder>`, tambah `CHECK=1` untuk cek tabrakan
@@ -128,7 +128,7 @@ Model mengikuti `hardware/` (PCB utama v2 dan PCB sensor v2):
 | Sensor ke poros roda | ±127 (tengah) | ±133 (16 sensor sebaris) |
 | PCB sensor | 92 × 53 jangkar, 5 sensor | 110 × 51 batang, 16 sensor |
 
-- Model 3D yang bisa diputar: https://claude.ai/artifact/MjwounZ25sDKUH1FWent3d
+- Model 3D yang bisa diputar: (viewer lokal di repositori)
 - File: `cadquery/ltm_v12.py`, `LTM_v12.step`, `render/ltm-v12-*.png`. Cek tabrakan antar bagian: tidak ada
   tabrakan baru (yang bersentuhan memang disengaja: lengan dudukan dengan pad lubang, kabel dengan konektor).
 - Ukuran modul (ESP32, TB6612, OLED, modul mux) masih nilai umum marketplace: ukur ulang saat barang datang.
@@ -143,7 +143,7 @@ Mengikuti referensi di `docs/referensi/` (PCB sensor jangkar + leher panjang ala
 edukasi 14 sensor) dan model Inventor kelompok (baterai di atas motor, sayap belakang). Warna terinspirasi
 tim F1 Red Bull Racing (navy doff, merah, kuning) tanpa logo/merek.
 
-- Model 3D yang bisa diputar: https://claude.ai/artifact/3rW7AaXeb6bug9ahwW6mWv
+- Model 3D yang bisa diputar: (viewer lokal di repositori)
 - File untuk Fusion 360: `LTM_v11.step` (File › Open › Open from my computer, atau Upload di Data Panel;
   tiap bagian jadi komponen terpisah lengkap dengan warna)
 - Render untuk PPT: `render/ltm-v11-*.png` (iso, iso tanpa cover, atas, samping, belakang)

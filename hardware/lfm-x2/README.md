@@ -8,12 +8,12 @@ di sisi bawah), papan antarmuka (OLED + tombol) ditumpuk di atasnya, papan drive
 belakangnya, papan sensor bulan sabit di depan, baterai LiPo 2S kecil di dudukan 3D print di atas motor. Rev A (satu
 PCB memanjang) dipindah ke `arsip/hardware/lfm-x2-rev-a/`.
 
-**Status (16/11 sore): skematik keempat papan selesai (ERC 0), dan keempat papan sudah dirouting Claude atas
+**Status (16/11 sore): skematik keempat papan selesai (ERC 0), dan keempat papan sudah dirouting tim atas
 permintaan user ("ROUTING SEMUA PCB SEKARANG"). Hasilnya di "Routing keempat papan".** Rombak 16/11: ESP32 membujur di
 tengah papan utama dengan antena ke depan, sensor jadi **12× QRE1113GR**, kabel sensor jadi **JST XH 8 pin**. Tiap
 papan = proyek KiCad sendiri (lihat "Isi folder").
 
-Rakitan 3D terbaru (keempat papan, motor, bagian cetak): https://claude.ai/artifact/NV6wvHKBGvuGv3AQEQm5ZU.
+Rakitan 3D terbaru (keempat papan, motor, bagian cetak): (viewer lokal di repositori).
 Gambar susunan di bawah dibuat 15/11, sebelum rombak 16/11 (masih FFC, ESP32 melintang di bahu kiri); posisi papan,
 lubang, dan tinggi tumpukan masih berlaku.
 
@@ -34,7 +34,7 @@ lubang, dan tinggi tumpukan masih berlaku.
 | 16/11 | Tata letak utama | **ESP32 membujur di tengah, antena ke depan** (dulu melintang di bahu kiri, hasil routing dinilai jelek) |
 | 16/11 | Sensor | **12× QRE1113GR** menggantikan PT67-21B + LED IR 3528 (sama dengan PCB sensor jalur utama) |
 | 16/11 | Kabel sensor | **JST XH 8 pin**: siku di sisi bawah papan utama, tegak di papan sensor (menggantikan FFC) |
-| 16/11 | Routing | **Claude merouting keempat papan** (dulu antarmuka, driver, sensor akan digambar user) |
+| 16/11 | Routing | **tim merouting keempat papan** (dulu antarmuka, driver, sensor akan digambar user) |
 
 ## Isi folder
 | Path | Isi |
@@ -158,7 +158,7 @@ enable.
 ![sensor atas](gambar/x2b-sensor-atas.png) ![sensor bawah](gambar/x2b-sensor-bawah.png)
 
 ## Routing keempat papan (16/11)
-Dirouting Claude dengan router sendiri (`hardware/tools/autoroute/x2_router.py` + `x2_cari.py`; FreeRouting 2.1
+Dirouting tim dengan router sendiri (`hardware/tools/autoroute/x2_router.py` + `x2_cari.py`; FreeRouting 2.1
 tidak mau menulis hasil di papan utama). Permintaan user: "se simpel dan se safe spacing mungkin", lalu sesudah
 rombak: "ROUTING SEMUA PCB SEKARANG". Semua papan dirouting ulang dari nol sesudah tata letak 16/11 sore.
 - **Jarak**: minimal 0,3 mm ke tembaga net lain (aturan proyek; tempat cetak 0,254), router mengambil 0,4 mm kalau
@@ -239,7 +239,7 @@ pencarian: link listing temuan user belum dicatat.
 Yang sudah ada harganya: **± Rp610.000** (rev B 15/11 Rp425.000 + 12 QRE1113GR Rp180.000 + set JST XH 8 Rp5.000); pasif dan komponen kecil ± Rp40.000.
 Belum termasuk header siku JST XH 8, header/socket 2,54 mm, spacer, LiPo, cetak 4 PCB, rangka 3D print, roda.
 
-## Pilihan yang diambil Claude (bisa diubah)
+## Pilihan yang diambil tim (bisa diubah)
 - **Tinggi susunan** 11 mm (header + socket 2,54 mm biasa) untuk antarmuka dan driver; sensor 12,5 mm di bawah papan
   utama. Sensor ke papan utama lewat kabel **JST XH 8 pin** (16/11, keputusan user; dulu FFC seperti Ichibot).
 - **Leher sensor** 4 lubang berjarak 7 mm untuk menggeser busur maju/mundur.

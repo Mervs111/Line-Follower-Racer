@@ -13,19 +13,19 @@ PWM motor,"20 kHz, 8 bit",,,firmware/lib/LineFollower/src/RobotConfig.h
 Laju PID,1000,Hz,,firmware/lib/LineFollower/src/RobotConfig.h
 Batas percepatan,800,mm/s2,ACCEL_MAX_MM_S2,firmware/lib/LineFollower/src/RobotConfig.h
 APPROACH_PWM / TURN_PWM / CORNER_PWM,90 / 90 / 70,PWM,,firmware/lib/LineFollower/src/RobotConfig.h
-LOST_FAIL_MS (folder firmware = versi Kamis),1500,ms,paket upload 21/12: 350 ms,firmware/lib/LineFollower/src/RobotConfig.h ; CLAUDE.md
+LOST_FAIL_MS (folder firmware = versi Kamis),1500,ms,paket upload 21/12: 350 ms,firmware/lib/LineFollower/src/RobotConfig.h
 Pembagi baterai,110/10,,R2 terpasang 10k (13/12),firmware/lib/LineFollower/src/RobotConfig.h
 Batas baterai peringatan / kosong / penuh,6800 / 6400 / 8400,mV,,firmware/lib/LineFollower/src/RobotConfig.h
-"ENC_R_INVERT (folder firmware, versi Kamis)",true,,paket upload 21/12: false (hasil tes user 18/12),firmware/lib/LineFollower/src/RobotConfig.h ; docs/log-kerja.md (21/12)
+"ENC_R_INVERT (folder firmware, versi Kamis)",true,,paket upload 21/12: false (hasil tes user 18/12),firmware/lib/LineFollower/src/RobotConfig.h ; docs/logbook/logbook-utama.md (21/12)
 Dimensi p x l x t (rancangan),"206,6 x 117,0 x +-37",mm,tanpa OLED; batas 250 x 200 x 100,docs/laporan/rincian-perhitungan.md Tabel 2.4
 Dimensi p x l x t (checklist R2),"206,6 x 117 x 52,4",mm,model konsep v19 dengan OLED,docs/checklist-uji-data.md
-Tinggi sensor dari lantai,"+-2,6-2,8",mm,"model, badan + spacer 3,6 lama",docs/checklist-uji-data.md R3 ; CLAUDE.md
-Lebar ban silikon diukur user,33 (lalu dipotong 19),mm,listing 30,"docs/log-kerja.md (12/12, 13/12)"
-Diameter dalam ban silikon diukur user,25,mm,,docs/log-kerja.md (12/12)
-R2 pembagi baterai terpasang,103 = 10k,,"sebab baterai terbaca 6,7 V padahal 8 V",docs/log-kerja.md (13/12)
-MP1584 keluaran terukur (trimpot rusak),"5,8 lalu 1,7",V,"R6 1-2 18,1 kohm, 1-3 18,22 kohm; diganti modul fixed 5 V (15/12)",docs/log-kerja.md (11-12/12) ; CLAUDE.md
-Charger USB-C tanpa baterai BAT-GND,+-9,V,kemungkinan 2S,docs/log-kerja.md (11/12)
-"Ukuran BMS yang dibeli (3S, salah) / charger",60 x 20 / 40 x 20,mm,BMS diganti 2S 8A,docs/log-kerja.md (11/12)
-Resistor pull-up sensor terpasang,"S6, S7 12k; 10 sensor lain 6,8k",,info user 19/12; KiCad 10k,CLAUDE.md ; docs/log-kerja.md (19/12)
-Batas tombol tangga resistor (pull-up 10k),613 / 1288 / 1886 / 2374 / 2875,mV,kelima tombol lulus 13/12; tidak dipakai lagi,firmware/lib/LineFollower/src/RobotConfig.h ; CLAUDE.md
+Tinggi sensor dari lantai,"+-2,6-2,8",mm,"model, badan + spacer 3,6 lama",docs/checklist-uji-data.md R3
+Lebar ban silikon diukur user,33 (lalu dipotong 19),mm,listing 30,"docs/logbook/logbook-utama.md (12/12, 13/12)"
+Diameter dalam ban silikon diukur user,25,mm,,docs/logbook/logbook-utama.md (12/12)
+R2 pembagi baterai terpasang,103 = 10k,,"sebab baterai terbaca 6,7 V padahal 8 V",docs/logbook/logbook-utama.md (13/12)
+MP1584 keluaran terukur (trimpot rusak),"5,8 lalu 1,7",V,"R6 1-2 18,1 kohm, 1-3 18,22 kohm; diganti modul fixed 5 V (15/12)",docs/logbook/logbook-utama.md (11-12/12)
+Charger USB-C tanpa baterai BAT-GND,+-9,V,kemungkinan 2S,docs/logbook/logbook-utama.md (11/12)
+"Ukuran BMS yang dibeli (3S, salah) / charger",60 x 20 / 40 x 20,mm,BMS diganti 2S 8A,docs/logbook/logbook-utama.md (11/12)
+Resistor pull-up sensor terpasang,"S6, S7 12k; 10 sensor lain 6,8k",,info user 19/12; KiCad 10k,docs/logbook/logbook-utama.md (19/12)
+Batas tombol tangga resistor (pull-up 10k),613 / 1288 / 1886 / 2374 / 2875,mV,kelima tombol lulus 13/12; tidak dipakai lagi,firmware/lib/LineFollower/src/RobotConfig.h
 Massa robot,belum ditimbang,g,perkiraan +-315 / +-335 berpemberat,docs/laporan/rincian-perhitungan.md

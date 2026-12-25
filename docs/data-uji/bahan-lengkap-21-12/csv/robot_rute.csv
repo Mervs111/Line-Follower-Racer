@@ -5,6 +5,6 @@ tanggal,program,hasil,lama_s,sumber
 21/12/2026,sama,Selesai,13.18,docs/data-uji/kotak-2026-12-21_1240/konsol.txt baris 815
 21/12/2026,sama,Selesai,13.62,docs/data-uji/kotak-2026-12-21_1240/konsol.txt baris 817
 21/12/2026,sama,Selesai,10.22,docs/data-uji/kotak-2026-12-21_1240/konsol.txt baris 820
-16/12/2026,"Rute ""Uji simpang"" percobaan 1",selesai terlalu cepat: simpang palsu terpicu 5 ms (MUX_S2 rusak),1.04,docs/log-kerja.md (16/12)
-16/12/2026,"Rute ""Uji simpang"" percobaan 2",selesai terlalu cepat,0.99,docs/log-kerja.md (16/12)
-16/12/2026,"Rute ""Uji simpang"" percobaan 3",selesai terlalu cepat,0.99,docs/log-kerja.md (16/12)
+16/12/2026,"Rute ""Uji simpang"" percobaan 1",selesai terlalu cepat: simpang palsu terpicu 5 ms (MUX_S2 rusak),1.04,docs/logbook/logbook-utama.md (16/12)
+16/12/2026,"Rute ""Uji simpang"" percobaan 2",selesai terlalu cepat,0.99,docs/logbook/logbook-utama.md (16/12)
+16/12/2026,"Rute ""Uji simpang"" percobaan 3",selesai terlalu cepat,0.99,docs/logbook/logbook-utama.md (16/12)

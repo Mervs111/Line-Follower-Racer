@@ -369,7 +369,7 @@ if __name__ == "__main__":
     print(f"gabungan: {n_tri} segitiga, {sum(len(m) for m in groups.values())} primitif, "
           f"{os.path.getsize(raw) / 1e6:.1f} MB")
     # LFM_rakitan.glb: kuantisasi saja (KHR_mesh_quantization, terbaca Blender/penampil glTF umum).
-    # LFM_rakitan_web.json: + kompresi meshopt, GLB-nya di-base64 di dalam JSON karena artifact claude.ai tidak
+    # LFM_rakitan_web.json: + kompresi meshopt, GLB-nya di-base64 di dalam JSON karena artifact browser lokal tidak
     # menyajikan file .glb; dibaca index.html.
     out, web = os.path.join(HERE, "LFM_rakitan.glb"), os.path.join(HERE, "LFM_rakitan_web.json")
     packed = os.path.join(tempfile.gettempdir(), "LFM_rakitan_web.glb")

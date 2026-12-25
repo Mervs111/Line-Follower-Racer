@@ -6,7 +6,7 @@ from kipy.geometry import PolygonWithHoles, PolyLine, PolyLineNode, Vector2
 from kipy.proto.board.board_types_pb2 import BoardLayer
 from kipy.util.units import from_mm
 
-b = KiCad(client_name="claude-route", timeout_ms=60000).get_board()
+b = KiCad(client_name="lokal-route", timeout_ms=60000).get_board()
 gnd = {n.name: n for n in b.get_nets()}["GND"]
 
 zones = []
@@ -32,6 +32,6 @@ try:
 except Exception:
     b.drop_commit(c)
     raise
-b.push_commit(c, "Claude: GND pour")
+b.push_commit(c, "tim: GND pour")
 b.refill_zones(block=True)      # KiCad bisa sibuk beberapa detik sesudah ini
 print("2 zona GND dibuat")

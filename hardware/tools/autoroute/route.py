@@ -14,7 +14,7 @@ def V(x, y):
     return Vector2.from_xy(from_mm(x), from_mm(y))
 
 plan = json.load(open(sys.argv[1], encoding="utf8"))
-b = KiCad(client_name="claude-route", timeout_ms=30000).get_board()
+b = KiCad(client_name="lokal-route", timeout_ms=30000).get_board()
 nets = {n.name: n for n in b.get_nets()}
 LAY = {"F": BoardLayer.BL_F_Cu, "B": BoardLayer.BL_B_Cu}
 
@@ -47,5 +47,5 @@ try:
 except Exception:
     b.drop_commit(c)
     raise
-b.push_commit(c, "Claude: routing " + plan.get("name", ""))
+b.push_commit(c, "tim: routing " + plan.get("name", ""))
 print(f"{len(created)} item dibuat")

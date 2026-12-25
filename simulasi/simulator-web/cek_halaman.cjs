@@ -1,7 +1,7 @@
 // cek_halaman.cjs — cek simulator.html di browser sungguhan (Playwright + Chromium), sesudah bangun.py.
 //   node simulasi/simulator-web/cek_halaman.cjs [folder-gambar]
 // Menjalankan contoh oval (16×) dan hexagon IARC sampai selesai, memotret layar lebar terang/gelap dan HP,
-// mengecek tidak ada geser samping, dan mencetak error halaman. Di sesi Claude cloud Playwright sudah terpasang;
+// mengecek tidak ada geser samping, dan mencetak error halaman. Di sesi tim cloud Playwright sudah terpasang;
 // di laptop: npm i -g playwright && npx playwright install chromium.
 // Error "net::ERR_FILE_NOT_FOUND" dari berkas media kursor Blockly wajar saat dibuka dari file://.
 const path = require('path');

@@ -698,7 +698,6 @@ fix_rows = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c 
 checks = "".join(f"<li>{p}</li>" for p in A["prob"]) or "<li>0 masalah</li>"
 
 PAGE = r"""<title>Konsep LFM v18</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* lembar konsep (sama dengan konsep v17): kertas hijau-abu, tinta gelap; panggung 3D di atas, angka di bawahnya */

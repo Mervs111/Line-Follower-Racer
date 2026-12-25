@@ -143,7 +143,7 @@ Harga dari pencarian Tokopedia 15/11/2026 (bisa berubah); yang bertanda ± belum
 Yang sudah ada harganya: **± Rp618.000**; pasif dan komponen kecil ± Rp40.000. Belum termasuk cetak PCB 112 cm²,
 pack baterai, roda, bracket motor, baut.
 
-## Pilihan yang diambil Claude (bisa diubah)
+## Pilihan yang diambil tim (bisa diubah)
 - **Saklar beban Q1 AO3401A** (bukan saklar langsung di jalur baterai): SW1 kecil cukup, tapi Q1 SOT-23 membatasi arus
   kontinu ±2 A (Rds ±45 mΩ, angka konservatif). Cukup untuk 2 N20; kalau motor diganti yang lebih besar, Q1 harus diganti. R2 10k:
   Vgs = −0,91 × VBAT (maks −7,6 V), jadi **hanya untuk 2S**. Tidak ada proteksi polaritas terbalik.

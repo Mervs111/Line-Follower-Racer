@@ -1,12 +1,12 @@
 """Konsep v19 (02/12/2026, permintaan user di komentar artifact: "aku jadinya pake baterai 18650 dengan holder"):
-konsep v18 susunan A dengan pack 14500 2S diganti holder 2x 18650 seri (76 x 42 x 20 mm, ukuran di CLAUDE.md).
+konsep v18 susunan A dengan pack 14500 2S diganti holder 2x 18650 seri (76 x 42 x 20 mm, spesifikasi mekanik LFM X1).
 
 Holder tidak muat tepat di belakang motor seperti pack lama (ujung holder x +-38 mepet 1,5 mm ke sisi dalam ban x 39,5
 di dalam lingkaran ban r 17), jadi holder dimundurkan sampai lepas dari lingkaran ban (tepi depan y -20). Pengikat:
 2 baut M3 x 6 kepala benam dari bawah skid plate, mur di lantai holder di sela sel; sel ditahan strap velcro 16 mm.
 Komponen lain (PCB utama/sensor rev B, rangka, board interface rev B) sama dengan v18.
 
-03/12/2026 (pilihan user lewat AskUserQuestion): modul charger USB-C 2S + BMS 2S di DINDING BELAKANG yang dicetak
+03/12/2026 (keputusan desain tim): modul charger USB-C 2S + BMS 2S di DINDING BELAKANG yang dicetak
 menyatu dengan ekor skid plate: BMS di muka dalam (di belakang strap), charger di ceruk muka luar, kabel charger lewat
 lubang dinding. 11/12: charger asli 40 x 20 mm REBAH dengan lubang USB-C ke kanan (pilihan user), BMS diganti BMS 2S 8A
 papan strip (ukuran dari listing, belum diukur); tebal kedua modul masih perkiraan.

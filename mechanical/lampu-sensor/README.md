@@ -3,7 +3,7 @@
 Penerang untuk PCB sensor QRE rev D yang terpasang, permintaan user sesudah semua sensor membaca garis dengan baik saat
 disinari senter (15/12 malam). **Belum dirakit dan belum diuji di robot.**
 
-Panduan bergambar: https://claude.ai/artifact/7Y9KnTvGNTexvYtJM7ifk1 (`panduan.html`, dengan model 3D robot + lampu yang bisa diputar).
+Panduan bergambar: (viewer lokal di repositori) (`panduan.html`, dengan model 3D robot + lampu yang bisa diputar).
 
 ![lampu terpasang](lampu-dekat.png)
 ![dudukan dibuat tembus pandang: cahaya jatuh di bawah sensor](lampu-cahaya.png)

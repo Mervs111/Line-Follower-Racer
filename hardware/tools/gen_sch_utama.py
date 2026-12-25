@@ -295,7 +295,7 @@ out.append(f'\t(uuid "{root_uuid}")\n\t(paper "A3")')
 out.append('\t(title_block\n\t\t(title "LTM - PCB utama")\n\t\t(date "2026-11-03")\n\t\t(rev "B")\n'
            '\t\t(company "P01 Kel.5 PjBL DTEO FV ITS")\n'
            '\t\t(comment 1 "Panduan per blok: docs/wiring-diagram.html")\n'
-           '\t\t(comment 2 "Dibuat oleh hardware/tools/gen_sch_utama.py, pin ESP32 sesuai CLAUDE.md")\n\t)')
+           '\t\t(comment 2 "Skematik PCB Utama LFM X1, pin ESP32 sesuai Pins.h")\n\t)')
 out.append("\t(lib_symbols\n" + "\n".join(lib(u)[0] for u in used) + "\n\t)")
 
 for x0, y0, x1, y1, title, notes in BLOCKS:

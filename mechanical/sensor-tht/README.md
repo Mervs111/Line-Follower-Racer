@@ -66,7 +66,7 @@ tiap komponen (konstanta `KOMP_BARU` / `KOMP_LAMA`), semua angka model v19.
 | PCB baru FR4 1,6 | 23,2 g (13,0 + 10,2) | **351 g** | **329 g** | 349 g |
 | PCB baru FR4 1,2 | 20,1 g (9,9 + 10,2) | 348 g | 326 g | 346 g |
 
-\* masih memuat OLED + board interface 14 g dan ball caster 8 g. \*\* keadaan menurut `docs/handover.md` (OLED dibuang 13/12,
+\* masih memuat OLED + board interface 14 g dan ball caster 8 g. \*\* keadaan menurut `README.md` (OLED dibuang 13/12,
 tumpuan = skid). Beban di skid menurut model: PCB baru 1,6 ±5,5 % (hidung terangkat di atas ±2,4 m/s²), dengan 4 mur M8
 ±11,6 %. Robot perlu ditimbang.
 

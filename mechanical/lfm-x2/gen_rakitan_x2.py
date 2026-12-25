@@ -2,7 +2,7 @@
 
 Keempat papan X2 (hardware/lfm-x2/: sensor, driver, utama, antarmuka) diekspor kicad-cli ke GLB dan ditumpuk di tinggi
 rancangan README X2, lalu ditambah motor + roda (mesh v16, ban 18 mm), modul OLED, LiPo 2S, baut, spacer, kabel, dan
-tiga bagian cetak 3D yang belum pernah digambar sebelumnya (USULAN Claude, belum disetujui user):
+tiga bagian cetak 3D yang belum pernah digambar sebelumnya (USULAN tim, belum disetujui user):
   rangka motor     klem gearbox kedua N20 + alas motor + lengan ke telinga (+-44; 23,5) dengan tiang 11 mm yang
                    menggantikan spacer driver <-> papan utama; alas datar di z 7,6 (= muka atas papan driver)
   dudukan baterai  alas LiPo 2S (ruang 56 x 31 mm, diikat strap velcro 16 mm) yang sekaligus menjadi tutup klem gearbox,
@@ -12,7 +12,7 @@ Bagian cetak dibangun dari tumpukan ekstrusi 2D (shapely, tanpa CadQuery): tiap 
 dinding dan tutup dihitung dari selisih poligon antar-selang, jadi STL-nya tertutup dan bisa langsung di-slice.
 
 Keluaran (folder ini):
-  LFM_X2_web.json     GLB rakitan (meshopt, base64) untuk index.html; artifact claude.ai tidak menyajikan .glb
+  LFM_X2_web.json     GLB rakitan (meshopt, base64) untuk index.html; artifact browser lokal tidak menyajikan .glb
   stl/*.stl           bagian cetak dalam posisi cetak (alas di z = 0), mm
 Hasil cek tabrakan bagian cetak terhadap komponen KiCad, motor, roda, steker dicetak di akhir.
 

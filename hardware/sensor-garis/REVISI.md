@@ -1,6 +1,6 @@
 # PCB sensor garis: riwayat revisi
 
-Proyek KiCad 10 buatan user (skematik + layout), dirapikan dan dirouting bersama Claude lewat MCP KiCad.
+Proyek KiCad 10 buatan user (skematik + layout), dirapikan dan dirouting bersama tim lewat MCP KiCad.
 Buka `sensor-garis.kicad_pro`. File di folder ini selalu revisi **terbaru**; tiap revisi disalin utuh ke
 `revisi/rev-X/` (file KiCad + gambar) supaya perubahan bisa dibandingkan.
 

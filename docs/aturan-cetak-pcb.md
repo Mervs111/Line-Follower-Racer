@@ -16,7 +16,7 @@ ketiga PCB jalur utama PjBL. Lubang ikut SPECTRA (bor 0,7, pad via 1,3). LFM X2 
 
 Akibat aturan ini, sebuah jalur 0,5 mm butuh celah 1,9 mm di antara dua rintangan. GND tidak cukup lewat pour (pad
 GND terkurung jalur sinyal dan pour tidak bisa masuk), jadi GND dirouting sebagai jalur biasa dan pour hanya
-tambahan. Rincian perubahan tiap papan ada di `docs/log-kerja.md` (20/11).
+tambahan. Rincian perubahan tiap papan ada di `docs/logbook/logbook-utama.md` (20/11).
 
 ## Aturan 21/10/2026
 

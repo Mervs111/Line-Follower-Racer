@@ -214,7 +214,7 @@ prog hapus           hapus program tersimpan
 Di halaman kontrol (http://192.168.4.1) ada panel **Program blok**: tempel teks dari simulator (tab Teks program →
 Salin), **Simpan ke robot**, **Jalankan program** (hitung mundur 3 s). Halaman mengirim baris demi baris lewat
 `/c` (paling banyak 200 huruf per permintaan). Simulator juga bisa mengirim langsung (tab Kirim ke robot) kalau
-`simulator.html` dibuka dari laptop, bukan dari claude.ai: browser memblokir halaman https memanggil http robot.
+`simulator.html` dibuka dari laptop, bukan dari browser lokal: browser memblokir halaman https memanggil http robot.
 Untuk itu jawaban JSON robot memuat `Access-Control-Allow-Origin: *`; ini tidak menambah akses karena halaman robot
 sendiri sudah terbuka tanpa sandi bagi siapa pun di hotspot.
 

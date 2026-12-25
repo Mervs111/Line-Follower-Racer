@@ -2,7 +2,7 @@
 
 Status: **Tahap 1 selesai 14/12** (user minta dikerjakan sekarang sesudah sempat ditunda), ditambah sebagian Tahap 3
 (kirim program ke robot lewat Wi-Fi). Hasil: `simulasi/simulator-web/` (README di sana), online
-https://claude.ai/artifact/ByWTfeFgAx591Pyo72D8sY. Belum dites dengan robot asli: data dan uji yang dibutuhkan di
+(viewer lokal di repositori). Belum dites dengan robot asli: data dan uji yang dibutuhkan di
 `docs/checklist-uji-data.md`. Tahap 2 dan sisa Tahap 3 belum.
 
 Asal: judul/charter menjanjikan "platform block coding berbasis web (Blockly)" (charter tujuan 5), sedangkan yang

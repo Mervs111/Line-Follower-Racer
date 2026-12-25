@@ -45,7 +45,7 @@ Sudah. Pada 17 Desember pagi robot sampai finish 10 dari 10 jalan, lima dengan s
 PWM 65. Yang belum memenuhi target adalah persimpangan, baru 2 dari 3 yang benar. Lintasannya masih pendek,
 60, 45, 30, 50, dan 65 cm, dan kecepatannya belum bisa kami sebut karena waktunya tidak dicatat. Sehari sebelumnya hanya 6 dari 12 sensor yang terbaca, jadi hasil 16 Desember memang belum bagus.
 
-**Berkas bukti:** Tabel 2.23 dan 2.24, `docs/log-kerja.md` (16 dan 17/12/2026).
+**Berkas bukti:** Tabel 2.23 dan 2.24, `docs/logbook/logbook-utama.md` (16 dan 17/12/2026).
 
 ### 2. Bagaimana kalian yakin penyebabnya hubung singkat, bukan sensor yang rusak?
 
@@ -64,7 +64,7 @@ Kalau diminta menjelaskan polanya di papan tulis:
 | S11, S12 | I12 (1100), I13 (1101) | I8, I9 | S7, S8 |
 | S1, S2, S7–S10 | I2, I3, I8–I11 | tetap | sensornya sendiri |
 
-**Berkas bukti:** `docs/log-kerja.md` (16/12/2026), Tabel 2.6 (S1–S12 = kanal I2–I13), `firmware/lib/LineFollower/src/Pins.h`.
+**Berkas bukti:** `docs/logbook/logbook-utama.md` (16/12/2026), Tabel 2.6 (S1–S12 = kanal I2–I13), `firmware/lib/LineFollower/src/Pins.h`.
 
 ### 3. Kenapa hubung singkat itu bisa terjadi?
 
@@ -82,7 +82,7 @@ Karena sensor yang salah tetap memberi angka yang terlihat wajar, hanya saja itu
 berpasangan dan kami ukur dengan multimeter. Pelajarannya, kontinuitas antarkaki IC harus dicek tepat setelah menyolder, sebelum
 robot dirakit.
 
-**Berkas bukti:** `docs/log-kerja.md` (14–16/12/2026), Tabel 2.7.
+**Berkas bukti:** `docs/logbook/logbook-utama.md` (14–16/12/2026), Tabel 2.7.
 
 ### 5. Katanya sensor rusak, kok sekarang bisa? Solusinya sudah diterapkan?
 
@@ -92,7 +92,7 @@ Robot tetap bisa mengikuti garis karena S2 dan S7–S10 masih membaca kanalnya s
 dalam kaki, dan kalau masih terhubung, kaki 14 diangkat dan disambung langsung ke konektor pin 5, lalu 12 sensor dikalibrasi ulang. Cadangannya
 PCB sensor THT rev A, sudah dirancang dengan DRC 0 error, tetapi belum dicetak.
 
-**Berkas bukti:** `docs/data-uji/2026-12-17/`, `hardware/sensor-tht/README.md`, `docs/log-kerja.md` (16 dan 17/12/2026), laporan bagian 2.2.17 dan 2.2.19.
+**Berkas bukti:** `docs/data-uji/2026-12-17/`, `hardware/sensor-tht/README.md`, `docs/logbook/logbook-utama.md` (16 dan 17/12/2026), laporan bagian 2.2.17 dan 2.2.19.
 
 ### 5a. Senternya buat apa, kalau tanpa senter juga bisa?
 
@@ -154,7 +154,7 @@ Ada dua lapis. Nilai tiap sensor diambil dari nilai tengah tiga bacaan terakhir,
 berturut-turut. Di simulator dengan lonjakan buatan 0,02% per bacaan, kelulusannya naik dari 20/60 menjadi 60/60. Akibatnya robot terlambat
 ±3 ms, atau ±1,5 mm pada 0,5 m/s. Ini belum diuji di robot, dan lonjakan dua bacaan berturut-turut masih bisa lolos.
 
-**Berkas bukti:** `docs/log-kerja.md` (16/12/2026), `firmware/lib/LineFollower/src/LineFollower.cpp` (`median3`), `RobotConfig.h` (`BRANCH_CONFIRM`).
+**Berkas bukti:** `docs/logbook/logbook-utama.md` (16/12/2026), `firmware/lib/LineFollower/src/LineFollower.cpp` (`median3`), `RobotConfig.h` (`BRANCH_CONFIRM`).
 
 ## C. Elektronik
 
@@ -357,7 +357,7 @@ Penguji menunjuk satu anggota secara acak. Tiap orang menguasai bloknya sendiri 
 - Akurasi posisi, kecepatan, keterulangan waktu, path planning, dan titik berhenti di robot, serta Tabel 2.16.
 - Penyebab sensor dan OLED pulih pada 17/12, dan penyebab simpang pertama salah.
 - Hambatan kaki 14–15 dalam ohm, dan titik pasti hubung singkatnya.
-- Bacaan sensor dalam berkas `.csv`; angka sensor sekarang hanya tercatat di `docs/log-kerja.md`.
+- Bacaan sensor dalam berkas `.csv`; angka sensor sekarang hanya tercatat di `docs/logbook/logbook-utama.md`.
 - Nilai Kp dan Kd terbaik; yang ada baru nilai awal yang dipakai pada uji 17/12 (Tabel 2.17).
 - Massa robot hasil timbang, arus nyata, kapasitas asli sel, dan pulsa encoder per putaran.
 - Realisasi belanja per nota, termasuk cetak ulang dua PCB.

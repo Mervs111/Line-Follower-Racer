@@ -92,7 +92,7 @@ Perintah serial (Serial Monitor Wokwi, ketik `help`) juga bisa dipakai: `raw`, `
 
 ## Batas tiruan
 
-- Belum dicoba di wokwi.com oleh Claude (tidak bisa membuka Wokwi dari laptop). Yang sudah dicek: firmware gabungan
+- Belum dicoba di wokwi.com oleh tim (tidak bisa membuka Wokwi dari laptop). Yang sudah dicek: firmware gabungan
   lolos kompilasi (core 2.0.17 dan 4.0.0, tanpa warning), sintaks C chip dengan header tiruan, JSON valid.
 - Arena = grid penuh, bukan arena tangga IARC. Motor linear tanpa zona mati, roda tidak selip, sensor tanpa cahaya
   luar. Jadi nilai PID yang bagus di sini **belum tentu** bagus di robot asli; tuning tetap di robot

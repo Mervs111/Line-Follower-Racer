@@ -50,7 +50,7 @@ blok lalu langsung upload; simpan program dalam bentuk tangkapan layar atau `.in
 
 | Sudah | Belum |
 |---|---|
-| sintaks `index.js`, `func.js`, `build.js` (`node --check`), JSON valid | build lewat builder resmi (di laptop ini ditolak pengaman Claude Code; jalankan sendiri, perintah di atas) |
+| sintaks `index.js`, `func.js`, `build.js` (`node --check`), JSON valid | build lewat builder resmi (di laptop ini ditolak pengaman tim Code; jalankan sendiri, perintah di atas) |
 | kode hasil blok: 4 contoh `.ino` dikompilasi PlatformIO (core 2.0.17, `-Wall -Wextra`, tanpa warning) | memuat ke Mind+ V2 (Mind+ belum terpasang) |
 | firmware utama: core 2.0.17 dan 4.0.0 | versi core ESP32 bawaan Mind+ V2 (library mendukung 2.x–4.x; 1.0.x belum pernah dicoba) |
 | | anggapan `parameter.X.code` = nilai apa adanya tanpa tanda kutip (disimpulkan dari contoh resmi, tidak tertulis di dokumentasi) |

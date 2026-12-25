@@ -9,12 +9,12 @@ beli jadi Ø36** dengan velg cetak baru; ban TPU tidak dicetak lagi (lihat "Revi
 19 mm, velg ikut 19 mm; lubang as Ø3,25** (lihat "Revisi 13/12"). **14/12: lubang as
 Ø3,3 + 3 rusuk penjepit** (lihat "Revisi 14/12").
 
-- Viewer 3D (Rakitan / Sorot cetak / Alas cetak A1) + petunjuk: https://claude.ai/artifact/PNojYiuq8fW5ogUY8qWuLw
+- Viewer 3D (Rakitan / Sorot cetak / Alas cetak A1) + petunjuk: (viewer lokal di repositori)
 - Sumber: `py mechanical/konsep-v19/gen_konsep.py` lalu `py mechanical/cetak-x1/gen_cetak_x1.py` (±15 detik). Butuh
   KiCad 10 (python KiCad membaca ketiga PCB X1), numpy, shapely ≥ 2.1, trimesh. Ukuran holder, strap, dinding, BMS,
   charger, dan kantong pemberat ada di `gen_cetak_x1.py` dan dibaca juga oleh generator konsep v19 (satu sumber).
   Jalankan ulang sesudah PCB berubah, lalu publish ulang `index.html` bersama `cetak-x1-model.json`.
-- **Tanpa KiCad** (Linux, sesi cloud): `python3 mechanical/cetak-x1/kicad_tanpa_pcbnew.py` (sesudah gen_konsep.py).
+- **Tanpa KiCad** (Linux, lingkungan tanpa GUI): `python3 mechanical/cetak-x1/kicad_tanpa_pcbnew.py` (sesudah gen_konsep.py).
   Pembaca `.kicad_pcb` sendiri menggantikan pcbnew; dicek 11/12: hasilnya sama dengan STL buatan KiCad asli (volume dan
   luas sama, beda hanya letak beberapa titik di tepi kepala benam H1/H2).
 
@@ -53,7 +53,7 @@ interface), strap velcro 16 mm ±15 cm, selotip busa 2 sisi (BMS, charger). Opsi
 - **Holder 2 × 18650** (konsep v19, keputusan user 02/12) menggantikan pack 14500: x ±38, y −62…−20 (tepi depan 3 mm
   dari lingkaran ban), bibir di 4 sudut + sisi belakang coakan roda (celah 0,5), rim tepi dibuang di daerah holder
   (sudut coakan roda (38; −20,5) menabrak sudut holder). Lantai holder dibor lewat 2 lubang sasis (±22; −41).
-- **Dinding belakang** (pilihan user 03/12 lewat AskUserQuestion): BMS 2S di muka dalam (punggung ke selotip, di
+- **Dinding belakang** (pilihan user 03/12 lewat diskusi tim): BMS 2S di muka dalam (punggung ke selotip, di
   belakang strap, celah strap 1,0), charger USB-C 2S di ceruk muka luar dengan lubang USB-C ke atas (puncak dinding 1 mm
   di bawah ujung charger supaya steker masuk). Dinding selebar ekor (±40,8) sampai z 30 lalu menyempit bertangga ke
   ±13,5 di z 43,5. Lubang kabel 6 × 4 di kiri bawah (x −33…−27). **Ukuran modul masih perkiraan**: BMS 45 × 16 × 4,

@@ -42,7 +42,7 @@ Robot rendah satu bidang: PCB sensor (90 × 38 mm, panah) dan PCB utama (80 × 9
 lantai, disambung baut + pin header (tanpa kabel; J_SENSOR berupa header board-to-board). Sensor di sisi
 bawah PCB sensor (± 3 mm dari lantai, diatur tinggi ball caster mini). Semua komponen termasuk baterai
 2× 14500, motor N20 (roda Ø34) di sisi atas; papan OLED + 2 tombol ditumpuk di atas ESP32 dengan spacer
-(papan ketiga, disambung pin header). Visual: https://claude.ai/artifact/PHUWVJWJy2sDEXEf3AtSyx
+(papan ketiga, disambung pin header). Visual: (viewer lokal di repositori)
 
 ## Diagram blok daya
 

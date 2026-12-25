@@ -1,7 +1,7 @@
 # Ukur putih 21/12 dan kalibrasi terkunci baru (S1–S7)
 
 Keluhan user 21/12: sensor "fluktuasi gajelas" walau tidak ada garis, lalu "S1–S6 masih kurang bagus kalibrasinya".
-Data dibaca Claude lewat USB (COM6, perintah `raw`, ±12 bacaan per detik). Kolom pertama berkas = detik sejak mulai rekam.
+Data dibaca tim lewat USB (COM6, perintah `raw`, ±12 bacaan per detik). Kolom pertama berkas = detik sejak mulai rekam.
 
 ## Rekaman
 
